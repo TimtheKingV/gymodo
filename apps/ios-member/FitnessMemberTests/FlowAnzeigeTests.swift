@@ -38,22 +38,6 @@ private func schritte(_ n: Int) -> [FlowSchritt] {
 }
 
 struct FlowVideoPlanTests {
-    @Test func seitenJePhase() {
-        let s = schritte(3)
-        #expect(FlowVideoPlan.seite(zustand: .countdown(restS: 4), schritte: s)
-            == FlowVideoSeite(schrittIndex: 0, ueberschrift: "GLEICH GEHT'S LOS", zeile: "Als Nächstes", restS: 4,
-                              mitBlickzeile: true, naechsterName: nil))
-        #expect(FlowVideoPlan.seite(zustand: .arbeit(schritt: 1, restS: 30), schritte: s)
-            == FlowVideoSeite(schrittIndex: 1, ueberschrift: "SCHRITT 2 VON 3", zeile: nil, restS: 30,
-                              mitBlickzeile: false, naechsterName: "S3"))
-        #expect(FlowVideoPlan.seite(zustand: .arbeit(schritt: 2, restS: 30), schritte: s)?.naechsterName == nil)
-        #expect(FlowVideoPlan.seite(zustand: .pause(naechster: 2, restS: 9), schritte: s)
-            == FlowVideoSeite(schrittIndex: 2, ueberschrift: "PAUSE", zeile: "Als Nächstes", restS: 9,
-                              mitBlickzeile: true, naechsterName: nil))
-        #expect(FlowVideoPlan.seite(zustand: .fertig, schritte: s) == nil)
-        #expect(FlowVideoPlan.seite(zustand: .countdown(restS: 3), schritte: []) == nil)
-    }
-
     @Test func benoetigteSchritteSindGezeigterUndFolgender() {
         #expect(FlowVideoPlan.benoetigteSchritte(phase: .countdown, anzahl: 3) == [0, 1])
         #expect(FlowVideoPlan.benoetigteSchritte(phase: .arbeit(1), anzahl: 3) == [1, 2])

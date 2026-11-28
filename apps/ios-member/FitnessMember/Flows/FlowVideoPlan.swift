@@ -16,40 +16,8 @@ enum FlowPhase: Equatable {
     }
 }
 
-/// Was die Video-Seite eines Schritts anzeigt, aus dem Zustand abgeleitet.
-struct FlowVideoSeite: Equatable {
-    let schrittIndex: Int
-    let ueberschrift: String
-    let zeile: String?
-    let restS: Int
-    let mitBlickzeile: Bool
-    /// Nur in der Arbeitsphase: Name des folgenden Schritts fuer "Als Nächstes: …".
-    let naechsterName: String?
-}
-
 /// Reine Entscheidungen rund um die Videos des Flow-Laufs.
 enum FlowVideoPlan {
-    /// Nil im Zustand `fertig` oder ohne Schritte.
-    static func seite(zustand: FlowZustand, schritte: [FlowSchritt]) -> FlowVideoSeite? {
-        guard !schritte.isEmpty else { return nil }
-        let letzter = schritte.count - 1
-        switch zustand {
-        case .countdown(let rest):
-            return FlowVideoSeite(schrittIndex: 0, ueberschrift: "GLEICH GEHT'S LOS", zeile: "Als Nächstes",
-                                  restS: rest, mitBlickzeile: true, naechsterName: nil)
-        case .arbeit(let index, let rest):
-            let i = min(index, letzter)
-            return FlowVideoSeite(schrittIndex: i, ueberschrift: "SCHRITT \(i + 1) VON \(schritte.count)", zeile: nil,
-                                  restS: rest, mitBlickzeile: false,
-                                  naechsterName: i < letzter ? schritte[i + 1].name : nil)
-        case .pause(let naechster, let rest):
-            return FlowVideoSeite(schrittIndex: min(naechster, letzter), ueberschrift: "PAUSE", zeile: "Als Nächstes",
-                                  restS: rest, mitBlickzeile: true, naechsterName: nil)
-        case .fertig:
-            return nil
-        }
-    }
-
     /// Die Schritte, deren Video in dieser Phase gebraucht wird: der gezeigte
     /// und der folgende, in dieser Reihenfolge.
     static func benoetigteSchritte(phase: FlowPhase, anzahl: Int) -> [Int] {

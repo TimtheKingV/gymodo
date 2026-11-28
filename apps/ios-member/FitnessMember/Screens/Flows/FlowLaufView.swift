@@ -99,7 +99,8 @@ struct FlowLaufView: View {
             let phase = FlowPhase(zustand)
             VStack(spacing: DesignSystem.Spacing.s16) {
                 if let k = kameraSeite(zustand) {
-                    FlowKameraSchrittLive(modell: kamera, seite: k.seite, name: flow.schritte[k.seite.schrittIndex].name,
+                    FlowKameraSchrittLive(modell: kamera, ueberschrift: kopf(k.seite).ueberschrift, restS: k.seite.restS,
+                                          name: k.seite.name, naechsterName: kopf(k.seite).naechsterName,
                                           start: k.start)
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
                 } else if let seite = videoSeite(zustand, phase) {
@@ -149,19 +150,31 @@ struct FlowLaufView: View {
     }
 
     /// Die Arbeitsphase eines Kamera-Schritts (nur nach bestandenem Aufstellen).
-    private func kameraSeite(_ zustand: FlowZustand) -> (seite: FlowVideoSeite, start: KameraStart)? {
-        guard case .arbeit = zustand, let seite = FlowVideoPlan.seite(zustand: zustand, schritte: flow.schritte),
-              case .kamera(let start) = ansichten[seite.schrittIndex] else { return nil }
+    private func kameraSeite(_ zustand: FlowZustand) -> (seite: FlowSeite, start: KameraStart)? {
+        guard let seite = seitenplan(zustand), case .kameraZaehlt(let start) = seite.flaeche else { return nil }
         return (seite, start)
+    }
+
+    private func seitenplan(_ zustand: FlowZustand) -> FlowSeite? {
+        FlowSeitenPlan.seite(zustand: zustand, schritte: flow.schritte, ansichten: ansichtenMitKamera,
+                             mitKamera: kamera.mitKamera)
+    }
+
+    /// Kopfzeilen im bisherigen Aussehen, bis die Fernsicht-Ansichten sie ersetzen.
+    private func kopf(_ seite: FlowSeite) -> (ueberschrift: String, zeile: String?, naechsterName: String?) {
+        let ueberschrift = seite.zaehler.map { _ in "SCHRITT \(seite.schrittIndex + 1) VON \(flow.schritte.count)" }
+            ?? (seite.pille == "START" ? "GLEICH GEHT'S LOS" : seite.pille ?? "")
+        let naechster = seite.zaehler != nil && seite.schrittIndex + 1 < flow.schritte.count
+            ? flow.schritte[seite.schrittIndex + 1].name : nil
+        return (ueberschrift, seite.alsNaechstes ? "Als Nächstes" : nil, naechster)
     }
 
     // MARK: - Phasen
 
     /// Die Video-Seite der Phase, wenn ihr Schritt ein Video zeigt und es beim
     /// Beginn der Phase schon bereit war; sonst nil (Ring und Layout wie bisher).
-    private func videoSeite(_ zustand: FlowZustand, _ phase: FlowPhase) -> (seite: FlowVideoSeite, video: AVAsset)? {
-        guard let seite = FlowVideoPlan.seite(zustand: zustand, schritte: flow.schritte),
-              ansichten[seite.schrittIndex] != .ring,
+    private func videoSeite(_ zustand: FlowZustand, _ phase: FlowPhase) -> (seite: FlowSeite, video: AVAsset)? {
+        guard let seite = seitenplan(zustand), seite.flaeche != .ring,
               let video = videoStand.asset(fuer: flow.schritte[seite.schrittIndex].exerciseId, in: phase)
         else { return nil }
         return (seite, video)
@@ -169,16 +182,17 @@ struct FlowLaufView: View {
 
     /// Eine einzige View-Struktur fuer Countdown, Pause und Arbeit: bleibt das
     /// Video beim Phasenwechsel dasselbe, baut sich nichts neu auf.
-    private func videoInhalt(_ seite: FlowVideoSeite, video: AVAsset, ring: FlowRing) -> some View {
+    private func videoInhalt(_ seite: FlowSeite, video: AVAsset, ring: FlowRing) -> some View {
         let schritt = flow.schritte[seite.schrittIndex]
+        let kopf = kopf(seite)
         return VStack(spacing: DesignSystem.Spacing.s16) {
             FlowVideoSchritt(
-                ueberschrift: seite.ueberschrift, zeile: seite.zeile, name: schritt.name,
+                ueberschrift: kopf.ueberschrift, zeile: kopf.zeile, name: schritt.name,
                 beschreibung: schritt.beschreibung,
-                blickzeile: seite.mitBlickzeile
+                blickzeile: seite.alsNaechstes
                     ? FlowAnzeige.pausenzeile(ansicht: ansichten[seite.schrittIndex]) : nil,
                 video: video, ringErsatz: ring)
-            if let naechster = seite.naechsterName {
+            if let naechster = kopf.naechsterName {
                 Text("Als Nächstes: \(naechster)")
                     .font(.system(size: 15, weight: .semibold))
                     .foregroundStyle(DesignSystem.Color.textMuted)

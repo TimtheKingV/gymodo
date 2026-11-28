@@ -97,13 +97,15 @@ struct FlowKameraSchritt: View {
 /// nicht den ganzen Flow-Lauf.
 struct FlowKameraSchrittLive: View {
     let modell: FlowKameraModell
-    let seite: FlowVideoSeite
+    let ueberschrift: String
+    let restS: Int
     let name: String
+    let naechsterName: String?
     let start: KameraStart
 
     var body: some View {
-        FlowKameraSchritt(ueberschrift: seite.ueberschrift, restS: seite.restS, name: name,
-                          naechsterName: seite.naechsterName, profil: start.vorgabe.profil, ziel: modell.ziel,
+        FlowKameraSchritt(ueberschrift: ueberschrift, restS: restS, name: name,
+                          naechsterName: naechsterName, profil: start.vorgabe.profil, ziel: modell.ziel,
                           skelett: modell.letztesSkelett,
                           anzeige: FlowKameraAnzeige(zaehler: modell.zaehler, start: start), hinweis: modell.hinweis)
     }
