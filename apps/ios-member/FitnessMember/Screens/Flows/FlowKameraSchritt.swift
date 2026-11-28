@@ -8,27 +8,58 @@ struct FlowKameraAnzeige {
     let tempo: Uebungstempo
     let sollzeit: TimeInterval
     let spur: [KameraSatzAblauf.Spurpunkt]
-    let wiederholungen: Int
+    /// Wiederholungen oder (Haltungs-Signal) gehaltene Sekunden.
+    let messwert: FlowMesswert
+
+    /// Beim Halten keine Welle: sie und die Spur sagen dort nichts.
+    var istHalten: Bool {
+        if case .gehalten = messwert { return true }
+        return false
+    }
 
     /// Ohne Zaehler (der Wechsel in die Arbeitsphase ist noch nicht verarbeitet): stehende Welle, 0 Wdh.
+    /// bzw. 0 s bei einer Haltungs-Vorgabe.
     init(zaehler: FlowZaehler?, start: KameraStart) {
         welle = zaehler?.welle ?? Sollwelle(vorgabe: start.tempo.vorgabe)
         tempo = start.tempo
         sollzeit = zaehler?.sollzeit ?? 0
         spur = zaehler?.spur ?? []
-        wiederholungen = zaehler?.wiederholungen ?? 0
+        let halten = start.vorgabe.signal?.istHaltung == true
+        messwert = zaehler?.messwert ?? (halten ? .gehalten(sekunden: 0) : .wiederholungen(0))
     }
 
     init(welle: Sollwelle, tempo: Uebungstempo, sollzeit: TimeInterval, spur: [KameraSatzAblauf.Spurpunkt],
-         wiederholungen: Int) {
+         messwert: FlowMesswert) {
         self.welle = welle; self.tempo = tempo; self.sollzeit = sollzeit; self.spur = spur
-        self.wiederholungen = wiederholungen
+        self.messwert = messwert
+    }
+
+    /// Die grosse Zahl der Fernsicht: "14" oder "32 s".
+    static func zahlText(_ messwert: FlowMesswert) -> String {
+        switch messwert {
+        case .wiederholungen(let n): "\(n)"
+        case .gehalten(let sekunden): "\(sekunden) s"
+        }
+    }
+
+    static func zahlBeschreibung(_ messwert: FlowMesswert) -> String {
+        switch messwert {
+        case .wiederholungen(let n): "\(n) Wiederholungen"
+        case .gehalten(let sekunden): "\(sekunden) Sekunden gehalten"
+        }
     }
 }
 
-/// Im Fertig-Bildschirm: die gezaehlten Wiederholungen je Kamera-Schritt ("Liegestütze 14"); leer: nichts.
+/// Im Fertig-Bildschirm: der Messwert je Kamera-Schritt ("Liegestütze 14", "Plank 32 s gehalten"); leer: nichts.
 struct FlowGezaehltListe: View {
     let zeilen: [FlowFertigZeile]
+
+    static func text(_ messwert: FlowMesswert) -> String {
+        switch messwert {
+        case .wiederholungen(let n): "\(n)"
+        case .gehalten(let sekunden): "\(sekunden) s gehalten"
+        }
+    }
 
     var body: some View {
         if !zeilen.isEmpty {
@@ -38,7 +69,7 @@ struct FlowGezaehltListe: View {
                         Text(zeile.name)
                             .foregroundStyle(DesignSystem.Color.text)
                         Spacer(minLength: DesignSystem.Spacing.s16)
-                        Text("\(zeile.wiederholungen)")
+                        Text(Self.text(zeile.messwert))
                             .font(.system(size: 17, weight: .heavy).monospacedDigit())
                             .foregroundStyle(DesignSystem.Color.accent)
                     }
@@ -54,8 +85,9 @@ struct FlowGezaehltListe: View {
 
 #if DEBUG
 #Preview("Fertig: gezaehlte Schritte") {
-    FlowGezaehltListe(zeilen: [FlowFertigZeile(schrittIndex: 1, name: "Kniebeuge", wiederholungen: 18),
-                               FlowFertigZeile(schrittIndex: 11, name: "Liegestütze", wiederholungen: 14)])
+    FlowGezaehltListe(zeilen: [FlowFertigZeile(schrittIndex: 1, name: "Kniebeuge", messwert: .wiederholungen(18)),
+                               FlowFertigZeile(schrittIndex: 3, name: "Plank", messwert: .gehalten(sekunden: 32)),
+                               FlowFertigZeile(schrittIndex: 11, name: "Liegestütze", messwert: .wiederholungen(14))])
         .padding(20)
         .background(DesignSystem.Color.bg)
 }

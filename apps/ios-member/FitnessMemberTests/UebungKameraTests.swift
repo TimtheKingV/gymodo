@@ -56,4 +56,46 @@ struct UebungKameraTests {
         #expect(u.kameravorgabe == nil)
         #expect(u.uebungstempo == nil)
     }
+
+    // MARK: Im Flow (Spec 5.1a)
+
+    @Test func flowErlaubtSekundenUebungMitHaltung() throws {
+        let u = try dekodiere(#"{"id":"e1","name":"Plank","volumeKind":"seconds","targetMin":30,"targetMax":60,"kamera":{"profil":"stuetz_boden","signal":"haltung_plank","seite":"beide","beginntMit":"senken"},"tempo":{"senkenS":1,"haltenS":0,"hebenS":1}}"#)
+        #expect(u.kameravorgabe(imFlow: true) == Kameravorgabe(profil: .stuetzBoden, signal: .haltungPlank, seite: .beide))
+        #expect(u.kameravorgabe == nil)
+        #expect(u.kameraStart(satzZiel: 1, sollWiederholungen: nil, imFlow: true)?.vorgabe.signal == .haltungPlank)
+        #expect(u.kameraStart(satzZiel: 1, sollWiederholungen: nil) == nil)
+    }
+
+    @Test func flowLiestSeiteJedeUndNeueSignale() throws {
+        let u = try dekodiere(#"{"id":"e1","name":"Mountain Climber","volumeKind":"seconds","targetMin":30,"targetMax":45,"kamera":{"profil":"stuetz_boden","signal":"knie_zu_schulter","seite":"jede","beginntMit":"senken"}}"#)
+        let vorgabe = u.kameravorgabe(imFlow: true)
+        #expect(vorgabe?.seite == .jede)
+        #expect(vorgabe?.signal == .knieZuSchulter)
+        #expect(u.kameravorgabe == nil)
+    }
+
+    @Test func flowLiestFrontalesProfil() throws {
+        let u = try dekodiere(#"{"id":"e1","name":"Skater","volumeKind":"reps","targetMin":10,"targetMax":20,"kamera":{"profil":"ganzkoerper_frontal","signal":"fuss_hoehe","seite":"jede","beginntMit":"heben"}}"#)
+        #expect(u.kameravorgabe(imFlow: true) == Kameravorgabe(profil: .ganzkoerperFrontal, signal: .fussHoehe, seite: .jede))
+        #expect(u.kameravorgabe == nil)
+        #expect(u.uebungstempo == nil)
+        #expect(u.kameraStart(satzZiel: 1, sollWiederholungen: nil, imFlow: true)?.tempo == .standard(beginntMit: .heben))
+    }
+
+    @Test func normalesTrainingLehntNeueSignaleAb() throws {
+        let u = try dekodiere(#"{"id":"e1","name":"Burpee","volumeKind":"reps","targetMin":8,"targetMax":12,"kamera":{"profil":"ganzkoerper_stehend","signal":"hand_hoehe","seite":"beide","beginntMit":"senken"}}"#)
+        #expect(u.kameravorgabe == nil)
+        #expect(u.kameravorgabe(imFlow: true)?.signal == .handHoehe)
+    }
+
+    @Test func flowUnbekanntesSignalBleibtNil() throws {
+        let u = try dekodiere(#"{"id":"e1","name":"X","volumeKind":"seconds","targetMin":30,"targetMax":60,"kamera":{"profil":"stuetz_boden","signal":"ohrwackeln","seite":"beide","beginntMit":"senken"}}"#)
+        #expect(u.kameravorgabe(imFlow: true) == nil)
+    }
+
+    @Test func flowMeterUebungBleibtOhne() throws {
+        let u = try dekodiere(#"{"id":"e1","name":"Lauf","volumeKind":"meters","targetMin":100,"targetMax":200,"kamera":{"profil":"ganzkoerper_stehend","signal":"knie","seite":"beide","beginntMit":"senken"}}"#)
+        #expect(u.kameravorgabe(imFlow: true) == nil)
+    }
 }

@@ -207,7 +207,7 @@ struct FlowLaufView: View {
             Text("\(flow.schritte.count) Schritte absolviert")
                 .font(DesignSystem.Typography.fliesstext)
                 .foregroundStyle(DesignSystem.Color.textMuted)
-            FlowGezaehltListe(zeilen: FlowKameraPlan.fertigZeilen(schritte: flow.schritte, gezaehlt: kamera.gezaehlt))
+            FlowGezaehltListe(zeilen: FlowKameraPlan.fertigZeilen(schritte: flow.schritte, gemessen: kamera.gemessen))
         }
     }
 

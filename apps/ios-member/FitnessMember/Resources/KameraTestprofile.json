@@ -196,6 +196,54 @@
     "flow": true
   },
   {
+    "name": "Burpee mit Strecksprung",
+    "key": "bw_burpee_jump",
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "hand_hoehe",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Burpee",
+    "key": "bw_burpee_slow",
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "hand_hoehe",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "High Kicks",
+    "key": "bw_high_kicks",
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "fuss_zu_schulter",
+      "seite": "jede",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
     "name": "Jumping Jack",
     "key": "bw_jumping_jack",
     "kamera": {
@@ -228,6 +276,38 @@
     "flow": true
   },
   {
+    "name": "Mountain Climber",
+    "key": "bw_mountain_climber",
+    "kamera": {
+      "profil": "stuetz_boden",
+      "signal": "knie_zu_schulter",
+      "seite": "jede",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Plank",
+    "key": "bw_plank",
+    "kamera": {
+      "profil": "stuetz_boden",
+      "signal": "haltung_plank",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
     "name": "Liegestütz",
     "key": "bw_pushup",
     "kamera": {
@@ -251,6 +331,38 @@
       "signal": "knie",
       "seite": "beide",
       "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Russian Twist",
+    "key": "bw_russian_twist",
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "haende_seitlich",
+      "seite": "jede",
+      "beginnt_mit": "heben"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Skater Jump",
+    "key": "bw_skater_jump",
+    "kamera": {
+      "profil": "ganzkoerper_frontal",
+      "signal": "fuss_hoehe",
+      "seite": "jede",
+      "beginnt_mit": "heben"
     },
     "tempo": {
       "senken_s": 1,

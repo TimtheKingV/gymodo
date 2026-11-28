@@ -6,6 +6,8 @@ import Testing
 @MainActor
 struct FlowUebungenTests {
     private static let kamera = #","kamera":{"profil":"oberkoerper","signal":"ellbogen","seite":"beide","beginntMit":"senken"},"tempo":{"senkenS":1,"haltenS":0,"hebenS":1}"#
+    /// Sekunden-Uebung mit Haltungs-Signal: nur im Flow ein Kamera-Schritt (Spec 5.1a).
+    private static let plankKamera = #","kamera":{"profil":"stuetz_boden","signal":"haltung_plank","seite":"beide","beginntMit":"senken"},"tempo":{"senkenS":1,"haltenS":0,"hebenS":1}"#
     private static let ohneKameraProfil = #","kamera":{"profil":"ohne_kamera","signal":null,"seite":"beide","beginntMit":"senken"},"tempo":{"senkenS":1,"haltenS":0,"hebenS":1}"#
 
     private static func uebung(id: String, name: String, extra: String = "") -> String {
@@ -48,7 +50,8 @@ struct FlowUebungenTests {
             maschinenUebungen: [uebung(id: "m-ex", name: "Maschinenzug")],
             katalogUebungen: [uebung(id: "k-ex", name: "Katalogkniebeuge"),
                               uebung(id: "k-cam", name: "Katalogcurl", extra: kamera),
-                              uebung(id: "k-aus", name: "Katalogplank", extra: ohneKameraProfil)]),
+                              uebung(id: "k-aus", name: "Katalogplank", extra: ohneKameraProfil),
+                              #"{"id":"k-halt","name":"Plank","volumeKind":"seconds","targetMin":30,"targetMax":60\#(plankKamera)}"#]),
         testprofile: false)
 
     @Test func uebungAusKatalogUndMaschine() {
@@ -85,6 +88,13 @@ struct FlowUebungenTests {
 
     @Test func mitKameraangabenAberOhneKameraIstVideo() {
         #expect(Self.standard.ansicht(Self.schritt("k-cam"), mitKamera: false) == .video(exerciseId: "k-cam"))
+    }
+
+    @Test func sekundenUebungMitHaltungIstImFlowKamera() {
+        guard case .kamera(let start) = Self.standard.ansicht(Self.schritt("k-halt"), mitKamera: true) else {
+            Issue.record("erwartet .kamera"); return
+        }
+        #expect(start.vorgabe.signal == .haltungPlank)
     }
 
     @Test func profilOhneKameraIstVideo() {
@@ -152,6 +162,7 @@ struct FlowUebungenTests {
         #expect(Kameraprofil.liegend.blickzeile == seitlich)
         #expect(Kameraprofil.oberkoerper.blickzeile == "Schau zur Kamera")
         #expect(Kameraprofil.zugHaengend.blickzeile == "Schau zur Kamera")
+        #expect(Kameraprofil.ganzkoerperFrontal.blickzeile == "Schau zur Kamera")
         #expect(Kameraprofil.ohneKamera.blickzeile == nil)
     }
 }

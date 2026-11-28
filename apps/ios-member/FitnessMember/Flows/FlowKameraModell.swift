@@ -17,11 +17,11 @@ enum FlowKameraSoll: Equatable {
     case bild(Int)
 }
 
-/// Eine Zeile im Fertig-Bildschirm: "Liegestütze 14".
+/// Eine Zeile im Fertig-Bildschirm: "Liegestütze 14" oder "Plank 32 s gehalten".
 struct FlowFertigZeile: Equatable, Identifiable {
     let schrittIndex: Int
     let name: String
-    let wiederholungen: Int
+    let messwert: FlowMesswert
     var id: Int { schrittIndex }
 }
 
@@ -54,11 +54,11 @@ enum FlowKameraPlan {
         }
     }
 
-    /// Die gezaehlten Schritte in Schrittfolge; Schritte ohne Zaehlung fehlen.
-    static func fertigZeilen(schritte: [FlowSchritt], gezaehlt: [Int: Int]) -> [FlowFertigZeile] {
-        gezaehlt.keys.sorted().compactMap { i in
-            guard schritte.indices.contains(i), let n = gezaehlt[i] else { return nil }
-            return FlowFertigZeile(schrittIndex: i, name: schritte[i].name, wiederholungen: n)
+    /// Die gemessenen Schritte in Schrittfolge; Schritte ohne Messung fehlen.
+    static func fertigZeilen(schritte: [FlowSchritt], gemessen: [Int: FlowMesswert]) -> [FlowFertigZeile] {
+        gemessen.keys.sorted().compactMap { i in
+            guard schritte.indices.contains(i), let m = gemessen[i] else { return nil }
+            return FlowFertigZeile(schrittIndex: i, name: schritte[i].name, messwert: m)
         }
     }
 }
@@ -96,8 +96,9 @@ final class FlowKameraModell {
         Livebildziel(ebene: aktiveQuelle?.anzeige, gespiegelt: aktiveQuelle is FrontkameraQuelle)
     }
     private(set) var hinweis: String?
-    /// Schritt-Index (0-basiert) -> Wiederholungen; nur Schritte, in denen die Kamera Bilder lieferte.
-    private(set) var gezaehlt: [Int: Int] = [:]
+    /// Schritt-Index (0-basiert) -> Wiederholungen oder gehaltene Sekunden; nur Schritte, in denen die
+    /// Kamera Bilder lieferte.
+    private(set) var gemessen: [Int: FlowMesswert] = [:]
 
     private enum Einsatz: Equatable { case aufstellen, schritt(Int) }
 
@@ -292,7 +293,7 @@ final class FlowKameraModell {
     }
 
     private func schrittAbschliessen() {
-        if let k = aktiverSchritt, let z = zaehler, bilderImSchritt { gezaehlt[k] = z.wiederholungen }
+        if let k = aktiverSchritt, let z = zaehler, bilderImSchritt { gemessen[k] = z.messwert }
         leerlauf?.cancel()
         leerlauf = nil
         zaehler = nil
