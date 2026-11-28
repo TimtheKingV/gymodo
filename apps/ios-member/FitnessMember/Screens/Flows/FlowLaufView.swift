@@ -97,26 +97,20 @@ struct FlowLaufView: View {
         TimelineView(.periodic(from: .now, by: 0.25)) { _ in
             let zustand = lauf.zustand
             let phase = FlowPhase(zustand)
-            VStack(spacing: DesignSystem.Spacing.s16) {
-                if let k = kameraSeite(zustand) {
-                    FlowKameraSchrittLive(modell: kamera, ueberschrift: kopf(k.seite).ueberschrift, restS: k.seite.restS,
-                                          name: k.seite.name, naechsterName: kopf(k.seite).naechsterName,
-                                          start: k.start)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-                } else if let seite = videoSeite(zustand, phase) {
-                    // Oben ausgerichtet, die Pille am oberen Rand des Bereichs: in jeder
-                    // Phase an derselben Stelle, unabhaengig von der Textlaenge.
-                    videoInhalt(seite.seite, video: seite.video, ring: phasenRing(zustand, kante: 160))
-                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-                        .overlay(alignment: .topTrailing) { FlowZeitPille(restS: seite.seite.restS) }
+            VStack(spacing: 0) {
+                if let seite = seitenplan(zustand) {
+                    FlowFernSchritt(seite: seite, kamera: kamera, video: video(fuer: seite, phase),
+                                    ring: phasenRing(zustand, kante: 240), beiUhr: uhrGetippt)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else {
                     inhalt(zustand)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .padding(.horizontal, 20)
                 }
                 knoepfe(fertig: phase == .fertig)
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, DesignSystem.Spacing.s16)
             }
-            .padding(.horizontal, 20)
-            .padding(.vertical, DesignSystem.Spacing.s16)
             .sensoryFeedback(.impact(weight: .medium), trigger: phase)
             .onChange(of: phase) { _, neu in
                 aktuellePhase = neu
@@ -149,56 +143,26 @@ struct FlowLaufView: View {
         }
     }
 
-    /// Die Arbeitsphase eines Kamera-Schritts (nur nach bestandenem Aufstellen).
-    private func kameraSeite(_ zustand: FlowZustand) -> (seite: FlowSeite, start: KameraStart)? {
-        guard let seite = seitenplan(zustand), case .kameraZaehlt(let start) = seite.flaeche else { return nil }
-        return (seite, start)
-    }
-
     private func seitenplan(_ zustand: FlowZustand) -> FlowSeite? {
         FlowSeitenPlan.seite(zustand: zustand, schritte: flow.schritte, ansichten: ansichtenMitKamera,
                              mitKamera: kamera.mitKamera)
     }
 
-    /// Kopfzeilen im bisherigen Aussehen, bis die Fernsicht-Ansichten sie ersetzen.
-    private func kopf(_ seite: FlowSeite) -> (ueberschrift: String, zeile: String?, naechsterName: String?) {
-        let ueberschrift = seite.zaehler.map { _ in "SCHRITT \(seite.schrittIndex + 1) VON \(flow.schritte.count)" }
-            ?? (seite.pille == "START" ? "GLEICH GEHT'S LOS" : seite.pille ?? "")
-        let naechster = seite.zaehler != nil && seite.schrittIndex + 1 < flow.schritte.count
-            ? flow.schritte[seite.schrittIndex + 1].name : nil
-        return (ueberschrift, seite.alsNaechstes ? "Als Nächstes" : nil, naechster)
-    }
-
     // MARK: - Phasen
 
-    /// Die Video-Seite der Phase, wenn ihr Schritt ein Video zeigt und es beim
-    /// Beginn der Phase schon bereit war; sonst nil (Ring und Layout wie bisher).
-    private func videoSeite(_ zustand: FlowZustand, _ phase: FlowPhase) -> (seite: FlowSeite, video: AVAsset)? {
-        guard let seite = seitenplan(zustand), seite.flaeche != .ring,
-              let video = videoStand.asset(fuer: flow.schritte[seite.schrittIndex].exerciseId, in: phase)
-        else { return nil }
-        return (seite, video)
+    /// Das Video der Seite, wenn es beim Beginn der Phase schon bereit war; sonst nil (Ring als Ersatz).
+    private func video(fuer seite: FlowSeite, _ phase: FlowPhase) -> AVAsset? {
+        switch seite.flaeche {
+        case .video, .kameraBild:
+            videoStand.asset(fuer: flow.schritte[seite.schrittIndex].exerciseId, in: phase)
+        case .kameraZaehlt, .ring:
+            nil
+        }
     }
 
-    /// Eine einzige View-Struktur fuer Countdown, Pause und Arbeit: bleibt das
-    /// Video beim Phasenwechsel dasselbe, baut sich nichts neu auf.
-    private func videoInhalt(_ seite: FlowSeite, video: AVAsset, ring: FlowRing) -> some View {
-        let schritt = flow.schritte[seite.schrittIndex]
-        let kopf = kopf(seite)
-        return VStack(spacing: DesignSystem.Spacing.s16) {
-            FlowVideoSchritt(
-                ueberschrift: kopf.ueberschrift, zeile: kopf.zeile, name: schritt.name,
-                beschreibung: schritt.beschreibung,
-                blickzeile: seite.alsNaechstes
-                    ? FlowAnzeige.pausenzeile(ansicht: ansichten[seite.schrittIndex]) : nil,
-                video: video, ringErsatz: ring)
-            if let naechster = kopf.naechsterName {
-                Text("Als Nächstes: \(naechster)")
-                    .font(.system(size: 15, weight: .semibold))
-                    .foregroundStyle(DesignSystem.Color.textMuted)
-                    .multilineTextAlignment(.center)
-            }
-        }
+    /// Ein Tipp auf die Uhr haelt an bzw. setzt fort; das Blatt dazu kommt spaeter.
+    private func uhrGetippt() {
+        if lauf.istPausiert { lauf.fortsetzen() } else { lauf.pausieren() }
     }
 
     /// Der Ring, der zur Phase passt (Ersatz, falls das Video ausfaellt).
