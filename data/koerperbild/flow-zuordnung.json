@@ -41,6 +41,20 @@
     },
     "grund": "Flow HIIT 20 Minuten: Burpee langsam, die Hände gehen einmal zum Boden und zurück (Signal Handhöhe; die Hüfte beugt zweimal)"
   },
+  "bw_crunch_hold": {
+    "kamera": {
+      "profil": "liegend",
+      "signal": "haltung_crunch",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Flow HIIT 20 Minuten: Crunch-Halten wird gehalten, nicht gezählt; die Zeit läuft, solange die Hüfte gebeugt ist und die Schultern vom Boden sind (Tempo und Beginn nur fürs Einlesen)"
+  },
   "bw_high_kicks": {
     "kamera": {
       "profil": "ganzkoerper_stehend",
@@ -96,6 +110,20 @@
       "heben_s": 1
     },
     "grund": "Flow HIIT 20 Minuten: Mountain Climber, das Knie kommt zur Schulter; jedes Bein zählt einzeln"
+  },
+  "bw_plank": {
+    "kamera": {
+      "profil": "stuetz_boden",
+      "signal": "haltung_plank",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Flow HIIT 20 Minuten: Plank wird gehalten, nicht gezählt; die Zeit läuft, solange Schulter, Hüfte und Knie eine gerade, flache Linie bilden (Tempo und Beginn nur fürs Einlesen)"
   },
   "bw_pushup": {
     "kamera": {

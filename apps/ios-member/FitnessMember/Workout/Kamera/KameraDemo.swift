@@ -22,6 +22,7 @@ final class KameraDemoNaht: KameraNaht {
         guard let e = KameraTestprofile.eintraege[name],
               let profil = Kameraprofil(rawValue: e.kamera.profil),
               let signal = e.kamera.signal.flatMap(Signal.init(rawValue:)),
+              !signal.istHaltung,   // Halten misst Zeit; der Satz-Ablauf (Koerperlage) zaehlt nur Wiederholungen
               let phase = Tempophase(rawValue: e.kamera.beginntMit),
               let vorgabe = Kameravorgabe(profil: profil, signal: signal,
                                           seite: e.kamera.seite.flatMap(Seitenwahl.init(rawValue:)) ?? .beide)

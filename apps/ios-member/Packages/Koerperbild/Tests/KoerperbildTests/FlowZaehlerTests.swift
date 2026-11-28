@@ -168,4 +168,37 @@ final class FlowZaehlerTests: XCTestCase {
         XCTAssertEqual(z.sollzeit, 8, accuracy: 0.1)
         XCTAssertFalse(z.erkannt)
     }
+
+    // MARK: Messwert
+
+    func testMesswertBeimHaltenSindSekunden() {
+        let plank = Kameravorgabe(profil: .stuetzBoden, signal: .haltungPlank, seite: .beide)!
+        var z = FlowZaehler(vorgabe: plank, tempo: tempo)
+        XCTAssertTrue(z.istHalten)
+        // Vor `start` gehaltene Zeit zaehlt nicht.
+        func haelt(von: Double, bis: Double) {
+            var i = Int((von * rate).rounded())
+            while Double(i) / rate < bis - 1e-9 { z.bild(t: Double(i) / rate, skelett: plankSkelett()); i += 1 }
+        }
+        haelt(von: 0, bis: 2)
+        z.start(t: 2)
+        haelt(von: 2, bis: 6)
+        z.anhalten(t: 6)
+        haelt(von: 6, bis: 20)
+        z.fortsetzen(t: 20)
+        haelt(von: 20, bis: 24.5)
+        XCTAssertEqual(z.messwert, .gehalten(sekunden: 8))
+        XCTAssertEqual(z.wiederholungen, 0)
+        XCTAssertTrue(z.erkannt)
+    }
+
+    func testMesswertBeimZaehlenSindWiederholungen() {
+        var z = neu()
+        XCTAssertFalse(z.istHalten)
+        steht(&z, von: 0, bis: 2)
+        z.start(t: 2)
+        speise(&z, von: 2, bis: 32) { nachWelle($0, los: 2) }
+        XCTAssertEqual(z.messwert, .wiederholungen(z.wiederholungen))
+        XCTAssertGreaterThan(z.wiederholungen, 0)
+    }
 }

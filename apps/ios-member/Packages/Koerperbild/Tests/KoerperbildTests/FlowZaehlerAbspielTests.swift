@@ -73,6 +73,91 @@ final class FlowZaehlerAbspielTests: XCTestCase {
         Fall(key: "bw_russian_twist", profil: .oberkoerper, signal: .haendeSeitlich, seite: .jede, beginntMit: .heben, wiederholungenImLoop: 2),
     ]
 
+    /// Halteuebungen: gemessen wird die gehaltene Zeit (`Haltezaehler`), nicht gezaehlt.
+    struct Haltefall {
+        let key: String
+        let profil: Kameraprofil
+        let signal: Signal
+    }
+
+    static let haltefaelle: [Haltefall] = [
+        // bw_plank (4 s, seitlich, ruhig): rechte Seite Schulter-Huefte-Knie 162 Grad, Rumpf 2 Grad gegen
+        // die Waagerechte; linke Seite 150 Grad, Rumpf 9 Grad.
+        Haltefall(key: "bw_plank", profil: .stuetzBoden, signal: .haltungPlank),
+        // bw_crunch_hold (3,1 s, seitlich): kein ruhiges Halten, sondern ein Crunch hoch und runter;
+        // Hueftwinkel rechts 131 -> 109 -> 131 Grad, die Schulter hebt bis 0,39 Rumpf ueber die Huefte.
+        Haltefall(key: "bw_crunch_hold", profil: .liegend, signal: .haltungCrunch),
+    ]
+
+    /// Stehende Uebungen, die als Plank nie gehalten sein duerfen (der Liegestuetz taugt nicht, seine
+    /// Stuetzlage gleicht dem Plank).
+    static let gegenproben = ["bw_jumping_jack", "bw_squat_floor_touch"]
+
+    struct Halteergebnis {
+        let gehalten: TimeInterval
+        /// Anteil der Videobilder mit sicherer Haltung (`Skelett.inHaltung`) x Arbeitsphase.
+        let videozeitInHaltung: TimeInterval
+        let durchlaeufe: Int
+        /// Nahe der Videozeit in Haltung: mindestens 0,9 davon (je Haltungsabschnitt faellt das erste
+        /// Bildintervall weg), hoechstens 1,1 davon (Ueberbrueckung kurzer Aussetzer der Erkennung) und nie
+        /// mehr als die Arbeitsphase. Ohne Haltung im Video (0 s) gilt die Messung nicht als bestanden.
+        var bestanden: Bool {
+            videozeitInHaltung > 0 && gehalten >= 0.9 * videozeitInHaltung
+                && gehalten <= min(1.1 * videozeitInHaltung, FlowZaehlerAbspielTests.arbeitsphase)
+        }
+    }
+
+    private func folge(_ key: String) throws -> Skelettfolge {
+        try Skelettfolge(daten: Data(contentsOf: URL(
+            fileURLWithPath: wurzel + "/data/koerperbild/skelette/\(key).skelett.json")))
+    }
+
+    private func spieleHalten(key: String, profil: Kameraprofil, signal: Signal) throws -> Halteergebnis {
+        let folge = try folge(key)
+        let vorgabe = try XCTUnwrap(Kameravorgabe(profil: profil, signal: signal, seite: .beide))
+        var z = FlowZaehler(vorgabe: vorgabe, tempo: Uebungstempo(senken: 1, halten: 0, heben: 1, beginntMit: .senken))
+        XCTAssertTrue(z.istHalten)
+        var bilder = 0
+        var durchlaeufe = 0
+        z.start(t: 0)
+        while Double(bilder) / folge.bildrate < Self.arbeitsphase {
+            for bild in folge.bilder {
+                z.bild(t: Double(bilder) / folge.bildrate, skelett: bild)
+                bilder += 1
+            }
+            durchlaeufe += 1
+        }
+        let gehalten = try XCTUnwrap(z.haltezaehler, key).gehalten
+        let inHaltung = folge.bilder.filter { $0?.inHaltung(signal) == true }.count
+        return Halteergebnis(gehalten: gehalten,
+                             videozeitInHaltung: Double(inHaltung) / Double(folge.bilder.count) * Self.arbeitsphase,
+                             durchlaeufe: durchlaeufe)
+    }
+
+    func testHalteuebungenMessenDieHaltezeit() throws {
+        let zuordnung = try flowZuordnung()
+        for fall in Self.haltefaelle {
+            let e = try spieleHalten(key: fall.key, profil: fall.profil, signal: fall.signal)
+            print(String(format: "FlowZaehlerAbspiel %@ gehalten %.2f s Videozeit in Haltung %.2f s (%d Durchlaeufe) %@",
+                         fall.key, e.gehalten, e.videozeitInHaltung, e.durchlaeufe, e.bestanden ? "bestanden" : "durchgefallen"))
+            XCTAssertEqual(zuordnung[fall.key] != nil, e.bestanden,
+                           "\(fall.key): gehalten \(e.gehalten) s, Videozeit in Haltung \(e.videozeitInHaltung) s")
+        }
+        // Gegenprobe: stehend ist kein Plank.
+        for key in Self.gegenproben {
+            let e = try spieleHalten(key: key, profil: .stuetzBoden, signal: .haltungPlank)
+            print(String(format: "FlowZaehlerAbspiel Gegenprobe %@ als Plank gehalten %.2f s Videozeit in Haltung %.2f s",
+                         key, e.gehalten, e.videozeitInHaltung))
+            XCTAssertEqual(e.gehalten, 0, key)
+            XCTAssertEqual(e.videozeitInHaltung, 0, key)
+        }
+        // Nur zur Auskunft (nicht geprueft): die tiefe Hocke erfuellt die Crunch-Haltung (Huefte gebeugt,
+        // Schulter ueber der Huefte); sie unterscheidet sich nur durch die Lage im Raum.
+        let hocke = try spieleHalten(key: "bw_squat_floor_touch", profil: .liegend, signal: .haltungCrunch)
+        print(String(format: "FlowZaehlerAbspiel Auskunft bw_squat_floor_touch als Crunch gehalten %.2f s Videozeit in Haltung %.2f s",
+                     hocke.gehalten, hocke.videozeitInHaltung))
+    }
+
     struct Ergebnis {
         let gezaehlt: Int
         let erwartet: Int
@@ -119,7 +204,8 @@ final class FlowZaehlerAbspielTests: XCTestCase {
 
     func testFlowZuordnungEnthaeltGenauDieUebungenDieRichtigZaehlen() throws {
         let zuordnung = try flowZuordnung()
-        XCTAssertEqual(Set(zuordnung.keys).subtracting(Self.faelle.map(\.key)), [], "Eintrag ohne Pruefung gegen das Video")
+        XCTAssertEqual(Set(zuordnung.keys).subtracting(Self.faelle.map(\.key) + Self.haltefaelle.map(\.key)), [],
+                       "Eintrag ohne Pruefung gegen das Video")
         for fall in Self.faelle {
             let e = try spiele(fall)
             print(String(format: "FlowZaehlerAbspiel %@ gezaehlt %d erwartet %d (%d Durchlaeufe) erkannt %.1f %% Skelett %.1f %% %@",
@@ -158,6 +244,17 @@ final class FlowZaehlerAbspielTests: XCTestCase {
             XCTAssertEqual(kamera["signal"] as? String, fall.signal.rawValue, fall.key)
             XCTAssertEqual(kamera["seite"] as? String, fall.seite.rawValue, fall.key)
             XCTAssertEqual(kamera["beginnt_mit"] as? String, fall.beginntMit.rawValue, fall.key)
+            let tempo = try XCTUnwrap(eintrag["tempo"] as? [String: Double], fall.key)
+            XCTAssertEqual(tempo, ["senken_s": 1, "halten_s": 0, "heben_s": 1], fall.key)
+        }
+        // Halteuebungen: Seite beide; Tempo und Beginn braucht nur das Einlesen in der App.
+        for fall in Self.haltefaelle {
+            guard let eintrag = zuordnung[fall.key] else { continue }
+            let kamera = try XCTUnwrap(eintrag["kamera"] as? [String: Any], fall.key)
+            XCTAssertEqual(kamera["profil"] as? String, fall.profil.rawValue, fall.key)
+            XCTAssertEqual(kamera["signal"] as? String, fall.signal.rawValue, fall.key)
+            XCTAssertEqual(kamera["seite"] as? String, Seitenwahl.beide.rawValue, fall.key)
+            XCTAssertEqual(kamera["beginnt_mit"] as? String, Tempophase.senken.rawValue, fall.key)
             let tempo = try XCTUnwrap(eintrag["tempo"] as? [String: Double], fall.key)
             XCTAssertEqual(tempo, ["senken_s": 1, "halten_s": 0, "heben_s": 1], fall.key)
         }
