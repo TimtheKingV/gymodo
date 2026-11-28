@@ -49,6 +49,22 @@ final class FlowZaehlerAbspielTests: XCTestCase {
         // bw_squat_jump hat keinen Eintrag dort; Werte wie bw_squat_floor_touch.
         Fall(key: "bw_v_up", profil: .liegend, signal: .huefte, beginntMit: .heben, wiederholungenImLoop: 1),
         Fall(key: "bw_squat_jump", profil: .ganzkoerperStehend, signal: .knie, beginntMit: .senken, wiederholungenImLoop: 1),
+        // Abwechselnde Uebungen, seite .jede: jede Seite zaehlt ihre eigenen Wiederholungen, die Summe gilt.
+        // Erwartet aus Skelettdatei (Umkehrpunkte je Seite) und Kontaktbogen (6 Bilder/s), unabhaengig vom Zaehler:
+        // bw_high_kicks (5,25 s, seitlich): rechts kickt 0,6-1,8 s (Fuss-Schulter 254 -> 196 -> 257),
+        // links 3,3-4,6 s (238 -> 191 -> 242); je Loop ein Kick je Bein = 2. Gezaehlt links 7, rechts 8 (8 Loops).
+        Fall(key: "bw_high_kicks", profil: .ganzkoerperStehend, signal: .fussZuSchulter, seite: .jede, beginntMit: .senken, wiederholungenImLoop: 2),
+        // bw_mountain_climber (6,33 s, schraeg): rechtes Knie 0,5-2,7 s (Knie-Schulter 163 -> 129 -> 161),
+        // linkes 3,75-6,0 s (186 -> 97 -> 183); 2 je Loop. Gezaehlt je Seite 7 (7 Loops).
+        Fall(key: "bw_mountain_climber", profil: .stuetzBoden, signal: .knieZuSchulter, seite: .jede, beginntMit: .senken, wiederholungenImLoop: 2),
+        // bw_skater_jump (3,75 s, von vorn): beginnt in der Landung am linken Bildrand, springt zur rechten
+        // (Hueftmitte 207 -> 401 bei 1,5 s) und zurueck (207 bei 3,4 s): 2 Spruenge je Loop. In jeder Landung
+        // hebt sich der freie Fuss nach hinten: rechter Fuss 1,0-2,2 s (Fusshoehe -150 -> -93 -> -160),
+        // linker Fuss zu Beginn und Ende des Loops (-104, dazwischen -160); je Seite 1, zusammen 2.
+        // Gezaehlt je Seite 11 (11 Loops). hueftSeitlich ergab zwar auch 22, aber nur weil der Wert noch
+        // ungeteilt fuer beide Seiten gilt (dieselbe Bewegung doppelt); geteilt um die Startlage am Rand
+        // bliebe links 0 und rechts 11 (Task 5, Startlage nicht in der Mitte). Daher die Fusshoehe.
+        Fall(key: "bw_skater_jump", profil: .ganzkoerperFrontal, signal: .fussHoehe, seite: .jede, beginntMit: .heben, wiederholungenImLoop: 2),
     ]
 
     struct Ergebnis {
