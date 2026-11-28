@@ -99,6 +99,21 @@ final class FlowKameraModell {
     /// Schritt-Index (0-basiert) -> Wiederholungen oder gehaltene Sekunden; nur Schritte, in denen die
     /// Kamera Bilder lieferte.
     private(set) var gemessen: [Int: FlowMesswert] = [:]
+    /// Wie `gemessen`, dazu der laufende Kamera-Schritt, sobald er Bilder hatte. Der Lauf wird beim Wechsel
+    /// nach .fertig (oder beim Abbrechen) gemeldet, bevor `folge` den letzten Schritt in `gemessen` ablegt;
+    /// auch nach `schliessen()` bleibt der Stand.
+    var messwerte: [Int: FlowMesswert] {
+        var alle = gemessen
+        if let k = aktiverSchritt, let z = zaehler, bilderImSchritt { alle[k] = z.messwert }
+        return alle
+    }
+    /// Katalogschluessel je Schritt-Index aus der Flow-Zuordnung der App (`KameraStart.katalogKey`);
+    /// ein Schritt ohne Schluessel fehlt.
+    var katalogKeys: [Int: String] {
+        var keys: [Int: String] = [:]
+        for (i, start) in kameraStarts.enumerated() { if let key = start?.katalogKey { keys[i] = key } }
+        return keys
+    }
 
     private enum Einsatz: Equatable { case aufstellen, schritt(Int) }
 

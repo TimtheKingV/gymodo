@@ -1,4 +1,5 @@
 import Foundation
+import Koerperbild
 import Observation
 
 /// Zustand eines laufenden Flows. Die Zeit ist Wanduhr-basiert:
@@ -64,23 +65,47 @@ final class FlowLauf {
     }
 
     /// Bricht ab. Im Countdown gab es noch nichts zu speichern: nil.
-    func abbrechen() -> FlowRunEingabe? {
+    /// `messwerte`/`katalogKeys` je Schritt-Index (0-basiert), siehe `schritte(messwerte:katalogKeys:)`.
+    func abbrechen(messwerte: [Int: FlowMesswert] = [:], katalogKeys: [Int: String] = [:]) -> FlowRunEingabe? {
         guard let start, let schritt = letzterSchritt else { return nil }
-        return eingabe(start: start, ende: jetzt(), schritt: schritt, outcome: "aborted")
+        return eingabe(start: start, ende: jetzt(), schritt: schritt, outcome: "aborted",
+                       schritte: schritte(messwerte: messwerte, katalogKeys: katalogKeys))
     }
 
     /// Nur im Zustand .fertig; das Ende ist der planmaessige Zeitpunkt, nicht
     /// der des Aufrufs (die App kann im Hintergrund fertig geworden sein).
-    func abgeschlossenerRun() -> FlowRunEingabe? {
+    func abgeschlossenerRun(messwerte: [Int: FlowMesswert] = [:],
+                            katalogKeys: [Int: String] = [:]) -> FlowRunEingabe? {
         guard let start, zustand == .fertig else { return nil }
         let dauer = Double(FlowAblauf.countdownS + ablauf.gesamtS) + pausiert
         return eingabe(start: start, ende: start.addingTimeInterval(dauer),
-                       schritt: flow.schritte.count, outcome: "finished")
+                       schritt: flow.schritte.count, outcome: "finished",
+                       schritte: schritte(messwerte: messwerte, katalogKeys: katalogKeys))
     }
 
-    private func eingabe(start: Date, ende: Date, schritt: Int, outcome: String) -> FlowRunEingabe {
+    /// Die Messwerte als Schritte des Laufs, nach Position; Position und Arbeitsdauer aus dem Flow.
+    /// Schritte ohne Messwert fehlen (keine 0), Indizes ausserhalb des Flows ebenso. Ohne Messwert: nil.
+    private func schritte(messwerte: [Int: FlowMesswert], katalogKeys: [Int: String]) -> [FlowRunSchritt]? {
+        let liste = messwerte.keys.sorted().compactMap { i -> FlowRunSchritt? in
+            guard flow.schritte.indices.contains(i), let messwert = messwerte[i] else { return nil }
+            let schritt = flow.schritte[i]
+            switch messwert {
+            case .wiederholungen(let n):
+                return FlowRunSchritt(position: schritt.position, exerciseKey: katalogKeys[i], workS: schritt.workS,
+                                      wiederholungen: n, gehaltenS: nil)
+            case .gehalten(let sekunden):
+                return FlowRunSchritt(position: schritt.position, exerciseKey: katalogKeys[i], workS: schritt.workS,
+                                      wiederholungen: nil, gehaltenS: sekunden)
+            }
+        }
+        return liste.isEmpty ? nil : liste
+    }
+
+    private func eingabe(start: Date, ende: Date, schritt: Int, outcome: String,
+                         schritte: [FlowRunSchritt]?) -> FlowRunEingabe {
         let format = ISO8601DateFormatter()
         return FlowRunEingabe(id: runId, flowId: flow.id, startedAt: format.string(from: start),
-                              endedAt: format.string(from: ende), lastStep: schritt, outcome: outcome)
+                              endedAt: format.string(from: ende), lastStep: schritt, outcome: outcome,
+                              schritte: schritte)
     }
 }

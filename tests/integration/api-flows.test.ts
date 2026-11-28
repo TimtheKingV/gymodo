@@ -170,3 +170,43 @@ describe("/me/flow-runs/{runId}", () => {
     expect((await PUT(...put(crypto.randomUUID(), tokenA, lauf({ flowId: undefined })))).status).toBe(422);
   });
 });
+
+describe("/me/flow-runs/{runId} schritte (0081)", () => {
+  const schritte = [
+    { position: 1, exerciseKey: "kniebeuge", workS: 30, wiederholungen: 14, gehaltenS: null },
+    { position: 2, exerciseKey: null, workS: 40, wiederholungen: null, gehaltenS: 32 },
+  ];
+
+  it("PUT zweimal mit Messwerten (Netz-Wiederholung): beide 204, je Schritt eine Zeile", async () => {
+    const runId = crypto.randomUUID();
+    expect((await PUT(...put(runId, tokenA, lauf({ schritte })))).status).toBe(204);
+    expect((await PUT(...put(runId, tokenA, lauf({ schritte })))).status).toBe(204);
+    const { data } = await serviceClient()
+      .from("flow_run_steps")
+      .select("position, exercise_key, work_s, wiederholungen, gehalten_s")
+      .eq("run_id", runId)
+      .order("position");
+    expect(data).toEqual([
+      { position: 1, exercise_key: "kniebeuge", work_s: 30, wiederholungen: 14, gehalten_s: null },
+      { position: 2, exercise_key: null, work_s: 40, wiederholungen: null, gehalten_s: 32 },
+    ]);
+  });
+
+  it("ohne Messwerte bleibt der Lauf gueltig und hat keine Schritt-Zeilen", async () => {
+    const runId = crypto.randomUUID();
+    expect((await PUT(...put(runId, tokenA, lauf({ schritte: [] })))).status).toBe(204);
+    const { data } = await serviceClient().from("flow_run_steps").select("position").eq("run_id", runId);
+    expect(data).toHaveLength(0);
+  });
+
+  it("Schritt ausserhalb des Flows, kein Array oder falscher Feldtyp ist 422 und speichert nichts", async () => {
+    const runId = crypto.randomUUID();
+    const ausserhalb = await PUT(...put(runId, tokenA, lauf({ schritte: [{ ...schritte[0], position: 3 }] })));
+    expect(ausserhalb.status).toBe(422);
+    expect((await ausserhalb.json()).error.code).toBe("validation_failed");
+    const { data } = await serviceClient().from("flow_runs").select("id").eq("id", runId);
+    expect(data).toHaveLength(0);
+    expect((await PUT(...put(crypto.randomUUID(), tokenA, lauf({ schritte: "x" })))).status).toBe(422);
+    expect((await PUT(...put(crypto.randomUUID(), tokenA, lauf({ schritte: [{ ...schritte[0], wiederholungen: "14" }] })))).status).toBe(422);
+  });
+});

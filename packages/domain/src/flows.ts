@@ -23,6 +23,22 @@ export type Flow = {
   dauerS: number;
 };
 
+/**
+ * Kamera-Messwert eines Schritts. Uebungsschluessel und Arbeitsdauer werden mitgespeichert, weil Flows
+ * neu eingespielt werden und `flow_steps` nur nach Position geschluesselt ist. Genau einer der beiden
+ * Werte ist gesetzt; ein Schritt ohne Messwert fehlt in der Liste (keine 0).
+ */
+export type FlowRunSchritt = {
+  /** 1-basiert, wie flow_steps.position. */
+  position: number;
+  /** Katalogschluessel zum Zeitpunkt des Laufs. */
+  exerciseKey: string | null;
+  /** Dauer der Arbeitsphase zum Zeitpunkt des Laufs. */
+  workS: number;
+  wiederholungen: number | null;
+  gehaltenS: number | null;
+};
+
 export type FlowRunEingabe = {
   id: string;
   flowId: string;
@@ -30,6 +46,7 @@ export type FlowRunEingabe = {
   endedAt: string;
   lastStep: number;
   outcome: "finished" | "aborted";
+  schritte?: FlowRunSchritt[];
 };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -83,7 +100,35 @@ export function pruefeFlowRun(run: FlowRunEingabe, schrittAnzahl: number): FlowR
   if (run.outcome === "finished" && run.lastStep !== schrittAnzahl) {
     throw new DomainError("validation_failed", "Ein beendeter Flow muss beim letzten Schritt enden.");
   }
+  pruefeSchritte(run.schritte ?? [], schrittAnzahl);
   return run;
+}
+
+const istNichtNegativ = (wert: number | null): boolean => wert !== null && Number.isInteger(wert) && wert >= 0;
+
+function pruefeSchritte(schritte: FlowRunSchritt[], schrittAnzahl: number): void {
+  const gesehen = new Set<number>();
+  for (const s of schritte) {
+    if (!Number.isInteger(s.position) || s.position < 1 || s.position > schrittAnzahl) {
+      throw new DomainError("validation_failed", "Ein Messwert liegt ausserhalb des Flows.");
+    }
+    if (gesehen.has(s.position)) throw new DomainError("validation_failed", "Ein Schritt hat mehr als einen Messwert.");
+    gesehen.add(s.position);
+    if (!Number.isInteger(s.workS) || s.workS < 1) {
+      throw new DomainError("validation_failed", "Die Arbeitsdauer eines Messwerts ist ungueltig.");
+    }
+    if (s.exerciseKey !== null && (typeof s.exerciseKey !== "string" || s.exerciseKey.length === 0)) {
+      throw new DomainError("validation_failed", "Der Uebungsschluessel eines Messwerts ist ungueltig.");
+    }
+    const mitWdh = s.wiederholungen !== null;
+    const mitHalten = s.gehaltenS !== null;
+    if (mitWdh === mitHalten) {
+      throw new DomainError("validation_failed", "Ein Messwert hat genau Wiederholungen oder Haltezeit.");
+    }
+    if (!istNichtNegativ(mitWdh ? s.wiederholungen : s.gehaltenS)) {
+      throw new DomainError("validation_failed", "Ein Messwert muss eine ganze Zahl ab 0 sein.");
+    }
+  }
 }
 
 type SchrittZeile = {
@@ -138,7 +183,10 @@ export async function listFlows(client: SupabaseClient): Promise<Flow[]> {
   });
 }
 
-/** Speichert einen Durchlauf. Idempotent: dieselbe `id` erneut zu senden aendert nichts. */
+/**
+ * Speichert einen Durchlauf samt Messwerten. Idempotent: dieselbe `id` erneut zu senden aendert nichts
+ * (Lauf ueber `id`, Messwerte ueber `run_id,position`, jeweils ignoreDuplicates).
+ */
 export async function recordFlowRun(client: SupabaseClient, userId: string, run: FlowRunEingabe): Promise<void> {
   pruefeFlowRunFormat(run);
   const flow = await client
@@ -164,4 +212,18 @@ export async function recordFlowRun(client: SupabaseClient, userId: string, run:
     { onConflict: "id", ignoreDuplicates: true },
   );
   if (error) throw new DomainError("internal", "Der Durchlauf konnte nicht gespeichert werden.");
+  const schritte = run.schritte ?? [];
+  if (schritte.length === 0) return;
+  const { error: fehlerSchritte } = await client.from("flow_run_steps").upsert(
+    schritte.map((s) => ({
+      run_id: run.id,
+      position: s.position,
+      exercise_key: s.exerciseKey,
+      work_s: s.workS,
+      wiederholungen: s.wiederholungen,
+      gehalten_s: s.gehaltenS,
+    })),
+    { onConflict: "run_id,position", ignoreDuplicates: true },
+  );
+  if (fehlerSchritte) throw new DomainError("internal", "Die Messwerte konnten nicht gespeichert werden.");
 }
