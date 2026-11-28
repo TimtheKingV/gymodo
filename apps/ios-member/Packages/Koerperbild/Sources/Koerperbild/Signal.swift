@@ -10,6 +10,8 @@ public enum Signal: String, CaseIterable, Sendable {
     case knieZuSchulter = "knie_zu_schulter"
     /// Abstand Fuss-Schulter / Rumpf x 100, je Seite.
     case fussZuSchulter = "fuss_zu_schulter"
+    /// (Fuss.y - Hand.y) / Rumpf x 100, je Seite: Hand ueber dem Fuss positiv.
+    case handHoehe = "hand_hoehe"
     /// (Huefte.y - Fuss.y) / Rumpf x 100, je Seite.
     case fussHoehe = "fuss_hoehe"
     /// v = (Handmitte.x - Hueftmitte.x) / Schulterbreite x 100; links max(0, -v), rechts max(0, v).
@@ -37,9 +39,11 @@ public enum Signal: String, CaseIterable, Sendable {
         let huefte: Gelenk = l ? .hueftL : .hueftR
         let knie: Gelenk = l ? .knieL : .knieR
         let fuss: Gelenk = l ? .fussL : .fussR
+        let hand: Gelenk = l ? .handL : .handR
         switch self {
         case .hueftHoehe, .fussHoehe, .fussZuSchulter: return [schulter, huefte, fuss]
         case .knieZuSchulter: return [schulter, huefte, knie]
+        case .handHoehe: return [schulter, huefte, hand, fuss]
         case .haendeSeitlich: return [.schulterL, .schulterR, .hueftL, .hueftR, .handL, .handR]
         case .hueftSeitlich: return [.schulterL, .schulterR, .hueftL, .hueftR]
         case .haltungPlank, .haltungCrunch: return [schulter, huefte, knie]
@@ -58,6 +62,11 @@ extension Skelett {
         if let w = s.gelenkwinkel { return winkel(w, seite: seite) }
         let l = seite == .links
         switch s {
+        case .handHoehe:
+            guard let rumpf = rumpf(),
+                  let hand = sicher(l ? .handL : .handR),
+                  let fuss = sicher(l ? .fussL : .fussR) else { return nil }
+            return (fuss.y - hand.y) / rumpf * 100
         case .hueftHoehe, .fussHoehe, .knieZuSchulter, .fussZuSchulter:
             guard let rumpf = rumpf(),
                   let schulter = sicher(l ? .schulterL : .schulterR),

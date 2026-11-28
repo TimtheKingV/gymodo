@@ -13,6 +13,34 @@
     },
     "grund": "Flow HIIT 20 Minuten: Rückenstrecken, die Hüfte streckt beim Anheben des Oberkörpers"
   },
+  "bw_burpee_jump": {
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "hand_hoehe",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Flow HIIT 20 Minuten: Burpee mit Strecksprung, die Hände gehen einmal zum Boden und zurück (Signal Handhöhe; die Hüfte beugt zweimal)"
+  },
+  "bw_burpee_slow": {
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "hand_hoehe",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Flow HIIT 20 Minuten: Burpee langsam, die Hände gehen einmal zum Boden und zurück (Signal Handhöhe; die Hüfte beugt zweimal)"
+  },
   "bw_jumping_jack": {
     "kamera": {
       "profil": "oberkoerper",

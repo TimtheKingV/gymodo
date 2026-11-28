@@ -35,10 +35,9 @@ final class FlowZaehlerAbspielTests: XCTestCase {
         Fall(key: "bw_jumping_jack", profil: .oberkoerper, signal: .schulter, beginntMit: .heben, wiederholungenImLoop: 1),
         Fall(key: "bw_squat_floor_touch", profil: .ganzkoerperStehend, signal: .knie, beginntMit: .senken, wiederholungenImLoop: 1),
         Fall(key: "bw_squat_pulse", profil: .ganzkoerperStehend, signal: .knie, beginntMit: .senken, wiederholungenImLoop: 1),
-        // Burpees fallen durch (28.11.2026): hueftHoehe zaehlt 3 je Burpee (Stand hoch, Hocke mittel, Stuetz tief),
-        // fussZuSchulter und knieZuSchulter 2 je Burpee (Hocke zweimal), auch je Seite. Deshalb ohne Eintrag.
-        Fall(key: "bw_burpee_slow", profil: .ganzkoerperStehend, signal: .hueftHoehe, beginntMit: .senken, wiederholungenImLoop: 1),
-        Fall(key: "bw_burpee_jump", profil: .ganzkoerperStehend, signal: .hueftHoehe, beginntMit: .senken, wiederholungenImLoop: 1),
+        // Burpees: die Hand verlaesst den Boden nur einmal je Wiederholung (handHoehe); Hueft- und Fusslage zaehlen 2-3 je Burpee.
+        Fall(key: "bw_burpee_slow", profil: .ganzkoerperStehend, signal: .handHoehe, beginntMit: .senken, wiederholungenImLoop: 1),
+        Fall(key: "bw_burpee_jump", profil: .ganzkoerperStehend, signal: .handHoehe, beginntMit: .senken, wiederholungenImLoop: 1),
         Fall(key: "bw_pushup", profil: .stuetzBoden, signal: .ellbogen, beginntMit: .senken, wiederholungenImLoop: 1),
         // Flow vereinfacht (27.11.2026): Profil, Signal und Beginn aus data/koerperbild/zuordnung.json.
         // bw_lunge_kick und bw_leg_drop_pull sind nicht mehr im Flow (ihr letzter Stand steht im Bericht);

@@ -29,6 +29,20 @@ final class SignalTests: XCTestCase {
         XCTAssertEqual(skelett(1).wert(.fussZuSchulter, seite: .links)!, 233.3, accuracy: 0.1)
     }
 
+    func testHandHoeheNormiertAufRumpf() {
+        func skelett(_ f: Double) -> Skelett {
+            Skelett(punkte: [
+                .schulterL: Punkt(x: 0.5 * f, y: 0.2 * f, sicherheit: 1),
+                .hueftL: Punkt(x: 0.5 * f, y: 0.5 * f, sicherheit: 1),
+                .fussL: Punkt(x: 0.5 * f, y: 0.9 * f, sicherheit: 1),
+                .handL: Punkt(x: 0.5 * f, y: 0.5 * f, sicherheit: 1),
+            ], seitenverhaeltnis: 1)
+        }
+        XCTAssertEqual(skelett(1).wert(.handHoehe, seite: .links)!, 133.3, accuracy: 0.1)
+        XCTAssertEqual(skelett(0.5).wert(.handHoehe, seite: .links)!, 133.3, accuracy: 0.1)
+        XCTAssertNil(skelett(1).wert(.handHoehe, seite: .rechts))
+    }
+
     func testHaendeSeitlichTeiltLinksUndRechts() {
         func skelett(handX: Double) -> Skelett {
             Skelett(punkte: [
