@@ -36,7 +36,7 @@ Von Tim (28.11.2026):
 - Zähler: `Koerperlage` (Package `apps/ios-member/Packages/Koerperbild`) liest **einen Gelenkwinkel** (`Gelenkwinkel`: ellbogen, schulter, huefte, knie) und zählt eine Wiederholung als Bewegung von der Startlage zum Umkehrpunkt und zurück. Schwellen sind in Grad (`grundSchwelle` 15°, `hubZuKleinUnter` 20°, `mindestMassstab` 40°). Bei `seite: beide` führt eine Seite (`fuehrendeSeite`); die andere zählt nicht mit.
 - `FlowZaehler` steuert `Koerperlage` nach der Flow-Uhr; `FlowKameraModell` (App) liest `wiederholungen` je Schritt, der Fertig-Bildschirm zeigt sie (`FlowFertigZeile`).
 - Gespeichert wird nur `flow_runs` (Start, Ende, letzter Schritt, Ausgang) über `PUT /me/flow-runs/{id}` (`apps/api`, Migration 0078). **Keine Zahlen je Schritt.**
-- Für alle 12 fehlenden Übungen liegen Skelette in `data/koerperbild/skelette/` (aus den KI-Videos, je Video eine Wiederholung). Die Kamera steht im Flow vor der Person; viele Videos sind von der Seite gefilmt.
+- Für alle 12 fehlenden Übungen liegen Skelette in `data/koerperbild/skelette/` (aus den KI-Videos, je Video eine Wiederholung). Die App sagt bei den Profilen `ganzkoerper_stehend`, `stuetz_boden` und `liegend` „Stell dich seitlich zur Kamera“, bei `oberkoerper` „Schau zur Kamera“ (`Kameraprofil.blickzeile` in `apps/ios-member/FitnessMember/Flows/FlowUebungen.swift`). Ein Video von der Seite zeigt also bei diesen Profilen, was die Kamera sieht. (Korrektur 28.11.: In der Besprechung hatte Claude angenommen, die Kamera stehe immer vor der Person. Das stimmt nur für `oberkoerper`.)
 
 Blickrichtung und Erkennung der vorhandenen Skelette (nachgerechnet 28.11.: Schulterbreite zu Rumpflänge, Anteil der Bilder mit sicherer Hüfte):
 
@@ -62,7 +62,7 @@ Die 12 fehlenden Schritte nach Art:
 ## 4. Wege (betrachtet)
 
 - **A) Bestehenden Zähler um Signale erweitern – gewählt von Tim.** Neben Gelenkwinkeln liefert die Vorgabe weitere Messgrößen; die Zustandsmaschine von `Koerperlage` bleibt. Vorteil: jede Art einzeln verstanden und am Video prüfbar, Bestehendes bleibt unberührt. Nachteil: ein neuer Bewegungstyp kann später ein neues Signal brauchen.
-- **B) Bewegungsmuster aus dem Video lernen** (eine Wiederholung je Video als Vorlage, live vergleichen). Verworfen: Videos meist von der Seite, Kamera im Flow von vorn; Fehlzählungen schwer zu erklären.
+- **B) Bewegungsmuster aus dem Video lernen** (eine Wiederholung je Video als Vorlage, live vergleichen). Verworfen: Vorlagen aus KI-Figuren übertragen sich schlecht auf echte Menschen, und die Blickrichtung wechselt je Profil; Fehlzählungen sind schwer zu erklären.
 - **C) Eigenes Erkennungsmodell trainieren** (Create ML Action Classifier). Verworfen: es fehlen Aufnahmen echter Menschen.
 
 ## 5. Design
@@ -74,11 +74,15 @@ Die Vorgabe einer Übung bekommt statt nur eines Gelenkwinkels ein **Signal** au
 Neue Signalarten (Vorschlag Claude, die genaue Messgröße je Übung legt der Builder am Skelett fest und hält sie im Bericht fest):
 
 1. **Höhe eines Körperpunkts** (z. B. Hüftmitte), normiert auf eine Körperlänge (z. B. Schulter–Hüfte), damit Abstand zur Kamera keine Rolle spielt. Für die Burpees: Stand hoch, Stütz tief, wieder hoch ergibt eine Welle je Burpee; der Strecksprung oben darf keine zweite zählen.
-2. **Seitenweise zählen**: dieselbe Messgröße für linke und rechte Seite getrennt; jede Seite zählt ihre eigenen Wiederholungen, die Summe ist die Zahl. Für High Kicks, Mountain Climber, Skater, Scissor und Flutter Kicks. Weil die Kamera von vorn steht und Beugewinkel von vorn flach wirken, bevorzugt der Builder hier Lagegrößen (z. B. Knie- oder Fußhöhe relativ zur Hüfte, normiert) vor Winkeln, wo das am Skelett trägt.
+2. **Seitenweise zählen**: dieselbe Messgröße für linke und rechte Seite getrennt; jede Seite zählt ihre eigenen Wiederholungen, die Summe ist die Zahl. Für High Kicks, Mountain Climber, Skater, Scissor und Flutter Kicks. Der Builder wählt Winkel oder Lagegrößen (z. B. Knie- oder Fußabstand zur Schulter, normiert), je nachdem, was am Skelett trägt.
 3. **Seitliche Lage**: waagerechter Versatz der Hände (Mitte der Handgelenke) gegen die Hüft- oder Schultermitte, normiert auf die Schulterbreite. Für den Russian Twist; jede Seite (Hände links, Hände rechts) zählt einzeln, passend zu „jede Seite zählt“.
 4. **Haltung**: kein Zählen, sondern ein Zustand „in Haltung“ mit Zeit. Siehe 5.3.
 
 Schwellen von `Koerperlage` sind in Grad. Wie normierte Lagegrößen darauf abgebildet werden (eigene Schwellen je Signalart oder Umrechnung in eine gemeinsame Skala), entscheidet der Builder; Bedingung ist nur, dass die 8 bestandenen Übungen bit-gleich weiterzählen.
+
+### 5.1a Blickrichtung
+
+Entscheidung Claude: Übungen, deren Bewegung nur von vorn zu sehen ist, bekommen ein Profil mit „Schau zur Kamera“. Russian Twist (Video von vorn, sitzend) nutzt das vorhandene Profil `oberkoerper`. Für den Skater (seitlicher Sprung, ganzer Körper, Video von vorn) kommt ein neues Profil `ganzkoerper_frontal` dazu: Pflichtgelenke wie `ganzkoerper_stehend`, Blickzeile „Schau zur Kamera“. Es gilt nur im Debug-Build (keine Katalogspalte).
 
 ### 5.2 Zuordnung
 
@@ -93,7 +97,7 @@ Schwellen von `Koerperlage` sind in Grad. Wie normierte Lagegrößen darauf abge
 
 ### 5.4 Neue Videos für schwer prüfbare Übungen
 
-Von Tim am 28.11.2026 entschieden: Für Übungen, deren Video nicht zeigt, was die Handykamera sieht, werden **neue Videos aus der Blickrichtung der Handykamera** erzeugt. Betroffen: Klappmesser (`bw_v_up`), Scissor Kicks (`bw_scissor_kicks`), Flutter Kicks (`bw_flutter_kicks`), Crunch-Halten (`bw_crunch_hold`), Plank (`bw_plank`).
+Von Tim am 28.11.2026 entschieden: Für Übungen, deren Video nicht zeigt, was die Handykamera sieht, werden **neue Videos aus der Blickrichtung der Handykamera** erzeugt. Betroffen: Klappmesser (`bw_v_up`), Scissor Kicks (`bw_scissor_kicks`), Flutter Kicks (`bw_flutter_kicks`). Plank (`bw_plank`) und Crunch-Halten (`bw_crunch_hold`) werden zuerst mit den vorhandenen Videos geprüft (das Plank-Video ist von der Seite und passt damit zur Blickzeile); ein neues Video gibt es nur, wenn die Prüfung durchfällt. Blickrichtung der neuen Videos: wie die Blickzeile des Profils, also seitlich.
 
 - Weg wie in der Serie vom 23.11. (`docs/superpowers/specs/2026-11-23-ki-uebungsvideos-serie-design.md`): erzeugen, Tim nimmt jedes Video ab, Übernahme mit `pnpm catalog:videos`, Skelette mit `skelette-rechnen`.
 - Kosten vorher nennen (Schätzung rund 0,21 $ je Video; OpenRouter-Guthaben am 27.11. etwa 1,89 $).
@@ -112,10 +116,10 @@ Von Tim am 28.11.2026 entschieden: Für Übungen, deren Video nicht zeigt, was d
 ### 5.6 Prüfung
 
 - Am Mac wie im Kamera-Bericht: Skelett des Videos in Schleife durch `FlowZaehler`, 40 s, Toleranz `max(1, erwartet / 10)`. Erwartete Zahl je Video unabhängig vom Zähler bestimmt (Umkehrpunkte aus der Skelettdatei, Kontaktbogen). Bei seitenweisen Übungen zählt jede Seitenbewegung im Video.
-- Halten: Videos der Haltung in Schleife; gehaltene Zeit muss nahe der Videozeit mit erkannter Haltung liegen (Toleranz legt der Builder fest und schreibt sie in den Bericht). Gegenprobe: ein Video einer anderen Übung (z. B. Liegestütz) darf beim Plank nicht durchgehend als „gehalten“ gelten.
+- Halten: Videos der Haltung in Schleife; gehaltene Zeit muss nahe der Videozeit mit erkannter Haltung liegen (Toleranz legt der Builder fest und schreibt sie in den Bericht). Gegenprobe: ein Video einer stehenden Übung (z. B. Jumping Jack, Kniebeuge) darf beim Plank nicht als „gehalten“ gelten. Der Liegestütz taugt nicht als Gegenprobe, seine Stützlage gleicht dem Plank.
 - Eine Übung, die durchfällt, bleibt auf der Uhr und wird im Bericht mit Grund geführt (Anti-Ziel 2).
 - `docs/flows/hiit-20-min-kamera-bericht.md` wird nachgezogen.
-- Gerätetest am iPhone durch Tim. Die Videos sind KI-Figuren, meist von der Seite; ob die Zählung bei einem echten Menschen von vorn stimmt, zeigt erst dieser Test.
+- Gerätetest am iPhone durch Tim. Die Videos sind KI-Figuren, meist von der Seite; ob die Zählung bei einem echten Menschen stimmt, zeigt erst dieser Test.
 
 ## 6. Grenzen und Rahmen
 
