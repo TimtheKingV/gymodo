@@ -310,7 +310,7 @@ struct FlowKameraModellTests {
 
     /// Ein Video-Schritt zeigt das eigene Bild ohne Zaehlung.
     @Test func nurBildSchrittLaeuftOhneZaehler() async {
-        let a = Aufbau()
+        let a = Aufbau(leerlaufTakt: .seconds(60))
         await a.bereitMitKamera()
         let startsVorher = a.quelle.startAufrufe
         await a.folge(.arbeit(schritt: 1, restS: 40))
@@ -361,10 +361,11 @@ struct FlowKameraModellTests {
     }
 
     @Test func wechselVonZaehlschrittZuBildSchrittSchliesstDieZaehlungAb() async {
-        let a = Aufbau()
+        let a = Aufbau(leerlaufTakt: .seconds(60))
         await a.bereitMitKamera()
         await a.zaehleKniebeugen(schritt: 0, sekunden: 7)
         let zahl = a.modell.zaehler?.wiederholungen ?? -1
+        #expect(a.modell.leerlaufLaeuft)
         await a.folge(.arbeit(schritt: 1, restS: 40))
         #expect(a.modell.gezaehlt[0] == zahl)
         #expect(a.modell.zaehler == nil)

@@ -134,4 +134,12 @@ struct FlowSeiteTests {
         #expect(Self.seite(.fertig) == nil)
         #expect(Self.seite(.countdown(restS: 3), schritte: []) == nil)
     }
+
+    @Test func ungleicheAnzahlGibtNilStattAbsturz() {
+        let zuKurz = Array(Self.ansichten.dropLast())
+        #expect(FlowSeitenPlan.seite(zustand: .arbeit(schritt: 4, restS: 5), schritte: Self.schritte,
+                                     ansichten: zuKurz, mitKamera: true) == nil)
+        #expect(FlowSeitenPlan.seite(zustand: .countdown(restS: 3), schritte: Self.schritte,
+                                     ansichten: [], mitKamera: true) == nil)
+    }
 }

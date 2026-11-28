@@ -10,25 +10,13 @@ struct FlowAnzeigeTests {
         #expect(FlowAnzeige.uhrKurz(0) == "0:00")
     }
 
-    @Test func pausenzeileNurBeiKamera() {
-        let tempo = Uebungstempo(senken: 1, halten: 0, heben: 1, beginntMit: .senken)
-        let vorgabe = Kameravorgabe(profil: .stuetzBoden, signal: .ellbogen, seite: .beide)!
-        let start = KameraStart(exerciseId: "e1", name: "Liegestütz", geraet: nil, vorgabe: vorgabe,
-                                tempo: tempo, sollWiederholungen: nil, satzZiel: 1)
-        #expect(FlowAnzeige.pausenzeile(ansicht: .kamera(start)) == "Stell dich seitlich zur Kamera")
-        #expect(FlowAnzeige.pausenzeile(ansicht: .video(exerciseId: "e1")) == nil)
-        #expect(FlowAnzeige.pausenzeile(ansicht: .ring) == nil)
-    }
-
-    @Test func pausenzeileFuerBlickRichtungenUndOhneKamera() {
-        let tempo = Uebungstempo(senken: 1, halten: 0, heben: 1, beginntMit: .senken)
-        func start(_ profil: Kameraprofil, signal: Gelenkwinkel?) -> FlowSchrittAnsicht {
-            let vorgabe = Kameravorgabe(profil: profil, signal: signal, seite: .beide)!
-            return .kamera(KameraStart(exerciseId: "e", name: "U", geraet: nil, vorgabe: vorgabe, tempo: tempo,
-                                       sollWiederholungen: nil, satzZiel: 1))
+    @Test func angehaltenZeileArbeitUndPause() {
+        func seite(zaehler: String?) -> FlowSeite {
+            FlowSeite(schrittIndex: 2, flaeche: .ring, pille: zaehler == nil ? "PAUSE" : nil, zaehler: zaehler,
+                      restS: 12, anteil: 0.5, name: "Jumping Jacks", alsNaechstes: zaehler == nil, blickzeile: nil)
         }
-        #expect(FlowAnzeige.pausenzeile(ansicht: start(.oberkoerper, signal: .ellbogen)) == "Schau zur Kamera")
-        #expect(FlowAnzeige.pausenzeile(ansicht: start(.ohneKamera, signal: nil)) == nil)
+        #expect(FlowAnzeige.angehaltenZeile(seite: seite(zaehler: "3 / 20")) == "Jumping Jacks · 3 / 20")
+        #expect(FlowAnzeige.angehaltenZeile(seite: seite(zaehler: nil)) == "Jumping Jacks")
     }
 }
 

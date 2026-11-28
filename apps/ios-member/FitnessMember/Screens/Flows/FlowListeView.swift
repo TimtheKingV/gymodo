@@ -32,10 +32,10 @@ enum FlowAnzeige {
         uhr(max(0, s))
     }
 
-    /// Die Zeile unter der naechsten Uebung in der Pause; nur wenn die Kamera zaehlt.
-    static func pausenzeile(ansicht: FlowSchrittAnsicht) -> String? {
-        guard case .kamera(let start) = ansicht else { return nil }
-        return start.vorgabe.profil.blickzeile
+    /// Die Zeile im Angehalten-Blatt: "Jumping Jacks · 3 / 20"; in Pause und Countdown nur der Name.
+    static func angehaltenZeile(seite: FlowSeite) -> String {
+        guard let zaehler = seite.zaehler else { return seite.name }
+        return "\(seite.name) · \(zaehler)"
     }
 }
 

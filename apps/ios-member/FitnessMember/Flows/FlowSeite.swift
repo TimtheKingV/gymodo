@@ -32,10 +32,10 @@ struct FlowSeite: Equatable {
 /// Reine Entscheidungen, was jede Phase des Flow-Laufs zeigt.
 enum FlowSeitenPlan {
     /// `ansichten` sind die Ansichten mit Kamera; `mitKamera` sagt, ob die Kamera gerade zaehlt.
-    /// Nil im Zustand `fertig` oder ohne Schritte.
+    /// Nil im Zustand `fertig`, ohne Schritte oder wenn `ansichten` nicht zu `schritte` passt.
     static func seite(zustand: FlowZustand, schritte: [FlowSchritt], ansichten: [FlowSchrittAnsicht],
                       mitKamera: Bool) -> FlowSeite? {
-        guard !schritte.isEmpty else { return nil }
+        guard !schritte.isEmpty, ansichten.count == schritte.count else { return nil }
         let letzter = schritte.count - 1
         switch zustand {
         case .countdown(let rest):

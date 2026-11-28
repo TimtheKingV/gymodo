@@ -102,7 +102,7 @@ final class FlowKameraModell {
     private enum Einsatz: Equatable { case aufstellen, schritt(Int) }
 
     private let schritte: [FlowSchritt]
-    /// Je Schritt der Kamera-Start; nil bei Schritten ohne Kamera.
+    /// Je Schritt der Kamera-Start; nil nur bei Schritten ohne Uebung.
     private let kameraStarts: [KameraStart?]
     private let arten: [FlowKameraArt]
     private let hatKameraSchritt: Bool
@@ -321,7 +321,8 @@ final class FlowKameraModell {
 
     private func hinweisAktualisieren() {
         // Nur Zaehlschritte melden einen Kameraausfall; ein Nur-Bild-Schritt bleibt still.
-        let gescheitert = zielSchritt != nil && fehlerSchritt == zielSchritt && arten[zielSchritt!] == .zaehlen
+        var gescheitert = false
+        if let ziel = zielSchritt, fehlerSchritt == ziel, arten[ziel] == .zaehlen { gescheitert = true }
         let neu = gescheitert || zaehler?.erkannt == false ? Self.hinweisText : nil
         if hinweis != neu { hinweis = neu }
     }
