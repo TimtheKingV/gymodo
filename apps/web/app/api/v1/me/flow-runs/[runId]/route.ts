@@ -16,18 +16,17 @@ function zahlOderNull(wert: unknown): number | null | undefined {
 function schrittAus(wert: unknown): FlowRunSchritt | null {
   if (typeof wert !== "object" || wert === null || Array.isArray(wert)) return null;
   const s = wert as Record<string, unknown>;
-  if (typeof s.position !== "number" || typeof s.workS !== "number") return null;
-  const exerciseKey = s.exerciseKey === undefined || s.exerciseKey === null ? null : s.exerciseKey;
-  if (exerciseKey !== null && typeof exerciseKey !== "string") return null;
+  if (typeof s.position !== "number") return null;
   const wiederholungen = zahlOderNull(s.wiederholungen);
   const gehaltenS = zahlOderNull(s.gehaltenS);
   if (wiederholungen === undefined || gehaltenS === undefined) return null;
-  return { position: s.position, exerciseKey, workS: s.workS, wiederholungen, gehaltenS };
+  // Nur diese Felder; Uebung und Arbeitsdauer schreibt der Server aus dem Flow.
+  return { position: s.position, wiederholungen, gehaltenS };
 }
 
 /**
  * Meldet den Abschluss eines Flow-Durchlaufs: Body `{flowId, startedAt, endedAt, lastStep, outcome, schritte?}`;
- * `schritte` sind die Kamera-Messwerte `[{position, exerciseKey, workS, wiederholungen, gehaltenS}]`.
+ * `schritte` sind die Kamera-Messwerte `[{position, wiederholungen, gehaltenS}]` (genau einer der Werte).
  * Idempotent ueber die `runId` (von der App erzeugt): erneutes Senden aendert nichts, Antwort 204.
  * Unbekannter oder fremder Flow: 404.
  */

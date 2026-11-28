@@ -172,23 +172,44 @@ describe("/me/flow-runs/{runId}", () => {
 });
 
 describe("/me/flow-runs/{runId} schritte (0081)", () => {
+  let flowSnap: string;
+  let uebungKatalog: string;
+  const katalogKey = `api_snap_${crypto.randomUUID().slice(0, 8)}`;
+
+  // Eigener Flow: Schritt 1 verweist auf eine Uebung mit Katalogschluessel, Schritt 2 auf keine.
+  beforeAll(async () => {
+    const admin = serviceClient();
+    const { data: uebung, error } = await admin
+      .from("exercises")
+      .insert({ studio_id: studioA, name: `API Snap ${katalogKey}`, target_min: 8, target_max: 12, catalog_key: katalogKey })
+      .select("id")
+      .single();
+    if (error) throw error;
+    uebungKatalog = uebung!.id;
+    flowSnap = await neuerFlow(studioA, `api-flow-snap-${katalogKey}`);
+    const { error: e2 } = await admin.from("flow_steps").update({ exercise_id: uebungKatalog }).eq("flow_id", flowSnap).eq("position", 1);
+    if (e2) throw e2;
+  });
+
   const schritte = [
-    { position: 1, exerciseKey: "kniebeuge", workS: 30, wiederholungen: 14, gehaltenS: null },
-    { position: 2, exerciseKey: null, workS: 40, wiederholungen: null, gehaltenS: 32 },
+    { position: 1, wiederholungen: 14, gehaltenS: null },
+    { position: 2, gehaltenS: 32 },
   ];
 
-  it("PUT zweimal mit Messwerten (Netz-Wiederholung): beide 204, je Schritt eine Zeile", async () => {
+  it("PUT zweimal mit Messwerten (Netz-Wiederholung): beide 204, je Schritt eine Zeile mit dem Schnappschuss des Servers", async () => {
     const runId = crypto.randomUUID();
-    expect((await PUT(...put(runId, tokenA, lauf({ schritte })))).status).toBe(204);
-    expect((await PUT(...put(runId, tokenA, lauf({ schritte })))).status).toBe(204);
+    // Untergeschobene Schnappschuss-Felder des Clients werden ignoriert.
+    const mitFremdem = schritte.map((s) => ({ ...s, workS: 999, exerciseKey: "fremd" }));
+    expect((await PUT(...put(runId, tokenA, lauf({ flowId: flowSnap, schritte: mitFremdem })))).status).toBe(204);
+    expect((await PUT(...put(runId, tokenA, lauf({ flowId: flowSnap, schritte })))).status).toBe(204);
     const { data } = await serviceClient()
       .from("flow_run_steps")
-      .select("position, exercise_key, work_s, wiederholungen, gehalten_s")
+      .select("position, exercise_id, exercise_key, work_s, wiederholungen, gehalten_s")
       .eq("run_id", runId)
       .order("position");
     expect(data).toEqual([
-      { position: 1, exercise_key: "kniebeuge", work_s: 30, wiederholungen: 14, gehalten_s: null },
-      { position: 2, exercise_key: null, work_s: 40, wiederholungen: null, gehalten_s: 32 },
+      { position: 1, exercise_id: uebungKatalog, exercise_key: katalogKey, work_s: 30, wiederholungen: 14, gehalten_s: null },
+      { position: 2, exercise_id: null, exercise_key: null, work_s: 40, wiederholungen: null, gehalten_s: 32 },
     ]);
   });
 

@@ -65,37 +65,34 @@ final class FlowLauf {
     }
 
     /// Bricht ab. Im Countdown gab es noch nichts zu speichern: nil.
-    /// `messwerte`/`katalogKeys` je Schritt-Index (0-basiert), siehe `schritte(messwerte:katalogKeys:)`.
-    func abbrechen(messwerte: [Int: FlowMesswert] = [:], katalogKeys: [Int: String] = [:]) -> FlowRunEingabe? {
+    /// `messwerte` je Schritt-Index (0-basiert), siehe `schritte(messwerte:)`.
+    func abbrechen(messwerte: [Int: FlowMesswert] = [:]) -> FlowRunEingabe? {
         guard let start, let schritt = letzterSchritt else { return nil }
         return eingabe(start: start, ende: jetzt(), schritt: schritt, outcome: "aborted",
-                       schritte: schritte(messwerte: messwerte, katalogKeys: katalogKeys))
+                       schritte: schritte(messwerte: messwerte))
     }
 
     /// Nur im Zustand .fertig; das Ende ist der planmaessige Zeitpunkt, nicht
     /// der des Aufrufs (die App kann im Hintergrund fertig geworden sein).
-    func abgeschlossenerRun(messwerte: [Int: FlowMesswert] = [:],
-                            katalogKeys: [Int: String] = [:]) -> FlowRunEingabe? {
+    func abgeschlossenerRun(messwerte: [Int: FlowMesswert] = [:]) -> FlowRunEingabe? {
         guard let start, zustand == .fertig else { return nil }
         let dauer = Double(FlowAblauf.countdownS + ablauf.gesamtS) + pausiert
         return eingabe(start: start, ende: start.addingTimeInterval(dauer),
                        schritt: flow.schritte.count, outcome: "finished",
-                       schritte: schritte(messwerte: messwerte, katalogKeys: katalogKeys))
+                       schritte: schritte(messwerte: messwerte))
     }
 
-    /// Die Messwerte als Schritte des Laufs, nach Position; Position und Arbeitsdauer aus dem Flow.
-    /// Schritte ohne Messwert fehlen (keine 0), Indizes ausserhalb des Flows ebenso. Ohne Messwert: nil.
-    private func schritte(messwerte: [Int: FlowMesswert], katalogKeys: [Int: String]) -> [FlowRunSchritt]? {
+    /// Die Messwerte als Schritte des Laufs, nach Position (aus dem Flow). Schritte ohne Messwert fehlen
+    /// (keine 0), Indizes ausserhalb des Flows ebenso. Ohne Messwert: nil.
+    private func schritte(messwerte: [Int: FlowMesswert]) -> [FlowRunSchritt]? {
         let liste = messwerte.keys.sorted().compactMap { i -> FlowRunSchritt? in
             guard flow.schritte.indices.contains(i), let messwert = messwerte[i] else { return nil }
-            let schritt = flow.schritte[i]
+            let position = flow.schritte[i].position
             switch messwert {
             case .wiederholungen(let n):
-                return FlowRunSchritt(position: schritt.position, exerciseKey: katalogKeys[i], workS: schritt.workS,
-                                      wiederholungen: n, gehaltenS: nil)
+                return FlowRunSchritt(position: position, wiederholungen: n, gehaltenS: nil)
             case .gehalten(let sekunden):
-                return FlowRunSchritt(position: schritt.position, exerciseKey: katalogKeys[i], workS: schritt.workS,
-                                      wiederholungen: nil, gehaltenS: sekunden)
+                return FlowRunSchritt(position: position, wiederholungen: nil, gehaltenS: sekunden)
             }
         }
         return liste.isEmpty ? nil : liste

@@ -107,13 +107,6 @@ final class FlowKameraModell {
         if let k = aktiverSchritt, let z = zaehler, bilderImSchritt { alle[k] = z.messwert }
         return alle
     }
-    /// Katalogschluessel je Schritt-Index aus der Flow-Zuordnung der App (`KameraStart.katalogKey`);
-    /// ein Schritt ohne Schluessel fehlt.
-    var katalogKeys: [Int: String] {
-        var keys: [Int: String] = [:]
-        for (i, start) in kameraStarts.enumerated() { if let key = start?.katalogKey { keys[i] = key } }
-        return keys
-    }
 
     private enum Einsatz: Equatable { case aufstellen, schritt(Int) }
 

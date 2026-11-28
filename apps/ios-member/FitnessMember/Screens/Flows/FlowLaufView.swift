@@ -86,7 +86,7 @@ struct FlowLaufView: View {
             beiWeiter: { angehalten = false },
             beiBeenden: {
                 kamera.schliessen()
-                abschliessen(lauf.abbrechen(messwerte: kamera.messwerte, katalogKeys: kamera.katalogKeys))
+                abschliessen(lauf.abbrechen(messwerte: kamera.messwerte))
                 angehalten = false
             })
             .presentationDetents([.height(520)])
@@ -117,8 +117,7 @@ struct FlowLaufView: View {
                 aktuellePhase = neu
                 if neu == .fertig {
                     kamera.schliessen()
-                    abschliessen(lauf.abgeschlossenerRun(messwerte: kamera.messwerte,
-                                                         katalogKeys: kamera.katalogKeys))
+                    abschliessen(lauf.abgeschlossenerRun(messwerte: kamera.messwerte))
                 }
             }
             .onChange(of: KameraAnlass(zustand: zustand, pausiert: lauf.istPausiert), initial: true) { _, anlass in

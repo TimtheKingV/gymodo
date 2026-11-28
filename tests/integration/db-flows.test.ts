@@ -310,6 +310,22 @@ describe("Messwerte je Schritt (0081)", () => {
     }
   });
 
+  it("(s) Loeschen der Uebung setzt exercise_id auf null, die Zeile bleibt", async () => {
+    const admin = serviceClient();
+    const { data: uebung, error } = await admin
+      .from("exercises")
+      .insert({ studio_id: studioA, name: `Messwert ${crypto.randomUUID().slice(0, 8)}`, target_min: 8, target_max: 12 })
+      .select("id")
+      .single();
+    if (error) throw error;
+    const row = lauf();
+    expect((await clientA.from("flow_runs").insert(row)).error).toBeNull();
+    expect((await clientA.from("flow_run_steps").insert(messwert(row.id, { exercise_id: uebung!.id }))).error).toBeNull();
+    expect((await admin.from("exercises").delete().eq("id", uebung!.id)).error).toBeNull();
+    const { data } = await admin.from("flow_run_steps").select("exercise_id, exercise_key").eq("run_id", row.id);
+    expect(data).toEqual([{ exercise_id: null, exercise_key: "kniebeuge" }]);
+  });
+
   it("(r) authenticated kann Messwerte weder aendern noch loeschen; Loeschen des Laufs nimmt sie mit", async () => {
     const upd = await clientA.from("flow_run_steps").update({ wiederholungen: 1 }).eq("run_id", eigenerLauf).select("position");
     expect(upd.error !== null || (upd.data ?? []).length === 0).toBe(true);

@@ -213,26 +213,6 @@ struct FlowKameraModellTests {
     }
 
     #if DEBUG
-    /// Die Katalogschluessel der Kamera-Schritte fuer die Messwerte des Laufs; ohne Schluessel fehlt der Index.
-    @Test func katalogKeysJeKameraSchritt() {
-        let bootstrap: BootstrapResponse = GeraetTestdaten.dekodiere("""
-        {"member":{"displayName":null,"goals":{"weeklyDays":null,"targetWeight":null}},
-         "studios":[{"id":"s1","name":"Keller-Gym","timezone":"Europe/Berlin"}],
-         "machines":[],"calibrations":[],"lastSets":[],
-         "catalog":{"studioId":"s1","equipmentTypes":[
-           {"id":"em2","name":"Eigengewicht","manufacturer":null,"photoPath":null,"category":"kraft","loadUnit":"kg",
-            "loadStep":1,"loadMin":0,"loadMax":null,"settingDefinitions":[],
-            "exercises":[\(Self.uebung(id: "lunge", name: "Ausfallschritt – rückwärts")),
-                         \(Self.uebung(id: "knie", name: "Kniebeuge", extra: Self.kniebeuge))]}]}}
-        """)
-        let flow = Flow(id: "f4", studioId: "s1", key: "k4", titel: "Mix", beschreibung: nil, level: nil,
-                        schritte: [Self.schritt(1, nil, name: "Auslaufen"),
-                                   Self.schritt(2, "lunge", name: "Ausfallschritt rückwärts"),
-                                   Self.schritt(3, "knie", name: "Kniebeuge")], dauerS: 180)
-        let a = Aufbau(flow: flow, uebungen: FlowUebungen(bootstrap: bootstrap, testprofile: true))
-        #expect(a.modell.katalogKeys == [1: "bw_reverse_lunge"])
-    }
-
     /// Mit Testprofilen kennt der erste Kamera-Schritt seinen Katalogschluessel; das Aufstellen
     /// baut die Quelle schon damit, und der erste Kamera-Schritt nutzt dieselbe Quelle weiter.
     @Test func aufstellenGibtDerQuelleDenKatalogschluesselDesErstenKameraSchritts() async {

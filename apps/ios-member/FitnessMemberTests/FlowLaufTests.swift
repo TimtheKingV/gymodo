@@ -158,17 +158,16 @@ struct FlowLaufTests {
                     schritte: schritte, dauerS: 8 * 30 + 36 + 7 * 10)
     }
 
-    @Test func abgeschlossenerLaufTraegtDieMesswerteMitPositionUndArbeitsdauer() {
+    @Test func abgeschlossenerLaufTraegtDieMesswerteMitPosition() {
         let uhr = Uhr()
         let l = FlowLauf(flow: langerFlow(), jetzt: { uhr.jetzt })
         l.starten()
         uhr.weiter(1000)
         #expect(l.zustand == .fertig)
-        let run = l.abgeschlossenerRun(messwerte: [2: .wiederholungen(14), 7: .gehalten(sekunden: 32)],
-                                       katalogKeys: [2: "bw_push_up"])
+        let run = l.abgeschlossenerRun(messwerte: [2: .wiederholungen(14), 7: .gehalten(sekunden: 32)])
         #expect(run?.schritte == [
-            FlowRunSchritt(position: 3, exerciseKey: "bw_push_up", workS: 33, wiederholungen: 14, gehaltenS: nil),
-            FlowRunSchritt(position: 8, exerciseKey: nil, workS: 38, wiederholungen: nil, gehaltenS: 32),
+            FlowRunSchritt(position: 3, wiederholungen: 14, gehaltenS: nil),
+            FlowRunSchritt(position: 8, wiederholungen: nil, gehaltenS: 32),
         ])
     }
 
@@ -189,7 +188,6 @@ struct FlowLaufTests {
         let run = l.abbrechen(messwerte: [0: .wiederholungen(0), 1: .wiederholungen(5), 9: .wiederholungen(3)])
         #expect(run?.outcome == "aborted")
         #expect(run?.schritte?.map(\.position) == [1, 2])
-        #expect(run?.schritte?.first == FlowRunSchritt(position: 1, exerciseKey: nil, workS: 40, wiederholungen: 0,
-                                                       gehaltenS: nil))
+        #expect(run?.schritte?.first == FlowRunSchritt(position: 1, wiederholungen: 0, gehaltenS: nil))
     }
 }

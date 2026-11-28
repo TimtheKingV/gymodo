@@ -46,13 +46,10 @@ struct FlowRunEingabe: Codable, Equatable, Sendable {
 
 /// Deckt FlowRunSchritt aus flows.ts: Messwert eines Schritts. Genau einer von
 /// `wiederholungen`/`gehaltenS` ist gesetzt; ein Schritt ohne Messwert fehlt in der Liste.
+/// Uebung, Katalogschluessel und Arbeitsdauer haelt der Server aus dem Flow fest.
 struct FlowRunSchritt: Codable, Equatable, Sendable {
     /// 1-basiert, wie FlowSchritt.position.
     let position: Int
-    /// Katalogschluessel zum Zeitpunkt des Laufs; nil ohne Schluessel.
-    let exerciseKey: String?
-    /// Dauer der Arbeitsphase zum Zeitpunkt des Laufs.
-    let workS: Int
     let wiederholungen: Int?
     let gehaltenS: Int?
 }
