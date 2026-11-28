@@ -24,6 +24,7 @@ final class FlowZaehlerAbspielTests: XCTestCase {
         let key: String
         let profil: Kameraprofil
         let signal: Signal
+        var seite: Seitenwahl = .beide
         let beginntMit: Tempophase
         /// Aus dem Video bestimmt: Umkehrpunkte des Signalwinkels und Sichtpruefung der Einzelbilder.
         let wiederholungenImLoop: Int
@@ -34,8 +35,10 @@ final class FlowZaehlerAbspielTests: XCTestCase {
         Fall(key: "bw_jumping_jack", profil: .oberkoerper, signal: .schulter, beginntMit: .heben, wiederholungenImLoop: 1),
         Fall(key: "bw_squat_floor_touch", profil: .ganzkoerperStehend, signal: .knie, beginntMit: .senken, wiederholungenImLoop: 1),
         Fall(key: "bw_squat_pulse", profil: .ganzkoerperStehend, signal: .knie, beginntMit: .senken, wiederholungenImLoop: 1),
-        Fall(key: "bw_burpee_slow", profil: .ganzkoerperStehend, signal: .huefte, beginntMit: .senken, wiederholungenImLoop: 1),
-        Fall(key: "bw_burpee_jump", profil: .ganzkoerperStehend, signal: .huefte, beginntMit: .senken, wiederholungenImLoop: 1),
+        // Burpees fallen durch (28.11.2026): hueftHoehe zaehlt 3 je Burpee (Stand hoch, Hocke mittel, Stuetz tief),
+        // fussZuSchulter und knieZuSchulter 2 je Burpee (Hocke zweimal), auch je Seite. Deshalb ohne Eintrag.
+        Fall(key: "bw_burpee_slow", profil: .ganzkoerperStehend, signal: .hueftHoehe, beginntMit: .senken, wiederholungenImLoop: 1),
+        Fall(key: "bw_burpee_jump", profil: .ganzkoerperStehend, signal: .hueftHoehe, beginntMit: .senken, wiederholungenImLoop: 1),
         Fall(key: "bw_pushup", profil: .stuetzBoden, signal: .ellbogen, beginntMit: .senken, wiederholungenImLoop: 1),
         // Flow vereinfacht (27.11.2026): Profil, Signal und Beginn aus data/koerperbild/zuordnung.json.
         // bw_lunge_kick und bw_leg_drop_pull sind nicht mehr im Flow (ihr letzter Stand steht im Bericht);
@@ -65,7 +68,7 @@ final class FlowZaehlerAbspielTests: XCTestCase {
     private func spiele(_ fall: Fall) throws -> Ergebnis {
         let folge = try Skelettfolge(daten: Data(contentsOf: URL(
             fileURLWithPath: wurzel + "/data/koerperbild/skelette/\(fall.key).skelett.json")))
-        let vorgabe = try XCTUnwrap(Kameravorgabe(profil: fall.profil, signal: fall.signal, seite: .beide))
+        let vorgabe = try XCTUnwrap(Kameravorgabe(profil: fall.profil, signal: fall.signal, seite: fall.seite))
         let tempo = Uebungstempo(senken: 1, halten: 0, heben: 1, beginntMit: fall.beginntMit)
         var z = FlowZaehler(vorgabe: vorgabe, tempo: tempo)
         // Zeit aus der Bildnummer, nicht aufsummiert: sonst laeuft ein Video von genau 8 s
@@ -132,7 +135,7 @@ final class FlowZaehlerAbspielTests: XCTestCase {
             let kamera = try XCTUnwrap(eintrag["kamera"] as? [String: Any], fall.key)
             XCTAssertEqual(kamera["profil"] as? String, fall.profil.rawValue, fall.key)
             XCTAssertEqual(kamera["signal"] as? String, fall.signal.rawValue, fall.key)
-            XCTAssertEqual(kamera["seite"] as? String, "beide", fall.key)
+            XCTAssertEqual(kamera["seite"] as? String, fall.seite.rawValue, fall.key)
             XCTAssertEqual(kamera["beginnt_mit"] as? String, fall.beginntMit.rawValue, fall.key)
             let tempo = try XCTUnwrap(eintrag["tempo"] as? [String: Double], fall.key)
             XCTAssertEqual(tempo, ["senken_s": 1, "halten_s": 0, "heben_s": 1], fall.key)
