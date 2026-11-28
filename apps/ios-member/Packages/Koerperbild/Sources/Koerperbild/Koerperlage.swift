@@ -149,6 +149,9 @@ public struct Koerperlage: Sendable {
     // MARK: Steuerung
 
     /// Legt die Startposition fest: Mittel des geglaetteten Winkels der letzten 0,5 s.
+    /// Ein geteiltes Signal (`Signal.istGeteilt`) ruht dagegen je Seite im Nullpunkt der Aufteilung:
+    /// eine Seite, die beim Los schon ausgelenkt ist (Start am Rand), wartet erst auf die Rueckkehr
+    /// zur Mitte; so zaehlt weder die Rueckkehr aus der Anfangslage noch die Gegenseite als Wiederholung.
     public mutating func los(t: TimeInterval) {
         gelost = true
         for i in erlaubt {
@@ -158,7 +161,11 @@ public struct Koerperlage: Sendable {
             seiten[i].ausschlag = 0
             seiten[i].umkehr = nil
             seiten[i].zuletztNah = t
-            if fenster.isEmpty {
+            if signal.istGeteilt {
+                seiten[i].start = 0
+                seiten[i].vorzeichen = 1
+                seiten[i].phase = .warteNaehe
+            } else if fenster.isEmpty {
                 seiten[i].start = nil
                 losAusstehend = true
             } else {

@@ -125,6 +125,20 @@
     },
     "grund": "Flow HIIT 20 Minuten: Ausfallschritt rückwärts, das Knie beugt und streckt"
   },
+  "bw_russian_twist": {
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "haende_seitlich",
+      "seite": "jede",
+      "beginnt_mit": "heben"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Flow HIIT 20 Minuten: Russian Twist, die Hände wandern zur Seite (gegen die Schultermitte); jede Seite zählt einzeln"
+  },
   "bw_skater_jump": {
     "kamera": {
       "profil": "ganzkoerper_frontal",

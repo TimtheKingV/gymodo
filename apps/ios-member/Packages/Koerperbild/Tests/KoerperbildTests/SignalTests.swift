@@ -67,6 +67,20 @@ final class SignalTests: XCTestCase {
         XCTAssertEqual(links.wert(.haendeSeitlich, seite: .rechts)!, 0, accuracy: 0.01)
     }
 
+    func testHaendeSeitlichBrauchtKeineHuefte() throws {
+        // Sitzend (Russian Twist) verdecken die Beine die Huefte; Bezug ist die Schultermitte.
+        let s = Skelett(punkte: [
+            .schulterL: Punkt(x: 0.4, y: 0.3, sicherheit: 1),
+            .schulterR: Punkt(x: 0.6, y: 0.3, sicherheit: 1),
+            .hueftL: Punkt(x: 0.45, y: 0.6, sicherheit: 0.2),
+            .handL: Punkt(x: 0.35, y: 0.5, sicherheit: 1),
+            .handR: Punkt(x: 0.35, y: 0.5, sicherheit: 1),
+        ], seitenverhaeltnis: 1)
+        XCTAssertEqual(try XCTUnwrap(s.wert(.haendeSeitlich, seite: .links)), 75, accuracy: 0.01)
+        XCTAssertEqual(try XCTUnwrap(s.wert(.haendeSeitlich, seite: .rechts)), 0, accuracy: 0.01)
+        XCTAssertFalse(Signal.haendeSeitlich.gelenke(.links).contains(.hueftL))
+    }
+
     func testFehlenderPunktGibtNil() {
         var s = Skelett(punkte: [
             .schulterL: Punkt(x: 0.5, y: 0.2, sicherheit: 1),

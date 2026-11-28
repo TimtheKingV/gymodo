@@ -65,6 +65,12 @@ final class FlowZaehlerAbspielTests: XCTestCase {
         // ungeteilt fuer beide Seiten gilt (dieselbe Bewegung doppelt); geteilt um die Startlage am Rand
         // bliebe links 0 und rechts 11 (Task 5, Startlage nicht in der Mitte). Daher die Fusshoehe.
         Fall(key: "bw_skater_jump", profil: .ganzkoerperFrontal, signal: .fussHoehe, seite: .jede, beginntMit: .heben, wiederholungenImLoop: 2),
+        // bw_russian_twist (7,04 s, von vorn, sitzend): Drehung zur Bildlinken 0,6-2,8 s (Handmitte gegen
+        // Schultermitte 0 -> -424 -> 0, je Schulterbreite x 100; die Schulterbreite schrumpft in der Drehung),
+        // Mitte 2,8-4,1 s, Drehung zur Bildrechten 4,1-6,4 s (0 -> +160 -> 0), dann Mitte. Kontaktbogen:
+        // Bilder 5-14 links, 26-37 rechts, sonst frontal. Eine Drehung je Seite = 2 je Loop; gezaehlt 11 (6 Loops).
+        // Die Huefte ist sitzend fast nie sicher (Vision unter 0,3), daher Bezug Schultermitte (Spec 5.1 Punkt 3).
+        Fall(key: "bw_russian_twist", profil: .oberkoerper, signal: .haendeSeitlich, seite: .jede, beginntMit: .heben, wiederholungenImLoop: 2),
     ]
 
     struct Ergebnis {

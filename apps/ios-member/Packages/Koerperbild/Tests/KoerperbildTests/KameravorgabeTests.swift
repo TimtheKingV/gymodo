@@ -13,7 +13,7 @@ final class KameravorgabeTests: XCTestCase {
     }
     func testLagesignalBringtSeinePflichtgelenke() {
         let v = Kameravorgabe(profil: .oberkoerper, signal: .haendeSeitlich, seite: .jede)!
-        XCTAssertTrue(v.pflichtgelenke(.links).isSuperset(of: [.handL, .handR, .hueftL, .hueftR, .schulterR]))
+        XCTAssertTrue(v.pflichtgelenke(.links).isSuperset(of: [.handL, .handR, .schulterL, .schulterR]))
         XCTAssertNotNil(Kameravorgabe(profil: .stuetzBoden, signal: .haltungPlank, seite: .beide))
     }
     func testPflichtgelenkeLiegendNurSignal() {
