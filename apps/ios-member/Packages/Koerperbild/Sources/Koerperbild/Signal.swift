@@ -10,7 +10,8 @@ public enum Signal: String, CaseIterable, Sendable {
     case knieZuSchulter = "knie_zu_schulter"
     /// Abstand Fuss-Schulter / Rumpf x 100, je Seite.
     case fussZuSchulter = "fuss_zu_schulter"
-    /// (Fuss.y - Hand.y) / Rumpf x 100, je Seite: Hand ueber dem Fuss positiv.
+    /// (Fuss.y - Hand.y) / Rumpf x 100, je Seite: positiv, solange die Hand ueber der Fusslinie ist,
+    /// negativ, wenn sie darunter ist (z. B. beim Aufstuetzen auf dem Boden).
     case handHoehe = "hand_hoehe"
     /// (Huefte.y - Fuss.y) / Rumpf x 100, je Seite.
     case fussHoehe = "fuss_hoehe"

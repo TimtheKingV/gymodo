@@ -36,11 +36,16 @@ final class SignalTests: XCTestCase {
                 .hueftL: Punkt(x: 0.5 * f, y: 0.5 * f, sicherheit: 1),
                 .fussL: Punkt(x: 0.5 * f, y: 0.9 * f, sicherheit: 1),
                 .handL: Punkt(x: 0.5 * f, y: 0.5 * f, sicherheit: 1),
+                .schulterR: Punkt(x: 0.6 * f, y: 0.2 * f, sicherheit: 1),
+                .hueftR: Punkt(x: 0.6 * f, y: 0.5 * f, sicherheit: 1),
+                .fussR: Punkt(x: 0.6 * f, y: 0.9 * f, sicherheit: 1),
+                .handR: Punkt(x: 0.6 * f, y: 1.0 * f, sicherheit: 1),   // unter der Fusslinie
             ], seitenverhaeltnis: 1)
         }
         XCTAssertEqual(skelett(1).wert(.handHoehe, seite: .links)!, 133.3, accuracy: 0.1)
         XCTAssertEqual(skelett(0.5).wert(.handHoehe, seite: .links)!, 133.3, accuracy: 0.1)
-        XCTAssertNil(skelett(1).wert(.handHoehe, seite: .rechts))
+        XCTAssertEqual(skelett(1).wert(.handHoehe, seite: .rechts)!, -33.3, accuracy: 0.1)
+        XCTAssertEqual(skelett(0.5).wert(.handHoehe, seite: .rechts)!, -33.3, accuracy: 0.1)
     }
 
     func testHaendeSeitlichTeiltLinksUndRechts() {
