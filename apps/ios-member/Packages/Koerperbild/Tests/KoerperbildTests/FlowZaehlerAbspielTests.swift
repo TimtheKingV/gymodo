@@ -78,33 +78,47 @@ final class FlowZaehlerAbspielTests: XCTestCase {
         let key: String
         let profil: Kameraprofil
         let signal: Signal
+        /// Erwartete Haltezeit in der Arbeitsphase, unabhaengig vom Zaehler aus dem Kontaktbogen des
+        /// Katalogvideos (6 Bilder/s) bestimmt: Anteil der still gehaltenen Bilder x Arbeitsphase.
+        let erwartet: TimeInterval
     }
 
     static let haltefaelle: [Haltefall] = [
-        // bw_plank (4 s, seitlich, ruhig): rechte Seite Schulter-Huefte-Knie 162 Grad, Rumpf 2 Grad gegen
-        // die Waagerechte; linke Seite 150 Grad, Rumpf 9 Grad.
-        Haltefall(key: "bw_plank", profil: .stuetzBoden, signal: .haltungPlank),
-        // bw_crunch_hold (3,1 s, seitlich): kein ruhiges Halten, sondern ein Crunch hoch und runter;
-        // Hueftwinkel rechts 131 -> 109 -> 131 Grad, die Schulter hebt bis 0,39 Rumpf ueber die Huefte.
-        Haltefall(key: "bw_crunch_hold", profil: .liegend, signal: .haltungCrunch),
+        // bw_plank (4 s, seitlich): alle 24 Kontaktbilder zeigen denselben Stuetz mit gestreckten Armen,
+        // die Figur bewegt sich nicht. Erwartet: die ganze Arbeitsphase.
+        Haltefall(key: "bw_plank", profil: .stuetzBoden, signal: .haltungPlank, erwartet: 40),
+        // bw_crunch_hold (3,1 s, seitlich): kein ruhiges Halten, sondern ein Crunch hoch und runter.
+        // Kontaktbogen: Bild 1-5 liegt bzw. hebt, 6-12 oben, davon 7-11 still (5 von 19 Bildern, ca. 0,8 s
+        // je Loop), 13-19 senkt und liegt. Erwartet: 5/19 x 40 s = 10,5 s. Weil der Haltezaehler beim Crunch
+        // 1,5 s Ruhe verlangt (sonst zaehlten Crunch-Wiederholungen), misst er bei diesem Video nur 2 s: durchgefallen,
+        // bleibt auf der Uhr, bis Task 7 ein Video mit echtem Halten bringt.
+        Haltefall(key: "bw_crunch_hold", profil: .liegend, signal: .haltungCrunch, erwartet: 40 * 5 / 19),
     ]
 
-    /// Stehende Uebungen, die als Plank nie gehalten sein duerfen (der Liegestuetz taugt nicht, seine
-    /// Stuetzlage gleicht dem Plank).
-    static let gegenproben = ["bw_jumping_jack", "bw_squat_floor_touch"]
+    /// Videos, die mit dieser Haltung nie gehalten sein duerfen (gehalten genau 0).
+    /// Plank: stehend (Hampelmann, Kniebeuge) und flach liegend (Flutter Kicks, Rueckenstrecken auf dem Bauch,
+    /// Beinheben auf dem Ruecken): Linie und Neigung passen dort oft, die Hand ist aber nicht unter der Schulter.
+    /// Liegestuetz und Knie-Liegestuetz sind keine Gegenprobe: ihre Stuetzlage ist plank-aehnlich (Knie-Plank).
+    /// Crunch-Halten: Crunch-Wiederholungen (gleiche Lage, aber nicht gehalten) und die Hocke (Fuss weit unter der Huefte).
+    static let gegenproben: [(key: String, profil: Kameraprofil, signal: Signal)] = [
+        ("bw_jumping_jack", .stuetzBoden, .haltungPlank),
+        ("bw_squat_floor_touch", .stuetzBoden, .haltungPlank),
+        ("bw_flutter_kicks", .stuetzBoden, .haltungPlank),
+        ("bw_back_extension_floor", .stuetzBoden, .haltungPlank),
+        ("bw_leg_raise_lying", .stuetzBoden, .haltungPlank),
+        ("bw_crunch", .liegend, .haltungCrunch),
+        ("bw_squat_floor_touch", .liegend, .haltungCrunch),
+    ]
 
     struct Halteergebnis {
         let gehalten: TimeInterval
-        /// Anteil der Videobilder mit sicherer Haltung (`Skelett.inHaltung`) x Arbeitsphase.
-        let videozeitInHaltung: TimeInterval
+        let erwartet: TimeInterval
+        /// Nur zur Auskunft: Anteil der Videobilder in der Lage (`Skelett.inHaltung`, ohne Ruhe) x Arbeitsphase.
+        let videozeitInLage: TimeInterval
         let durchlaeufe: Int
-        /// Nahe der Videozeit in Haltung: mindestens 0,9 davon (je Haltungsabschnitt faellt das erste
-        /// Bildintervall weg), hoechstens 1,1 davon (Ueberbrueckung kurzer Aussetzer der Erkennung) und nie
-        /// mehr als die Arbeitsphase. Ohne Haltung im Video (0 s) gilt die Messung nicht als bestanden.
-        var bestanden: Bool {
-            videozeitInHaltung > 0 && gehalten >= 0.9 * videozeitInHaltung
-                && gehalten <= min(1.1 * videozeitInHaltung, FlowZaehlerAbspielTests.arbeitsphase)
-        }
+        /// Gehalten 0,9 bis 1,1 x erwartet (beim Plank laeuft die Zeit ab dem ersten Bild, das erste
+        /// Bildintervall faellt weg; beim Crunch kostet die Ruhezeit 1,5 s je Haltung).
+        var bestanden: Bool { erwartet > 0 && gehalten >= 0.9 * erwartet && gehalten <= 1.1 * erwartet }
     }
 
     private func folge(_ key: String) throws -> Skelettfolge {
@@ -112,7 +126,7 @@ final class FlowZaehlerAbspielTests: XCTestCase {
             fileURLWithPath: wurzel + "/data/koerperbild/skelette/\(key).skelett.json")))
     }
 
-    private func spieleHalten(key: String, profil: Kameraprofil, signal: Signal) throws -> Halteergebnis {
+    private func spieleHalten(key: String, profil: Kameraprofil, signal: Signal, erwartet: TimeInterval = 0) throws -> Halteergebnis {
         let folge = try folge(key)
         let vorgabe = try XCTUnwrap(Kameravorgabe(profil: profil, signal: signal, seite: .beide))
         var z = FlowZaehler(vorgabe: vorgabe, tempo: Uebungstempo(senken: 1, halten: 0, heben: 1, beginntMit: .senken))
@@ -128,34 +142,34 @@ final class FlowZaehlerAbspielTests: XCTestCase {
             durchlaeufe += 1
         }
         let gehalten = try XCTUnwrap(z.haltezaehler, key).gehalten
-        let inHaltung = folge.bilder.filter { $0?.inHaltung(signal) == true }.count
-        return Halteergebnis(gehalten: gehalten,
-                             videozeitInHaltung: Double(inHaltung) / Double(folge.bilder.count) * Self.arbeitsphase,
+        let inLage = folge.bilder.filter { $0?.inHaltung(signal) == true }.count
+        return Halteergebnis(gehalten: gehalten, erwartet: erwartet,
+                             videozeitInLage: Double(inLage) / Double(folge.bilder.count) * Self.arbeitsphase,
                              durchlaeufe: durchlaeufe)
     }
 
     func testHalteuebungenMessenDieHaltezeit() throws {
         let zuordnung = try flowZuordnung()
         for fall in Self.haltefaelle {
-            let e = try spieleHalten(key: fall.key, profil: fall.profil, signal: fall.signal)
-            print(String(format: "FlowZaehlerAbspiel %@ gehalten %.2f s Videozeit in Haltung %.2f s (%d Durchlaeufe) %@",
-                         fall.key, e.gehalten, e.videozeitInHaltung, e.durchlaeufe, e.bestanden ? "bestanden" : "durchgefallen"))
+            let e = try spieleHalten(key: fall.key, profil: fall.profil, signal: fall.signal, erwartet: fall.erwartet)
+            print(String(format: "FlowZaehlerAbspiel %@ gehalten %.2f s erwartet %.2f s (%d Durchlaeufe, Bilder in Lage %.2f s) %@",
+                         fall.key, e.gehalten, e.erwartet, e.durchlaeufe, e.videozeitInLage,
+                         e.bestanden ? "bestanden" : "durchgefallen"))
             XCTAssertEqual(zuordnung[fall.key] != nil, e.bestanden,
-                           "\(fall.key): gehalten \(e.gehalten) s, Videozeit in Haltung \(e.videozeitInHaltung) s")
+                           "\(fall.key): gehalten \(e.gehalten) s, erwartet \(e.erwartet) s")
         }
-        // Gegenprobe: stehend ist kein Plank.
-        for key in Self.gegenproben {
+        for probe in Self.gegenproben {
+            let e = try spieleHalten(key: probe.key, profil: probe.profil, signal: probe.signal)
+            print(String(format: "FlowZaehlerAbspiel Gegenprobe %@ als %@ gehalten %.2f s (Bilder in Lage %.2f s)",
+                         probe.key, probe.signal.rawValue, e.gehalten, e.videozeitInLage))
+            XCTAssertEqual(e.gehalten, 0, "\(probe.key) als \(probe.signal.rawValue)")
+        }
+        // Nur zur Auskunft (nicht geprueft): Liegestuetz und Knie-Liegestuetz als Plank.
+        for key in ["bw_pushup", "bw_pushup_knee"] {
             let e = try spieleHalten(key: key, profil: .stuetzBoden, signal: .haltungPlank)
-            print(String(format: "FlowZaehlerAbspiel Gegenprobe %@ als Plank gehalten %.2f s Videozeit in Haltung %.2f s",
-                         key, e.gehalten, e.videozeitInHaltung))
-            XCTAssertEqual(e.gehalten, 0, key)
-            XCTAssertEqual(e.videozeitInHaltung, 0, key)
+            print(String(format: "FlowZaehlerAbspiel Auskunft %@ als Plank gehalten %.2f s (Bilder in Lage %.2f s)",
+                         key, e.gehalten, e.videozeitInLage))
         }
-        // Nur zur Auskunft (nicht geprueft): die tiefe Hocke erfuellt die Crunch-Haltung (Huefte gebeugt,
-        // Schulter ueber der Huefte); sie unterscheidet sich nur durch die Lage im Raum.
-        let hocke = try spieleHalten(key: "bw_squat_floor_touch", profil: .liegend, signal: .haltungCrunch)
-        print(String(format: "FlowZaehlerAbspiel Auskunft bw_squat_floor_touch als Crunch gehalten %.2f s Videozeit in Haltung %.2f s",
-                     hocke.gehalten, hocke.videozeitInHaltung))
     }
 
     struct Ergebnis {

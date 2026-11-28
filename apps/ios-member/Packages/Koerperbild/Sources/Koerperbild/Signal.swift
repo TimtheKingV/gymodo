@@ -51,7 +51,8 @@ public enum Signal: String, CaseIterable, Sendable {
         case .handHoehe: return [schulter, huefte, hand, fuss]
         case .haendeSeitlich: return [.schulterL, .schulterR, .handL, .handR]
         case .hueftSeitlich: return [.schulterL, .schulterR, .hueftL, .hueftR]
-        case .haltungPlank, .haltungCrunch: return [schulter, huefte, knie]
+        case .haltungPlank: return [schulter, huefte, knie, hand]
+        case .haltungCrunch: return [schulter, huefte, knie, fuss]
         case .ellbogen, .schulter, .huefte, .knie: return []   // oben behandelt
         }
     }

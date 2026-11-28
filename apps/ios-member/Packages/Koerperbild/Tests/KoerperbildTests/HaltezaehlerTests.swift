@@ -17,6 +17,8 @@ func plankSkelett() -> Skelett {
 
 final class HaltezaehlerTests: XCTestCase {
     let rate = 30.0
+    /// Stehend mit haengenden Armen: alle Punkte sicher, Rumpf senkrecht.
+    let stehend = armSkelett(ellbogenL: 180, ellbogenR: 180)
 
     /// Speist Bilder von `von` bis `bis` (exklusiv); `skelett` nil heisst: kein Skelett.
     func speise(_ h: inout Haltezaehler, von: Double, bis: Double, _ skelett: Skelett?) {
@@ -57,7 +59,7 @@ final class HaltezaehlerTests: XCTestCase {
     func testSichtbaresAblegenUnterbrichtAuchKurz() {
         var h = Haltezaehler(signal: .haltungPlank)
         speise(&h, von: 0, bis: 4, plankSkelett())
-        speise(&h, von: 4, bis: 4.5, kniebeugeSkelett(knie: 170))
+        speise(&h, von: 4, bis: 4.5, stehend)
         XCTAssertFalse(h.inHaltung)
         speise(&h, von: 4.5, bis: 8.5, plankSkelett())
         XCTAssertEqual(h.gehalten, 8, accuracy: 0.2)
@@ -75,7 +77,7 @@ final class HaltezaehlerTests: XCTestCase {
 
     func testStehenIstKeinPlank() {
         var h = Haltezaehler(signal: .haltungPlank)
-        speise(&h, von: 0, bis: 10, kniebeugeSkelett(knie: 170))
+        speise(&h, von: 0, bis: 10, stehend)
         XCTAssertEqual(h.gehalten, 0)
         XCTAssertFalse(h.inHaltung)
     }
@@ -92,7 +94,59 @@ final class HaltezaehlerTests: XCTestCase {
         // Knie so, dass der Winkel an der Huefte zwischen Schulter und Knie `winkel` ist.
         let a = atan2(schulter.y - huefte.y, schulter.x - huefte.x) - winkel * .pi / 180
         let knie = Punkt(x: 0.5 + 0.2 * cos(a), y: 0.8 + 0.2 * sin(a), sicherheit: 1)
-        return Skelett(punkte: [.schulterL: schulter, .hueftL: huefte, .knieL: knie], seitenverhaeltnis: 1)
+        // Fuss auf dem Boden vor der Huefte (gleiche Hoehe: liegend).
+        let fuss = Punkt(x: 0.5 - 0.3, y: 0.8, sicherheit: 1)
+        return Skelett(punkte: [.schulterL: schulter, .hueftL: huefte, .knieL: knie, .fussL: fuss], seitenverhaeltnis: 1)
+    }
+
+    /// Crunch oben, still gehalten (Hueftwinkel 110 Grad): die Zeit laeuft erst nach `ruheFenster` Ruhe.
+    func testCrunchGehaltenZaehltNachDerRuhezeit() {
+        var h = Haltezaehler(signal: .haltungCrunch)
+        speise(&h, von: 0, bis: 10, crunchSkelett(huefte: 110, schulterHoch: 0.08))
+        XCTAssertEqual(h.gehalten, 10 - Haltezaehler.ruheFenster, accuracy: 0.2)
+    }
+
+    /// Crunch-Wiederholungen (Hueftwinkel 125 -> 105 -> 125 in 2,7 s) gehen durch die Crunch-Lage,
+    /// halten sie aber nicht: kein Halten.
+    func testCrunchWiederholungenSindKeinHalten() {
+        var h = Haltezaehler(signal: .haltungCrunch)
+        var i = 0
+        while Double(i) / rate < 20 {
+            let t = Double(i) / rate
+            let winkel = 115 + 10 * cos(2 * .pi * t / 2.7)
+            h.bild(t: t, skelett: crunchSkelett(huefte: winkel, schulterHoch: 0.08))
+            i += 1
+        }
+        XCTAssertEqual(h.gehalten, 0)
+    }
+
+    /// Tiefe Hocke: Huefte gebeugt, Schulter ueber der Huefte, aber der Fuss steht weit unter der Huefte.
+    func testHockeIstKeinCrunch() {
+        let hocke = Skelett(punkte: [
+            .schulterL: Punkt(x: 0.55, y: 0.35, sicherheit: 1),
+            .hueftL: Punkt(x: 0.45, y: 0.55, sicherheit: 1),
+            .knieL: Punkt(x: 0.62, y: 0.6, sicherheit: 1),
+            .fussL: Punkt(x: 0.5, y: 0.8, sicherheit: 1),
+        ], seitenverhaeltnis: 1)
+        // Hueftwinkel (ca. 79 Grad) und Schulterhoehe allein passten zum Crunch.
+        XCTAssertTrue((60.0...130.0).contains(hocke.winkel(.huefte, seite: .links).map(abs) ?? 0))
+        XCTAssertFalse(hocke.inHaltung(.haltungCrunch))
+    }
+
+    /// Flach auf dem Bauch: Linie gerade und waagerecht wie beim Plank, aber die Hand liegt auf
+    /// Schulterhoehe statt darunter.
+    func testFlachLiegenIstKeinPlank() {
+        let liegt = Skelett(punkte: [
+            .schulterL: Punkt(x: 0.70, y: 0.80, sicherheit: 1),
+            .handL: Punkt(x: 0.85, y: 0.81, sicherheit: 1),
+            .hueftL: Punkt(x: 0.45, y: 0.81, sicherheit: 1),
+            .knieL: Punkt(x: 0.25, y: 0.815, sicherheit: 1),
+            .fussL: Punkt(x: 0.08, y: 0.82, sicherheit: 1),
+        ], seitenverhaeltnis: 1)
+        XCTAssertFalse(liegt.inHaltung(.haltungPlank))
+        var h = Haltezaehler(signal: .haltungPlank)
+        speise(&h, von: 0, bis: 10, liegt)
+        XCTAssertEqual(h.gehalten, 0)
     }
 
     func testCrunchHaltungBrauchtGebeugteHuefteUndSchulterVomBoden() {
@@ -118,6 +172,7 @@ final class HaltezaehlerTests: XCTestCase {
         // Gerade, aber schraeg (Rumpf 45 Grad).
         let schraeg = Skelett(punkte: [
             .schulterL: Punkt(x: 0.7, y: 0.3, sicherheit: 1),
+            .handL: Punkt(x: 0.75, y: 0.6, sicherheit: 1),
             .hueftL: Punkt(x: 0.5, y: 0.5, sicherheit: 1),
             .knieL: Punkt(x: 0.3, y: 0.7, sicherheit: 1),
         ], seitenverhaeltnis: 1)
