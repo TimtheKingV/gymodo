@@ -12,7 +12,7 @@ struct FlowZeitbalken: View {
                 Capsule()
                     .fill(DesignSystem.Color.accent)
                     .frame(width: geo.size.width * min(1, max(0, anteil)))
-                    .animation(.linear(duration: 0.25), value: anteil)
+                    .animation(.linear(duration: 1), value: anteil)
             }
         }
         .frame(height: 16)

@@ -16,6 +16,7 @@ struct FlowUhrKnopf: View {
                 Text(uhr)
                     .font(DesignSystem.Typography.wertHeld)
                     .foregroundStyle(DesignSystem.Color.text)
+                    .fixedSize()
             }
             .padding(.horizontal, DesignSystem.Spacing.s16)
             .padding(.vertical, DesignSystem.Spacing.s8)
@@ -24,6 +25,7 @@ struct FlowUhrKnopf: View {
             .contentShape(Capsule())
         }
         .buttonStyle(PressButtonStyle())
+        .layoutPriority(1)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Restzeit \(uhr), anhalten")
     }

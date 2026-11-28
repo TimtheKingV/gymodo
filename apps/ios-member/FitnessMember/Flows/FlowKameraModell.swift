@@ -87,7 +87,7 @@ final class FlowKameraModell {
         case .bereit, .ohneKamera: false
         }
     }
-    /// false nach "Ohne Kamera starten", ohne Erlaubnis und bei Flows ohne Kamera-Schritt.
+    /// false nach "Ohne Kamera starten", ohne Erlaubnis und bei Flows ohne Zaehlschritt.
     var mitKamera: Bool { hatKameraSchritt && start == .bereit }
     /// Nur waehrend der Arbeitsphase eines Kamera-Schritts.
     private(set) var zaehler: FlowZaehler?
@@ -105,6 +105,7 @@ final class FlowKameraModell {
     /// Je Schritt der Kamera-Start; nil nur bei Schritten ohne Uebung.
     private let kameraStarts: [KameraStart?]
     private let arten: [FlowKameraArt]
+    /// Der Flow hat mindestens einen Zaehlschritt (nur dann braucht er die Kamera).
     private let hatKameraSchritt: Bool
     private let quellenFabrik: @MainActor (KameraStart) -> any Bildquelle
     private let erlaubnis: () -> Kameraerlaubnis

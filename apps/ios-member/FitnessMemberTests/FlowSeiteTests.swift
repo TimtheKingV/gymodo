@@ -142,4 +142,25 @@ struct FlowSeiteTests {
         #expect(FlowSeitenPlan.seite(zustand: .countdown(restS: 3), schritte: Self.schritte,
                                      ansichten: [], mitKamera: true) == nil)
     }
+
+    /// Die Flaeche der Seite folgt dem Kamera-Plan: zaehlen, Bild oder aus (Ring) sind dasselbe Urteil.
+    @Test func flaecheFolgtDemKameraPlan() throws {
+        let ansichten = Self.ansichten
+        let art = { (i: Int) in FlowKameraPlan.art(ansichten[i]) }
+        for index in Self.schritte.indices {
+            let zustand = FlowZustand.arbeit(schritt: index, restS: 10)
+            let soll = FlowKameraPlan.soll(zustand, art: art)
+            let flaeche = try #require(Self.seite(zustand, mitKamera: true)).flaeche
+            var zaehlt = false, bild = false, ring = false
+            switch flaeche {
+            case .kameraZaehlt: zaehlt = true
+            case .kameraBild: bild = true
+            case .ring: ring = true
+            case .video: break
+            }
+            #expect(zaehlt == (soll == .zaehlen(index)), "Schritt \(index): kameraZaehlt")
+            #expect(bild == (soll == .bild(index)), "Schritt \(index): kameraBild")
+            #expect(ring == (soll == .aus), "Schritt \(index): ring")
+        }
+    }
 }

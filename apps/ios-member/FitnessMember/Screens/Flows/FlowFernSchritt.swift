@@ -83,6 +83,8 @@ struct FlowFernSchritt: View {
                 Text(pille)
                     .font(DesignSystem.Typography.fernZaehler)
                     .foregroundStyle(DesignSystem.Color.onAccent)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
                     .padding(.horizontal, DesignSystem.Spacing.s16)
                     .padding(.vertical, DesignSystem.Spacing.s8)
                     .background(DesignSystem.Color.accent, in: Capsule())
@@ -90,6 +92,8 @@ struct FlowFernSchritt: View {
                 Text(zaehler)
                     .font(DesignSystem.Typography.fernZaehler)
                     .foregroundStyle(DesignSystem.Color.text)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
                     .padding(.horizontal, DesignSystem.Spacing.s16)
                     .padding(.vertical, DesignSystem.Spacing.s8)
                     .background(DesignSystem.Color.bg.opacity(0.78), in: Capsule())
@@ -122,6 +126,7 @@ struct FlowFernSchritt: View {
             VStack(alignment: .leading, spacing: DesignSystem.Spacing.s4) {
                 Text("ALS NÄCHSTES")
                     .font(DesignSystem.Typography.fernLabel)
+                    .tracking(2)
                     .foregroundStyle(DesignSystem.Color.accent)
                 name(DesignSystem.Typography.fernNameGross)
                 if let blickzeile = seite.blickzeile {
@@ -144,7 +149,7 @@ struct FlowFernSchritt: View {
             case .kameraBild:
                 HStack(spacing: DesignSystem.Spacing.s16) {
                     kleinesVideo
-                    name(DesignSystem.Typography.fernNameGross)
+                    name(DesignSystem.Typography.fernName)
                 }
             case .video, .ring:
                 name(DesignSystem.Typography.fernName)
@@ -244,6 +249,12 @@ struct FlowFernSchritt: View {
 #Preview("Nur Bild, langer Name") {
     FlowFernVorschau.ansicht(FlowFernVorschau.seite(.kameraBild(exerciseId: "x"), name: "Kniebeuge mit Bodenberührung"),
                              video: FlowFernVorschau.videoDatei)
+}
+
+#Preview("Nur Bild, langer Name, iPhone SE") {
+    FlowFernVorschau.ansicht(FlowFernVorschau.seite(.kameraBild(exerciseId: "x"), name: "Rückenstrecken – liegend"),
+                             video: FlowFernVorschau.videoDatei)
+        .frame(width: 375, height: 667)
 }
 
 #Preview("Pause mit Blickzeile") {

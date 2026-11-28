@@ -72,7 +72,10 @@ struct FlowLaufView: View {
             // Jedes Schliessen des Blatts (Weiter, Herunterziehen, Tippen daneben) setzt fort.
             if !offen && !beendet { lauf.fortsetzen() }
         }
-        .sheet(isPresented: $angehalten) { angehaltenBlatt }
+        .sheet(isPresented: $angehalten, onDismiss: {
+            // Nach "Flow beenden" schliesst sich mit dem Blatt auch der Lauf; beim Fertig-Bildschirm ist das Blatt zu.
+            if beendet { dismiss() }
+        }) { angehaltenBlatt }
     }
 
     private var angehaltenBlatt: some View {
@@ -84,7 +87,7 @@ struct FlowLaufView: View {
             beiBeenden: {
                 kamera.schliessen()
                 abschliessen(lauf.abbrechen())
-                dismiss()
+                angehalten = false
             })
             .presentationDetents([.height(520)])
             .presentationDragIndicator(.visible)
