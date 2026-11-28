@@ -62,6 +62,8 @@ enum DesignSystem {
         static let card: CGFloat = 12
         static let neben: CGFloat = 14
         static let haupt: CGFloat = 16
+        /// Grosse Knoepfe der Fernsicht (Flow-Blatt "Weiter").
+        static let fernKnopf: CGFloat = 20
         static let pille: CGFloat = 999
     }
 
@@ -79,6 +81,25 @@ enum DesignSystem {
         static let uebungsname = Font.system(size: 17, weight: .semibold)
         static let wertSekundaer = Font.system(size: 19, weight: .black).monospacedDigit()
         static let fliesstext = Font.system(size: 15, weight: .regular)
+
+        // Fernsicht-Rollen fuer den Flow-Lauf (2-3 m Abstand), Design
+        // docs/superpowers/specs/2026-11-27-flow-fernsicht-design.md.
+        /// Wiederholungen.
+        static let fernZahl = Font.system(size: 136, weight: .black).monospacedDigit()
+        /// Grosse Uhr im Angehalten-Blatt.
+        static let fernUhrGross = Font.system(size: 96, weight: .black).monospacedDigit()
+        /// Name der naechsten Uebung in der Pause.
+        static let fernNameGross = Font.system(size: 44, weight: .black)
+        /// Uebungsname im Lauf.
+        static let fernName = Font.system(size: 34, weight: .black)
+        /// Beschriftung der grossen Knoepfe ("Weiter").
+        static let fernKnopf = Font.system(size: 30, weight: .black)
+        /// "3 / 20" und die PAUSE-Pille.
+        static let fernZaehler = Font.system(size: 26, weight: .heavy).monospacedDigit()
+        /// Blickzeile, Hinweis, "Flow beenden".
+        static let fernHinweis = Font.system(size: 24, weight: .heavy)
+        /// "ALS NAECHSTES", "ANGEHALTEN"; Tracking 2 setzt der Aufrufer.
+        static let fernLabel = Font.system(size: 20, weight: .heavy)
     }
 
     /// Die vier Momente, die wir selbst fahren. Momentum, Deceleration,

@@ -66,6 +66,16 @@ Verworfene Alternativen: eine helle, instrumentenhafte Richtung (präziser, aber
 | Wert (sekundär) | 17–21 pt / Black | tabellarisch |
 | Fließtext | 15–17 pt / Regular | Zeilenhöhe 1,45–1,5 |
 | Label | 11 pt / Extrabold | Versalien, Tracking +14 % |
+| Fern-Zahl | 136 pt / Black | tabellarisch, Wiederholungen im Flow (Fernsicht) |
+| Fern-Uhr groß | 96 pt / Black | tabellarisch, Angehalten-Blatt |
+| Fern-Name groß | 44 pt / Black | nächste Übung in der Pause |
+| Fern-Name | 34 pt / Black | Übungsname im Lauf |
+| Fern-Knopf | 30 pt / Black | „Weiter“ |
+| Fern-Zähler | 26 pt / Heavy | tabellarisch, „3 / 20“, PAUSE-Pille |
+| Fern-Hinweis | 24 pt / Heavy | Blickzeile, Hinweis, „Flow beenden“ |
+| Fern-Label | 20 pt / Heavy | Versalien, Tracking 2 pt am Aufrufer |
+
+*Die acht Fern-Rollen gelten für den Flow-Lauf aus 2–3 m Abstand; Herleitung in `docs/superpowers/specs/2026-11-27-flow-fernsicht-design.md`. Die Uhr nutzt weiter „Wert (Held)“. Radius `fernKnopf` 20 für die großen Flow-Knöpfe.*
 
 **Alle Ziffern tabellarisch** (`.monospacedDigit()`). Ohne das springt der Resttimer bei jeder Sekunde und die Satzliste flimmert beim Scrollen.
 
