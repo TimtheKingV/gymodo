@@ -81,7 +81,7 @@ extension Kameraprofil {
     var blickzeile: String? {
         switch self {
         case .ganzkoerperStehend, .stuetzBoden, .liegend: "Stell dich seitlich zur Kamera"
-        case .oberkoerper, .zugHaengend: "Schau zur Kamera"
+        case .oberkoerper, .zugHaengend, .ganzkoerperFrontal: "Schau zur Kamera"
         case .ohneKamera: nil
         }
     }

@@ -32,7 +32,7 @@ final class KameraSatzAblaufAbspielTests: XCTestCase {
         let tempoWerte = try XCTUnwrap(eintrag["tempo"] as? [String: Double])
         let profil = try XCTUnwrap((kamera["profil"] as? String).flatMap(Kameraprofil.init(rawValue:)))
         let seite = try XCTUnwrap((kamera["seite"] as? String).flatMap(Seitenwahl.init(rawValue:)))
-        let signal = (kamera["signal"] as? String).flatMap(Gelenkwinkel.init(rawValue:))
+        let signal = (kamera["signal"] as? String).flatMap(Signal.init(rawValue:))
         let vorgabe = try XCTUnwrap(Kameravorgabe(profil: profil, signal: signal, seite: seite))
         let beginnt = try XCTUnwrap((kamera["beginnt_mit"] as? String).flatMap(Tempophase.init(rawValue:)))
         let tempo = Uebungstempo(senken: try XCTUnwrap(tempoWerte["senken_s"]), halten: try XCTUnwrap(tempoWerte["halten_s"]),

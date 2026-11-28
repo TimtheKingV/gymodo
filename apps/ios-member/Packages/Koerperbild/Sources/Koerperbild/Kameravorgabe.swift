@@ -3,6 +3,8 @@ import Foundation
 /// Welche Koerperpartie die Kamera sehen muss.
 public enum Kameraprofil: String, CaseIterable, Sendable {
     case ganzkoerperStehend = "ganzkoerper_stehend"
+    /// Ganzer Koerper von vorn (z.B. Hampelmann, Knieheben); Pflichtgelenke wie `ganzkoerperStehend`.
+    case ganzkoerperFrontal = "ganzkoerper_frontal"
     case oberkoerper = "oberkoerper"
     case stuetzBoden = "stuetz_boden"
     case liegend = "liegend"
@@ -10,16 +12,19 @@ public enum Kameraprofil: String, CaseIterable, Sendable {
     case ohneKamera = "ohne_kamera"
 }
 
-public enum Seitenwahl: String, Sendable { case links, rechts, beide }
+/// `beide`: die Seite mit dem groesseren Ausschlag fuehrt und zaehlt allein.
+/// `jede`: beide Seiten zaehlen ihre eigenen Wiederholungen (z.B. Knieheben im Wechsel), die Summe gilt.
+public enum Seitenwahl: String, Sendable { case links, rechts, beide, jede }
 
-/// Kameravorgabe einer Uebung: Profil, Signalwinkel und Koerperseite.
+/// Kameravorgabe einer Uebung: Profil, Signal und Koerperseite.
 public struct Kameravorgabe: Sendable, Equatable {
     public let profil: Kameraprofil
-    public let signal: Gelenkwinkel?
+    public let signal: Signal?
     public let seite: Seitenwahl
 
     /// Ohne Signal gibt es nur das Profil `ohneKamera`; dort wird ein Signal verworfen.
-    public init?(profil: Kameraprofil, signal: Gelenkwinkel?, seite: Seitenwahl) {
+    /// Haltungs-Signale sind erlaubt (Haltezaehler); `Koerperlage` nimmt sie nicht.
+    public init?(profil: Kameraprofil, signal: Signal?, seite: Seitenwahl) {
         if profil == .ohneKamera {
             self.signal = nil
         } else {
@@ -41,15 +46,12 @@ public struct Kameravorgabe: Sendable, Equatable {
         let knie: Gelenk = l ? .knieL : .knieR
         let fuss: Gelenk = l ? .fussL : .fussR
         switch profil {
-        case .ganzkoerperStehend: menge = [schulter, huefte, knie, fuss]
+        case .ganzkoerperStehend, .ganzkoerperFrontal: menge = [schulter, huefte, knie, fuss]
         case .oberkoerper, .zugHaengend: menge = [schulter, ellbogen, hand]
         case .stuetzBoden: menge = [schulter, ellbogen, hand, huefte]
         case .liegend, .ohneKamera: break
         }
-        if let signal {
-            let (a, b, c) = signal.gelenke(seite)
-            menge.formUnion([a, b, c])
-        }
+        if let signal { menge.formUnion(signal.gelenke(seite)) }
         return menge
     }
 }

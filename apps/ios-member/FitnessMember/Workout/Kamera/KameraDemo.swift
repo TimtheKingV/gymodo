@@ -21,7 +21,7 @@ final class KameraDemoNaht: KameraNaht {
     init?(name: String) {
         guard let e = KameraTestprofile.eintraege[name],
               let profil = Kameraprofil(rawValue: e.kamera.profil),
-              let signal = e.kamera.signal.flatMap(Gelenkwinkel.init(rawValue:)),
+              let signal = e.kamera.signal.flatMap(Signal.init(rawValue:)),
               let phase = Tempophase(rawValue: e.kamera.beginntMit),
               let vorgabe = Kameravorgabe(profil: profil, signal: signal,
                                           seite: e.kamera.seite.flatMap(Seitenwahl.init(rawValue:)) ?? .beide)

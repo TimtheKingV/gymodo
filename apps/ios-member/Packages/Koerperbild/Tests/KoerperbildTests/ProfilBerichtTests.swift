@@ -48,7 +48,7 @@ final class ProfilBerichtTests: XCTestCase {
             let pfad = wurzel + "/data/koerperbild/skelette/\(key).skelett.json"
             guard FileManager.default.fileExists(atPath: pfad) else { ohneVideo.append(key); continue }
             let folge = try Skelettfolge(daten: Data(contentsOf: URL(fileURLWithPath: pfad)))
-            let signal = try XCTUnwrap(k.signal.flatMap { Gelenkwinkel(rawValue: $0) }, key)
+            let signal = try XCTUnwrap(k.signal.flatMap { Signal(rawValue: $0) }, key)
             let seite = try XCTUnwrap(Seitenwahl(rawValue: k.seite), key)
             let vorgabe = try XCTUnwrap(Kameravorgabe(profil: profil, signal: signal, seite: seite), key)
             ergebnisse[profil, default: []].append(Self.auswerten(key: key, vorgabe: vorgabe, signal: k.signal ?? "", folge: folge))

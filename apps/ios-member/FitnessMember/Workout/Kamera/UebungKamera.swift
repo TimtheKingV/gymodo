@@ -11,15 +11,18 @@ extension BootstrapResponse.Exercise {
     var kameravorgabe: Kameravorgabe? {
         guard volumeKind == .reps, let kamera,
               tempophase(kamera.beginntMit) != nil,
-              let profil = Kameraprofil(rawValue: kamera.profil) else { return nil }
-        var signal: Gelenkwinkel?
+              let profil = Kameraprofil(rawValue: kamera.profil),
+              profil != .ganzkoerperFrontal else { return nil }
+        var signal: Signal?
         if let roh = kamera.signal {
-            guard let bekannt = Gelenkwinkel(rawValue: roh) else { return nil }
+            // Ausserhalb des Flows zaehlt die Kamera nur an den vier Gelenkwinkeln
+            // (ohne frontales Profil und ohne Seitenwahl `jede`).
+            guard let bekannt = Signal(rawValue: roh), bekannt.istWinkel else { return nil }
             signal = bekannt
         }
         var seite = Seitenwahl.beide
         if let roh = kamera.seite {
-            guard let bekannt = Seitenwahl(rawValue: roh) else { return nil }
+            guard let bekannt = Seitenwahl(rawValue: roh), bekannt != .jede else { return nil }
             seite = bekannt
         }
         return Kameravorgabe(profil: profil, signal: signal, seite: seite)

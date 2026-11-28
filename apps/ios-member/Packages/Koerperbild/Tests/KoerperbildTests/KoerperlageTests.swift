@@ -180,4 +180,19 @@ final class KoerperlageTests: XCTestCase {
         XCTAssertTrue(Koerperlage(vorgabe: curl, gemerkterHub: 20).hubWarGemerkt)
         XCTAssertFalse(Koerperlage(vorgabe: curl, gemerkterHub: nil).hubWarGemerkt)
     }
+
+    func testJedeSeiteZaehltBeideSeiten() {
+        let k = laufWechselKnie(seite: .jede, wdh: 6)
+        XCTAssertEqual(k.wiederholungen.count, 12)
+        XCTAssertNil(k.fuehrendeSeite)
+        XCTAssertEqual(k.wiederholungen.map(\.beginn), k.wiederholungen.map(\.beginn).sorted())
+    }
+    func testJedeSeiteZaehltWeiterWennEineSeiteFehlt() {
+        XCTAssertEqual(laufWechselKnie(seite: .jede, wdh: 6, rechtsFehltAbHub: 3).wiederholungen.count, 8)
+    }
+    func testBeideBleibtBeiFuehrenderSeite() {
+        let k = laufWechselKnie(seite: .beide, wdh: 6)
+        XCTAssertEqual(k.wiederholungen.count, 6)
+        XCTAssertEqual(k.fuehrendeSeite, .links)
+    }
 }

@@ -23,7 +23,7 @@ final class FlowZaehlerAbspielTests: XCTestCase {
     struct Fall {
         let key: String
         let profil: Kameraprofil
-        let signal: Gelenkwinkel
+        let signal: Signal
         let beginntMit: Tempophase
         /// Aus dem Video bestimmt: Umkehrpunkte des Signalwinkels und Sichtpruefung der Einzelbilder.
         let wiederholungenImLoop: Int
