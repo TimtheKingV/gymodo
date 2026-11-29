@@ -324,7 +324,7 @@ Vorher (27.11.2026) zählten 8 von 20 Schritten mit Kamera. Die Zahlen und Grün
 ### 6.4 Warum welche durchfallen
 
 - **Mini Scissor Kicks und Flutter Kicks: Hüfte fehlt.** In der Seitenansicht verliert Vision beide Hüften mitten in der Bewegung (Scissor etwa 1,75 bis 3,4 s, Flutter 0,75 bis 3,4 s je Loop). Die Erkennung verliert die Person (Scissor erkannt 64,2 %, Flutter 51,0 %); Scissor zählt 16 von 18, Flutter 0 von 27. Die Mindestsicherheit 0,3 wird dafür nicht gesenkt. Abhilfe wäre ein schräger Blickwinkel im Video.
-- **Burpee zuerst durchgefallen, jetzt bestanden.** Hüftwinkel, `hueft_hoehe`, `fuss_zu_schulter` und `knie_zu_schulter` zählten doppelt (12 bis 18 statt 6), weil die Hüfte und die Beine in einem Burpee zweimal beugen (Absetzen, Zurückkommen aus der Stütze). Das Signal **`hand_hoehe`** (Hände gegen den Rumpf, in einem Burpee einmal am Boden) zählt 6 von 6. Lehre: Bei Übungen mit zwei Beugungen ein Signal wählen, das nur eine hat.
+- **Burpee zuerst durchgefallen, jetzt bestanden.** Hüftwinkel, `hueft_hoehe`, `fuss_zu_schulter` und `knie_zu_schulter` zählten doppelt (12 bis 18 statt 6), weil die Hüfte und die Beine in einem Burpee zweimal beugen (Absetzen, Zurückkommen aus der Stütze). Das Signal **`hand_hoehe`** (Höhe der Hände über der Fußlinie, auf die Rumpflänge bezogen; in einem Burpee einmal am Boden) zählt 6 von 6. Lehre: Bei Übungen mit zwei Beugungen ein Signal wählen, das nur eine hat.
 - **Klappmesser zuerst durchgefallen, jetzt bestanden.** Das alte Video zeigte die Figur vom Kopfende (Hüfte in keinem Bild sicher, Person 7,3 % erkannt). Das neue Video (Seitenansicht) zeigt die Hüfte in 65 % der Bilder; 13 von 14.
 - **Übungen aus ungünstigem Blickwinkel:** Gleiches Muster beim früheren Leg Drop & Pull (liegende Figur, in 36,5 % der Bilder erkannt, 0 von 5 gezählt).
 - **Beim nächsten Mal:** Das Video einer Kamera-Übung gleich in der **Blickrichtung des Profils** erzeugen, also **seitlich**, mit der ganzen Figur im Bild (frontale Profile von vorn). Jedes erzeugte Video hat seinen eigenen passenden Winkel; die Prüfung am Mac beweist deshalb nicht, dass die Zählung mit nur einem Aufstellort des Handys am iPhone klappt. Das zeigt erst der Gerätetest.
@@ -361,19 +361,19 @@ Die Kamera-Prüfung kennt jetzt mehr als vier Gelenkwinkel (Spec `docs/superpowe
 
 | Signal | Misst | Eingesetzt bei |
 |---|---|---|
-| `hand_hoehe` | Hände gegen den Rumpf: wie tief die Hände stehen | Burpees |
+| `hand_hoehe` | Höhe der Hände über der Fußlinie, auf die Rumpflänge bezogen | Burpees |
 | `fuss_hoehe` | Höhe des freien Fußes, bei Hüfte/Schulter ohne Sicherheit mit der Gegenseite | Skater Jumps |
 | `fuss_zu_schulter` | Abstand Fuß zur Schulter | High Kicks |
 | `knie_zu_schulter` | Abstand Knie zur Schulter | Mountain Climber |
 | `haende_seitlich` | Hände seitlich gegen die Schultermitte | Russian Twist |
-| `haltung_plank` | Halten: Schulter, Hüfte, Knie flach in einer Linie | Plank |
+| `haltung_plank` | Halten: Schulter, Hüfte, Knie flach in einer Linie, Hand mindestens 0,45 Rumpflängen unter der Schulter | Plank |
 | `haltung_crunch` | Halten: Oberkörper angehoben, Hüfte gebeugt, Füße am Boden, ruhig | Crunch-Halten |
 
-Ein Signal, das ein Schritt nicht braucht, bleibt ungenutzt (`hueft_seitlich`). Welches Signal passt, entscheidet allein die Prüfung am Video; sie ist zugleich der Test dafür.
+Welches Signal passt, entscheidet allein die Prüfung am Video; sie ist zugleich der Test dafür.
 
 **`jede` (abwechselnde Seiten).** `seite` darf neben `beide`, `links`, `rechts` auch `jede` heißen: Dann zählt jede Körperseite einzeln, jede Wiederholung einer Seite ist eine Zählung (High Kicks, Mountain Climber, Skater, Russian Twist). Im Video enthält „Wiederholungen im Loop“ dann beide Seiten. Die Erkennungsprüfung (`Erkennungspruefung`) verlangt bei `jede` nur eine sichere Seite, weil in der Seitenansicht die ferne Seite oft halb verdeckt ist.
 
-**Halten.** Für Plank und Crunch-Halten gibt es keine Wiederholungen, sondern gehaltene Sekunden (`Haltezaehler`). Die Zeit läuft, solange die Lage stimmt; „Bilder in Lage“ und gehaltene Zeit stehen in der Testausgabe (`FlowZaehlerAbspiel <key> gehalten … s erwartet … s`). Dazu gibt es Gegenproben: andere Übungen dürfen die Haltung nicht als gehalten werten (`Gegenprobe … gehalten 0.00 s`), etwa Jumping Jack und Squat als Plank, ein Crunch mit Wiederholungen oder eine ruhige untere Lage als Crunch-Halten. Beide sicheren Körperseiten müssen sich einig sein (Einigkeitsregel); eine Seite, die nur abgewandt sicher ist, stimmt nicht dagegen. In der App zeigt der Fern-Schritt die gehaltenen Sekunden statt der Wiederholungen („32 s gehalten“); der Flow speichert den Wert je Schritt in `flow_run_steps` (Migration 0081, Prod noch offen, vor dem API-Deploy einspielen).
+**Halten.** Für Plank und Crunch-Halten gibt es keine Wiederholungen, sondern gehaltene Sekunden (`Haltezaehler`). Die Zeit läuft, solange die Lage stimmt; „Bilder in Lage“ und gehaltene Zeit stehen in der Testausgabe (`FlowZaehlerAbspiel <key> gehalten … s erwartet … s`). Dazu gibt es Gegenproben: andere Übungen dürfen die Haltung nicht als gehalten werten (`Gegenprobe … gehalten 0.00 s`), etwa Jumping Jack und Squat als Plank, ein Crunch mit Wiederholungen oder eine ruhige untere Lage als Crunch-Halten. Beide sicheren Körperseiten müssen sich einig sein (Einigkeitsregel); ist nur eine Seite sicher, gibt es keine zweite Stimme. In der App zeigt der Fern-Schritt die gehaltenen Sekunden statt der Wiederholungen („32 s“; der Fertig-Bildschirm zeigt „32 s gehalten“); der Flow speichert den Wert je Schritt in `flow_run_steps` (Migration 0081, Prod noch offen, vor dem API-Deploy einspielen).
 
 **Blickrichtung je Profil.** Die Blickzeile im Flow richtet sich nach dem Kameraprofil (`Kameraprofil.blickzeile`): `ganzkoerper_stehend`, `stuetz_boden`, `liegend` bekommen „Stell dich seitlich zur Kamera“; `oberkoerper`, `zug_haengend` und `ganzkoerper_frontal` bekommen „Schau zur Kamera“. Das Video einer Kamera-Übung wird in genau dieser Blickrichtung erzeugt (6.4). Ob die Ansage am iPhone zum Video passt, ist nur am Gerät zu prüfen.
 

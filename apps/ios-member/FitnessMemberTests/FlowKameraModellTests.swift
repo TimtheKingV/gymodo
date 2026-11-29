@@ -639,6 +639,19 @@ struct FlowKameraModellTests {
         #expect(a.modell.messwerte == [0: erste!, 2: .wiederholungen(zahl)])
     }
 
+    /// Abbruch oder Hintergrund-Ende mitten im Schritt: `schliessen()` laesst den Teilwert des laufenden
+    /// Schritts in `messwerte` stehen (er wird mit abgeschickt).
+    @Test func schliessenBewahrtDenTeilwertDesLaufendenSchritts() async {
+        let a = Aufbau()
+        await a.bereitMitKamera()
+        await a.zaehleKniebeugen(schritt: 0, sekunden: 7)
+        let zahl = a.modell.zaehler?.wiederholungen ?? -1
+        #expect(zahl > 0)
+        #expect(a.modell.gemessen[0] == nil)
+        a.modell.schliessen()
+        #expect(a.modell.messwerte[0] == .wiederholungen(zahl))
+    }
+
     /// Ein Kamera-Schritt, in dem noch kein Bild kam, hat keinen Messwert (keine 0).
     @Test func messwerteOhneBildImLaufendenSchrittFehlen() async {
         let a = Aufbau()

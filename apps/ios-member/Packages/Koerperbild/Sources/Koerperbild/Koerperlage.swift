@@ -195,7 +195,8 @@ public struct Koerperlage: Sendable {
                 if let roh = skelett.wert(signal, seite: seite) {
                     aufnehmen(i, t: t, roh: roh)
                     let gelenke = signal.gelenke(seite)
-                    let summe = gelenke.compactMap { skelett.punkte[$0]?.sicherheit }.reduce(0, +)
+                    let summe = gelenke.sorted { $0.rawValue < $1.rawValue }
+                        .compactMap { skelett.punkte[$0]?.sicherheit }.reduce(0, +)
                     seiten[i].sicherheitSumme += summe / Double(gelenke.count)
                     seiten[i].sicherheitAnzahl += 1
                 }

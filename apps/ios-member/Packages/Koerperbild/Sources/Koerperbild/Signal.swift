@@ -19,9 +19,6 @@ public enum Signal: String, CaseIterable, Sendable {
     /// v = (Handmitte.x - Schultermitte.x) / Schulterbreite x 100; links max(0, -v), rechts max(0, v).
     /// Bezug Schultermitte statt Hueftmitte: sitzend (Russian Twist) verdecken die Beine die Huefte.
     case haendeSeitlich = "haende_seitlich"
-    /// Hueftmitte.x / Schulterbreite x 100, fuer beide Seiten gleich. Nullpunkt ist die
-    /// Startlage aus `Koerperlage.los`; die Aufteilung links/rechts um sie folgt mit dem Builder.
-    case hueftSeitlich = "hueft_seitlich"
     /// Nur fuer den Haltezaehler.
     case haltungPlank = "haltung_plank"
     case haltungCrunch = "haltung_crunch"
@@ -51,7 +48,6 @@ public enum Signal: String, CaseIterable, Sendable {
         case .knieZuSchulter: return [schulter, huefte, knie]
         case .handHoehe: return [schulter, huefte, hand, fuss]
         case .haendeSeitlich: return [.schulterL, .schulterR, .handL, .handR]
-        case .hueftSeitlich: return [.schulterL, .schulterR, .hueftL, .hueftR]
         case .haltungPlank: return [schulter, huefte, knie, hand]
         case .haltungCrunch: return [schulter, huefte, knie, fuss]
         case .ellbogen, .schulter, .huefte, .knie: return []   // oben behandelt
@@ -98,9 +94,6 @@ extension Skelett {
                   let handX = mitteX(.handL, .handR) else { return nil }
             let v = (handX - schulterX) * seitenverhaeltnis / breite * 100
             return l ? max(0, -v) : max(0, v)
-        case .hueftSeitlich:
-            guard let breite = schulterbreite(), let hueftX = mitteX(.hueftL, .hueftR) else { return nil }
-            return hueftX * seitenverhaeltnis / breite * 100
         case .haltungPlank, .haltungCrunch, .ellbogen, .schulter, .huefte, .knie:
             return nil
         }

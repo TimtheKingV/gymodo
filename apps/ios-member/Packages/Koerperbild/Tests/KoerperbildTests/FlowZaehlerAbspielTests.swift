@@ -64,9 +64,7 @@ final class FlowZaehlerAbspielTests: XCTestCase {
         // (Hueftmitte 207 -> 401 bei 1,5 s) und zurueck (207 bei 3,4 s): 2 Spruenge je Loop. In jeder Landung
         // hebt sich der freie Fuss nach hinten: rechter Fuss 1,0-2,2 s (Fusshoehe -150 -> -93 -> -160),
         // linker Fuss zu Beginn und Ende des Loops (-104, dazwischen -160); je Seite 1, zusammen 2.
-        // Gezaehlt je Seite 11 (11 Loops). hueftSeitlich ergab zwar auch 22, aber nur weil der Wert noch
-        // ungeteilt fuer beide Seiten gilt (dieselbe Bewegung doppelt); geteilt um die Startlage am Rand
-        // bliebe links 0 und rechts 11 (Task 5, Startlage nicht in der Mitte). Daher die Fusshoehe.
+        // Gezaehlt je Seite 11 (11 Loops).
         Fall(key: "bw_skater_jump", profil: .ganzkoerperFrontal, signal: .fussHoehe, seite: .jede, beginntMit: .heben, wiederholungenImLoop: 2),
         // bw_russian_twist (7,04 s, von vorn, sitzend): Drehung zur Bildlinken 0,6-2,8 s (Handmitte gegen
         // Schultermitte 0 -> -424 -> 0, je Schulterbreite x 100; die Schulterbreite schrumpft in der Drehung),

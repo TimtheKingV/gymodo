@@ -206,7 +206,7 @@ final class KoerperlageTests: XCTestCase {
             return 50 * cos(2 * .pi * (t - los) / periode + phase0)
         }
         func skelett(_ v: Double) -> Skelett {
-            // Schulterbreite 0,2, Hueftmitte bei x = 0,5: Handmitte bei 0,5 + v / 100 * 0,2.
+            // Schulterbreite 0,2, Schultermitte bei x = 0,5: Handmitte bei 0,5 + v / 100 * 0,2.
             let x = 0.5 + v / 100 * 0.2
             return Skelett(punkte: [
                 .schulterL: Punkt(x: 0.4, y: 0.3, sicherheit: 1),
