@@ -23,6 +23,10 @@ public enum Signal: String, CaseIterable, Sendable {
     /// rechts max(0, v). Die Haende sind sitzend von vorn oft unsicher, Nase und Schultern fast immer sicher;
     /// in Tims Aufnahme (29.11.2026) Ausschlag +-60 bis +-130 je Drehung, in Ruhe +-5.
     case kopfSeitlich = "kopf_seitlich"
+    /// Von vorn (Klappmesser, Fuesse zur Kamera): -Nase.y / Schulterbreite x 100, groesser = Kopf hoeher.
+    /// Der Nullpunkt ist egal (gezaehlt wird gegen die Startlage), der Bezug macht den Wert unabhaengig vom
+    /// Abstand. Beide Seiten liefern denselben Wert. Huefte und Beine sind dort verdeckt.
+    case kopfHoehe = "kopf_hoehe"
     /// Nur fuer den Haltezaehler.
     case haltungPlank = "haltung_plank"
     case haltungCrunch = "haltung_crunch"
@@ -53,6 +57,7 @@ public enum Signal: String, CaseIterable, Sendable {
         case .handHoehe: return [schulter, huefte, hand, fuss]
         case .haendeSeitlich: return [.schulterL, .schulterR, .handL, .handR]
         case .kopfSeitlich: return [.nase, .schulterL, .schulterR]
+        case .kopfHoehe: return [.nase]
         case .haltungPlank: return [schulter, huefte, knie, hand]
         case .haltungCrunch: return [schulter, huefte, knie, fuss]
         case .ellbogen, .schulter, .huefte, .knie: return []   // oben behandelt
@@ -63,6 +68,10 @@ public enum Signal: String, CaseIterable, Sendable {
 extension Skelett {
     /// Unter dieser Rumpflaenge bzw. Schulterbreite (Bildhoehen) gibt es keinen Wert.
     static let mindestBezug = 0.02
+    /// kopf_hoehe: Bildhoehen x 500. In Tims Klappmesser-Aufnahme (29.11.2026, ~2 m) steigt die Nase je
+    /// Wiederholung um etwa 0,19 Bildhoehen (y 0,63 -> 0,44), also um ~95; Ruhe schwankt um wenige Einheiten.
+    /// Kein Bezug auf die Schulterbreite: die Schultern sind dort nur in ~45 % der Bilder sicher, die Nase in 63 %.
+    static let kopfHoeheMassstab = 500.0
 
     /// Wert des Signals: Winkel bit-gleich zu `winkel`, Lagegroessen normiert (x 100).
     /// nil, wenn ein noetiger Punkt fehlt oder unsicher ist oder der Bezug zu klein.
@@ -104,6 +113,9 @@ extension Skelett {
                   let nase = sicher(.nase) else { return nil }
             let v = (nase.x - schulterX) * seitenverhaeltnis / breite * 100
             return l ? max(0, -v) : max(0, v)
+        case .kopfHoehe:
+            guard let nase = sicher(.nase) else { return nil }
+            return -nase.y * Self.kopfHoeheMassstab
         case .haltungPlank, .haltungCrunch, .ellbogen, .schulter, .huefte, .knie:
             return nil
         }

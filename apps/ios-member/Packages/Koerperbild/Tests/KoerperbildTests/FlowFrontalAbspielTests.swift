@@ -33,6 +33,9 @@ final class FlowFrontalAbspielTests: XCTestCase {
         // Russian Twist von vorn: Haende meist unsicher (dunkler Pulli, Gegenlicht), Nase und Schultern fast immer
         // sicher; die Drehung schiebt die Nase gegen die Schultermitte (Ausschlag +-60 bis +-130, Ruhe +-5).
         Fall(key: "bw_russian_twist", profil: .frontalKopf, signal: .kopfSeitlich, seite: .jede, beginntMit: .heben),
+        // Klappmesser von vorn, Fuesse zur Kamera: Huefte 0 % sicher, Nase und Schultern um 45-63 %; der Kopf
+        // steigt je Wiederholung um etwa 0,19 Bildhoehen (Nase y 0,63 -> 0,44).
+        Fall(key: "bw_v_up", profil: .frontalKopf, signal: .kopfHoehe, seite: .beide, beginntMit: .heben),
     ]
 
     struct Wahrheit: Decodable {

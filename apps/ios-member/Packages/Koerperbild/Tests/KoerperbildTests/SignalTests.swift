@@ -156,4 +156,41 @@ final class SignalTests: XCTestCase {
     func testKopfSeitlichNilOhneNase() {
         XCTAssertNil(kopf(naseX: 0.6, naseSicher: 0.1).wert(.kopfSeitlich, seite: .rechts))
     }
+
+    func testKopfHoeheSteigtWennKopfHoeher() throws {
+        let hoch = try XCTUnwrap(kopf(naseX: 0.5, naseY: 0.4).wert(.kopfHoehe, seite: .links))
+        let tief = try XCTUnwrap(kopf(naseX: 0.5, naseY: 0.6).wert(.kopfHoehe, seite: .links))
+        XCTAssertGreaterThan(hoch, tief)
+        XCTAssertEqual(hoch - tief, 100, accuracy: 0.01)  // 0,2 Bildhoehen x 500
+        // Kein Bezug auf die Schultern: sie duerfen fehlen (Klappmesser von vorn, nur ~45 % sicher).
+        let ohneSchultern = Skelett(punkte: [.nase: Punkt(x: 0.5, y: 0.4, sicherheit: 1)], seitenverhaeltnis: 1)
+        XCTAssertEqual(try XCTUnwrap(ohneSchultern.wert(.kopfHoehe, seite: .rechts)), hoch, accuracy: 0.01)
+        XCTAssertNil(kopf(naseX: 0.5, naseSicher: 0.1).wert(.kopfHoehe, seite: .links))
+        XCTAssertFalse(Signal.kopfHoehe.istGeteilt)
+        XCTAssertEqual(Signal.kopfHoehe.gelenke(.rechts), [.nase])
+    }
+
+    /// Klappmesser von vorn: in der Liegephase verdecken die Fuesse den Koerper, Vision verliert die Person
+    /// bis zu 1,5 s (Tims Aufnahme 7,2-8,7 s). Die Wiederholungen danach muessen trotzdem zaehlen.
+    func testKopfHoeheUeberstehtLueckeInDerLiegephase() throws {
+        let vorgabe = try XCTUnwrap(Kameravorgabe(profil: .frontalKopf, signal: .kopfHoehe, seite: .beide))
+        var z = FlowZaehler(vorgabe: vorgabe, tempo: Uebungstempo(senken: 1, halten: 0, heben: 1, beginntMit: .heben))
+        let rate = 30.0
+        var i = 0
+        func bild(_ y: Double?) {
+            z.bild(t: Double(i) / rate, skelett: y.map { kopf(naseX: 0.5, naseY: $0) })
+            i += 1
+        }
+        z.start(t: 0)
+        for _ in 0..<Int(1.5 * rate) { bild(0.6) }
+        for _ in 0..<4 {
+            let n = Int(1.2 * rate)
+            for k in 0..<n { bild(0.6 - 0.2 * (1 - cos(.pi * Double(k) / Double(n))) / 2) }
+            for k in 0..<n { bild(0.4 + 0.2 * (1 - cos(.pi * Double(k) / Double(n))) / 2) }
+            for _ in 0..<Int(0.3 * rate) { bild(0.6) }
+            for _ in 0..<Int(1.2 * rate) { bild(nil) }
+            for _ in 0..<Int(0.3 * rate) { bild(0.6) }
+        }
+        XCTAssertEqual(z.wiederholungen, 4)
+    }
 }

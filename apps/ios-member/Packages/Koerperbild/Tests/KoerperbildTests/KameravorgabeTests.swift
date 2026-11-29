@@ -20,6 +20,8 @@ final class KameravorgabeTests: XCTestCase {
         let v = Kameravorgabe(profil: .frontalKopf, signal: .ellbogen, seite: .beide)!
         XCTAssertEqual(Kameraprofil(rawValue: "frontal_kopf"), .frontalKopf)
         XCTAssertEqual(v.pflichtgelenke(.links), [.nase, .schulterL, .ellbogenL, .handL])
+        let kopf = Kameravorgabe(profil: .frontalKopf, signal: .kopfHoehe, seite: .beide)!
+        XCTAssertEqual(kopf.pflichtgelenke(.rechts), [.nase])
     }
     func testPflichtgelenkeLiegendNurSignal() {
         let v = Kameravorgabe(profil: .liegend, signal: .ellbogen, seite: .beide)!
