@@ -50,11 +50,11 @@
   "bw_v_up": {
     "quelle": "kalppmesser.MOV",
     "aufgenommen": "2026-11-29",
-    "abschnitt": [2.3, 17.6],
+    "abschnitt": [2.7, 17.6],
     "art": "zaehlen",
     "wahrheit": 6,
     "zeitpunkte": [4.0, 6.7, 9.2, 12.0, 14.1, 16.6],
-    "gezaehlt_mit": "Kontaktbogen 3 Bilder/s (Hochpunkte: Haende an den Fuessen) und Nasenhoehe",
+    "gezaehlt_mit": "Kontaktbogen 3 Bilder/s (Hochpunkte: Haende an den Fuessen) und Nasenhoehe; liegt ab 2,7 s (Nase sinkt bis dahin)",
     "gegenproben": [
       {"signal": "haltung_plank_frontal", "abschnitt": [2.3, 17.6], "grund": "Ruecken und Sitzen"},
       {"signal": "kopf_seitlich", "abschnitt": [2.3, 17.6], "grund": "keine Drehung"}

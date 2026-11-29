@@ -76,7 +76,12 @@ final class FlowFrontalAbspielTests: XCTestCase {
             fileURLWithPath: wurzel + "/data/koerperbild/flow-zuordnung.json"))) as? [String: [String: Any]])
     }
 
-    /// Ein Durchlauf ueber `abschnitt`: `start` beim ersten Bild darin, Tempo 1 / 0 / 1.
+    /// So lange vor dem Abschnitt bekommt der Zaehler schon Bilder, ohne `start`: wie der Vorlauf in der App
+    /// (FlowKameraModell `vorbereitet`), in dem man die Startlage einnimmt.
+    static let vorlauf: TimeInterval = 1.5
+
+    /// Ein Durchlauf ueber `abschnitt`: Bilder ab `vorlauf` davor, `start` beim ersten Bild im Abschnitt,
+    /// Tempo 1 / 0 / 1. Gezaehlt und auf Erkennung geprueft wird nur im Abschnitt.
     static func spiele(_ fall: Fall, abschnitt: ClosedRange<Double>) throws -> Ergebnis {
         let folge = try folge(fall.key)
         let vorgabe = try XCTUnwrap(Kameravorgabe(profil: fall.profil, signal: fall.signal, seite: fall.seite))
@@ -86,6 +91,10 @@ final class FlowFrontalAbspielTests: XCTestCase {
         var erkannt = 0
         for (i, bild) in folge.bilder.enumerated() {
             let t = Double(i) / folge.bildrate
+            if t >= abschnitt.lowerBound - vorlauf, t < abschnitt.lowerBound {
+                z.bild(t: t, skelett: bild)
+                continue
+            }
             guard abschnitt.contains(t) else { continue }
             if !gestartet { z.start(t: t); gestartet = true }
             z.bild(t: t, skelett: bild)
@@ -134,6 +143,18 @@ final class FlowFrontalAbspielTests: XCTestCase {
             XCTAssertEqual(kamera["beginnt_mit"] as? String, fall.beginntMit.rawValue, fall.key)
             let tempo = try XCTUnwrap(eintrag["tempo"] as? [String: Double], fall.key)
             XCTAssertEqual(tempo, ["senken_s": 1, "halten_s": 0, "heben_s": 1], fall.key)
+        }
+    }
+
+    /// Review-Befund I2: Die App fuettert den vorbereiteten Zaehler schon im Vorlauf (FlowKameraModell `vorbereitet`),
+    /// die Erkennung ist bei `start` also bestanden und die erste Wiederholung zaehlt. Ohne Vorlauf fehlte sie
+    /// (Russian Twist 7, Klappmesser 5).
+    func testVorlaufWieInDerAppZaehltDieErsteWiederholung() throws {
+        let wahrheiten = try Self.wahrheiten()
+        for key in ["bw_russian_twist", "bw_v_up"] {
+            let fall = try XCTUnwrap(Self.faelle.first { $0.key == key })
+            let w = try XCTUnwrap(wahrheiten[key])
+            XCTAssertEqual(try Self.spiele(fall, abschnitt: w.bereich).gezaehlt, Int(w.wahrheit), key)
         }
     }
 
