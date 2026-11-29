@@ -40,6 +40,8 @@ final class FlowFrontalAbspielTests: XCTestCase {
         // aendert sich kaum; dafuer wird der Fuss des Kickbeins 0,3-0,7 s unsicher, waehrend Hueften und der andere
         // Fuss sicher bleiben, abwechselnd links und rechts.
         Fall(key: "bw_high_kicks", profil: .frontalKopf, signal: .fussLuecke, seite: .jede, beginntMit: .heben),
+        // Plank von vorn (Unterarmstuetz, Kopf zur Kamera): Huefte, Knie, Fuesse 0 % sicher, Oberkoerper 94-96 %.
+        Fall(key: "bw_plank", profil: .frontalKopf, signal: .haltungPlankFrontal, seite: .beide, beginntMit: .senken),
     ]
 
     struct Wahrheit: Decodable {

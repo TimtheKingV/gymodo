@@ -34,11 +34,13 @@ public enum Signal: String, CaseIterable, Sendable {
     /// Nur fuer den Haltezaehler.
     case haltungPlank = "haltung_plank"
     case haltungCrunch = "haltung_crunch"
+    /// Plank von vorn (Handy vor der Matte): nur Oberkoerper, Huefte und Beine sind verdeckt.
+    case haltungPlankFrontal = "haltung_plank_frontal"
 
     /// Die vier Winkel-Faelle, sonst nil.
     public var gelenkwinkel: Gelenkwinkel? { Gelenkwinkel(rawValue: rawValue) }
     public var istWinkel: Bool { gelenkwinkel != nil }
-    public var istHaltung: Bool { self == .haltungPlank || self == .haltungCrunch }
+    public var istHaltung: Bool { self == .haltungPlank || self == .haltungCrunch || self == .haltungPlankFrontal }
     /// Je Seite nur der Ausschlag zu dieser Seite (Werte ab 0, 0 = Mitte): `Koerperlage` nimmt den
     /// Nullpunkt der Aufteilung als Ruhelage statt der Startlage beim Los.
     public var istGeteilt: Bool { self == .haendeSeitlich || self == .kopfSeitlich || self == .fussLuecke }
@@ -65,6 +67,7 @@ public enum Signal: String, CaseIterable, Sendable {
         case .fussLuecke: return [.hueftL, .hueftR]
         case .haltungPlank: return [schulter, huefte, knie, hand]
         case .haltungCrunch: return [schulter, huefte, knie, fuss]
+        case .haltungPlankFrontal: return [schulter, l ? .ellbogenL : .ellbogenR, hand]
         case .ellbogen, .schulter, .huefte, .knie: return []   // oben behandelt
         }
     }
@@ -127,7 +130,7 @@ extension Skelett {
             let anderer = sicher(l ? .fussR : .fussL) != nil
             guard eigener || anderer else { return nil }
             return !eigener && anderer ? 100 : 0
-        case .haltungPlank, .haltungCrunch, .ellbogen, .schulter, .huefte, .knie:
+        case .haltungPlank, .haltungCrunch, .haltungPlankFrontal, .ellbogen, .schulter, .huefte, .knie:
             return nil
         }
     }

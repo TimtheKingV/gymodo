@@ -237,4 +237,53 @@ final class HaltezaehlerTests: XCTestCase {
         unsicher.punkte[.hueftL]?.sicherheit = 0.1
         XCTAssertFalse(unsicher.inHaltung(.haltungPlank))
     }
+
+    // MARK: Plank von vorn (Handy vor der Matte): nur Oberkoerper, keine Huefte
+
+    /// Schulterbreite 0,2; Haende `handUnter` Schulterbreiten unter den Schultern, Nase `naseUeber` darueber.
+    func plankFrontal(handUnter: Double = 1.0, naseUeber: Double = 0.17) -> Skelett {
+        Skelett(punkte: [
+            .nase: Punkt(x: 0.5, y: 0.5 - naseUeber * 0.2, sicherheit: 1),
+            .schulterL: Punkt(x: 0.4, y: 0.5, sicherheit: 1),
+            .schulterR: Punkt(x: 0.6, y: 0.5, sicherheit: 1),
+            .ellbogenL: Punkt(x: 0.38, y: 0.5 + handUnter * 0.2 + 0.04, sicherheit: 1),
+            .ellbogenR: Punkt(x: 0.62, y: 0.5 + handUnter * 0.2 + 0.04, sicherheit: 1),
+            .handL: Punkt(x: 0.47, y: 0.5 + handUnter * 0.2, sicherheit: 1),
+            .handR: Punkt(x: 0.53, y: 0.5 + handUnter * 0.2, sicherheit: 1),
+        ], seitenverhaeltnis: 1)
+    }
+
+    func testPlankFrontalOhneHuefteGehalten() {
+        var h = Haltezaehler(signal: .haltungPlankFrontal)
+        speise(&h, von: 0, bis: 5, plankFrontal())
+        XCTAssertEqual(h.gehalten, 5, accuracy: 0.2)
+        XCTAssertEqual(Signal.haltungPlankFrontal.gelenke(.links), [.schulterL, .ellbogenL, .handL])
+        XCTAssertTrue(Signal.haltungPlankFrontal.istHaltung)
+    }
+
+    func testPlankFrontalSitzenIstAbgelegt() {
+        var h = Haltezaehler(signal: .haltungPlankFrontal)
+        speise(&h, von: 0, bis: 5, plankFrontal(handUnter: 0.9, naseUeber: 0.6))
+        XCTAssertEqual(h.gehalten, 0)
+    }
+
+    func testPlankFrontalFlachLiegendIstAbgelegt() {
+        var h = Haltezaehler(signal: .haltungPlankFrontal)
+        speise(&h, von: 0, bis: 5, plankFrontal(handUnter: 0.1))
+        XCTAssertEqual(h.gehalten, 0)
+    }
+
+    /// Russian Twist, tiefe Drehung: der Kopf sinkt, beide Haende auf einer Seite neben der Huefte; die Hand der
+    /// anderen Seite ist dann nicht unter ihrer Schulter. Kein Plank.
+    func testPlankFrontalVerlangtBeideHaendeUnterDenSchultern() {
+        var s = plankFrontal()
+        s.punkte[.handR] = Punkt(x: 0.3, y: 0.52, sicherheit: 1)
+        var h = Haltezaehler(signal: .haltungPlankFrontal)
+        speise(&h, von: 0, bis: 3, s)
+        XCTAssertEqual(h.gehalten, 0)
+        s.punkte[.handR] = Punkt(x: 0.3, y: 0.52, sicherheit: 0.1)
+        var ohne = Haltezaehler(signal: .haltungPlankFrontal)
+        speise(&ohne, von: 0, bis: 3, s)
+        XCTAssertEqual(ohne.gehalten, 0)
+    }
 }
