@@ -131,4 +131,29 @@ final class SignalTests: XCTestCase {
         XCTAssertEqual(Signal.knie.gelenke(.links), [.hueftL, .knieL, .fussL])
         XCTAssertEqual(Signal.haendeSeitlich.gelenke(.links), Signal.haendeSeitlich.gelenke(.rechts))
     }
+
+    // MARK: Frontale Signale (Handy vor der Matte)
+
+    private func kopf(naseX: Double, naseY: Double = 0.3, schulterBreite: Double = 0.2, naseSicher: Double = 1) -> Skelett {
+        Skelett(punkte: [
+            .nase: Punkt(x: naseX, y: naseY, sicherheit: naseSicher),
+            .schulterL: Punkt(x: 0.5 - schulterBreite / 2, y: 0.5, sicherheit: 1),
+            .schulterR: Punkt(x: 0.5 + schulterBreite / 2, y: 0.5, sicherheit: 1),
+        ], seitenverhaeltnis: 1)
+    }
+
+    func testKopfSeitlichTeiltNachSeite() throws {
+        let rechts = kopf(naseX: 0.6)
+        XCTAssertEqual(try XCTUnwrap(rechts.wert(.kopfSeitlich, seite: .rechts)), 50, accuracy: 0.01)
+        XCTAssertEqual(try XCTUnwrap(rechts.wert(.kopfSeitlich, seite: .links)), 0, accuracy: 0.01)
+        let mitte = kopf(naseX: 0.5)
+        XCTAssertEqual(try XCTUnwrap(mitte.wert(.kopfSeitlich, seite: .links)), 0, accuracy: 0.01)
+        XCTAssertEqual(try XCTUnwrap(mitte.wert(.kopfSeitlich, seite: .rechts)), 0, accuracy: 0.01)
+        XCTAssertTrue(Signal.kopfSeitlich.istGeteilt)
+        XCTAssertEqual(Signal.kopfSeitlich.gelenke(.links), [.nase, .schulterL, .schulterR])
+    }
+
+    func testKopfSeitlichNilOhneNase() {
+        XCTAssertNil(kopf(naseX: 0.6, naseSicher: 0.1).wert(.kopfSeitlich, seite: .rechts))
+    }
 }

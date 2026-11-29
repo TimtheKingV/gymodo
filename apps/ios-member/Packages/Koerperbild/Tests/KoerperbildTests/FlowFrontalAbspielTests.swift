@@ -30,6 +30,9 @@ final class FlowFrontalAbspielTests: XCTestCase {
     static let faelle: [Fall] = [
         // Liegestuetz von vorn: Huefte und Beine verdeckt (Huefte 9 % sicher), Arme 60-80 %.
         Fall(key: "bw_pushup", profil: .oberkoerper, signal: .ellbogen, seite: .beide, beginntMit: .senken),
+        // Russian Twist von vorn: Haende meist unsicher (dunkler Pulli, Gegenlicht), Nase und Schultern fast immer
+        // sicher; die Drehung schiebt die Nase gegen die Schultermitte (Ausschlag +-60 bis +-130, Ruhe +-5).
+        Fall(key: "bw_russian_twist", profil: .frontalKopf, signal: .kopfSeitlich, seite: .jede, beginntMit: .heben),
     ]
 
     struct Wahrheit: Decodable {

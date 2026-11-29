@@ -19,6 +19,10 @@ public enum Signal: String, CaseIterable, Sendable {
     /// v = (Handmitte.x - Schultermitte.x) / Schulterbreite x 100; links max(0, -v), rechts max(0, v).
     /// Bezug Schultermitte statt Hueftmitte: sitzend (Russian Twist) verdecken die Beine die Huefte.
     case haendeSeitlich = "haende_seitlich"
+    /// Von vorn (Russian Twist): v = (Nase.x - Schultermitte.x) / Schulterbreite x 100; links max(0, -v),
+    /// rechts max(0, v). Die Haende sind sitzend von vorn oft unsicher, Nase und Schultern fast immer sicher;
+    /// in Tims Aufnahme (29.11.2026) Ausschlag +-60 bis +-130 je Drehung, in Ruhe +-5.
+    case kopfSeitlich = "kopf_seitlich"
     /// Nur fuer den Haltezaehler.
     case haltungPlank = "haltung_plank"
     case haltungCrunch = "haltung_crunch"
@@ -29,7 +33,7 @@ public enum Signal: String, CaseIterable, Sendable {
     public var istHaltung: Bool { self == .haltungPlank || self == .haltungCrunch }
     /// Je Seite nur der Ausschlag zu dieser Seite (Werte ab 0, 0 = Mitte): `Koerperlage` nimmt den
     /// Nullpunkt der Aufteilung als Ruhelage statt der Startlage beim Los.
-    public var istGeteilt: Bool { self == .haendeSeitlich }
+    public var istGeteilt: Bool { self == .haendeSeitlich || self == .kopfSeitlich }
 
     /// Pflichtgelenke des Signals auf dieser Seite.
     public func gelenke(_ seite: Koerperseite) -> Set<Gelenk> {
@@ -48,6 +52,7 @@ public enum Signal: String, CaseIterable, Sendable {
         case .knieZuSchulter: return [schulter, huefte, knie]
         case .handHoehe: return [schulter, huefte, hand, fuss]
         case .haendeSeitlich: return [.schulterL, .schulterR, .handL, .handR]
+        case .kopfSeitlich: return [.nase, .schulterL, .schulterR]
         case .haltungPlank: return [schulter, huefte, knie, hand]
         case .haltungCrunch: return [schulter, huefte, knie, fuss]
         case .ellbogen, .schulter, .huefte, .knie: return []   // oben behandelt
@@ -93,6 +98,11 @@ extension Skelett {
             guard let breite = schulterbreite(), let schulterX = mitteX(.schulterL, .schulterR),
                   let handX = mitteX(.handL, .handR) else { return nil }
             let v = (handX - schulterX) * seitenverhaeltnis / breite * 100
+            return l ? max(0, -v) : max(0, v)
+        case .kopfSeitlich:
+            guard let breite = schulterbreite(), let schulterX = mitteX(.schulterL, .schulterR),
+                  let nase = sicher(.nase) else { return nil }
+            let v = (nase.x - schulterX) * seitenverhaeltnis / breite * 100
             return l ? max(0, -v) : max(0, v)
         case .haltungPlank, .haltungCrunch, .ellbogen, .schulter, .huefte, .knie:
             return nil
