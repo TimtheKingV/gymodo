@@ -296,17 +296,80 @@ struct FlowKameraModellTests {
         #expect(a.modell.letztesSkelett == nil)
     }
 
-    @Test func videoSchrittHatKeineKamera() async {
+    /// Ein Schritt ohne Uebungsverweis bleibt ohne Kamera, auch in seinem Vorlauf.
+    @Test func schrittOhneUebungBleibtAus() async {
         let a = Aufbau()
         await a.bereitMitKamera()
-        await a.folge(.pause(naechster: 1, restS: 3))
+        await a.folge(.pause(naechster: 4, restS: 3))
         #expect(!a.quelle.laeuft)
-        await a.folge(.arbeit(schritt: 1, restS: 40))
+        await a.folge(.arbeit(schritt: 4, restS: 10))
         #expect(!a.quelle.laeuft)
         #expect(a.modell.zaehler == nil)
-        await a.folge(.arbeit(schritt: 4, restS: 40))
-        #expect(!a.quelle.laeuft)
         #expect(a.modell.gezaehlt.isEmpty)
+    }
+
+    /// Ein Video-Schritt zeigt das eigene Bild ohne Zaehlung.
+    @Test func nurBildSchrittLaeuftOhneZaehler() async {
+        let a = Aufbau(leerlaufTakt: .seconds(60))
+        await a.bereitMitKamera()
+        let startsVorher = a.quelle.startAufrufe
+        await a.folge(.arbeit(schritt: 1, restS: 40))
+        a.steht(sekunden: 1)
+        #expect(a.quelle.laeuft)
+        #expect(a.quelle.startAufrufe == startsVorher + 1)
+        #expect(a.modell.letztesSkelett != nil)
+        #expect(a.modell.zaehler == nil)
+        #expect(!a.modell.leerlaufLaeuft)
+        #expect(a.modell.hinweis == nil)
+        #expect(a.gebautFuer.last?.exerciseId == "video")
+        #expect(a.gebautFuer.last?.name == "Plank")
+        #expect(a.gebautFuer.last?.vorgabe == FlowKameraModell.aufstellVorgabe)
+
+        await a.folge(.pause(naechster: 2, restS: 20))
+        #expect(a.modell.gezaehlt[1] == nil)
+        #expect(!a.quelle.laeuft)
+    }
+
+    @Test func nurBildSchrittOhneHinweisBeiAusfall() async {
+        let a = Aufbau()
+        await a.bereitMitKamera()
+        a.quelle.startFehler = BildquellenFehler.nichtVerfuegbar
+        await a.folge(.pause(naechster: 1, restS: 5))
+        await a.folge(.arbeit(schritt: 1, restS: 40))
+        #expect(!a.quelle.laeuft)
+        #expect(a.modell.hinweis == nil)
+        #expect(a.modell.zaehler == nil)
+
+        a.quelle.startFehler = nil
+        let startsVorher = a.quelle.startAufrufe
+        await a.folge(.pause(naechster: 2, restS: 5))
+        #expect(a.quelle.startAufrufe == startsVorher + 1)
+        #expect(a.quelle.laeuft)
+        #expect(a.modell.hinweis == nil)
+    }
+
+    @Test func zaehlschrittNachBildSchrittZaehltWieBisher() async {
+        let a = Aufbau()
+        await a.bereitMitKamera()
+        await a.folge(.arbeit(schritt: 1, restS: 40))
+        a.steht(sekunden: 1)
+        await a.zaehleKniebeugen(schritt: 2, sekunden: 10)
+        #expect((a.modell.zaehler?.wiederholungen ?? 0) >= 2)
+        await a.folge(.pause(naechster: 3, restS: 20))
+        #expect((a.modell.gezaehlt[2] ?? 0) >= 2)
+        #expect(a.modell.gezaehlt[1] == nil)
+    }
+
+    @Test func wechselVonZaehlschrittZuBildSchrittSchliesstDieZaehlungAb() async {
+        let a = Aufbau(leerlaufTakt: .seconds(60))
+        await a.bereitMitKamera()
+        await a.zaehleKniebeugen(schritt: 0, sekunden: 7)
+        let zahl = a.modell.zaehler?.wiederholungen ?? -1
+        #expect(a.modell.leerlaufLaeuft)
+        await a.folge(.arbeit(schritt: 1, restS: 40))
+        #expect(a.modell.gezaehlt[0] == zahl)
+        #expect(a.modell.zaehler == nil)
+        #expect(!a.modell.leerlaufLaeuft)
     }
 
     /// Review Focus 4
@@ -577,6 +640,7 @@ struct FlowKameraModellTests {
         await a.folge(.arbeit(schritt: 0, restS: 40))
         await a.folge(.pause(naechster: 2, restS: 5))
         await a.folge(.arbeit(schritt: 2, restS: 40))
+        await a.folge(.arbeit(schritt: 1, restS: 40))
         await a.folge(.fertig)
         #expect(a.quelle.startAufrufe == 0)
         #expect(a.modell.zaehler == nil)
@@ -586,14 +650,40 @@ struct FlowKameraModellTests {
     // MARK: Reine Helfer
 
     @Test func sollJeZustand() {
-        let kamera: (Int) -> Bool = { [0, 2, 3].contains($0) }
-        #expect(FlowKameraPlan.soll(.countdown(restS: 3), kameraSchritt: kamera) == .vorlauf(0))
-        #expect(FlowKameraPlan.soll(.pause(naechster: 2, restS: 6), kameraSchritt: kamera) == .aus)
-        #expect(FlowKameraPlan.soll(.pause(naechster: 2, restS: 5), kameraSchritt: kamera) == .vorlauf(2))
-        #expect(FlowKameraPlan.soll(.pause(naechster: 1, restS: 2), kameraSchritt: kamera) == .aus)
-        #expect(FlowKameraPlan.soll(.arbeit(schritt: 3, restS: 1), kameraSchritt: kamera) == .zaehlen(3))
-        #expect(FlowKameraPlan.soll(.arbeit(schritt: 1, restS: 30), kameraSchritt: kamera) == .aus)
-        #expect(FlowKameraPlan.soll(.fertig, kameraSchritt: kamera) == .aus)
+        let art: (Int) -> FlowKameraArt = { [0, 2, 3].contains($0) ? .zaehlen : .keine }
+        #expect(FlowKameraPlan.soll(.countdown(restS: 3), art: art) == .vorlauf(0))
+        #expect(FlowKameraPlan.soll(.pause(naechster: 2, restS: 6), art: art) == .aus)
+        #expect(FlowKameraPlan.soll(.pause(naechster: 2, restS: 5), art: art) == .vorlauf(2))
+        #expect(FlowKameraPlan.soll(.pause(naechster: 1, restS: 2), art: art) == .aus)
+        #expect(FlowKameraPlan.soll(.arbeit(schritt: 3, restS: 1), art: art) == .zaehlen(3))
+        #expect(FlowKameraPlan.soll(.arbeit(schritt: 1, restS: 30), art: art) == .aus)
+        #expect(FlowKameraPlan.soll(.fertig, art: art) == .aus)
+    }
+
+    @Test func planArtAusAnsicht() {
+        let start = Self.uebungen.ansicht(Self.flowMitKamera.schritte[0], mitKamera: true)
+        #expect(FlowKameraPlan.art(start) == .zaehlen)
+        #expect(FlowKameraPlan.art(.video(exerciseId: "video")) == .bild)
+        #expect(FlowKameraPlan.art(.ring) == .keine)
+    }
+
+    @Test func sollBildInDerArbeitsphase() {
+        let bild: (Int) -> FlowKameraArt = { $0 == 1 ? .bild : .keine }
+        #expect(FlowKameraPlan.soll(.arbeit(schritt: 1, restS: 30), art: bild) == .bild(1))
+        #expect(FlowKameraPlan.soll(.pause(naechster: 1, restS: 5), art: bild) == .vorlauf(1))
+        #expect(FlowKameraPlan.soll(.pause(naechster: 1, restS: 6), art: bild) == .aus)
+        #expect(FlowKameraPlan.soll(.countdown(restS: 3), art: bild) == .aus)
+        #expect(FlowKameraPlan.soll(.arbeit(schritt: 2, restS: 30), art: bild) == .aus)
+    }
+
+    @Test func nurVideoFlowBleibtOhneAufstellenUndKamera() async {
+        let flow = Flow(id: "f4", studioId: "s1", key: "k4", titel: "Video", beschreibung: nil, level: nil,
+                        schritte: [Self.schritt(1, "video", name: "Plank")], dauerS: 60)
+        let a = Aufbau(flow: flow)
+        #expect(a.modell.start == .bereit)
+        #expect(!a.modell.mitKamera)
+        await a.folge(.arbeit(schritt: 0, restS: 40))
+        #expect(a.quelle.startAufrufe == 0)
     }
 
     @Test func fertigZeilenInSchrittfolge() {

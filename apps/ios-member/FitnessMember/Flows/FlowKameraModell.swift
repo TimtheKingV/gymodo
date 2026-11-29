@@ -3,6 +3,9 @@ import Koerperbild
 import Observation
 import QuartzCore
 
+/// Was die Kamera in einem Schritt tut: nichts, nur das Bild zeigen oder zaehlen.
+enum FlowKameraArt: Equatable { case keine, bild, zaehlen }
+
 /// Was die Kamera in einem Flow-Zustand tun soll.
 enum FlowKameraSoll: Equatable {
     case aus
@@ -10,6 +13,8 @@ enum FlowKameraSoll: Equatable {
     case vorlauf(Int)
     /// Arbeitsphase eines Kamera-Schritts.
     case zaehlen(Int)
+    /// Arbeitsphase eines Schritts ohne Zaehlung: die Kamera zeigt nur das Bild.
+    case bild(Int)
 }
 
 /// Eine Zeile im Fertig-Bildschirm: "Liegestütze 14".
@@ -22,15 +27,28 @@ struct FlowFertigZeile: Equatable, Identifiable {
 
 /// Reine Entscheidungen rund um die Kamera des Flows, ohne Kamera und Uhr.
 enum FlowKameraPlan {
+    /// .kamera -> .zaehlen, .video -> .bild, .ring -> .keine
+    static func art(_ ansicht: FlowSchrittAnsicht) -> FlowKameraArt {
+        switch ansicht {
+        case .kamera: .zaehlen
+        case .video: .bild
+        case .ring: .keine
+        }
+    }
+
     /// Der Countdown ist der Vorlauf vor Schritt 1; er ist kuerzer als der Vorlauf.
-    static func soll(_ zustand: FlowZustand, kameraSchritt: (Int) -> Bool) -> FlowKameraSoll {
+    static func soll(_ zustand: FlowZustand, art: (Int) -> FlowKameraArt) -> FlowKameraSoll {
         switch zustand {
         case .countdown(let rest):
-            return kameraSchritt(0) && rest <= FlowKameraModell.vorlaufS ? .vorlauf(0) : .aus
+            return art(0) != .keine && rest <= FlowKameraModell.vorlaufS ? .vorlauf(0) : .aus
         case .pause(let naechster, let rest):
-            return kameraSchritt(naechster) && rest <= FlowKameraModell.vorlaufS ? .vorlauf(naechster) : .aus
+            return art(naechster) != .keine && rest <= FlowKameraModell.vorlaufS ? .vorlauf(naechster) : .aus
         case .arbeit(let schritt, _):
-            return kameraSchritt(schritt) ? .zaehlen(schritt) : .aus
+            switch art(schritt) {
+            case .zaehlen: return .zaehlen(schritt)
+            case .bild: return .bild(schritt)
+            case .keine: return .aus
+            }
         case .fertig:
             return .aus
         }
@@ -45,8 +63,9 @@ enum FlowKameraPlan {
     }
 }
 
-/// Die Kamera eines Flows: einmal Aufstellen vor dem Start, dann je zaehlbarem Schritt Kamera an
-/// (5 s vor Ende der Pause) und Zaehlung in der Arbeitsphase. Die Flow-Uhr bestimmt alles; das Modell
+/// Die Kamera eines Flows: einmal Aufstellen vor dem Start, dann je Schritt mit Uebung Kamera an
+/// (5 s vor Ende der Pause); in zaehlbaren Schritten zaehlt sie in der Arbeitsphase, in Video-Schritten
+/// zeigt sie nur das Bild. Die Flow-Uhr bestimmt alles; das Modell
 /// folgt nur ihrem Zustand (`folge`) und wartet nie. Ein Kamerafehler setzt hoechstens `hinweis`.
 @MainActor @Observable
 final class FlowKameraModell {
@@ -68,7 +87,7 @@ final class FlowKameraModell {
         case .bereit, .ohneKamera: false
         }
     }
-    /// false nach "Ohne Kamera starten", ohne Erlaubnis und bei Flows ohne Kamera-Schritt.
+    /// false nach "Ohne Kamera starten", ohne Erlaubnis und bei Flows ohne Zaehlschritt.
     var mitKamera: Bool { hatKameraSchritt && start == .bereit }
     /// Nur waehrend der Arbeitsphase eines Kamera-Schritts.
     private(set) var zaehler: FlowZaehler?
@@ -83,8 +102,10 @@ final class FlowKameraModell {
     private enum Einsatz: Equatable { case aufstellen, schritt(Int) }
 
     private let schritte: [FlowSchritt]
-    /// Je Schritt der Kamera-Start; nil bei Schritten ohne Kamera.
+    /// Je Schritt der Kamera-Start; nil nur bei Schritten ohne Uebung.
     private let kameraStarts: [KameraStart?]
+    private let arten: [FlowKameraArt]
+    /// Der Flow hat mindestens einen Zaehlschritt (nur dann braucht er die Kamera).
     private let hatKameraSchritt: Bool
     private let quellenFabrik: @MainActor (KameraStart) -> any Bildquelle
     private let erlaubnis: () -> Kameraerlaubnis
@@ -128,11 +149,16 @@ final class FlowKameraModell {
          uhr: @escaping () -> TimeInterval = CACurrentMediaTime,
          leerlaufTakt: Duration? = .milliseconds(250)) {
         schritte = flow.schritte
-        kameraStarts = flow.schritte.map { schritt in
-            if case .kamera(let start) = uebungen.ansicht(schritt, mitKamera: true) { return start }
-            return nil
+        let ansichten = flow.schritte.map { uebungen.ansicht($0, mitKamera: true) }
+        arten = ansichten.map(FlowKameraPlan.art)
+        kameraStarts = zip(flow.schritte, ansichten).map { schritt, ansicht in
+            switch ansicht {
+            case .kamera(let start): return start
+            case .video(let exerciseId): return Self.bildStart(exerciseId: exerciseId, name: schritt.name)
+            case .ring: return nil
+            }
         }
-        hatKameraSchritt = kameraStarts.contains { $0 != nil }
+        hatKameraSchritt = arten.contains(.zaehlen)
         start = hatKameraSchritt ? .aufstellen : .bereit
         quellenFabrik = quelle
         self.erlaubnis = erlaubnis
@@ -170,11 +196,20 @@ final class FlowKameraModell {
 
     /// Fuer die Bildquelle (im Debug-Build spielt sie das Video dieser Uebung ab) mit der Aufstellvorgabe.
     private func aufstellStart() -> KameraStart {
-        let erster = kameraStarts.compactMap { $0 }.first
-        return KameraStart(exerciseId: erster?.exerciseId ?? "aufstellen", name: erster?.name ?? "Aufstellen",
-                           geraet: nil, vorgabe: Self.aufstellVorgabe,
-                           tempo: erster?.tempo ?? .standard(beginntMit: .senken),
-                           sollWiederholungen: nil, satzZiel: 1, katalogKey: erster?.katalogKey)
+        let erster = zip(arten, kameraStarts).first { $0.0 == .zaehlen }?.1
+        return Self.aufstellStart(exerciseId: erster?.exerciseId ?? "aufstellen", name: erster?.name ?? "Aufstellen",
+                                  vorlage: erster)
+    }
+
+    /// Ein Schritt ohne Zaehlung: eigene Quelle je Uebung, Vorgabe wie beim Aufstellen.
+    private static func bildStart(exerciseId: String, name: String) -> KameraStart {
+        aufstellStart(exerciseId: exerciseId, name: name, vorlage: nil)
+    }
+
+    private static func aufstellStart(exerciseId: String, name: String, vorlage: KameraStart?) -> KameraStart {
+        KameraStart(exerciseId: exerciseId, name: name, geraet: nil, vorgabe: aufstellVorgabe,
+                    tempo: vorlage?.tempo ?? .standard(beginntMit: .senken),
+                    sollWiederholungen: nil, satzZiel: 1, katalogKey: vorlage?.katalogKey)
     }
 
     // MARK: Waehrend des Flows
@@ -182,7 +217,7 @@ final class FlowKameraModell {
     /// Bei jedem Wechsel des Flow-Zustands und bei Anhalten/Weiter aufrufen.
     func folge(_ zustand: FlowZustand, pausiert: Bool) async {
         let soll = mitKamera
-            ? FlowKameraPlan.soll(zustand) { [kameraStarts] in kameraStarts.indices.contains($0) && kameraStarts[$0] != nil }
+            ? FlowKameraPlan.soll(zustand) { [arten] in arten.indices.contains($0) ? arten[$0] : .keine }
             : .aus
         flowPausiert = pausiert
         if let aktiv = aktiverSchritt, soll != .zaehlen(aktiv) { schrittAbschliessen() }
@@ -194,7 +229,7 @@ final class FlowKameraModell {
             hinweisAktualisieren()
         case .vorlauf(let n):
             zielSchritt = n
-            if vorbereitet?.schritt != n, let start = kameraStarts[n] {
+            if arten[n] == .zaehlen, vorbereitet?.schritt != n, let start = kameraStarts[n] {
                 vorbereitet = (n, FlowZaehler(vorgabe: start.vorgabe, tempo: start.tempo))
             }
             hinweisAktualisieren()
@@ -203,6 +238,11 @@ final class FlowKameraModell {
             zielSchritt = k
             if aktiverSchritt != k { schrittBeginnen(k) } else if leerlauf == nil { leerlaufStarten() }
             anhaltenAnwenden(pausiert)
+            hinweisAktualisieren()
+            await schrittKameraAn(k)
+        case .bild(let k):
+            zielSchritt = k
+            vorbereitet = nil
             hinweisAktualisieren()
             await schrittKameraAn(k)
         }
@@ -281,7 +321,9 @@ final class FlowKameraModell {
     }
 
     private func hinweisAktualisieren() {
-        let gescheitert = zielSchritt != nil && fehlerSchritt == zielSchritt
+        // Nur Zaehlschritte melden einen Kameraausfall; ein Nur-Bild-Schritt bleibt still.
+        var gescheitert = false
+        if let ziel = zielSchritt, fehlerSchritt == ziel, arten[ziel] == .zaehlen { gescheitert = true }
         let neu = gescheitert || zaehler?.erkannt == false ? Self.hinweisText : nil
         if hinweis != neu { hinweis = neu }
     }
