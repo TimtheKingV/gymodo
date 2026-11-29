@@ -78,13 +78,19 @@ final class FlowZaehlerAbspielTests: XCTestCase {
         // aus der Ueberdeckung im Einzelbild (das nahe Bein liegt vorn) und der Fusshoehe im Skelett.
         // bw_scissor_kicks (4,92 s): nahes (rechtes) Bein oben 0-0,7 s, Kreuzen 0,8-1,2 s, fernes (linkes) oben
         // 1,4-3,3 s, Kreuzen 3,8-4,0 s, rechtes oben ab 4,2 s bis in den naechsten Loop: 2 je Loop.
-        // Gezaehlt rechts 8, links 0 (9 Loops): die ferne Huefte ist fast nie sicher (5 % der Bilder), das linke
-        // Bein hat daher nie einen Wert. huefte / knieZuSchulter / fussZuSchulter zaehlen 0. Durchgefallen, Uhr.
+        // fussHoehe nimmt fuer das ferne Bein die nahe Huefte (die ferne ist in 5 % der Bilder sicher).
+        // Gezaehlt je Seite 8 = 16 (9 Loops): von 1,75 bis 3,4 s ist keine Huefte sicher, die Erkennung verliert
+        // die Person (erkannt 64 %) und setzt die Startlage neu; jeder Kick zaehlt erst einen Loop spaeter, die
+        // Kicks des letzten Loops fallen hinter die Arbeitsphase. Ohne Rueckgriff: rechts 8, links 0.
+        // Durchgefallen (Toleranz 1), Uhr.
         Fall(key: "bw_scissor_kicks", profil: .liegend, signal: .fussHoehe, seite: .jede, beginntMit: .heben, wiederholungenImLoop: 2),
         // bw_flutter_kicks (4,79 s): rechts oben 0-0,5 s, Kreuzen 0,7 s, links oben 1,0-1,8 s, beide Beine treffen
         // sich bei 2,0 s, links wieder oben 2,3-3,2 s, Kreuzen 3,7 s, rechts oben ab 4,0 s bis in den naechsten Loop:
-        // 3 je Loop (rechts 1, links 2). Gezaehlt 0 mit fussHoehe, huefte, knieZuSchulter, fussZuSchulter:
-        // linke Huefte sicher in 3 % der Bilder, rechte nur, solange das rechte Bein oben ist. Durchgefallen, Uhr.
+        // 3 je Loop (rechts 1, links 2): im Kontaktbogen trennen sich die Beine nach dem Treffen wieder mit dem
+        // fernen Bein oben (Bild 14-18); das nahe Bein kommt bei 2,0 s nur bis zur Mitte, nie darueber.
+        // Gezaehlt 0 mit fussHoehe (auch mit Rueckgriff auf die nahe Huefte), huefte, knieZuSchulter,
+        // fussZuSchulter: von 0,75 bis 3,4 s ist keine Huefte sicher (Sicherheit 0,15-0,3), der Wert sieht nur
+        // die Lage mit dem rechten Bein oben. Durchgefallen, Uhr.
         Fall(key: "bw_flutter_kicks", profil: .liegend, signal: .fussHoehe, seite: .jede, beginntMit: .heben, wiederholungenImLoop: 3),
     ]
 
@@ -103,10 +109,10 @@ final class FlowZaehlerAbspielTests: XCTestCase {
         // die Figur bewegt sich nicht. Erwartet: die ganze Arbeitsphase.
         Haltefall(key: "bw_plank", profil: .stuetzBoden, signal: .haltungPlank, erwartet: 40),
         // bw_crunch_hold (neues Video 29.11.2026, 4 s, seitlich): alle 24 Kontaktbilder zeigen denselben
-        // Crunch oben, die Figur bewegt sich nicht. Erwartet: die ganze Arbeitsphase. Gemessen 0 s: die Huefte
-        // ist nur in gut der Haelfte der Bilder sicher, die Schulter steht im Skelett oft nur 0,06-0,09 Rumpf
-        // ueber der Huefte (verlangt 0,1), und Ausreisser im Hueftwinkel (112 und 114 statt 122 Grad) brechen
-        // die 1,5 s Ruhe. Durchgefallen, bleibt auf der Uhr (Schwellen nicht angefasst).
+        // Crunch oben, die Figur bewegt sich nicht. Erwartet: die ganze Arbeitsphase. Nachgestellt am Video
+        // (Haltezaehler): Schulter ab 0,05 Rumpf ueber der Huefte (Skelett 0,06-0,15), Ruhe ueber den Median
+        // (Ausreisser 110-114 statt 122 Grad), kurze Aussetzer (Huefte knapp unsicher) leeren die Ruhe nicht.
+        // Vorher 0 s.
         Haltefall(key: "bw_crunch_hold", profil: .liegend, signal: .haltungCrunch, erwartet: 40),
     ]
 

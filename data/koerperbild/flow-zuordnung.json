@@ -41,6 +41,20 @@
     },
     "grund": "Flow HIIT 20 Minuten: Burpee langsam, die Hände gehen einmal zum Boden und zurück (Signal Handhöhe; die Hüfte beugt zweimal)"
   },
+  "bw_crunch_hold": {
+    "kamera": {
+      "profil": "liegend",
+      "signal": "haltung_crunch",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Flow HIIT 20 Minuten: Crunch halten wird gehalten, nicht gezählt; die Zeit läuft, solange der Oberkörper angehoben ruhig liegt (Hüfte gebeugt, Schulter über der Hüfte, Füße am Boden; Tempo und Beginn nur fürs Einlesen)"
+  },
   "bw_high_kicks": {
     "kamera": {
       "profil": "ganzkoerper_stehend",

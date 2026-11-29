@@ -106,6 +106,40 @@ final class HaltezaehlerTests: XCTestCase {
         XCTAssertEqual(h.gehalten, 10 - Haltezaehler.ruheFenster, accuracy: 0.2)
     }
 
+    /// Einzelne Ausreisser im Hueftwinkel (bw_crunch_hold: drei Bilder 113 statt 122 Grad, Vision verrutscht
+    /// die Schulter) brechen die Ruhe nicht: es zaehlt, ob der Grossteil des Fensters beim Median liegt.
+    func testCrunchHaltenUeberstehtAusreisser() {
+        var h = Haltezaehler(signal: .haltungCrunch)
+        var i = 0
+        while Double(i) / rate < 10 {
+            let t = Double(i) / rate
+            // Alle 1,3 s drei Bilder (0,1 s) mit 12 Grad weniger.
+            let ausreisser = (i % 39) < 3
+            h.bild(t: t, skelett: crunchSkelett(huefte: ausreisser ? 98 : 110, schulterHoch: 0.08))
+            i += 1
+        }
+        XCTAssertEqual(h.gehalten, 10 - Haltezaehler.ruheFenster, accuracy: 0.3)
+    }
+
+    /// Ein kurzer Aussetzer der Erkennung (unter `aussetzerToleranz`) leert die Ruhe nicht: nach dem
+    /// Wiederkommen laeuft die Zeit gleich weiter, statt erst wieder `ruheFenster` zu warten.
+    func testCrunchKurzerAussetzerBrauchtKeineNeueRuhezeit() {
+        var h = Haltezaehler(signal: .haltungCrunch)
+        let crunch = crunchSkelett(huefte: 110, schulterHoch: 0.08)
+        speise(&h, von: 0, bis: 4, crunch)
+        speise(&h, von: 4, bis: 4.8, nil)
+        speise(&h, von: 4.8, bis: 8, crunch)
+        XCTAssertEqual(h.gehalten, 8 - Haltezaehler.ruheFenster, accuracy: 0.2)
+    }
+
+    /// Schulterhoehe: am neuen Video bw_crunch_hold steht die Schulter nur 0,06-0,15 Rumpflaengen ueber der
+    /// Huefte; ab 0,05 gilt die Lage, flach (0,02) nicht.
+    func testCrunchSchulterKnappUeberDerHuefte() {
+        let rumpf = 0.25
+        XCTAssertTrue(crunchSkelett(huefte: 110, schulterHoch: 0.06 * rumpf).inHaltung(.haltungCrunch))
+        XCTAssertFalse(crunchSkelett(huefte: 110, schulterHoch: 0.02 * rumpf).inHaltung(.haltungCrunch))
+    }
+
     /// Crunch-Wiederholungen (Hueftwinkel 125 -> 105 -> 125 in 2,7 s) gehen durch die Crunch-Lage,
     /// halten sie aber nicht: kein Halten.
     func testCrunchWiederholungenSindKeinHalten() {
@@ -153,8 +187,8 @@ final class HaltezaehlerTests: XCTestCase {
         XCTAssertEqual(crunchSkelett(huefte: 100, schulterHoch: 0.08).winkel(.huefte, seite: .links).map(abs) ?? 0,
                        100, accuracy: 1e-6)
         XCTAssertTrue(crunchSkelett(huefte: 100, schulterHoch: 0.08).inHaltung(.haltungCrunch))
-        // Schulter liegt (weniger als 0,1 x Rumpf ueber der Huefte).
-        XCTAssertFalse(crunchSkelett(huefte: 100, schulterHoch: 0.02).inHaltung(.haltungCrunch))
+        // Schulter liegt (weniger als 0,05 x Rumpf ueber der Huefte).
+        XCTAssertFalse(crunchSkelett(huefte: 100, schulterHoch: 0.01).inHaltung(.haltungCrunch))
         // Hueftwinkel ausserhalb 60...130.
         XCTAssertFalse(crunchSkelett(huefte: 140, schulterHoch: 0.08).inHaltung(.haltungCrunch))
         XCTAssertFalse(crunchSkelett(huefte: 50, schulterHoch: 0.08).inHaltung(.haltungCrunch))

@@ -81,6 +81,34 @@ final class SignalTests: XCTestCase {
         XCTAssertFalse(Signal.haendeSeitlich.gelenke(.links).contains(.hueftL))
     }
 
+    /// Seitenansicht: die ferne Huefte ist selten sicher, beide Hueften liegen aber fast am selben Punkt.
+    /// fussHoehe nimmt dann Huefte (und Schulter) der Gegenseite; der Fuss bleibt der eigene.
+    func testFussHoeheNimmtHuefteDerGegenseite() {
+        var s = Skelett(punkte: [
+            .schulterR: Punkt(x: 0.2, y: 0.5, sicherheit: 1),
+            .hueftR: Punkt(x: 0.5, y: 0.5, sicherheit: 1),
+            .fussR: Punkt(x: 0.9, y: 0.5, sicherheit: 1),
+            .schulterL: Punkt(x: 0.2, y: 0.5, sicherheit: 0.1),
+            .hueftL: Punkt(x: 0.5, y: 0.5, sicherheit: 0.1),
+            .fussL: Punkt(x: 0.8, y: 0.2, sicherheit: 1),   // fernes Bein oben
+        ], seitenverhaeltnis: 1)
+        XCTAssertEqual(try XCTUnwrap(s.wert(.fussHoehe, seite: .links)), 100, accuracy: 0.01)
+        XCTAssertEqual(try XCTUnwrap(s.wert(.fussHoehe, seite: .rechts)), 0, accuracy: 0.01)
+        // Eigene Huefte sicher: sie gilt, nicht die der Gegenseite.
+        s.punkte[.schulterL] = Punkt(x: 0.2, y: 0.4, sicherheit: 1)
+        s.punkte[.hueftL] = Punkt(x: 0.5, y: 0.4, sicherheit: 1)
+        XCTAssertEqual(try XCTUnwrap(s.wert(.fussHoehe, seite: .links)), 66.67, accuracy: 0.01)
+        // Beide Hueften unsicher: kein Wert.
+        s.punkte[.hueftL] = Punkt(x: 0.5, y: 0.4, sicherheit: 0.1)
+        s.punkte[.hueftR] = Punkt(x: 0.5, y: 0.5, sicherheit: 0.1)
+        XCTAssertNil(s.wert(.fussHoehe, seite: .links))
+        XCTAssertNil(s.wert(.fussHoehe, seite: .rechts))
+        // Winkel bleiben streng je Seite.
+        s.punkte[.hueftR] = Punkt(x: 0.5, y: 0.5, sicherheit: 1)
+        s.punkte[.knieL] = Punkt(x: 0.65, y: 0.35, sicherheit: 1)
+        XCTAssertNil(s.wert(.huefte, seite: .links))
+    }
+
     func testFehlenderPunktGibtNil() {
         var s = Skelett(punkte: [
             .schulterL: Punkt(x: 0.5, y: 0.2, sicherheit: 1),

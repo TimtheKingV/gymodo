@@ -13,7 +13,8 @@ public enum Signal: String, CaseIterable, Sendable {
     /// (Fuss.y - Hand.y) / Rumpf x 100, je Seite: positiv, solange die Hand ueber der Fusslinie ist,
     /// negativ, wenn sie darunter ist (z. B. beim Aufstuetzen auf dem Boden).
     case handHoehe = "hand_hoehe"
-    /// (Huefte.y - Fuss.y) / Rumpf x 100, je Seite.
+    /// (Huefte.y - Fuss.y) / Rumpf x 100, je Seite (Fuss dieser Seite). Ist Huefte oder Schulter dieser Seite
+    /// unsicher, gilt die der Gegenseite (Seitenansicht, ferne Seite verdeckt).
     case fussHoehe = "fuss_hoehe"
     /// v = (Handmitte.x - Schultermitte.x) / Schulterbreite x 100; links max(0, -v), rechts max(0, v).
     /// Bezug Schultermitte statt Hueftmitte: sitzend (Russian Twist) verdecken die Beine die Huefte.
@@ -74,9 +75,14 @@ extension Skelett {
                   let fuss = sicher(l ? .fussL : .fussR) else { return nil }
             return (fuss.y - hand.y) / rumpf * 100
         case .hueftHoehe, .fussHoehe, .knieZuSchulter, .fussZuSchulter:
+            // fussHoehe: Bezug (Schulter, Huefte) zur Not von der Gegenseite. In der Seitenansicht ist die
+            // ferne Huefte fast nie sicher (bw_scissor_kicks 5 %, bw_flutter_kicks 3 % der Bilder), beide
+            // Hueften liegen dort aber fast am selben Punkt. Der Fuss bleibt der eigene.
+            let gegenseite = s == .fussHoehe
             guard let rumpf = rumpf(),
-                  let schulter = sicher(l ? .schulterL : .schulterR),
-                  let huefte = sicher(l ? .hueftL : .hueftR) else { return nil }
+                  let schulter = sicher(l ? .schulterL : .schulterR) ?? (gegenseite ? sicher(l ? .schulterR : .schulterL) : nil),
+                  let huefte = sicher(l ? .hueftL : .hueftR) ?? (gegenseite ? sicher(l ? .hueftR : .hueftL) : nil)
+            else { return nil }
             switch s {
             case .knieZuSchulter:
                 guard let knie = sicher(l ? .knieL : .knieR) else { return nil }

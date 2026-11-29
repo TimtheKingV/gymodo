@@ -14,8 +14,13 @@ public struct Haltezaehler: Sendable {
     /// Die ersten 1,5 s jeder Haltung zaehlen deshalb nicht. Am Skelett `bw_crunch` (Wiederholungen,
     /// 2,7 s je Crunch): mit 1,0 s blieben 1,8 s "gehalten", ab 1,5 s 0.
     public static let ruheFenster: TimeInterval = 1.5
-    /// Crunch-Halten: so weit (Grad) darf der Hueftwinkel innerhalb von `ruheFenster` schwanken.
+    /// Crunch-Halten: Breite (Grad) des Bandes um den Median des Hueftwinkels in `ruheFenster`.
     public static let ruheSpanne = 8.0
+    /// Crunch-Halten: mindestens dieser Anteil der Bilder im Fenster liegt im Band um den Median.
+    /// Einzelne Ausreisser (bw_crunch_hold: Vision verrutscht die Schulter fuer 1-3 Bilder, Hueftwinkel
+    /// 110-114 statt 122 Grad) brechen die Ruhe so nicht. Crunch-Wiederholungen (bw_crunch) bleiben bei 0,
+    /// am Skelett auch noch mit 0,75; ab 0,7 liesse es dort Sekunden durch.
+    public static let ruheAnteil = 0.8
 
     private let signal: Signal
     public private(set) var gehalten: TimeInterval = 0
@@ -23,7 +28,8 @@ public struct Haltezaehler: Sendable {
     private var letzteHaltung: TimeInterval?
     private var letzteZeit: TimeInterval?
     private var angehalten = false
-    /// Hueftwinkel je Seite in den letzten `ruheFenster` Sekunden (nur Bilder, in denen die Seite sicher ist).
+    /// Hueftwinkel je Seite in den letzten `ruheFenster` Sekunden (nur Bilder, in denen die Seite sicher ist),
+    /// dazu das letzte aeltere Bild, wenn die Luecke danach hoechstens `aussetzerToleranz` lang ist.
     private var verlaufLinks: [(t: TimeInterval, winkel: Double)] = []
     private var verlaufRechts: [(t: TimeInterval, winkel: Double)] = []
 
@@ -77,16 +83,26 @@ public struct Haltezaehler: Sendable {
     }
 
     /// Nimmt den Hueftwinkel in den Verlauf der Seite auf. Plank: immer ruhig. Crunch-Halten: ruhig, wenn der
-    /// Verlauf schon `ruheFenster` umfasst (ein Bild Spiel) und hoechstens `ruheSpanne` schwankt.
+    /// Verlauf schon `ruheFenster` umfasst (ein Bild Spiel) und mindestens `ruheAnteil` der Winkel im Band
+    /// `ruheSpanne` um ihren Median liegen. Ein kurzer Aussetzer der Erkennung (bis `aussetzerToleranz`) leert
+    /// den Verlauf nicht: das letzte Bild davor bleibt als Anker, sonst begaenne die Ruhezeit nach jeder
+    /// Luecke von vorn (bw_crunch_hold: die Huefte ist in knapp der Haelfte der Bilder knapp unsicher).
     private mutating func ruhig(_ seite: Koerperseite, t: TimeInterval, winkel: Double) -> Bool {
         var verlauf = seite == .links ? verlaufLinks : verlaufRechts
         verlauf.append((t, winkel))
-        verlauf.removeAll { $0.t < t - Self.ruheFenster - 1e-6 }
+        let grenze = t - Self.ruheFenster - 1e-6
+        if let k = verlauf.lastIndex(where: { $0.t < grenze }) {
+            let naechstes = verlauf[k + 1].t
+            let anker = naechstes - verlauf[k].t <= Self.aussetzerToleranz ? k : k + 1
+            verlauf.removeFirst(anker)
+        }
         if seite == .links { verlaufLinks = verlauf } else { verlaufRechts = verlauf }
         guard signal == .haltungCrunch else { return true }
         guard let erstes = verlauf.first, t - erstes.t >= Self.ruheFenster - 0.1 else { return false }
-        let winkel = verlauf.map(\.winkel)
-        return (winkel.max() ?? 0) - (winkel.min() ?? 0) <= Self.ruheSpanne
+        let sortiert = verlauf.map(\.winkel).sorted()
+        let median = sortiert[sortiert.count / 2]
+        let imBand = sortiert.filter { abs($0 - median) <= Self.ruheSpanne / 2 }.count
+        return Double(imBand) >= Self.ruheAnteil * Double(sortiert.count)
     }
 }
 
@@ -110,9 +126,10 @@ extension Skelett {
     /// Crunch-Halten: Hueftwinkel (Betrag) in diesem Bereich (Grad).
     static let crunchHuefte = 60.0...130.0
     /// Crunch-Halten: Schulter mindestens so viel hoeher als die Huefte, je Rumpflaenge dieser Seite.
-    static let crunchSchulterHoch = 0.1
+    /// Am Skelett bw_crunch_hold (Video 29.11.2026, still oben) 0,06-0,15; flach liegend um 0.
+    static let crunchSchulterHoch = 0.05
     /// Crunch-Halten: Fuss und Huefte hoechstens so weit (je Rumpflaenge) auseinander in der Hoehe, d.h. liegend.
-    /// Am Skelett: bw_crunch_hold 0,04-0,09, bw_crunch bis 0,21; die Hocke (bw_squat_floor_touch) ab 0,89.
+    /// Am Skelett: bw_crunch_hold (Video 29.11.2026) 0,04-0,12, bw_crunch bis 0,21; die Hocke (bw_squat_floor_touch) ab 0,89.
     static let crunchFussHoechstens = 0.3
 
     /// Haltung erkannt, wenn die Lage auf mindestens einer Seite mit sicheren Punkten gilt (ohne die Ruhe,

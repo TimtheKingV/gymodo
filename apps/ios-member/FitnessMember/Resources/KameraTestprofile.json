@@ -228,6 +228,22 @@
     "flow": true
   },
   {
+    "name": "Crunch-Halten",
+    "key": "bw_crunch_hold",
+    "kamera": {
+      "profil": "liegend",
+      "signal": "haltung_crunch",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
     "name": "High Kicks",
     "key": "bw_high_kicks",
     "kamera": {
