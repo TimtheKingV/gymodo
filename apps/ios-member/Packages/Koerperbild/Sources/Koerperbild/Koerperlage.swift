@@ -65,7 +65,19 @@ public struct Koerperlage: Sendable {
         var letztesEnde = 0.0
 
         var mittlereSicherheit: Double { sicherheitAnzahl == 0 ? 0 : sicherheitSumme / Double(sicherheitAnzahl) }
+        /// fuss_luecke: seit wann der Fuss dieser Seite fehlt, und das letzte Bild, in dem er fehlte.
+        var lueckeSeit: TimeInterval?
+        var lueckeZuletzt: TimeInterval?
     }
+
+    /// fuss_luecke: so lange muss der Fuss fehlen, bevor der Ausschlag gilt. Fussgelenke flackern; ein Einzelbild
+    /// ohne Fuss (oder Gegenlicht, das ueber beide Fuesse wandert) zaehlte sonst als Kick. In Tims Aufnahme
+    /// (29.11.2026) fehlt der Fuss je Kick 0,3-0,7 s.
+    static let fussLueckeMindestens: TimeInterval = 0.2
+    /// fuss_luecke: Bilder ohne Wert (Huefte kurz unsicher, kein Skelett) bis zu dieser Dauer unterbrechen die Luecke
+    /// nicht; laengere beginnen sie neu. Mitten im Kick fehlt in Tims Aufnahme oft kurz die Huefte; ein harter Neubeginn
+    /// zerlegte einen Kick in zwei (14 statt 10).
+    static let fussLueckeUeberbruecken: TimeInterval = 0.25
 
     private enum Ereignis {
         case oberer
@@ -192,7 +204,21 @@ public struct Koerperlage: Sendable {
         if let skelett {
             for i in erlaubt {
                 let seite = Self.seite(i)
-                if let roh = skelett.wert(signal, seite: seite) {
+                if var roh = skelett.wert(signal, seite: seite) {
+                    if signal == .fussLuecke {
+                        if roh > 0 {
+                            if let zuletzt = seiten[i].lueckeZuletzt, t - zuletzt > Self.fussLueckeUeberbruecken {
+                                seiten[i].lueckeSeit = nil
+                            }
+                            let seit = seiten[i].lueckeSeit ?? t
+                            seiten[i].lueckeSeit = seit
+                            seiten[i].lueckeZuletzt = t
+                            if t - seit < Self.fussLueckeMindestens { roh = 0 }
+                        } else {
+                            seiten[i].lueckeSeit = nil
+                            seiten[i].lueckeZuletzt = nil
+                        }
+                    }
                     aufnehmen(i, t: t, roh: roh)
                     let gelenke = signal.gelenke(seite)
                     let summe = gelenke.sorted { $0.rawValue < $1.rawValue }

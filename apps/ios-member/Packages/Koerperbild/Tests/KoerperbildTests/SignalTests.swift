@@ -218,4 +218,60 @@ final class SignalTests: XCTestCase {
         XCTAssertNil(beine(fussL: 0.1, fussR: 0.1).wert(.fussLuecke, seite: .rechts))
         XCTAssertNil(beine(fussL: 0.1, fussR: 0.8, huefte: 0.1).wert(.fussLuecke, seite: .links))
     }
+
+    /// Spielt `bilder` (je Bild Sicherheit linker und rechter Fuss, nil = kein Skelett) mit 30 Bildern/s durch einen
+    /// FlowZaehler mit fuss_luecke / jede.
+    private func zaehleFussLuecke(_ bilder: [(Double, Double)?]) throws -> Int {
+        let vorgabe = try XCTUnwrap(Kameravorgabe(profil: .frontalKopf, signal: .fussLuecke, seite: .jede))
+        var z = FlowZaehler(vorgabe: vorgabe, tempo: Uebungstempo(senken: 1, halten: 0, heben: 1, beginntMit: .heben))
+        var nase = beine(fussL: 1, fussR: 1)
+        z.start(t: 0)
+        for (i, b) in bilder.enumerated() {
+            var skelett: Skelett?
+            if let (l, r) = b {
+                nase = beine(fussL: l, fussR: r)
+                nase.punkte[.nase] = Punkt(x: 0.5, y: 0.1, sicherheit: 1)
+                skelett = nase
+            }
+            z.bild(t: Double(i) / 30, skelett: skelett)
+        }
+        return z.wiederholungen
+    }
+
+    /// Review-Befund C1: Fussgelenke flackern; ein Einzelbild ohne Fuss ist kein Kick.
+    func testFussLueckeZaehltKeineKurzenAussetzer() throws {
+        var stehen: [(Double, Double)?] = Array(repeating: (0.9, 0.9), count: 30)
+        for _ in 0..<10 {
+            stehen += Array(repeating: (0.9, 0.9), count: 57)
+            stehen += Array(repeating: (0.1, 0.9), count: 3)   // 0,1 s linker Fuss weg
+        }
+        XCTAssertEqual(try zaehleFussLuecke(stehen), 0)
+        // Gegenlicht wandert: links 1 Bild, beide 6 Bilder, rechts 1 Bild.
+        var wandern: [(Double, Double)?] = Array(repeating: (0.9, 0.9), count: 30)
+        for _ in 0..<5 {
+            wandern += Array(repeating: (0.9, 0.9), count: 52)
+            wandern += [(0.1, 0.9)] + Array(repeating: (0.1, 0.1), count: 6) + [(0.9, 0.1)]
+        }
+        XCTAssertEqual(try zaehleFussLuecke(wandern), 0)
+        // Kurz weg, dann kein Skelett, dann wieder kurz weg: die Luecken addieren sich nicht.
+        var getrennt: [(Double, Double)?] = Array(repeating: (0.9, 0.9), count: 30)
+        for _ in 0..<5 {
+            getrennt += Array(repeating: (0.9, 0.9), count: 40)
+            getrennt += Array(repeating: (0.1, 0.9), count: 4)
+            getrennt += Array(repeating: nil, count: 9)
+            getrennt += Array(repeating: (0.1, 0.9), count: 4)
+        }
+        XCTAssertEqual(try zaehleFussLuecke(getrennt), 0)
+    }
+
+    /// Echte Kicks: der Fuss des Kickbeins ist 0,3-0,7 s weg (Tims Aufnahme), abwechselnd.
+    func testFussLueckeZaehltEchteKicks() throws {
+        var kicks: [(Double, Double)?] = Array(repeating: (0.9, 0.9), count: 45)
+        for k in 0..<6 {
+            kicks += Array(repeating: (0.9, 0.9), count: 25)
+            kicks += Array(repeating: k % 2 == 0 ? (0.1, 0.9) : (0.9, 0.1), count: 12)  // 0,4 s
+        }
+        kicks += Array(repeating: (0.9, 0.9), count: 30)
+        XCTAssertEqual(try zaehleFussLuecke(kicks), 6)
+    }
 }
