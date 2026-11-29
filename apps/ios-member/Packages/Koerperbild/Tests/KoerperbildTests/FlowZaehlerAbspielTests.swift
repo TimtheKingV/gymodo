@@ -147,8 +147,9 @@ final class FlowZaehlerAbspielTests: XCTestCase {
             fileURLWithPath: wurzel + "/data/koerperbild/skelette/\(key).skelett.json")))
     }
 
-    private func spieleHalten(key: String, profil: Kameraprofil, signal: Signal, erwartet: TimeInterval = 0) throws -> Halteergebnis {
-        let folge = try folge(key)
+    private func spieleHalten(key: String, profil: Kameraprofil, signal: Signal, erwartet: TimeInterval = 0,
+                              folge vorgegeben: Skelettfolge? = nil) throws -> Halteergebnis {
+        let folge = try vorgegeben ?? folge(key)
         let vorgabe = try XCTUnwrap(Kameravorgabe(profil: profil, signal: signal, seite: .beide))
         var z = FlowZaehler(vorgabe: vorgabe, tempo: Uebungstempo(senken: 1, halten: 0, heben: 1, beginntMit: .senken))
         XCTAssertTrue(z.istHalten)
@@ -185,6 +186,17 @@ final class FlowZaehlerAbspielTests: XCTestCase {
                          probe.key, probe.signal.rawValue, e.gehalten, e.videozeitInLage))
             XCTAssertEqual(e.gehalten, 0, "\(probe.key) als \(probe.signal.rawValue)")
         }
+        // Ruhig auf dem Ruecken liegen mit angewinkelten Knien ist kein Crunch-Halten: die Bilder der unteren
+        // Lage aus bw_crunch (Bild 0-10 = 0-0,42 s und 53-64 = 2,21-2,67 s; rechts liegt die Schulter 0,05-0,08
+        // Rumpf unter der Huefte, Hueftwinkel 131-132 Grad) als stilles Liegen 40 s lang. Die linke Seite zeigt
+        // dort trotzdem die Crunch-Lage (Schulter 0,2 ueber der Huefte, 120 Grad): Vision verwechselt die Seiten.
+        let crunch = try folge("bw_crunch")
+        let unten = Array(crunch.bilder[0...10]) + Array(crunch.bilder[53...64])
+        let liegen = Skelettfolge(bildrate: crunch.bildrate, seitenverhaeltnis: crunch.seitenverhaeltnis, bilder: unten)
+        let e = try spieleHalten(key: "bw_crunch unten", profil: .liegend, signal: .haltungCrunch, folge: liegen)
+        print(String(format: "FlowZaehlerAbspiel Gegenprobe bw_crunch untere Lage still als haltung_crunch gehalten %.2f s (Bilder in Lage %.2f s)",
+                     e.gehalten, e.videozeitInLage))
+        XCTAssertEqual(e.gehalten, 0, "bw_crunch untere Lage als haltung_crunch")
         // Nur zur Auskunft (nicht geprueft): Liegestuetz und Knie-Liegestuetz als Plank.
         for key in ["bw_pushup", "bw_pushup_knee"] {
             let e = try spieleHalten(key: key, profil: .stuetzBoden, signal: .haltungPlank)

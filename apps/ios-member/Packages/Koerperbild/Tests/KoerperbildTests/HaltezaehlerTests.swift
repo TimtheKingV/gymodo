@@ -140,6 +140,27 @@ final class HaltezaehlerTests: XCTestCase {
         XCTAssertFalse(crunchSkelett(huefte: 110, schulterHoch: 0.02 * rumpf).inHaltung(.haltungCrunch))
     }
 
+    /// Beide Seiten sicher, aber nur eine in der Lage (bw_crunch unten: rechts liegt der Oberkoerper, links
+    /// zeigt Vision mit vertauschten Seiten die Crunch-Lage): kein Halten, auch wenn alles ruhig ist.
+    func testCrunchBeideSeitenSicherMuessenUebereinstimmen() {
+        let oben = crunchSkelett(huefte: 120, schulterHoch: 0.05)
+        var beide = crunchSkelett(huefte: 132, schulterHoch: 0)
+        beide.punkte[.schulterR] = oben.punkte[.schulterL]
+        beide.punkte[.hueftR] = oben.punkte[.hueftL]
+        beide.punkte[.knieR] = oben.punkte[.knieL]
+        beide.punkte[.fussR] = oben.punkte[.fussL]
+        XCTAssertTrue(beide.haltungSeite(.haltungCrunch, seite: .rechts)?.inLage == true)
+        XCTAssertTrue(beide.haltungSeite(.haltungCrunch, seite: .links)?.inLage == false)
+        XCTAssertFalse(beide.inHaltung(.haltungCrunch))
+        var h = Haltezaehler(signal: .haltungCrunch)
+        speise(&h, von: 0, bis: 10, beide)
+        XCTAssertEqual(h.gehalten, 0)
+        // Nur die Seite in der Lage sicher: gehalten wie gewohnt.
+        var h2 = Haltezaehler(signal: .haltungCrunch)
+        speise(&h2, von: 0, bis: 10, oben)
+        XCTAssertEqual(h2.gehalten, 10 - Haltezaehler.ruheFenster, accuracy: 0.2)
+    }
+
     /// Crunch-Wiederholungen (Hueftwinkel 125 -> 105 -> 125 in 2,7 s) gehen durch die Crunch-Lage,
     /// halten sie aber nicht: kein Halten.
     func testCrunchWiederholungenSindKeinHalten() {

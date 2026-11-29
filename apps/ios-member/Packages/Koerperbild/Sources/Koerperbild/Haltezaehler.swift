@@ -5,8 +5,11 @@ import Foundation
 /// noetige Punkte unsicher), ruht die Zeit; kommt die Haltung innerhalb von `aussetzerToleranz` zurueck,
 /// zaehlt die Luecke mit (kurzer Aussetzer), sonst nicht. Ist die Person dagegen sicher zu sehen und die
 /// Haltung nicht erfuellt (abgelegt, Huefte hoch), endet die Haltung sofort: diese Luecke zaehlt nie mit.
-/// Beim Crunch-Halten muss die Lage zudem ruhig sein (`ruheFenster`, `ruheSpanne`), sonst zaehlten
-/// Crunch-Wiederholungen, die durch dieselbe Lage gehen. Angehaltene Zeit (`anhalten` bis `fortsetzen`) zaehlt nie.
+/// Sind beide Seiten sicher, muessen beide die Lage zeigen; eine sicher abgelegte Seite beendet die Haltung.
+/// Beim Crunch-Halten muss die Lage zudem ruhig sein, sonst zaehlten Crunch-Wiederholungen, die durch dieselbe
+/// Lage gehen: in `ruheFenster` liegen mindestens `ruheAnteil` der Hueftwinkel im Band `ruheSpanne` um ihren
+/// Median (einzelne Ausreisser stoeren nicht). Ein Aussetzer bis `aussetzerToleranz` leert diesen Verlauf nicht,
+/// das letzte Bild davor bleibt als Anker. Angehaltene Zeit (`anhalten` bis `fortsetzen`) zaehlt nie.
 public struct Haltezaehler: Sendable {
     /// Kuerzere Luecken der Erkennung unterbrechen nicht.
     public static let aussetzerToleranz: TimeInterval = 1.0
@@ -50,11 +53,18 @@ public struct Haltezaehler: Sendable {
         guard let skelett else { return }
         var gesehen = false
         var gehaltenJetzt = false
+        // Sind beide Seiten sicher, muessen beide die Lage zeigen: eine sicher abgelegte Seite entscheidet.
+        // bw_crunch unten: rechts liegt die Schulter unter der Huefte, links zeigt Vision (Seiten vertauscht)
+        // trotzdem die Crunch-Lage; ohne diese Regel liefe beim stillen Liegen die Zeit.
+        var abgelegt = false
         for seite in [Koerperseite.links, .rechts] {
             guard let befund = skelett.haltungSeite(signal, seite: seite) else { continue }
             gesehen = true
-            if befund.inLage && ruhig(seite, t: t, winkel: befund.huefte) { gehaltenJetzt = true }
+            let ruhigJetzt = ruhig(seite, t: t, winkel: befund.huefte)
+            if !befund.inLage { abgelegt = true }
+            if befund.inLage && ruhigJetzt { gehaltenJetzt = true }
         }
+        if abgelegt { gehaltenJetzt = false }
         // Keine Seite sicher: Aussetzer der Erkennung, die Zeit ruht.
         guard gesehen else { return }
         if gehaltenJetzt {
@@ -132,10 +142,12 @@ extension Skelett {
     /// Am Skelett: bw_crunch_hold (Video 29.11.2026) 0,04-0,12, bw_crunch bis 0,21; die Hocke (bw_squat_floor_touch) ab 0,89.
     static let crunchFussHoechstens = 0.3
 
-    /// Haltung erkannt, wenn die Lage auf mindestens einer Seite mit sicheren Punkten gilt (ohne die Ruhe,
-    /// die der `Haltezaehler` beim Crunch-Halten zusaetzlich verlangt). Fuer andere Signale false.
+    /// Haltung erkannt, wenn mindestens eine Seite mit sicheren Punkten die Lage zeigt und keine sichere Seite
+    /// dagegen spricht (wie im `Haltezaehler`, ohne die Ruhe, die er beim Crunch-Halten zusaetzlich verlangt).
+    /// Fuer andere Signale false.
     public func inHaltung(_ s: Signal) -> Bool {
-        [Koerperseite.links, .rechts].contains { haltungSeite(s, seite: $0)?.inLage == true }
+        let befunde = [Koerperseite.links, .rechts].compactMap { haltungSeite(s, seite: $0) }
+        return !befunde.isEmpty && befunde.allSatisfy(\.inLage)
     }
 
     /// nil, wenn ein noetiger Punkt dieser Seite unsicher ist (Plank: Schulter, Huefte, Knie, Hand;
