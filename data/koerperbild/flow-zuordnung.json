@@ -208,5 +208,19 @@
       "heben_s": 1
     },
     "grund": "Flow HIIT 20 Minuten: Squat-Pulse, das Knie federt in der tiefen Position"
+  },
+  "bw_v_up": {
+    "kamera": {
+      "profil": "liegend",
+      "signal": "huefte",
+      "seite": "beide",
+      "beginnt_mit": "heben"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Flow HIIT 20 Minuten: Klappmesser (V-Up), die Hüfte beugt beim Hochklappen und streckt beim Ablegen"
   }
 }

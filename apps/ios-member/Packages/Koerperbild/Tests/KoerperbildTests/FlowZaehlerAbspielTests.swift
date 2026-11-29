@@ -47,6 +47,9 @@ final class FlowZaehlerAbspielTests: XCTestCase {
         // Videos von Tim am 27.11.2026 abgenommen. bw_v_up steht in zuordnung.json ohne Kamera und ohne
         // Signal; geprueft wird mit den Werten des Beinhebens (liegend / huefte, beginnt mit heben wie dort).
         // bw_squat_jump hat keinen Eintrag dort; Werte wie bw_squat_floor_touch.
+        // bw_v_up neues Video (29.11.2026, 3,0 s, seitlich): Kontaktbogen Bild 1-2 liegt, 3-9 klappt hoch,
+        // 8-10 oben, 11-16 senkt, 17-18 liegt; Hueftwinkel 151 (0,5 s) -> 56 (1,25 s) -> 155 (2,4 s), liegend
+        // ohne sichere Huefte. Eine Wiederholung je Loop.
         Fall(key: "bw_v_up", profil: .liegend, signal: .huefte, beginntMit: .heben, wiederholungenImLoop: 1),
         Fall(key: "bw_squat_jump", profil: .ganzkoerperStehend, signal: .knie, beginntMit: .senken, wiederholungenImLoop: 1),
         // Abwechselnde Uebungen, seite .jede: jede Seite zaehlt ihre eigenen Wiederholungen, die Summe gilt.
@@ -71,6 +74,18 @@ final class FlowZaehlerAbspielTests: XCTestCase {
         // Bilder 5-14 links, 26-37 rechts, sonst frontal. Eine Drehung je Seite = 2 je Loop; gezaehlt 11 (6 Loops).
         // Die Huefte ist sitzend fast nie sicher (Vision unter 0,3), daher Bezug Schultermitte (Spec 5.1 Punkt 3).
         Fall(key: "bw_russian_twist", profil: .oberkoerper, signal: .haendeSeitlich, seite: .jede, beginntMit: .heben, wiederholungenImLoop: 2),
+        // Kicks liegend (neue Videos 29.11.2026, seitlich), jedes Bein zaehlt einzeln. Welches Bein oben ist,
+        // aus der Ueberdeckung im Einzelbild (das nahe Bein liegt vorn) und der Fusshoehe im Skelett.
+        // bw_scissor_kicks (4,92 s): nahes (rechtes) Bein oben 0-0,7 s, Kreuzen 0,8-1,2 s, fernes (linkes) oben
+        // 1,4-3,3 s, Kreuzen 3,8-4,0 s, rechtes oben ab 4,2 s bis in den naechsten Loop: 2 je Loop.
+        // Gezaehlt rechts 8, links 0 (9 Loops): die ferne Huefte ist fast nie sicher (5 % der Bilder), das linke
+        // Bein hat daher nie einen Wert. huefte / knieZuSchulter / fussZuSchulter zaehlen 0. Durchgefallen, Uhr.
+        Fall(key: "bw_scissor_kicks", profil: .liegend, signal: .fussHoehe, seite: .jede, beginntMit: .heben, wiederholungenImLoop: 2),
+        // bw_flutter_kicks (4,79 s): rechts oben 0-0,5 s, Kreuzen 0,7 s, links oben 1,0-1,8 s, beide Beine treffen
+        // sich bei 2,0 s, links wieder oben 2,3-3,2 s, Kreuzen 3,7 s, rechts oben ab 4,0 s bis in den naechsten Loop:
+        // 3 je Loop (rechts 1, links 2). Gezaehlt 0 mit fussHoehe, huefte, knieZuSchulter, fussZuSchulter:
+        // linke Huefte sicher in 3 % der Bilder, rechte nur, solange das rechte Bein oben ist. Durchgefallen, Uhr.
+        Fall(key: "bw_flutter_kicks", profil: .liegend, signal: .fussHoehe, seite: .jede, beginntMit: .heben, wiederholungenImLoop: 3),
     ]
 
     /// Halteuebungen: gemessen wird die gehaltene Zeit (`Haltezaehler`), nicht gezaehlt.
@@ -87,12 +102,12 @@ final class FlowZaehlerAbspielTests: XCTestCase {
         // bw_plank (4 s, seitlich): alle 24 Kontaktbilder zeigen denselben Stuetz mit gestreckten Armen,
         // die Figur bewegt sich nicht. Erwartet: die ganze Arbeitsphase.
         Haltefall(key: "bw_plank", profil: .stuetzBoden, signal: .haltungPlank, erwartet: 40),
-        // bw_crunch_hold (3,1 s, seitlich): kein ruhiges Halten, sondern ein Crunch hoch und runter.
-        // Kontaktbogen: Bild 1-5 liegt bzw. hebt, 6-12 oben, davon 7-11 still (5 von 19 Bildern, ca. 0,8 s
-        // je Loop), 13-19 senkt und liegt. Erwartet: 5/19 x 40 s = 10,5 s. Weil der Haltezaehler beim Crunch
-        // 1,5 s Ruhe verlangt (sonst zaehlten Crunch-Wiederholungen), misst er bei diesem Video nur 2 s: durchgefallen,
-        // bleibt auf der Uhr, bis Task 7 ein Video mit echtem Halten bringt.
-        Haltefall(key: "bw_crunch_hold", profil: .liegend, signal: .haltungCrunch, erwartet: 40 * 5 / 19),
+        // bw_crunch_hold (neues Video 29.11.2026, 4 s, seitlich): alle 24 Kontaktbilder zeigen denselben
+        // Crunch oben, die Figur bewegt sich nicht. Erwartet: die ganze Arbeitsphase. Gemessen 0 s: die Huefte
+        // ist nur in gut der Haelfte der Bilder sicher, die Schulter steht im Skelett oft nur 0,06-0,09 Rumpf
+        // ueber der Huefte (verlangt 0,1), und Ausreisser im Hueftwinkel (112 und 114 statt 122 Grad) brechen
+        // die 1,5 s Ruhe. Durchgefallen, bleibt auf der Uhr (Schwellen nicht angefasst).
+        Haltefall(key: "bw_crunch_hold", profil: .liegend, signal: .haltungCrunch, erwartet: 40),
     ]
 
     /// Videos, die mit dieser Haltung nie gehalten sein duerfen (gehalten genau 0).
