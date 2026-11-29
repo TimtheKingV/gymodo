@@ -171,17 +171,24 @@ struct FlowFernSchritt: View {
     private func zaehlzeile(start: KameraStart) -> some View {
         let anzeige = FlowKameraAnzeige(zaehler: kamera?.zaehler, start: start)
         return HStack(spacing: DesignSystem.Spacing.s16) {
-            Text("\(anzeige.wiederholungen)")
+            Text(FlowKameraAnzeige.zahlText(anzeige.messwert))
                 .font(DesignSystem.Typography.fernZahl)
                 .foregroundStyle(DesignSystem.Color.accent)
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
-                .accessibilityLabel("\(anzeige.wiederholungen) Wiederholungen")
-            Wellenband(welle: anzeige.welle, tempo: anzeige.tempo, sollzeit: anzeige.sollzeit, spur: anzeige.spur,
-                       punkt: anzeige.spur.last?.lage, wartend: hinweis != nil,
-                       punktSicher: anzeige.spur.last?.sicher ?? true)
-                .frame(height: 100)
+                .accessibilityLabel(FlowKameraAnzeige.zahlBeschreibung(anzeige.messwert))
+            // Beim Halten sagen Welle und Spur nichts: nur die Sekunden.
+            if !anzeige.istHalten {
+                wellenband(anzeige)
+            }
         }
+    }
+
+    private func wellenband(_ anzeige: FlowKameraAnzeige) -> some View {
+        Wellenband(welle: anzeige.welle, tempo: anzeige.tempo, sollzeit: anzeige.sollzeit, spur: anzeige.spur,
+                   punkt: anzeige.spur.last?.lage, wartend: hinweis != nil,
+                   punktSicher: anzeige.spur.last?.sicher ?? true)
+            .frame(height: 100)
     }
 
     @ViewBuilder
@@ -213,6 +220,12 @@ struct FlowFernSchritt: View {
                            sollWiederholungen: nil, satzZiel: 1)
     }
 
+    static func halteStart() -> KameraStart {
+        let vorgabe = Kameravorgabe(profil: .stuetzBoden, signal: .haltungPlank, seite: .beide)!
+        return KameraStart(exerciseId: "p", name: "Plank", geraet: nil, vorgabe: vorgabe, tempo: tempo,
+                           sollWiederholungen: nil, satzZiel: 1)
+    }
+
     static let ring = FlowRing(rest: 0.6, beschriftung: "ARBEIT", ziffer: "31", kante: 240)
     static let videoDatei = AVURLAsset(url: URL(fileURLWithPath: "/nicht/da.mp4"))
 
@@ -240,6 +253,10 @@ struct FlowFernSchritt: View {
     FlowFernVorschau.ansicht(FlowFernVorschau.seite(.kameraZaehlt(FlowFernVorschau.start("Kniebeuge mit Bodenberührung")),
                                                     name: "Kniebeuge mit Bodenberührung"))
         .frame(width: 375, height: 667)
+}
+
+#Preview("Halteschritt") {
+    FlowFernVorschau.ansicht(FlowFernVorschau.seite(.kameraZaehlt(FlowFernVorschau.halteStart()), name: "Plank"))
 }
 
 #Preview("Nur Bild") {

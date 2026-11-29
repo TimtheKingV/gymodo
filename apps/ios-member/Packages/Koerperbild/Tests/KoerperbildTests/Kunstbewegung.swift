@@ -130,3 +130,42 @@ func kniebeugeSkelett(knie winkel: Double, ohneFuesse: Bool = false) -> Skelett 
     if ohneFuesse { punkte[.fussL] = nil }
     return Skelett(punkte: punkte, seitenverhaeltnis: 1)
 }
+
+/// Beine von vorn: beide Kniewinkel einzeln; `knieR == nil` laesst die rechten Beinpunkte weg.
+func beinSkelett(knieL: Double, knieR: Double?) -> Skelett {
+    var punkte: [Gelenk: Punkt] = [
+        .schulterL: Punkt(x: 0.4, y: 0.2, sicherheit: 1),
+        .schulterR: Punkt(x: 0.6, y: 0.2, sicherheit: 1),
+    ]
+    func bein(_ huefte: Gelenk, _ knie: Gelenk, _ fuss: Gelenk, x: Double, winkel: Double) {
+        let a = winkel * .pi / 180
+        punkte[huefte] = Punkt(x: x, y: 0.5, sicherheit: 1)
+        punkte[knie] = Punkt(x: x, y: 0.7, sicherheit: 1)
+        punkte[fuss] = Punkt(x: x + 0.2 * sin(a), y: 0.7 - 0.2 * cos(a), sicherheit: 1)
+    }
+    bein(.hueftL, .knieL, .fussL, x: 0.45, winkel: knieL)
+    if let knieR { bein(.hueftR, .knieR, .fussR, x: 0.55, winkel: knieR) }
+    return Skelett(punkte: punkte, seitenverhaeltnis: 1)
+}
+
+/// Knie links und rechts im Wechsel: je `wdh` Huebe 170 -> 110 -> 170 in 4 s, rechts eine halbe Periode spaeter.
+/// Rechts fehlen die Punkte ab Beginn von Hub `rechtsFehltAbHub` (1-basiert).
+func laufWechselKnie(seite: Seitenwahl, wdh: Int, rechtsFehltAbHub: Int? = nil) -> Koerperlage {
+    let vorgabe = Kameravorgabe(profil: .ganzkoerperFrontal, signal: .knie, seite: seite)!
+    var k = Koerperlage(vorgabe: vorgabe, gemerkterHub: nil)
+    let periode = 4.0, rate = 30.0
+    func winkel(_ t: Double) -> Double {
+        guard t >= 1, t <= 1 + periode * Double(wdh) else { return 170 }
+        return 170 - 30 * (1 - cos(2 * .pi * (t - 1) / periode))
+    }
+    let ende = 1 + periode * (Double(wdh) + 0.5) + 0.5
+    let rechtsFehltAb = rechtsFehltAbHub.map { 1 + periode / 2 + periode * Double($0 - 1) }
+    var gelost = false
+    for i in 0...Int(ende * rate) {
+        let t = Double(i) / rate
+        if !gelost && t >= 1.0 { k.los(t: t); gelost = true }
+        let rechts: Double? = rechtsFehltAb.map { t >= $0 } == true ? nil : winkel(t - periode / 2)
+        _ = k.verarbeite(t: t, skelett: beinSkelett(knieL: winkel(t), knieR: rechts))
+    }
+    return k
+}

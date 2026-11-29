@@ -13,6 +13,62 @@
     },
     "grund": "Flow HIIT 20 Minuten: Rückenstrecken, die Hüfte streckt beim Anheben des Oberkörpers"
   },
+  "bw_burpee_jump": {
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "hand_hoehe",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Flow HIIT 20 Minuten: Burpee mit Strecksprung, die Hände gehen einmal zum Boden und zurück (Signal Handhöhe; die Hüfte beugt zweimal)"
+  },
+  "bw_burpee_slow": {
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "hand_hoehe",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Flow HIIT 20 Minuten: Burpee langsam, die Hände gehen einmal zum Boden und zurück (Signal Handhöhe; die Hüfte beugt zweimal)"
+  },
+  "bw_crunch_hold": {
+    "kamera": {
+      "profil": "liegend",
+      "signal": "haltung_crunch",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Flow HIIT 20 Minuten: Crunch halten wird gehalten, nicht gezählt; die Zeit läuft, solange der Oberkörper angehoben ruhig liegt (Hüfte gebeugt, Schulter über der Hüfte, Füße am Boden; Tempo und Beginn nur fürs Einlesen)"
+  },
+  "bw_high_kicks": {
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "fuss_zu_schulter",
+      "seite": "jede",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Flow HIIT 20 Minuten: High Kicks im Wechsel, der Fuß kommt der Schulter näher; jedes Bein zählt einzeln"
+  },
   "bw_jumping_jack": {
     "kamera": {
       "profil": "oberkoerper",
@@ -41,6 +97,34 @@
     },
     "grund": "Flow HIIT 20 Minuten: Beinheben, die Hüfte beugt beim Heben der Beine"
   },
+  "bw_mountain_climber": {
+    "kamera": {
+      "profil": "stuetz_boden",
+      "signal": "knie_zu_schulter",
+      "seite": "jede",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Flow HIIT 20 Minuten: Mountain Climber, das Knie kommt zur Schulter; jedes Bein zählt einzeln"
+  },
+  "bw_plank": {
+    "kamera": {
+      "profil": "stuetz_boden",
+      "signal": "haltung_plank",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Flow HIIT 20 Minuten: Plank wird gehalten, nicht gezählt; die Zeit läuft, solange Schulter, Hüfte und Knie eine gerade, flache Linie bilden (Tempo und Beginn nur fürs Einlesen)"
+  },
   "bw_pushup": {
     "kamera": {
       "profil": "stuetz_boden",
@@ -68,6 +152,34 @@
       "heben_s": 1
     },
     "grund": "Flow HIIT 20 Minuten: Ausfallschritt rückwärts, das Knie beugt und streckt"
+  },
+  "bw_russian_twist": {
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "haende_seitlich",
+      "seite": "jede",
+      "beginnt_mit": "heben"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Flow HIIT 20 Minuten: Russian Twist, die Hände wandern zur Seite (gegen die Schultermitte); jede Seite zählt einzeln"
+  },
+  "bw_skater_jump": {
+    "kamera": {
+      "profil": "ganzkoerper_frontal",
+      "signal": "fuss_hoehe",
+      "seite": "jede",
+      "beginnt_mit": "heben"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Flow HIIT 20 Minuten: Skater, bei jeder Landung hebt sich der freie Fuß nach hinten; jede Seite zählt einzeln"
   },
   "bw_squat_floor_touch": {
     "kamera": {
@@ -110,5 +222,19 @@
       "heben_s": 1
     },
     "grund": "Flow HIIT 20 Minuten: Squat-Pulse, das Knie federt in der tiefen Position"
+  },
+  "bw_v_up": {
+    "kamera": {
+      "profil": "liegend",
+      "signal": "huefte",
+      "seite": "beide",
+      "beginnt_mit": "heben"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Flow HIIT 20 Minuten: Klappmesser (V-Up), die Hüfte beugt beim Hochklappen und streckt beim Ablegen"
   }
 }

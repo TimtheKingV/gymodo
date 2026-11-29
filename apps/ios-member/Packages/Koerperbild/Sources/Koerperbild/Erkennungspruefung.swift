@@ -57,7 +57,7 @@ public struct Erkennungspruefung: Sendable {
         switch vorgabe.seite {
         case .links: return .links
         case .rechts: return .rechts
-        case .beide:
+        case .beide, .jede:
             if let festgehalten { return festgehalten }
             let links = sichereAnzahl(.links)
             let rechts = sichereAnzahl(.rechts)

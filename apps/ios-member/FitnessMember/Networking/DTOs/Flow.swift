@@ -40,4 +40,16 @@ struct FlowRunEingabe: Codable, Equatable, Sendable {
     let lastStep: Int
     /// "finished" | "aborted".
     let outcome: String
+    /// Kamera-Messwerte; nil ohne jeden Messwert (der Schluessel fehlt dann im JSON).
+    var schritte: [FlowRunSchritt]? = nil
+}
+
+/// Deckt FlowRunSchritt aus flows.ts: Messwert eines Schritts. Genau einer von
+/// `wiederholungen`/`gehaltenS` ist gesetzt; ein Schritt ohne Messwert fehlt in der Liste.
+/// Uebung, Katalogschluessel und Arbeitsdauer haelt der Server aus dem Flow fest.
+struct FlowRunSchritt: Codable, Equatable, Sendable {
+    /// 1-basiert, wie FlowSchritt.position.
+    let position: Int
+    let wiederholungen: Int?
+    let gehaltenS: Int?
 }

@@ -252,3 +252,91 @@ describe("Gymtavo-Katalog-Flows (0079)", () => {
     expect(insS.error).not.toBeNull();
   });
 });
+
+describe("Messwerte je Schritt (0081)", () => {
+  let eigenerLauf: string;
+
+  const messwert = (runId: string, over: Record<string, unknown> = {}) => ({
+    run_id: runId,
+    position: 1,
+    exercise_key: "kniebeuge",
+    work_s: 40,
+    wiederholungen: 14,
+    gehalten_s: null,
+    ...over,
+  });
+
+  beforeAll(async () => {
+    const row = lauf();
+    const { error } = await clientA.from("flow_runs").insert(row);
+    if (error) throw error;
+    eigenerLauf = row.id;
+  });
+
+  it("(o) eigener Lauf: Messwert einfuegen und lesen, doppeltes Upsert bleibt eine Zeile", async () => {
+    const zeile = messwert(eigenerLauf);
+    const opt = { onConflict: "run_id,position", ignoreDuplicates: true };
+    const r1 = await clientA.from("flow_run_steps").upsert([zeile, messwert(eigenerLauf, { position: 2, wiederholungen: null, gehalten_s: 32 })], opt);
+    expect(r1.error).toBeNull();
+    const r2 = await clientA.from("flow_run_steps").upsert([{ ...zeile, wiederholungen: 99 }], opt);
+    expect(r2.error).toBeNull();
+    const sel = await clientA.from("flow_run_steps").select("position, wiederholungen, gehalten_s").eq("run_id", eigenerLauf).order("position");
+    expect(sel.data).toEqual([
+      { position: 1, wiederholungen: 14, gehalten_s: null },
+      { position: 2, wiederholungen: null, gehalten_s: 32 },
+    ]);
+  });
+
+  it("(p) fremder Lauf: weder lesen noch einfuegen", async () => {
+    const lesen = await clientB.from("flow_run_steps").select("position").eq("run_id", eigenerLauf);
+    expect(lesen.data).toHaveLength(0);
+    const ein = await clientB.from("flow_run_steps").insert(messwert(eigenerLauf, { position: 3 }));
+    expect(ein.error).not.toBeNull();
+    const unbekannt = await clientA.from("flow_run_steps").insert(messwert(crypto.randomUUID()));
+    expect(unbekannt.error).not.toBeNull();
+  });
+
+  it("(q) beide oder keiner der Werte, negative Zahl, work_s 0, position 0 scheitern am Check", async () => {
+    for (const over of [
+      { position: 4, gehalten_s: 10 },
+      { position: 5, wiederholungen: null },
+      { position: 6, wiederholungen: -1 },
+      { position: 7, wiederholungen: null, gehalten_s: -1 },
+      { position: 8, work_s: 0 },
+      { position: 0 },
+    ]) {
+      const r = await clientA.from("flow_run_steps").insert(messwert(eigenerLauf, over));
+      expect(r.error, JSON.stringify(over)).not.toBeNull();
+    }
+  });
+
+  it("(s) Loeschen der Uebung setzt exercise_id auf null, die Zeile bleibt", async () => {
+    const admin = serviceClient();
+    const { data: uebung, error } = await admin
+      .from("exercises")
+      .insert({ studio_id: studioA, name: `Messwert ${crypto.randomUUID().slice(0, 8)}`, target_min: 8, target_max: 12 })
+      .select("id")
+      .single();
+    if (error) throw error;
+    const row = lauf();
+    expect((await clientA.from("flow_runs").insert(row)).error).toBeNull();
+    expect((await clientA.from("flow_run_steps").insert(messwert(row.id, { exercise_id: uebung!.id }))).error).toBeNull();
+    expect((await admin.from("exercises").delete().eq("id", uebung!.id)).error).toBeNull();
+    const { data } = await admin.from("flow_run_steps").select("exercise_id, exercise_key").eq("run_id", row.id);
+    expect(data).toEqual([{ exercise_id: null, exercise_key: "kniebeuge" }]);
+  });
+
+  it("(r) authenticated kann Messwerte weder aendern noch loeschen; Loeschen des Laufs nimmt sie mit", async () => {
+    const upd = await clientA.from("flow_run_steps").update({ wiederholungen: 1 }).eq("run_id", eigenerLauf).select("position");
+    expect(upd.error !== null || (upd.data ?? []).length === 0).toBe(true);
+    const del = await clientA.from("flow_run_steps").delete().eq("run_id", eigenerLauf).select("position");
+    expect(del.error !== null || (del.data ?? []).length === 0).toBe(true);
+    const admin = serviceClient();
+    const vorher = await admin.from("flow_run_steps").select("position").eq("run_id", eigenerLauf);
+    expect(vorher.data).toHaveLength(2);
+    const weg = await admin.from("flow_runs").delete().eq("id", eigenerLauf);
+    expect(weg.error).toBeNull();
+    const nachher = await admin.from("flow_run_steps").select("position").eq("run_id", eigenerLauf);
+    expect(nachher.data).toHaveLength(0);
+  });
+});

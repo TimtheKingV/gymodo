@@ -55,8 +55,9 @@ protocol KameraNaht: AnyObject {
 
 extension BootstrapResponse.Exercise {
     /// nil ohne Kameravorgabe oder Tempo und beim Profil `ohneKamera`.
-    func kameraStart(satzZiel: Int, sollWiederholungen: Int?) -> KameraStart? {
-        guard let vorgabe = kameravorgabe, let tempo = uebungstempo,
+    /// `imFlow`: nur der Flow liest Halte- und neue Signale (Spec 5.1a).
+    func kameraStart(satzZiel: Int, sollWiederholungen: Int?, imFlow: Bool = false) -> KameraStart? {
+        guard let vorgabe = kameravorgabe(imFlow: imFlow), let tempo = uebungstempo(imFlow: imFlow),
               vorgabe.profil != .ohneKamera else { return nil }
         return KameraStart(exerciseId: id, name: name, geraet: geraetLabel, vorgabe: vorgabe, tempo: tempo,
                            sollWiederholungen: sollWiederholungen, satzZiel: satzZiel)

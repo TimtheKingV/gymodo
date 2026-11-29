@@ -47,4 +47,25 @@ struct FlowDTOTests {
         #expect(Set(objekt.keys) == ["id", "flowId", "startedAt", "endedAt", "lastStep", "outcome"])
         #expect(try JSONDecoder().decode(FlowRunEingabe.self, from: data) == run)
     }
+
+    @Test func runEingabeMitSchrittenKodiertDieFeldnamenDerApi() throws {
+        let run = FlowRunEingabe(id: "r1", flowId: "f1", startedAt: "2026-11-26T10:00:00Z",
+                                 endedAt: "2026-11-26T10:20:00Z", lastStep: 20, outcome: "finished",
+                                 schritte: [FlowRunSchritt(position: 3, wiederholungen: 14, gehaltenS: nil)])
+        let data = try JSONEncoder().encode(run)
+        let objekt = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
+        let schritte = try #require(objekt["schritte"] as? [[String: Any]])
+        // Uebung und Arbeitsdauer schreibt der Server; die App schickt nur Position und Messwert.
+        #expect(Set(schritte[0].keys) == ["position", "wiederholungen"])
+        #expect(schritte[0]["position"] as? Int == 3)
+        #expect(schritte[0]["wiederholungen"] as? Int == 14)
+        #expect(try JSONDecoder().decode(FlowRunEingabe.self, from: data) == run)
+    }
+
+    /// Offene Runs aus einer frueheren App-Version liegen ohne `schritte` auf der Platte.
+    @Test func gespeicherterRunOhneSchritteDekodiertMitNil() throws {
+        let alt = #"{"id":"r1","flowId":"f1","startedAt":"a","endedAt":"b","lastStep":2,"outcome":"aborted"}"#
+        let run = try JSONDecoder().decode(FlowRunEingabe.self, from: Data(alt.utf8))
+        #expect(run.schritte == nil)
+    }
 }

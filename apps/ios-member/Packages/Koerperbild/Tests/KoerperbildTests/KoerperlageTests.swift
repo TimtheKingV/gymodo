@@ -180,4 +180,61 @@ final class KoerperlageTests: XCTestCase {
         XCTAssertTrue(Koerperlage(vorgabe: curl, gemerkterHub: 20).hubWarGemerkt)
         XCTAssertFalse(Koerperlage(vorgabe: curl, gemerkterHub: nil).hubWarGemerkt)
     }
+
+    func testJedeSeiteZaehltBeideSeiten() {
+        let k = laufWechselKnie(seite: .jede, wdh: 6)
+        XCTAssertEqual(k.wiederholungen.count, 12)
+        XCTAssertNil(k.fuehrendeSeite)
+        XCTAssertEqual(k.wiederholungen.map(\.beginn), k.wiederholungen.map(\.beginn).sorted())
+    }
+    func testJedeSeiteZaehltWeiterWennEineSeiteFehlt() {
+        XCTAssertEqual(laufWechselKnie(seite: .jede, wdh: 6, rechtsFehltAbHub: 3).wiederholungen.count, 8)
+    }
+    func testSeitlichMitStartAmRand() {
+        // haendeSeitlich beginnt bei +40 (nach rechts gedreht), dann 5 volle Drehungen links-rechts
+        // (Amplitude 50, 2 s je Drehung), zum Schluss zur Mitte. Jede Seite zaehlt ihre 5 Drehungen;
+        // die Rueckkehr aus der Anfangslage ist keine Wiederholung, und keine Seite zaehlt die andere mit.
+        let vorgabe = Kameravorgabe(profil: .oberkoerper, signal: .haendeSeitlich, seite: .jede)!
+        var k = Koerperlage(vorgabe: vorgabe, gemerkterHub: nil)
+        let periode = 2.0, rate = 30.0, los = 1.0
+        let phase0 = acos(0.8)                              // 50 cos(phase0) = 40, faellt zuerst nach links
+        let phaseEnde = 10 * Double.pi + Double.pi / 2      // nach der 5. Rechtsdrehung in der Mitte
+        let tEnde = los + (phaseEnde - phase0) / (2 * .pi) * periode
+        func v(_ t: Double) -> Double {
+            if t <= los { return 40 }
+            if t >= tEnde { return 0 }
+            return 50 * cos(2 * .pi * (t - los) / periode + phase0)
+        }
+        func skelett(_ v: Double) -> Skelett {
+            // Schulterbreite 0,2, Schultermitte bei x = 0,5: Handmitte bei 0,5 + v / 100 * 0,2.
+            let x = 0.5 + v / 100 * 0.2
+            return Skelett(punkte: [
+                .schulterL: Punkt(x: 0.4, y: 0.3, sicherheit: 1),
+                .schulterR: Punkt(x: 0.6, y: 0.3, sicherheit: 1),
+                .hueftL: Punkt(x: 0.45, y: 0.6, sicherheit: 1),
+                .hueftR: Punkt(x: 0.55, y: 0.6, sicherheit: 1),
+                .handL: Punkt(x: x, y: 0.5, sicherheit: 1),
+                .handR: Punkt(x: x, y: 0.5, sicherheit: 1),
+            ], seitenverhaeltnis: 1)
+        }
+        var gelost = false
+        for i in 0...Int((tEnde + 1) * rate) {
+            let t = Double(i) / rate
+            if !gelost && t >= los { k.los(t: t); gelost = true }
+            _ = k.verarbeite(t: t, skelett: skelett(v(t)))
+        }
+        let ws = k.wiederholungen
+        XCTAssertTrue((9...11).contains(ws.count), "\(ws.count)")
+        XCTAssertTrue(ws.allSatisfy { $0.umkehr >= los + 0.5 }, "\(ws.map(\.umkehr))")
+        // Umkehr am Gipfel der eigenen Seite: je 5 links und rechts.
+        let rechts = ws.filter { v($0.umkehr) > 25 }.count
+        let links = ws.filter { v($0.umkehr) < -25 }.count
+        XCTAssertTrue((4...6).contains(rechts), "rechts \(rechts)")
+        XCTAssertTrue((4...6).contains(links), "links \(links)")
+    }
+    func testBeideBleibtBeiFuehrenderSeite() {
+        let k = laufWechselKnie(seite: .beide, wdh: 6)
+        XCTAssertEqual(k.wiederholungen.count, 6)
+        XCTAssertEqual(k.fuehrendeSeite, .links)
+    }
 }

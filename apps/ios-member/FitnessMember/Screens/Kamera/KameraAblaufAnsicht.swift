@@ -95,8 +95,7 @@ struct KameraAblaufAnsicht: View {
     /// Im Satz bleibt nur das Signalgelenk kraeftig (beide Seiten, die Seite wechselt mit der Person).
     private func signalgelenke(_ start: KameraStart) -> Set<Gelenk> {
         guard let signal = start.vorgabe.signal else { return [] }
-        let l = signal.gelenke(.links), r = signal.gelenke(.rechts)
-        return [l.0, l.1, l.2, r.0, r.1, r.2]
+        return signal.gelenke(.links).union(signal.gelenke(.rechts))
     }
 
     private func bestanden(_ schritt: KameraSatzAblauf.Schritt) -> Bool {

@@ -1,0 +1,128 @@
+import Foundation
+
+/// Die Groesse, an der eine Wiederholung abgelesen wird: einer der vier Gelenkwinkel
+/// (Grad) oder eine Lagegroesse, normiert auf Rumpflaenge bzw. Schulterbreite (x 100).
+public enum Signal: String, CaseIterable, Sendable {
+    case ellbogen, schulter, huefte, knie
+    /// (Fuss.y - Huefte.y) / Rumpf x 100, je Seite.
+    case hueftHoehe = "hueft_hoehe"
+    /// Abstand Knie-Schulter / Rumpf x 100, je Seite.
+    case knieZuSchulter = "knie_zu_schulter"
+    /// Abstand Fuss-Schulter / Rumpf x 100, je Seite.
+    case fussZuSchulter = "fuss_zu_schulter"
+    /// (Fuss.y - Hand.y) / Rumpf x 100, je Seite: positiv, solange die Hand ueber der Fusslinie ist,
+    /// negativ, wenn sie darunter ist (z. B. beim Aufstuetzen auf dem Boden).
+    case handHoehe = "hand_hoehe"
+    /// (Huefte.y - Fuss.y) / Rumpf x 100, je Seite (Fuss dieser Seite). Ist Huefte oder Schulter dieser Seite
+    /// unsicher, gilt die der Gegenseite (Seitenansicht, ferne Seite verdeckt).
+    case fussHoehe = "fuss_hoehe"
+    /// v = (Handmitte.x - Schultermitte.x) / Schulterbreite x 100; links max(0, -v), rechts max(0, v).
+    /// Bezug Schultermitte statt Hueftmitte: sitzend (Russian Twist) verdecken die Beine die Huefte.
+    case haendeSeitlich = "haende_seitlich"
+    /// Nur fuer den Haltezaehler.
+    case haltungPlank = "haltung_plank"
+    case haltungCrunch = "haltung_crunch"
+
+    /// Die vier Winkel-Faelle, sonst nil.
+    public var gelenkwinkel: Gelenkwinkel? { Gelenkwinkel(rawValue: rawValue) }
+    public var istWinkel: Bool { gelenkwinkel != nil }
+    public var istHaltung: Bool { self == .haltungPlank || self == .haltungCrunch }
+    /// Je Seite nur der Ausschlag zu dieser Seite (Werte ab 0, 0 = Mitte): `Koerperlage` nimmt den
+    /// Nullpunkt der Aufteilung als Ruhelage statt der Startlage beim Los.
+    public var istGeteilt: Bool { self == .haendeSeitlich }
+
+    /// Pflichtgelenke des Signals auf dieser Seite.
+    public func gelenke(_ seite: Koerperseite) -> Set<Gelenk> {
+        if let w = gelenkwinkel {
+            let (a, b, c) = w.gelenke(seite)
+            return [a, b, c]
+        }
+        let l = seite == .links
+        let schulter: Gelenk = l ? .schulterL : .schulterR
+        let huefte: Gelenk = l ? .hueftL : .hueftR
+        let knie: Gelenk = l ? .knieL : .knieR
+        let fuss: Gelenk = l ? .fussL : .fussR
+        let hand: Gelenk = l ? .handL : .handR
+        switch self {
+        case .hueftHoehe, .fussHoehe, .fussZuSchulter: return [schulter, huefte, fuss]
+        case .knieZuSchulter: return [schulter, huefte, knie]
+        case .handHoehe: return [schulter, huefte, hand, fuss]
+        case .haendeSeitlich: return [.schulterL, .schulterR, .handL, .handR]
+        case .haltungPlank: return [schulter, huefte, knie, hand]
+        case .haltungCrunch: return [schulter, huefte, knie, fuss]
+        case .ellbogen, .schulter, .huefte, .knie: return []   // oben behandelt
+        }
+    }
+}
+
+extension Skelett {
+    /// Unter dieser Rumpflaenge bzw. Schulterbreite (Bildhoehen) gibt es keinen Wert.
+    static let mindestBezug = 0.02
+
+    /// Wert des Signals: Winkel bit-gleich zu `winkel`, Lagegroessen normiert (x 100).
+    /// nil, wenn ein noetiger Punkt fehlt oder unsicher ist oder der Bezug zu klein.
+    public func wert(_ s: Signal, seite: Koerperseite) -> Double? {
+        if let w = s.gelenkwinkel { return winkel(w, seite: seite) }
+        let l = seite == .links
+        switch s {
+        case .handHoehe:
+            guard let rumpf = rumpf(),
+                  let hand = sicher(l ? .handL : .handR),
+                  let fuss = sicher(l ? .fussL : .fussR) else { return nil }
+            return (fuss.y - hand.y) / rumpf * 100
+        case .hueftHoehe, .fussHoehe, .knieZuSchulter, .fussZuSchulter:
+            // fussHoehe: Bezug (Schulter, Huefte) zur Not von der Gegenseite. In der Seitenansicht ist die
+            // ferne Huefte fast nie sicher (bw_scissor_kicks 5 %, bw_flutter_kicks 3 % der Bilder), beide
+            // Hueften liegen dort aber fast am selben Punkt. Der Fuss bleibt der eigene.
+            let gegenseite = s == .fussHoehe
+            guard let rumpf = rumpf(),
+                  let schulter = sicher(l ? .schulterL : .schulterR) ?? (gegenseite ? sicher(l ? .schulterR : .schulterL) : nil),
+                  let huefte = sicher(l ? .hueftL : .hueftR) ?? (gegenseite ? sicher(l ? .hueftR : .hueftL) : nil)
+            else { return nil }
+            switch s {
+            case .knieZuSchulter:
+                guard let knie = sicher(l ? .knieL : .knieR) else { return nil }
+                return abstand(knie, schulter) / rumpf * 100
+            default:
+                guard let fuss = sicher(l ? .fussL : .fussR) else { return nil }
+                if s == .fussZuSchulter { return abstand(fuss, schulter) / rumpf * 100 }
+                let v = (fuss.y - huefte.y) / rumpf * 100
+                return s == .hueftHoehe ? v : -v
+            }
+        case .haendeSeitlich:
+            guard let breite = schulterbreite(), let schulterX = mitteX(.schulterL, .schulterR),
+                  let handX = mitteX(.handL, .handR) else { return nil }
+            let v = (handX - schulterX) * seitenverhaeltnis / breite * 100
+            return l ? max(0, -v) : max(0, v)
+        case .haltungPlank, .haltungCrunch, .ellbogen, .schulter, .huefte, .knie:
+            return nil
+        }
+    }
+
+    /// Abstand im Bild in Bildhoehen (x seitenverhaeltnis-korrigiert wie in `winkel`).
+    private func abstand(_ a: Punkt, _ b: Punkt) -> Double {
+        hypot((a.x - b.x) * seitenverhaeltnis, a.y - b.y)
+    }
+
+    /// Mittel der verfuegbaren Abstaende Schulter-Huefte beider Seiten.
+    private func rumpf() -> Double? {
+        let werte = [(Gelenk.schulterL, Gelenk.hueftL), (.schulterR, .hueftR)].compactMap { s, h -> Double? in
+            guard let ps = sicher(s), let ph = sicher(h) else { return nil }
+            return abstand(ps, ph)
+        }
+        guard !werte.isEmpty else { return nil }
+        let r = werte.reduce(0, +) / Double(werte.count)
+        return r >= Self.mindestBezug ? r : nil
+    }
+
+    private func schulterbreite() -> Double? {
+        guard let l = sicher(.schulterL), let r = sicher(.schulterR) else { return nil }
+        let b = abstand(l, r)
+        return b >= Self.mindestBezug ? b : nil
+    }
+
+    private func mitteX(_ a: Gelenk, _ b: Gelenk) -> Double? {
+        guard let pa = sicher(a), let pb = sicher(b) else { return nil }
+        return (pa.x + pb.x) / 2
+    }
+}

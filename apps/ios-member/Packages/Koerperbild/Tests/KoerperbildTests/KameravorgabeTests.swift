@@ -6,6 +6,16 @@ final class KameravorgabeTests: XCTestCase {
         let v = Kameravorgabe(profil: .ganzkoerperStehend, signal: .knie, seite: .beide)!
         XCTAssertEqual(v.pflichtgelenke(.links), [.schulterL, .hueftL, .knieL, .fussL])
     }
+    func testPflichtgelenkeGanzkoerperFrontalWieStehend() {
+        let v = Kameravorgabe(profil: .ganzkoerperFrontal, signal: .knie, seite: .jede)!
+        XCTAssertEqual(Kameraprofil(rawValue: "ganzkoerper_frontal"), .ganzkoerperFrontal)
+        XCTAssertEqual(v.pflichtgelenke(.rechts), [.schulterR, .hueftR, .knieR, .fussR])
+    }
+    func testLagesignalBringtSeinePflichtgelenke() {
+        let v = Kameravorgabe(profil: .oberkoerper, signal: .haendeSeitlich, seite: .jede)!
+        XCTAssertTrue(v.pflichtgelenke(.links).isSuperset(of: [.handL, .handR, .schulterL, .schulterR]))
+        XCTAssertNotNil(Kameravorgabe(profil: .stuetzBoden, signal: .haltungPlank, seite: .beide))
+    }
     func testPflichtgelenkeLiegendNurSignal() {
         let v = Kameravorgabe(profil: .liegend, signal: .ellbogen, seite: .beide)!
         XCTAssertEqual(v.pflichtgelenke(.rechts), [.schulterR, .ellbogenR, .handR])

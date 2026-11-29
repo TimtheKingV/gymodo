@@ -145,4 +145,49 @@ struct FlowLaufTests {
         // Ende = Zeitpunkt des Abbruchs (148 s nach Start), nicht der Pausenbeginn (48 s).
         #expect(run?.endedAt == format.string(from: start.addingTimeInterval(148)))
     }
+
+    // MARK: Messwerte
+
+    /// Acht Schritte 30/10 (Schritt n hat workS 30 + n), Messwerte per Schritt-Index (0-basiert).
+    private func langerFlow() -> Flow {
+        let schritte = (1...8).map { n in
+            FlowSchritt(position: n, name: "S\(n)", beschreibung: nil, workS: 30 + n, restS: n == 8 ? 0 : 10,
+                        istWarmup: false)
+        }
+        return Flow(id: "flow-8", studioId: "st", key: "k8", titel: "Acht", beschreibung: nil, level: nil,
+                    schritte: schritte, dauerS: 8 * 30 + 36 + 7 * 10)
+    }
+
+    @Test func abgeschlossenerLaufTraegtDieMesswerteMitPosition() {
+        let uhr = Uhr()
+        let l = FlowLauf(flow: langerFlow(), jetzt: { uhr.jetzt })
+        l.starten()
+        uhr.weiter(1000)
+        #expect(l.zustand == .fertig)
+        let run = l.abgeschlossenerRun(messwerte: [2: .wiederholungen(14), 7: .gehalten(sekunden: 32)])
+        #expect(run?.schritte == [
+            FlowRunSchritt(position: 3, wiederholungen: 14, gehaltenS: nil),
+            FlowRunSchritt(position: 8, wiederholungen: nil, gehaltenS: 32),
+        ])
+    }
+
+    @Test func ohneMesswerteFehlenDieSchritteGanz() {
+        let uhr = Uhr()
+        let l = lauf(uhr)
+        l.starten()
+        uhr.weiter(163)
+        #expect(l.abgeschlossenerRun()?.schritte == nil)
+        #expect(l.abgeschlossenerRun(messwerte: [:])?.schritte == nil)
+    }
+
+    @Test func abbruchTraegtDieBisherigenMesswerteUndVerwirftIndizesAusserhalbDesFlows() {
+        let uhr = Uhr()
+        let l = lauf(uhr)
+        l.starten()
+        uhr.weiter(3 + 40 + 20 + 10)
+        let run = l.abbrechen(messwerte: [0: .wiederholungen(0), 1: .wiederholungen(5), 9: .wiederholungen(3)])
+        #expect(run?.outcome == "aborted")
+        #expect(run?.schritte?.map(\.position) == [1, 2])
+        #expect(run?.schritte?.first == FlowRunSchritt(position: 1, wiederholungen: 0, gehaltenS: nil))
+    }
 }

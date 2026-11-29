@@ -61,7 +61,7 @@ struct FlowUebungen {
 
     func ansicht(_ schritt: FlowSchritt, mitKamera: Bool) -> FlowSchrittAnsicht {
         guard let id = schritt.exerciseId, let uebung = uebung(schritt) else { return .ring }
-        if mitKamera, var start = uebung.kameraStart(satzZiel: 1, sollWiederholungen: nil) {
+        if mitKamera, var start = uebung.kameraStart(satzZiel: 1, sollWiederholungen: nil, imFlow: true) {
             start.katalogKey = katalogKeys[id]
             return .kamera(start)
         }
@@ -81,7 +81,7 @@ extension Kameraprofil {
     var blickzeile: String? {
         switch self {
         case .ganzkoerperStehend, .stuetzBoden, .liegend: "Stell dich seitlich zur Kamera"
-        case .oberkoerper, .zugHaengend: "Schau zur Kamera"
+        case .oberkoerper, .zugHaengend, .ganzkoerperFrontal: "Schau zur Kamera"
         case .ohneKamera: nil
         }
     }

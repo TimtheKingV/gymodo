@@ -5,6 +5,8 @@ import Sensorik
 /// Hier bestimmt die Flow-Uhr: Die Zaehlung beginnt mit `start`, die Soll-Welle ist eine reine Zeitvorgabe ab `start`,
 /// und der Verlust der Person haelt nichts an, er setzt nur `erkannt` auf false und stoppt die Zaehlung,
 /// bis die Person wieder sicher im Bild ist. Die Zeit kommt nur ueber `bild`, `start`, `anhalten`, `fortsetzen`.
+/// Bei einem Haltungs-Signal (Plank, Crunch-Halten) misst intern ein `Haltezaehler` die gehaltene Zeit ab `start`
+/// statt `Koerperlage` zu zaehlen; Erkennung, Welle und Anhalten gelten fuer beide Wege gleich.
 public struct FlowZaehler: Sendable {
     /// So lange darf die Erkennung nach `start` ausbleiben, bevor `erkannt` false wird.
     public static let nichtErkanntNach: TimeInterval = 3
@@ -16,7 +18,10 @@ public struct FlowZaehler: Sendable {
     public private(set) var spur: [KameraSatzAblauf.Spurpunkt] = []
 
     private var pruefung: Erkennungspruefung
-    private var koerperlage: Koerperlage
+    /// Genau einer der beiden Wege ist gesetzt.
+    private var koerperlage: Koerperlage?
+    /// Lesbar fuer Tests (ungerundete Haltezeit); `messwert` rundet ab.
+    private(set) var haltezaehler: Haltezaehler?
     /// Flow-Zeit: Uhrzeit abzueglich der angehaltenen Zeit.
     private var startZeit: TimeInterval?
     private var letzteZeit: TimeInterval?
@@ -35,13 +40,27 @@ public struct FlowZaehler: Sendable {
         self.tempo = tempo
         self.welle = Sollwelle(vorgabe: tempo.vorgabe)
         self.pruefung = Erkennungspruefung(vorgabe: vorgabe)
-        self.koerperlage = Koerperlage(vorgabe: vorgabe, gemerkterHub: nil)
+        if let signal = vorgabe.signal, signal.istHaltung {
+            self.haltezaehler = Haltezaehler(signal: signal)
+        } else {
+            self.koerperlage = Koerperlage(vorgabe: vorgabe, gemerkterHub: nil)
+        }
     }
 
     // MARK: Abfragen
 
     /// Nimmt nie ab: `Koerperlage` behaelt gezaehlte Wiederholungen ueber `unterbrechen()` und `los(t:)`.
-    public var wiederholungen: Int { koerperlage.wiederholungen.count }
+    /// Beim Halten 0.
+    public var wiederholungen: Int { koerperlage?.wiederholungen.count ?? 0 }
+
+    /// true, wenn die Haltezeit gemessen wird statt Wiederholungen gezaehlt.
+    public var istHalten: Bool { haltezaehler != nil }
+
+    /// Wiederholungen oder gehaltene Sekunden (abgerundet) seit `start`.
+    public var messwert: FlowMesswert {
+        if let haltezaehler { return .gehalten(sekunden: Int(haltezaehler.gehalten.rounded(.down))) }
+        return .wiederholungen(wiederholungen)
+    }
 
     /// false: Hinweis "Kamera sieht dich gerade nicht". Vor `start` und bis 3 s nach `start` gilt die Person als erkannt.
     public var erkannt: Bool {
@@ -73,22 +92,26 @@ public struct FlowZaehler: Sendable {
         let jetzt = t - pausenSumme
         letzteZeit = jetzt
         pruefung.eingabe(t: jetzt, skelett: skelett)
-        let lage = koerperlage.verarbeite(t: jetzt, skelett: skelett)
-        guard let start = startZeit else { return }
-        if hatErkannt, !verlust, pruefung.verloren {
-            verlust = true
-            losNoetig = true
+        if haltezaehler != nil {
+            guard startZeit != nil else { return }
+            erkennungNachfuehren(jetzt)
+            // Die Haltung prueft selbst, ob Schulter, Huefte und Knie sicher sind; die Zeit laeuft
+            // ab `start` auch vor bestandener Erkennung, sonst kostete jedes Wiederkommen 1 s.
+            haltezaehler?.bild(t: jetzt, skelett: skelett)
+            return
         }
-        if losNoetig, pruefung.bestanden { erkennungSteht(jetzt) }
+        guard let lage = koerperlage?.verarbeite(t: jetzt, skelett: skelett) else { return }
+        guard let start = startZeit else { return }
+        erkennungNachfuehren(jetzt)
         guard !losNoetig else {
             // Ohne Zaehlung faellt eine angefangene Wiederholung in jedem Bild weg.
-            koerperlage.unterbrechen()
+            koerperlage?.unterbrechen()
             return
         }
         let s = jetzt - start
         spur.append(KameraSatzAblauf.Spurpunkt(sollzeit: s, lage: lage.lage, sicher: lage.sicher))
         spur.removeAll { $0.sollzeit < s - Self.spurDauer }
-        if !seiteFestgehalten, let seite = koerperlage.fuehrendeSeite {
+        if !seiteFestgehalten, let seite = koerperlage?.fuehrendeSeite {
             pruefung.seiteFesthalten(seite)
             seiteFestgehalten = true
         }
@@ -98,7 +121,8 @@ public struct FlowZaehler: Sendable {
     public mutating func anhalten(t: TimeInterval) {
         guard angehaltenSeit == nil else { return }
         angehaltenSeit = t
-        koerperlage.unterbrechen()
+        koerperlage?.unterbrechen()
+        haltezaehler?.anhalten(t: t - pausenSumme)
         losNoetig = true
     }
 
@@ -106,14 +130,24 @@ public struct FlowZaehler: Sendable {
         guard let seit = angehaltenSeit else { return }
         pausenSumme += max(0, t - seit)
         angehaltenSeit = nil
+        haltezaehler?.fortsetzen(t: t - pausenSumme)
         // Die Zwischenzeit hat kein Bild geliefert: die Erkennung beginnt von vorn, ohne dass das ein Verlust waere.
         pruefung.zuruecksetzen()
         verlust = false
         losNoetig = true
     }
 
+    /// Verlust und Wiederkehr der Person nach `start`.
+    private mutating func erkennungNachfuehren(_ jetzt: TimeInterval) {
+        if hatErkannt, !verlust, pruefung.verloren {
+            verlust = true
+            losNoetig = true
+        }
+        if losNoetig, pruefung.bestanden { erkennungSteht(jetzt) }
+    }
+
     private mutating func erkennungSteht(_ jetzt: TimeInterval) {
-        koerperlage.los(t: jetzt)
+        koerperlage?.los(t: jetzt)
         hatErkannt = true
         verlust = false
         losNoetig = false

@@ -19,12 +19,14 @@ final class KameraDemoNaht: KameraNaht {
     var laufendePause: Resttimer? { pause.flatMap { $0.laeuft() ? $0 : nil } }
 
     init?(name: String) {
-        guard let e = KameraTestprofile.eintraege[name],
-              let profil = Kameraprofil(rawValue: e.kamera.profil),
-              let signal = e.kamera.signal.flatMap(Gelenkwinkel.init(rawValue:)),
+        // Wie im normalen Training: nur Winkelsignale, nicht `jede`, nicht `ganzkoerper_frontal`, kein Halten.
+        let e0 = KameraTestprofile.eintraege[name]
+        let seite = e0?.kamera.seite.flatMap(Seitenwahl.init(rawValue:)) ?? .beide
+        guard let e = e0, seite != .jede,
+              let profil = Kameraprofil(rawValue: e.kamera.profil), profil != .ganzkoerperFrontal,
+              let signal = e.kamera.signal.flatMap(Signal.init(rawValue:)), signal.istWinkel,
               let phase = Tempophase(rawValue: e.kamera.beginntMit),
-              let vorgabe = Kameravorgabe(profil: profil, signal: signal,
-                                          seite: e.kamera.seite.flatMap(Seitenwahl.init(rawValue:)) ?? .beide)
+              let vorgabe = Kameravorgabe(profil: profil, signal: signal, seite: seite)
         else { return nil }
         let tempo = Uebungstempo(senken: e.tempo.senkenS, halten: e.tempo.haltenS, heben: e.tempo.hebenS, beginntMit: phase)
         kameraStart = KameraStart(exerciseId: e.key, name: name, geraet: nil, vorgabe: vorgabe, tempo: tempo,

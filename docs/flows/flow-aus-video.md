@@ -275,10 +275,7 @@ Die Kamera darf einen Schritt nur zählen, wenn sie es am Video nachweislich kan
 
 ### 6.1 Was von vornherein auf die Uhr gehört
 
-- **Halten** (Plank, Crunch-Halten): nichts zu zählen.
-- **Flattern** (Scissor Kicks, Flutter Kicks): kleine Bewegung ohne klaren Gelenkwinkel.
-- **Abwechselnde Seiten** (High Kicks, Skater Jumps, Mountain Climber): die Kamera zählt Wiederholungen einer Seite, kein Hin und Her.
-- **Drehungen** (Russian Twist): kein Gelenkwinkel.
+Bis 27.11.2026 galt hier eine Liste (Halten, Flattern, abwechselnde Seiten, Drehungen). **Seit 29.11.2026 gilt sie nicht mehr:** Die Kamera darf jeden Schritt versuchen, auch Halten, abwechselnde Seiten, Drehungen und Burpees; der Schritt kommt nur in die Zuordnung, wenn die Prüfung am Video besteht (Regel oben). Was die Prüfung durchfallen lässt, bleibt auf der Uhr (HIIT-Flow: Mini Scissor Kicks und Flutter Kicks, siehe 6.3). Wie das geht, steht in 6.8.
 
 ### 6.2 Was die Prüfung tut
 
@@ -292,33 +289,45 @@ swift test --filter FlowZaehlerAbspielTests
 
 1. `skelette-rechnen` (Apples Vision, `VNDetectHumanBodyPoseRequest`) legt je Video eine Skelettdatei ab: `data/koerperbild/skelette/<key>.skelett.json`.
 2. Der Test `FlowZaehlerAbspielTests` schickt diese Skelette durch den `FlowZaehler`, so wie die App es in 40 s Arbeitsphase tut: das Video in Schleife, nur ganze Durchläufe, Tempo 1 s senken / 0 halten / 1 s heben. Die Testausgabe enthält je Übung eine Zeile `FlowZaehlerAbspiel <key> gezaehlt … erwartet … erkannt … Skelett …`.
-3. Erwartet wird: Wiederholungen im Loop mal Durchläufe. Jedes der Videos zeigt genau eine Wiederholung; das wird unabhängig vom Zähler bestimmt, aus dem Winkelverlauf des Signals und aus einem Kontaktbogen (3 bis 6 Bilder je Sekunde) Bild für Bild.
-4. **Bestanden**, wenn die Abweichung höchstens `max(1, erwartet / 10)` beträgt: höchstens 1, ab 20 erwarteten Wiederholungen höchstens ein Zehntel. (Die erste Lesart „± 1 je Durchlauf“ und auch „unter 1 je Durchlauf“ ließen bei einer Wiederholung je Loop fast jede Zahl durch, etwa 1 statt 13; geändert am 27.11.2026 bei der Schlussprüfung, Ergebnis der acht bestandenen und der drei durchgefallenen dadurch unverändert.)
+3. Erwartet wird: Wiederholungen im Loop mal Durchläufe (bei `jede` beide Seiten im Loop, bei Halte-Schritten die Zeit, die die Lage im Video gehalten wird). Jedes der Videos zeigt genau eine Wiederholung; das wird unabhängig vom Zähler bestimmt, aus dem Winkelverlauf des Signals und aus einem Kontaktbogen (3 bis 6 Bilder je Sekunde) Bild für Bild.
+4. **Bestanden**, bei Halte-Schritten ab 90 % der 40 s (ab 36 s). Bei Zähl-Schritten, wenn die Abweichung höchstens `max(1, erwartet / 10)` beträgt: höchstens 1, ab 20 erwarteten Wiederholungen höchstens ein Zehntel. (Die erste Lesart „± 1 je Durchlauf“ und auch „unter 1 je Durchlauf“ ließen bei einer Wiederholung je Loop fast jede Zahl durch, etwa 1 statt 13; geändert am 27.11.2026 bei der Schlussprüfung, Ergebnis der acht bestandenen und der drei durchgefallenen dadurch unverändert.)
 5. Wer besteht, kommt mit Profil, Signal, „beginnt mit“ und Tempo in `flow-zuordnung.json`. Dann erzeugt `python3 tools/kamera-zuordnung/testprofile.py` die Datei `apps/ios-member/FitnessMember/Resources/KameraTestprofile.json` neu, die der Debug-Build liest.
 
-### 6.3 Ergebnis HIIT-Flow: 8 von 20 Schritten zählen mit Kamera
+### 6.3 Ergebnis HIIT-Flow: 18 von 20 Schritten mit Kamera (Stand 29.11.2026)
+
+Vorher (27.11.2026) zählten 8 von 20 Schritten mit Kamera. Die Zahlen und Gründe je Schritt stehen in `docs/flows/hiit-20-min-kamera-bericht.md`.
 
 | # | Schritt | Schlüssel | Ergebnis |
 |---|---|---|---|
+| 1 | High Kicks | `bw_high_kicks` | Kamera, bestanden (15 von 16, `jede`), Vorbehalt |
+| 2, 6 | Burpee | `bw_burpee_slow` | Kamera, bestanden (6 von 6, Signal `hand_hoehe`) |
 | 3 | Jumping Jacks | `bw_jumping_jack` | Kamera, bestanden (17 von 17) |
+| 4 | Klappmesser | `bw_v_up` | Kamera, bestanden (13 von 14, neues Video), Vorbehalt |
 | 7 | Squat-Pulse | `bw_squat_pulse` | Kamera, bestanden (15 von 15), Vorbehalt |
+| 8 | Plank | `bw_plank` | Kamera, Halten bestanden (39,96 von 40 s) |
 | 9 | Rückenstrecken | `bw_back_extension_floor` | Kamera, bestanden (13 von 13), Vorbehalt |
+| 10 | Russian Twist | `bw_russian_twist` | Kamera, bestanden (11 von 12, `jede`), Vorbehalt |
 | 11 | Ausfallschritt rückwärts | `bw_reverse_lunge` | Kamera, bestanden (14 von 14), Vorbehalt |
 | 12 | Liegestütze | `bw_pushup` | Kamera, bestanden (11 von 11) |
 | 13 | Beinheben | `bw_leg_raise_lying` | Kamera, bestanden (12 von 13), Vorbehalt |
 | 14 | Strecksprung | `bw_squat_jump` | Kamera, bestanden (17 von 18), Vorbehalt |
 | 15 | Squat mit Händen zum Boden | `bw_squat_floor_touch` | Kamera, bestanden (12 von 12) |
-| 2, 6, 20 | Burpee, Burpee mit Strecksprung | `bw_burpee_slow`, `bw_burpee_jump` | Uhr, durchgefallen: doppelt gezählt |
-| 4 | Klappmesser | `bw_v_up` | Uhr, durchgefallen: Hüfte nicht zu sehen |
-| 1, 5, 8, 10, 16, 17, 18, 19 | alle übrigen | | Uhr (Abschnitt 6.1) |
+| 16 | Plank mit Knie zur Brust | `bw_mountain_climber` | Kamera, bestanden (14 von 14, `jede`) |
+| 18 | Skater Jumps | `bw_skater_jump` | Kamera, bestanden (22 von 22, `jede`, Profil `ganzkoerper_frontal`) |
+| 19 | Crunch-Halten | `bw_crunch_hold` | Kamera, Halten bestanden (37,79 von 40 s, neues Video), Vorbehalt |
+| 20 | Burpee mit Strecksprung | `bw_burpee_jump` | Kamera, bestanden (6 von 6, `hand_hoehe`) |
+| 5 | Mini Scissor Kicks | `bw_scissor_kicks` | Uhr, durchgefallen (16 von 18) |
+| 17 | Flutter Kicks | `bw_flutter_kicks` | Uhr, durchgefallen (0 von 27) |
 
-Das sind 8 Schritte mit Kamera und 12 auf der Uhr.
+18 Schritte mit Kamera (16 zählen, 2 messen die Haltezeit), 2 auf der Uhr.
 
 ### 6.4 Warum welche durchfallen
 
-- **Burpee: doppelt gezählt.** Das Signal ist der Hüftwinkel. In einem Burpee beugt die Hüfte zweimal tief: beim Absetzen in die Hocke und beim Zurückkommen aus der Stütze. Dazwischen ist sie in der Stütze gestreckt wie im Stand. Für den Zähler sind das zwei Wiederholungen. Das liegt an der Übung, nicht an der Erkennung. Beim Burpee mit Strecksprung kommt eine leichte Beugung bei der Landung dazu. Ein anderes Signal (etwa Knie) wäre eine eigene Entscheidung.
-- **Übungen aus ungünstigem Blickwinkel:** Das Klappmesser-Video zeigt die Figur vom Kopfende. Die Hüften findet Vision in keinem der 67 Bilder sicher genug, der Zähler führt die Person nur in 7,3 % der Zeit als erkannt. Ohne Hüfte kein Hüftwinkel. Gleiches Muster beim früheren Leg Drop & Pull (liegende Figur, in 36,5 % der Bilder erkannt, 0 von 5 gezählt).
-- **Beim nächsten Mal:** Das Video einer Kamera-Übung gleich in der **Blickrichtung des Profils** erzeugen, also **seitlich**, mit der ganzen Figur im Bild. Jedes erzeugte Video hat seinen eigenen passenden Winkel; die Prüfung am Mac beweist deshalb nicht, dass die Zählung mit nur einem Aufstellort des Handys am iPhone klappt. Das zeigt erst der Gerätetest.
+- **Mini Scissor Kicks und Flutter Kicks: Hüfte fehlt.** In der Seitenansicht verliert Vision beide Hüften mitten in der Bewegung (Scissor etwa 1,75 bis 3,4 s, Flutter 0,75 bis 3,4 s je Loop). Die Erkennung verliert die Person (Scissor erkannt 64,2 %, Flutter 51,0 %); Scissor zählt 16 von 18, Flutter 0 von 27. Die Mindestsicherheit 0,3 wird dafür nicht gesenkt. Abhilfe wäre ein schräger Blickwinkel im Video.
+- **Burpee zuerst durchgefallen, jetzt bestanden.** Hüftwinkel, `hueft_hoehe`, `fuss_zu_schulter` und `knie_zu_schulter` zählten doppelt (12 bis 18 statt 6), weil die Hüfte und die Beine in einem Burpee zweimal beugen (Absetzen, Zurückkommen aus der Stütze). Das Signal **`hand_hoehe`** (Höhe der Hände über der Fußlinie, auf die Rumpflänge bezogen; in einem Burpee einmal am Boden) zählt 6 von 6. Lehre: Bei Übungen mit zwei Beugungen ein Signal wählen, das nur eine hat.
+- **Klappmesser zuerst durchgefallen, jetzt bestanden.** Das alte Video zeigte die Figur vom Kopfende (Hüfte in keinem Bild sicher, Person 7,3 % erkannt). Das neue Video (Seitenansicht) zeigt die Hüfte in 65 % der Bilder; 13 von 14.
+- **Übungen aus ungünstigem Blickwinkel:** Gleiches Muster beim früheren Leg Drop & Pull (liegende Figur, in 36,5 % der Bilder erkannt, 0 von 5 gezählt).
+- **Beim nächsten Mal:** Das Video einer Kamera-Übung gleich in der **Blickrichtung des Profils** erzeugen, also **seitlich**, mit der ganzen Figur im Bild (frontale Profile von vorn). Jedes erzeugte Video hat seinen eigenen passenden Winkel; die Prüfung am Mac beweist deshalb nicht, dass die Zählung mit nur einem Aufstellort des Handys am iPhone klappt. Das zeigt erst der Gerätetest.
 
 ### 6.5 Falle: doppelte Übungsnamen (Ausfallschritt rückwärts)
 
@@ -341,6 +350,32 @@ Am Video bestanden heißt nicht: im Studio bestanden.
 - **Ausfallschritt rückwärts:** Das Video zeigt nur eine Seite. Wer die Seiten wechselt, ist ungeprüft.
 - **Strecksprung und Beinheben:** je eine Wiederholung zu wenig (innerhalb der Toleranz), Ursache nicht untersucht. Beim Sprung kann man oben aus dem Bild kommen; beim Beinheben ist die Hüfte in den ersten ca. 0,5 s jedes Durchlaufs unsicher.
 - **Liegestütz:** Das Video zeigt die Figur von der Seite, im Flow steht die Kamera aber vorn. Erkennung von vorn ungeprüft; die linke Körperseite ist in der Tiefe verdeckt.
+
+- **Seit 29.11.2026 dazu:** High Kicks (15 von 16, ohne Reserve; ohne Platz über dem Kopf kann der Fuß aus dem Bild kommen), Russian Twist (11 von 12; in tiefer Drehung schrumpft die Schulterbreite), Klappmesser (13 von 14, Beine heben im Video wenig), Skater Jumps (22 von 22, von vorn), Burpees (`hand_hoehe`, 6 von 6). Halten: Crunch-Halten verliert die ersten 1,5 s je Halten, die Ruheregel (80 %) ist knapp, die Schultermarge 0,05 entspricht etwa 3° Kameraneigung; der Plank ist durch die Einigkeitsregel strenger, und Liegestütz im Plank-Schritt zählt als Haltezeit (40,75 s). Alles am KI-Video mit einer Figur geprüft, nicht an echten Menschen. Einzelheiten im Kamera-Bericht.
+
+### 6.8 Zählen für alle Bewegungen (29.11.2026)
+
+Die Kamera-Prüfung kennt jetzt mehr als vier Gelenkwinkel (Spec `docs/superpowers/specs/2026-11-28-flow-zaehlung-alle-uebungen-design.md`).
+
+**Neue Signale** (in `flow-zuordnung.json` und im Zähler `FlowZaehler`):
+
+| Signal | Misst | Eingesetzt bei |
+|---|---|---|
+| `hand_hoehe` | Höhe der Hände über der Fußlinie, auf die Rumpflänge bezogen | Burpees |
+| `fuss_hoehe` | Höhe des freien Fußes, bei Hüfte/Schulter ohne Sicherheit mit der Gegenseite | Skater Jumps |
+| `fuss_zu_schulter` | Abstand Fuß zur Schulter | High Kicks |
+| `knie_zu_schulter` | Abstand Knie zur Schulter | Mountain Climber |
+| `haende_seitlich` | Hände seitlich gegen die Schultermitte | Russian Twist |
+| `haltung_plank` | Halten: Schulter, Hüfte, Knie flach in einer Linie, Hand mindestens 0,45 Rumpflängen unter der Schulter | Plank |
+| `haltung_crunch` | Halten: Oberkörper angehoben, Hüfte gebeugt, Füße am Boden, ruhig | Crunch-Halten |
+
+Welches Signal passt, entscheidet allein die Prüfung am Video; sie ist zugleich der Test dafür.
+
+**`jede` (abwechselnde Seiten).** `seite` darf neben `beide`, `links`, `rechts` auch `jede` heißen: Dann zählt jede Körperseite einzeln, jede Wiederholung einer Seite ist eine Zählung (High Kicks, Mountain Climber, Skater, Russian Twist). Im Video enthält „Wiederholungen im Loop“ dann beide Seiten. Die Erkennungsprüfung (`Erkennungspruefung`) verlangt bei `jede` nur eine sichere Seite, weil in der Seitenansicht die ferne Seite oft halb verdeckt ist.
+
+**Halten.** Für Plank und Crunch-Halten gibt es keine Wiederholungen, sondern gehaltene Sekunden (`Haltezaehler`). Die Zeit läuft, solange die Lage stimmt; „Bilder in Lage“ und gehaltene Zeit stehen in der Testausgabe (`FlowZaehlerAbspiel <key> gehalten … s erwartet … s`). Dazu gibt es Gegenproben: andere Übungen dürfen die Haltung nicht als gehalten werten (`Gegenprobe … gehalten 0.00 s`), etwa Jumping Jack und Squat als Plank, ein Crunch mit Wiederholungen oder eine ruhige untere Lage als Crunch-Halten. Beide sicheren Körperseiten müssen sich einig sein (Einigkeitsregel); ist nur eine Seite sicher, gibt es keine zweite Stimme. In der App zeigt der Fern-Schritt die gehaltenen Sekunden statt der Wiederholungen („32 s“; der Fertig-Bildschirm zeigt „32 s gehalten“); der Flow speichert den Wert je Schritt in `flow_run_steps` (Migration 0081, Prod noch offen, vor dem API-Deploy einspielen).
+
+**Blickrichtung je Profil.** Die Blickzeile im Flow richtet sich nach dem Kameraprofil (`Kameraprofil.blickzeile`): `ganzkoerper_stehend`, `stuetz_boden`, `liegend` bekommen „Stell dich seitlich zur Kamera“; `oberkoerper`, `zug_haengend` und `ganzkoerper_frontal` bekommen „Schau zur Kamera“. Das Video einer Kamera-Übung wird in genau dieser Blickrichtung erzeugt (6.4). Ob die Ansage am iPhone zum Video passt, ist nur am Gerät zu prüfen.
 
 ## 7. `uebung` in der Flow-Datei, `flow:sql`
 
@@ -431,4 +466,4 @@ Bekannte Vorbehalte aus der Prüfung am Mac stehen in Abschnitt 6.7. Bodenübung
 | **Neue Übungen fehlten der Katalogkopie der Serie.** Prüfseite und zwei Serien-Tests gehen von der Kopie aus, die nur Wiederholungsübungen kennt. | 2 Tests rot, Namen auf der Prüfseite fehlten; Umweg mit eigenem Namensverzeichnis. | Zusatzliste für die Serien-Tests (`tests/hiit_keys.py` mit `ENTFALLEN`) anlegen und die Prüfseite mit dem Namensverzeichnis aus dem Katalog des Worktrees bauen (5.4). |
 | **Toleranzgrenze der Kamera-Prüfung zu locker.** „± 1 je Durchlauf“ ließ bei einer Wiederholung je Loop sowohl „0 gezählt“ als auch „doppelt gezählt“ durch. | Auslegung zweimal geändert: erst „unter 1 je Durchlauf“, bei der Schlussprüfung dann „höchstens max(1, erwartet / 10)“, weil auch die erste Änderung bei einer Wiederholung je Loop fast alles durchließ. | Die Toleranz an der erwarteten Gesamtzahl festmachen, nicht an den Durchläufen. |
 | **Videoprompt mit Logo-Satz** ließ liegende Figuren zur Kamera drehen. | Mehrere Startbilder und Videos waren umsonst. | `ohne_logo` von Anfang an bei Boden- und Rückenlage. |
-| **Burpee zählt doppelt.** Tim wollte ihn trotz Teilbewegungen behalten; die Kamera-Zählung fällt durch. | Drei Schritte (2, 6, 20) laufen auf der Uhr. | Burpee-artige Übungen von vornherein als Uhr-Schritt planen oder ein anderes Signal als eigene Entscheidung prüfen. |
+| **Burpee zählt doppelt.** Tim wollte ihn trotz Teilbewegungen behalten; mit Hüfte, Fuß und Knie als Signal fiel die Kamera-Zählung durch (12 bis 18 statt 6). | Drei Schritte (2, 6, 20) liefen zunächst auf der Uhr; am 29.11.2026 zählt `hand_hoehe` 6 von 6 und die Schritte laufen mit Kamera. | Bei Übungen mit zwei gleichen Beugungen ein Signal suchen, das nur einmal ausschlägt (Hände am Boden), bevor man sie auf die Uhr legt. |

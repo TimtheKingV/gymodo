@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { flowDauerS, listFlows, pruefeFlowRun, type FlowRunEingabe } from "./flows.js";
+import { flowDauerS, listFlows, pruefeFlowRun, recordFlowRun, type FlowRunEingabe, type FlowRunSchritt } from "./flows.js";
 
 const basis: FlowRunEingabe = {
   id: "11111111-1111-4111-8111-111111111111",
@@ -50,6 +50,121 @@ describe("pruefeFlowRun", () => {
     ["Stunde 25", { endedAt: "2026-11-26T25:00:00Z" }],
   ])("weist ab: %s", (_n, abw) => {
     expect(() => pruefeFlowRun({ ...basis, ...abw }, 20)).toThrow(expect.objectContaining({ code: "validation_failed" }));
+  });
+});
+
+describe("pruefeFlowRun schritte", () => {
+  const wdh: FlowRunSchritt = { position: 3, wiederholungen: 14, gehaltenS: null };
+  const halten: FlowRunSchritt = { position: 8, wiederholungen: null, gehaltenS: 32 };
+
+  it("nimmt eine Liste mit einem Wiederholungs- und einem Halte-Schritt", () => {
+    const run = { ...basis, schritte: [wdh, halten] };
+    expect(pruefeFlowRun(run, 20)).toEqual(run);
+  });
+  it("nimmt einen Lauf ohne Liste und mit leerer Liste", () => {
+    expect(pruefeFlowRun(basis, 20)).toEqual(basis);
+    expect(pruefeFlowRun({ ...basis, schritte: [] }, 20)).toEqual({ ...basis, schritte: [] });
+  });
+  it("nimmt 0 Wiederholungen und 0 Sekunden (gemessen, nichts geschafft)", () => {
+    const run = { ...basis, schritte: [{ ...wdh, wiederholungen: 0 }, { ...halten, gehaltenS: 0 }] };
+    expect(pruefeFlowRun(run, 20)).toEqual(run);
+  });
+  it.each([
+    ["Position 0", [{ ...wdh, position: 0 }]],
+    ["Position ueber Schrittzahl", [{ ...wdh, position: 21 }]],
+    ["Position nicht ganzzahlig", [{ ...wdh, position: 2.5 }]],
+    ["doppelte Position", [wdh, { ...halten, position: 3 }]],
+    ["beide Werte gesetzt", [{ ...wdh, gehaltenS: 10 }]],
+    ["kein Wert gesetzt", [{ ...wdh, wiederholungen: null }]],
+    ["negative Wiederholungen", [{ ...wdh, wiederholungen: -1 }]],
+    ["negative Haltezeit", [{ ...halten, gehaltenS: -5 }]],
+    ["Wiederholungen nicht ganzzahlig", [{ ...wdh, wiederholungen: 1.5 }]],
+    ["Haltezeit nicht ganzzahlig", [{ ...halten, gehaltenS: 3.2 }]],
+  ])("weist ab: %s", (_n, schritte) => {
+    expect(() => pruefeFlowRun({ ...basis, schritte: schritte as FlowRunSchritt[] }, 20)).toThrow(
+      expect.objectContaining({ code: "validation_failed" }),
+    );
+  });
+});
+
+describe("recordFlowRun schritte", () => {
+  type Aufruf = { tabelle: string; zeilen: unknown; optionen: unknown };
+  let auswahl = "";
+
+  /** Flow mit 20 Schritten (workS 30 + position); Schritt 3 verweist auf eine Katalog-, Schritt 8 auf eine Studio-Uebung. */
+  function fakeClient(aufrufe: Aufruf[]): SupabaseClient {
+    const flowSteps = Array.from({ length: 20 }, (_, i) => {
+      const position = i + 1;
+      const uebung =
+        position === 3 ? { id: "ex-katalog", key: "bw_push_up" } : position === 8 ? { id: "ex-studio", key: null } : null;
+      return {
+        position,
+        work_s: 30 + position,
+        exercise_id: uebung?.id ?? null,
+        exercises: uebung ? { catalog_key: uebung.key } : null,
+      };
+    });
+    return {
+      from: (tabelle: string) => ({
+        select: (spalten: string) => {
+          auswahl = spalten;
+          return {
+            eq: () => ({
+              maybeSingle: async () => ({ data: { studio_id: "s1", flow_steps: flowSteps }, error: null }),
+            }),
+          };
+        },
+        upsert: async (zeilen: unknown, optionen: unknown) => {
+          aufrufe.push({ tabelle, zeilen, optionen });
+          return { error: null };
+        },
+      }),
+    } as unknown as SupabaseClient;
+  }
+
+  it("schreibt erst den Lauf, dann die Schritte idempotent ueber run_id,position mit dem Schnappschuss des Servers", async () => {
+    const aufrufe: Aufruf[] = [];
+    await recordFlowRun(fakeClient(aufrufe), "u1", {
+      ...basis,
+      schritte: [
+        { position: 3, wiederholungen: 14, gehaltenS: null },
+        { position: 8, wiederholungen: null, gehaltenS: 32 },
+        { position: 5, wiederholungen: 2, gehaltenS: null },
+      ],
+    });
+    expect(auswahl).toContain("exercises(catalog_key)");
+    expect(aufrufe.map((a) => a.tabelle)).toEqual(["flow_runs", "flow_run_steps"]);
+    expect(aufrufe[1]!.optionen).toEqual({ onConflict: "run_id,position", ignoreDuplicates: true });
+    expect(aufrufe[1]!.zeilen).toEqual([
+      { run_id: basis.id, position: 3, exercise_id: "ex-katalog", exercise_key: "bw_push_up", work_s: 33, wiederholungen: 14, gehalten_s: null },
+      { run_id: basis.id, position: 8, exercise_id: "ex-studio", exercise_key: null, work_s: 38, wiederholungen: null, gehalten_s: 32 },
+      { run_id: basis.id, position: 5, exercise_id: null, exercise_key: null, work_s: 35, wiederholungen: 2, gehalten_s: null },
+    ]);
+  });
+
+  it("vom Client mitgeschickte Schnappschuss-Felder ueberschreiben nichts", async () => {
+    const aufrufe: Aufruf[] = [];
+    const untergeschoben = { position: 3, wiederholungen: 14, gehaltenS: null, workS: 999, exerciseKey: "fremd", exerciseId: "x" };
+    await recordFlowRun(fakeClient(aufrufe), "u1", { ...basis, schritte: [untergeschoben as FlowRunSchritt] });
+    expect(aufrufe[1]!.zeilen).toEqual([
+      { run_id: basis.id, position: 3, exercise_id: "ex-katalog", exercise_key: "bw_push_up", work_s: 33, wiederholungen: 14, gehalten_s: null },
+    ]);
+  });
+
+  it("ohne oder mit leerer Liste: keine Schritt-Zeilen", async () => {
+    for (const schritte of [undefined, []]) {
+      const aufrufe: Aufruf[] = [];
+      await recordFlowRun(fakeClient(aufrufe), "u1", { ...basis, ...(schritte ? { schritte } : {}) });
+      expect(aufrufe.map((a) => a.tabelle)).toEqual(["flow_runs"]);
+    }
+  });
+
+  it("ungueltige Schritte: nichts wird geschrieben", async () => {
+    const aufrufe: Aufruf[] = [];
+    await expect(
+      recordFlowRun(fakeClient(aufrufe), "u1", { ...basis, schritte: [{ position: 21, wiederholungen: 1, gehaltenS: null }] }),
+    ).rejects.toMatchObject({ code: "validation_failed" });
+    expect(aufrufe).toEqual([]);
   });
 });
 

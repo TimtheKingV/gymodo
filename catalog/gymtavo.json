@@ -11333,7 +11333,7 @@
       "target_max": 40,
       "video": {
         "file": "media/videos/bw_scissor_kicks.mp4",
-        "duration_s": 3
+        "duration_s": 5
       },
       "grip": "none",
       "muscles": [
@@ -11523,7 +11523,7 @@
       "target_max": 40,
       "video": {
         "file": "media/videos/bw_flutter_kicks.mp4",
-        "duration_s": 2
+        "duration_s": 5
       },
       "grip": "none",
       "muscles": [

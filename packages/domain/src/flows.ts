@@ -23,6 +23,19 @@ export type Flow = {
   dauerS: number;
 };
 
+/**
+ * Kamera-Messwert eines Schritts, wie ihn die App schickt: Position und genau einer der beiden Werte.
+ * Ein Schritt ohne Messwert fehlt in der Liste (keine 0). Uebung, Katalogschluessel und Arbeitsdauer
+ * zum Zeitpunkt des Laufs haelt der Server selbst fest (`recordFlowRun`), weil Flows neu eingespielt
+ * werden und `flow_steps` nur nach Position geschluesselt ist.
+ */
+export type FlowRunSchritt = {
+  /** 1-basiert, wie flow_steps.position. */
+  position: number;
+  wiederholungen: number | null;
+  gehaltenS: number | null;
+};
+
 export type FlowRunEingabe = {
   id: string;
   flowId: string;
@@ -30,6 +43,7 @@ export type FlowRunEingabe = {
   endedAt: string;
   lastStep: number;
   outcome: "finished" | "aborted";
+  schritte?: FlowRunSchritt[];
 };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -83,7 +97,29 @@ export function pruefeFlowRun(run: FlowRunEingabe, schrittAnzahl: number): FlowR
   if (run.outcome === "finished" && run.lastStep !== schrittAnzahl) {
     throw new DomainError("validation_failed", "Ein beendeter Flow muss beim letzten Schritt enden.");
   }
+  pruefeSchritte(run.schritte ?? [], schrittAnzahl);
   return run;
+}
+
+const istNichtNegativ = (wert: number | null): boolean => wert !== null && Number.isInteger(wert) && wert >= 0;
+
+function pruefeSchritte(schritte: FlowRunSchritt[], schrittAnzahl: number): void {
+  const gesehen = new Set<number>();
+  for (const s of schritte) {
+    if (!Number.isInteger(s.position) || s.position < 1 || s.position > schrittAnzahl) {
+      throw new DomainError("validation_failed", "Ein Messwert liegt ausserhalb des Flows.");
+    }
+    if (gesehen.has(s.position)) throw new DomainError("validation_failed", "Ein Schritt hat mehr als einen Messwert.");
+    gesehen.add(s.position);
+    const mitWdh = s.wiederholungen !== null;
+    const mitHalten = s.gehaltenS !== null;
+    if (mitWdh === mitHalten) {
+      throw new DomainError("validation_failed", "Ein Messwert hat genau Wiederholungen oder Haltezeit.");
+    }
+    if (!istNichtNegativ(mitWdh ? s.wiederholungen : s.gehaltenS)) {
+      throw new DomainError("validation_failed", "Ein Messwert muss eine ganze Zahl ab 0 sein.");
+    }
+  }
 }
 
 type SchrittZeile = {
@@ -138,18 +174,44 @@ export async function listFlows(client: SupabaseClient): Promise<Flow[]> {
   });
 }
 
-/** Speichert einen Durchlauf. Idempotent: dieselbe `id` erneut zu senden aendert nichts. */
+type LaufSchrittZeile = {
+  position: number;
+  work_s: number;
+  exercise_id: string | null;
+  exercises: { catalog_key: string | null } | null;
+};
+
+/**
+ * Speichert einen Durchlauf samt Messwerten. Idempotent: dieselbe `id` erneut zu senden aendert nichts
+ * (Lauf ueber `id`, Messwerte ueber `run_id,position`, jeweils ignoreDuplicates). Je Messwert schreibt
+ * der Server den Schnappschuss des Flow-Schritts mit: Uebung, ihren Katalogschluessel (null bei
+ * Studio-Uebungen oder ohne Verweis) und die Arbeitsdauer.
+ */
 export async function recordFlowRun(client: SupabaseClient, userId: string, run: FlowRunEingabe): Promise<void> {
   pruefeFlowRunFormat(run);
   const flow = await client
     .from("flows")
-    .select("studio_id, flow_steps(position)")
+    .select("studio_id, flow_steps(position, work_s, exercise_id, exercises(catalog_key))")
     .eq("id", run.flowId)
     .maybeSingle();
   if (flow.error) throw new DomainError("internal", "Der Flow konnte nicht geladen werden.");
   if (!flow.data) throw new DomainError("not_found", "Der Flow wurde nicht gefunden.");
-  const zeile = flow.data as unknown as { studio_id: string; flow_steps: { position: number }[] | null };
-  pruefeFlowRun(run, (zeile.flow_steps ?? []).length);
+  const zeile = flow.data as unknown as { studio_id: string; flow_steps: LaufSchrittZeile[] | null };
+  const flowSchritte = new Map((zeile.flow_steps ?? []).map((s) => [s.position, s]));
+  pruefeFlowRun(run, flowSchritte.size);
+  const schritte = (run.schritte ?? []).map((s) => {
+    const fs = flowSchritte.get(s.position);
+    if (!fs) throw new DomainError("validation_failed", "Ein Messwert liegt ausserhalb des Flows.");
+    return {
+      run_id: run.id,
+      position: s.position,
+      exercise_id: fs.exercise_id,
+      exercise_key: fs.exercises?.catalog_key ?? null,
+      work_s: fs.work_s,
+      wiederholungen: s.wiederholungen,
+      gehalten_s: s.gehaltenS,
+    };
+  });
   const { error } = await client.from("flow_runs").upsert(
     {
       id: run.id,
@@ -164,4 +226,9 @@ export async function recordFlowRun(client: SupabaseClient, userId: string, run:
     { onConflict: "id", ignoreDuplicates: true },
   );
   if (error) throw new DomainError("internal", "Der Durchlauf konnte nicht gespeichert werden.");
+  if (schritte.length === 0) return;
+  const { error: fehlerSchritte } = await client
+    .from("flow_run_steps")
+    .upsert(schritte, { onConflict: "run_id,position", ignoreDuplicates: true });
+  if (fehlerSchritte) throw new DomainError("internal", "Die Messwerte konnten nicht gespeichert werden.");
 }

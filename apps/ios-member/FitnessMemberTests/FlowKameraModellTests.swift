@@ -148,7 +148,7 @@ struct FlowKameraModellTests {
         #expect(a.anfragen == 0)
         #expect(a.quelle.startAufrufe == 0)
         #expect(a.modell.zaehler == nil)
-        #expect(a.modell.gezaehlt.isEmpty)
+        #expect(a.modell.gemessen.isEmpty)
     }
 
     @Test func flowMitKameraSchrittBeginntMitAufstellen() {
@@ -292,7 +292,7 @@ struct FlowKameraModellTests {
         await a.folge(.pause(naechster: 3, restS: 20))
         #expect(!a.quelle.laeuft)
         #expect(a.modell.zaehler == nil)
-        #expect(a.modell.gezaehlt[2] == zahl)
+        #expect(a.modell.gemessen[2] == .wiederholungen(zahl))
         #expect(a.modell.letztesSkelett == nil)
     }
 
@@ -305,7 +305,7 @@ struct FlowKameraModellTests {
         await a.folge(.arbeit(schritt: 4, restS: 10))
         #expect(!a.quelle.laeuft)
         #expect(a.modell.zaehler == nil)
-        #expect(a.modell.gezaehlt.isEmpty)
+        #expect(a.modell.gemessen.isEmpty)
     }
 
     /// Ein Video-Schritt zeigt das eigene Bild ohne Zaehlung.
@@ -326,7 +326,7 @@ struct FlowKameraModellTests {
         #expect(a.gebautFuer.last?.vorgabe == FlowKameraModell.aufstellVorgabe)
 
         await a.folge(.pause(naechster: 2, restS: 20))
-        #expect(a.modell.gezaehlt[1] == nil)
+        #expect(a.modell.gemessen[1] == nil)
         #expect(!a.quelle.laeuft)
     }
 
@@ -356,8 +356,8 @@ struct FlowKameraModellTests {
         await a.zaehleKniebeugen(schritt: 2, sekunden: 10)
         #expect((a.modell.zaehler?.wiederholungen ?? 0) >= 2)
         await a.folge(.pause(naechster: 3, restS: 20))
-        #expect((a.modell.gezaehlt[2] ?? 0) >= 2)
-        #expect(a.modell.gezaehlt[1] == nil)
+        if case .wiederholungen(let n) = a.modell.gemessen[2] { #expect(n >= 2) } else { Issue.record("erwartet Wiederholungen") }
+        #expect(a.modell.gemessen[1] == nil)
     }
 
     @Test func wechselVonZaehlschrittZuBildSchrittSchliesstDieZaehlungAb() async {
@@ -367,7 +367,7 @@ struct FlowKameraModellTests {
         let zahl = a.modell.zaehler?.wiederholungen ?? -1
         #expect(a.modell.leerlaufLaeuft)
         await a.folge(.arbeit(schritt: 1, restS: 40))
-        #expect(a.modell.gezaehlt[0] == zahl)
+        #expect(a.modell.gemessen[0] == .wiederholungen(zahl))
         #expect(a.modell.zaehler == nil)
         #expect(!a.modell.leerlaufLaeuft)
     }
@@ -382,7 +382,7 @@ struct FlowKameraModellTests {
         #expect(a.modell.zaehler?.vorgabe.profil == .ganzkoerperStehend)
 
         await a.folge(.pause(naechster: 3, restS: 5))
-        #expect(a.modell.gezaehlt[2] == erste)
+        #expect(a.modell.gemessen[2] == .wiederholungen(erste))
         #expect(a.modell.zaehler == nil)
         #expect(a.quelle.laeuft)
         #expect(a.gebautFuer.last?.exerciseId == "curl")
@@ -397,9 +397,9 @@ struct FlowKameraModellTests {
         a.steht(sekunden: 2)
 
         await a.folge(.arbeit(schritt: 4, restS: 40))
-        #expect(a.modell.gezaehlt[2] == erste)
-        #expect(a.modell.gezaehlt[3] == 0)
-        #expect(a.modell.gezaehlt.count == 2)
+        #expect(a.modell.gemessen[2] == .wiederholungen(erste))
+        #expect(a.modell.gemessen[3] == .wiederholungen(0))
+        #expect(a.modell.gemessen.count == 2)
         #expect(!a.quelle.laeuft)
     }
 
@@ -425,7 +425,7 @@ struct FlowKameraModellTests {
         #expect(a.modell.hinweis == Self.text)
 
         await a.folge(.pause(naechster: 1, restS: 20))
-        #expect(a.modell.gezaehlt[0] == nil)
+        #expect(a.modell.gemessen[0] == nil)
         #expect(a.modell.hinweis == nil)
 
         a.quelle.startFehler = nil
@@ -453,7 +453,7 @@ struct FlowKameraModellTests {
         #expect(a.modell.zaehler?.wiederholungen == zahl)
 
         await a.folge(.pause(naechster: 1, restS: 20))
-        #expect(a.modell.gezaehlt[0] == zahl)
+        #expect(a.modell.gemessen[0] == .wiederholungen(zahl))
         await a.folge(.pause(naechster: 2, restS: 5))
         #expect(a.quelle.startAufrufe == startsVorher + 1)
         #expect(a.quelle.laeuft)
@@ -534,7 +534,7 @@ struct FlowKameraModellTests {
 
         await a.folge(.pause(naechster: 2, restS: 15))
         #expect(!a.quelle.laeuft)
-        #expect(a.modell.gezaehlt[0] == zahl)
+        #expect(a.modell.gemessen[0] == .wiederholungen(zahl))
         #expect(a.modell.zaehler == nil)
     }
 
@@ -621,6 +621,45 @@ struct FlowKameraModellTests {
         #expect(!a.modell.leerlaufLaeuft)
     }
 
+    /// Der Lauf wird beim Wechsel nach .fertig gemeldet, bevor `folge(.fertig)` den letzten Schritt
+    /// in `gemessen` ablegt: `messwerte` enthaelt den laufenden Schritt schon, auch nach `schliessen()`.
+    @Test func messwerteEnthaltenDenLaufendenSchrittVorDemAbschluss() async {
+        let a = Aufbau()
+        await a.bereitMitKamera()
+        await a.zaehleKniebeugen(schritt: 0, sekunden: 10)
+        await a.folge(.pause(naechster: 2, restS: 5))
+        let erste = a.modell.gemessen[0]
+        #expect(erste != nil)
+        a.steht(sekunden: 5)
+        await a.folge(.arbeit(schritt: 2, restS: 40))
+        a.kniebeugen(sekunden: 10)
+        let zahl = a.modell.zaehler?.wiederholungen ?? -1
+        a.modell.schliessen()
+        #expect(a.modell.gemessen[2] == nil)
+        #expect(a.modell.messwerte == [0: erste!, 2: .wiederholungen(zahl)])
+    }
+
+    /// Abbruch oder Hintergrund-Ende mitten im Schritt: `schliessen()` laesst den Teilwert des laufenden
+    /// Schritts in `messwerte` stehen (er wird mit abgeschickt).
+    @Test func schliessenBewahrtDenTeilwertDesLaufendenSchritts() async {
+        let a = Aufbau()
+        await a.bereitMitKamera()
+        await a.zaehleKniebeugen(schritt: 0, sekunden: 7)
+        let zahl = a.modell.zaehler?.wiederholungen ?? -1
+        #expect(zahl > 0)
+        #expect(a.modell.gemessen[0] == nil)
+        a.modell.schliessen()
+        #expect(a.modell.messwerte[0] == .wiederholungen(zahl))
+    }
+
+    /// Ein Kamera-Schritt, in dem noch kein Bild kam, hat keinen Messwert (keine 0).
+    @Test func messwerteOhneBildImLaufendenSchrittFehlen() async {
+        let a = Aufbau()
+        await a.bereitMitKamera()
+        await a.folge(.arbeit(schritt: 0, restS: 40))
+        #expect(a.modell.messwerte.isEmpty)
+    }
+
     @Test func fertigStopptDieKamera() async {
         let a = Aufbau()
         await a.bereitMitKamera()
@@ -629,7 +668,7 @@ struct FlowKameraModellTests {
         await a.folge(.fertig)
         #expect(!a.quelle.laeuft)
         #expect(a.modell.zaehler == nil)
-        #expect(a.modell.gezaehlt[3] != nil)
+        #expect(a.modell.gemessen[3] != nil)
     }
 
     @Test func ohneKameraWirdDieQuelleNieGestartet() async {
@@ -644,7 +683,7 @@ struct FlowKameraModellTests {
         await a.folge(.fertig)
         #expect(a.quelle.startAufrufe == 0)
         #expect(a.modell.zaehler == nil)
-        #expect(a.modell.gezaehlt.isEmpty)
+        #expect(a.modell.gemessen.isEmpty)
     }
 
     // MARK: Reine Helfer
@@ -687,9 +726,61 @@ struct FlowKameraModellTests {
     }
 
     @Test func fertigZeilenInSchrittfolge() {
-        let zeilen = FlowKameraPlan.fertigZeilen(schritte: Self.flowMitKamera.schritte, gezaehlt: [3: 8, 0: 14, 9: 1])
-        #expect(zeilen == [FlowFertigZeile(schrittIndex: 0, name: "Kniebeuge", wiederholungen: 14),
-                           FlowFertigZeile(schrittIndex: 3, name: "Curl", wiederholungen: 8)])
-        #expect(FlowKameraPlan.fertigZeilen(schritte: Self.flowMitKamera.schritte, gezaehlt: [:]).isEmpty)
+        let zeilen = FlowKameraPlan.fertigZeilen(schritte: Self.flowMitKamera.schritte,
+                                                 gemessen: [3: .wiederholungen(8), 0: .wiederholungen(14), 9: .wiederholungen(1)])
+        #expect(zeilen == [FlowFertigZeile(schrittIndex: 0, name: "Kniebeuge", messwert: .wiederholungen(14)),
+                           FlowFertigZeile(schrittIndex: 3, name: "Curl", messwert: .wiederholungen(8))])
+        #expect(FlowKameraPlan.fertigZeilen(schritte: Self.flowMitKamera.schritte, gemessen: [:]).isEmpty)
+    }
+
+    @Test func fertigZeilenMitHaltenUndWiederholungen() {
+        let schritte = (0..<12).map { Self.schritt($0 + 1, nil, name: "S\($0)") }
+        let zeilen = FlowKameraPlan.fertigZeilen(schritte: schritte,
+                                                 gemessen: [11: .wiederholungen(14), 3: .gehalten(sekunden: 32)])
+        #expect(zeilen == [FlowFertigZeile(schrittIndex: 3, name: "S3", messwert: .gehalten(sekunden: 32)),
+                           FlowFertigZeile(schrittIndex: 11, name: "S11", messwert: .wiederholungen(14))])
+    }
+
+    @Test func fertigTextJeMesswert() {
+        #expect(FlowGezaehltListe.text(.gehalten(sekunden: 32)) == "32 s gehalten")
+        #expect(FlowGezaehltListe.text(.wiederholungen(14)) == "14")
+    }
+
+    /// Fernsicht-Zaehlzeile: beim Halten Sekunden statt Zahl, ohne Wellenband.
+    @Test func fernZahlJeMesswert() {
+        #expect(FlowKameraAnzeige.zahlText(.gehalten(sekunden: 32)) == "32 s")
+        #expect(FlowKameraAnzeige.zahlBeschreibung(.gehalten(sekunden: 32)) == "32 Sekunden gehalten")
+        #expect(FlowKameraAnzeige.zahlText(.wiederholungen(7)) == "7")
+        #expect(FlowKameraAnzeige.zahlBeschreibung(.wiederholungen(7)) == "7 Wiederholungen")
+    }
+
+    // MARK: Halten (Spec 5.1a)
+
+    private static let plank = #","kamera":{"profil":"stuetz_boden","signal":"haltung_plank","seite":"beide","beginntMit":"senken"},"tempo":{"senkenS":1,"haltenS":0,"hebenS":1}"#
+
+    /// Plank als Sekunden-Uebung mit Haltungs-Signal: im Flow ein Kamera-Schritt, der seinen Messwert
+    /// als gehaltene Sekunden ablegt (ohne Plank-Skelett: 0 s).
+    @Test func halteSchrittLegtGehalteneSekundenAb() async {
+        let plank = #"{"id":"plank","name":"Plank","volumeKind":"seconds","targetMin":30,"targetMax":60\#(Self.plank)}"#
+        let bootstrap: BootstrapResponse = GeraetTestdaten.dekodiere("""
+        {"member":{"displayName":null,"goals":{"weeklyDays":null,"targetWeight":null}},
+         "studios":[{"id":"s1","name":"Keller-Gym","timezone":"Europe/Berlin"}],
+         "machines":[],"calibrations":[],"lastSets":[],
+         "catalog":{"studioId":"s1","equipmentTypes":[
+           {"id":"em2","name":"Eigengewicht","manufacturer":null,"photoPath":null,"category":"kraft","loadUnit":"kg",
+            "loadStep":1,"loadMin":0,"loadMax":null,"settingDefinitions":[],
+            "exercises":[\(Self.uebung(id: "knie", name: "Kniebeuge", extra: Self.kniebeuge)),\(plank)]}]}}
+        """)
+        let flow = Flow(id: "f9", studioId: "s1", key: "k9", titel: "Halten", beschreibung: nil, level: nil,
+                        schritte: [Self.schritt(1, "knie", name: "Kniebeuge"), Self.schritt(2, "plank", name: "Plank")],
+                        dauerS: 120)
+        let a = Aufbau(flow: flow, uebungen: FlowUebungen(bootstrap: bootstrap, testprofile: false))
+        await a.bereitMitKamera()
+        await a.folge(.pause(naechster: 1, restS: 5))
+        await a.folge(.arbeit(schritt: 1, restS: 40))
+        #expect(a.modell.zaehler?.istHalten == true)
+        a.bilder(sekunden: 2) { _ in nil }
+        await a.folge(.fertig)
+        #expect(a.modell.gemessen[1] == .gehalten(sekunden: 0))
     }
 }

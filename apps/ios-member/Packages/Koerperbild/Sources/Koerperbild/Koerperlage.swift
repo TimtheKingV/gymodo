@@ -16,7 +16,7 @@ public struct Koerperwiederholung: Sendable, Equatable {
 }
 
 /// Macht aus einer Folge erkannter Skelette die Lage (0...1) im Bewegungsumfang
-/// eines Gelenkwinkels und zaehlt die Wiederholungen.
+/// eines Signals (Gelenkwinkel oder Lagegroesse) und zaehlt die Wiederholungen.
 public struct Koerperlage: Sendable {
     /// Glaettung des Winkels in Sekunden (exponentiell).
     static let glaettung = 0.08
@@ -73,7 +73,7 @@ public struct Koerperlage: Sendable {
         case endeKorrigiert(TimeInterval)
     }
 
-    private let signal: Gelenkwinkel
+    private let signal: Signal
     private let wahl: Seitenwahl
     private let gemerkterHub: Double?
     /// Wurde ein gueltiger gemerkter Hub uebergeben? Fuer `Satzrueckblick.init(welle:hubWarGemerkt:)`.
@@ -83,35 +83,46 @@ public struct Koerperlage: Sendable {
     private var losAusstehend = false
     private var letzteZeit: TimeInterval?
     private var letzteLage = 0.0
-    private var gemessenerMassstab: Double?
+    /// Bei `Seitenwahl.jede` je Seite (0 = links, 1 = rechts), sonst nur Platz 0.
+    private var massstaebe: [Double?] = [nil, nil]
+    /// Gezaehlte Wiederholungen je Platz wie `massstaebe`.
+    private var seitenWiederholungen: [[Koerperwiederholung]] = [[], []]
 
+    /// Bei `Seitenwahl.jede` die zeitlich sortierte Vereinigung beider Seiten.
     public private(set) var wiederholungen: [Koerperwiederholung] = []
     public private(set) var fuehrendeSeite: Koerperseite?
 
     public init(vorgabe: Kameravorgabe, gemerkterHub: Double?) {
         precondition(vorgabe.signal != nil, "Koerperlage braucht eine Vorgabe mit Signal")
+        precondition(!vorgabe.signal!.istHaltung, "Haltungs-Signale gehoeren in den Haltezaehler")
         self.signal = vorgabe.signal!
         self.wahl = vorgabe.seite
         // Ein nicht endlicher oder zu kleiner Hub (unter `hubZuKleinUnter`) gilt als nicht gemerkt.
         let gueltig = gemerkterHub.flatMap { $0.isFinite && $0 >= Self.hubZuKleinUnter ? $0 : nil }
         self.gemerkterHub = gueltig
         self.hubWarGemerkt = gueltig != nil
-        self.gemessenerMassstab = gueltig
+        self.massstaebe = [gueltig, gueltig]
         switch vorgabe.seite {
         case .links: fuehrendeSeite = .links
         case .rechts: fuehrendeSeite = .rechts
-        case .beide: fuehrendeSeite = nil
+        case .beide, .jede: fuehrendeSeite = nil
         }
     }
 
     // MARK: Abfragen
 
-    /// Hub in Grad, sobald bekannt: gemerkt von Anfang an, sonst nach zwei gezaehlten Wiederholungen.
-    public var hubGrad: Double? { hubBekannt ? gemessenerMassstab : nil }
+    /// Hub in Grad (bzw. Signaleinheiten), sobald bekannt: gemerkt von Anfang an, sonst nach zwei
+    /// gezaehlten Wiederholungen. Bei `Seitenwahl.jede` das Mittel der bekannten Seiten.
+    public var hubGrad: Double? {
+        let bekannt = plaetze.filter(hubBekannt).compactMap { massstaebe[$0] }
+        return bekannt.isEmpty ? nil : bekannt.reduce(0, +) / Double(bekannt.count)
+    }
 
     public var hubZuKlein: Bool {
-        guard wiederholungen.count >= 2, let h = gemessenerMassstab else { return false }
-        return h < Self.hubZuKleinUnter
+        plaetze.contains { p in
+            guard seitenWiederholungen[p].count >= 2, let h = massstaebe[p] else { return false }
+            return h < Self.hubZuKleinUnter
+        }
     }
 
     public var istRuhig: Bool {
@@ -119,10 +130,14 @@ public struct Koerperlage: Sendable {
         return !werte.isEmpty && werte.allSatisfy { $0 <= Self.ruheSchwankung }
     }
 
-    private var hubBekannt: Bool { gemerkterHub != nil || wiederholungen.count >= 2 }
+    private func hubBekannt(_ platz: Int) -> Bool { gemerkterHub != nil || seitenWiederholungen[platz].count >= 2 }
+
+    /// Platz in `massstaebe`/`seitenWiederholungen`: bei `jede` die Seite, sonst gemeinsam 0.
+    private func platz(_ i: Int) -> Int { wahl == .jede ? i : 0 }
+    private var plaetze: [Int] { wahl == .jede ? [0, 1] : [0] }
 
     private var erlaubt: [Int] {
-        switch wahl { case .links: [0]; case .rechts: [1]; case .beide: [0, 1] }
+        switch wahl { case .links: [0]; case .rechts: [1]; case .beide, .jede: [0, 1] }
     }
     private var kandidaten: [Int] {
         if let f = fuehrendeSeite { return [Self.index(f)] }
@@ -134,6 +149,9 @@ public struct Koerperlage: Sendable {
     // MARK: Steuerung
 
     /// Legt die Startposition fest: Mittel des geglaetteten Winkels der letzten 0,5 s.
+    /// Ein geteiltes Signal (`Signal.istGeteilt`) ruht dagegen je Seite im Nullpunkt der Aufteilung:
+    /// eine Seite, die beim Los schon ausgelenkt ist (Start am Rand), wartet erst auf die Rueckkehr
+    /// zur Mitte; so zaehlt weder die Rueckkehr aus der Anfangslage noch die Gegenseite als Wiederholung.
     public mutating func los(t: TimeInterval) {
         gelost = true
         for i in erlaubt {
@@ -143,7 +161,11 @@ public struct Koerperlage: Sendable {
             seiten[i].ausschlag = 0
             seiten[i].umkehr = nil
             seiten[i].zuletztNah = t
-            if fenster.isEmpty {
+            if signal.istGeteilt {
+                seiten[i].start = 0
+                seiten[i].vorzeichen = 1
+                seiten[i].phase = .warteNaehe
+            } else if fenster.isEmpty {
                 seiten[i].start = nil
                 losAusstehend = true
             } else {
@@ -170,11 +192,12 @@ public struct Koerperlage: Sendable {
         if let skelett {
             for i in erlaubt {
                 let seite = Self.seite(i)
-                if let roh = skelett.winkel(signal, seite: seite) {
+                if let roh = skelett.wert(signal, seite: seite) {
                     aufnehmen(i, t: t, roh: roh)
-                    let (a, b, c) = signal.gelenke(seite)
-                    let summe = [a, b, c].compactMap { skelett.punkte[$0]?.sicherheit }.reduce(0, +)
-                    seiten[i].sicherheitSumme += summe / 3
+                    let gelenke = signal.gelenke(seite)
+                    let summe = gelenke.sorted { $0.rawValue < $1.rawValue }
+                        .compactMap { skelett.punkte[$0]?.sicherheit }.reduce(0, +)
+                    seiten[i].sicherheitSumme += summe / Double(gelenke.count)
                     seiten[i].sicherheitAnzahl += 1
                 }
             }
@@ -189,8 +212,8 @@ public struct Koerperlage: Sendable {
         var r = roh
         let wert: Double
         if let alt = seiten[i].wert, let tAlt = seiten[i].tWert {
-            // Fortlaufend fuehren: der Sprung von 180 auf -180 ist keiner.
-            r += 360 * ((alt - r) / 360).rounded()
+            // Fortlaufend fuehren: der Sprung von 180 auf -180 ist keiner (nur bei Winkeln).
+            if signal.istWinkel { r += 360 * ((alt - r) / 360).rounded() }
             if t - tAlt > Self.lueckeNeuAnsetzen {
                 wert = r
             } else {
@@ -220,24 +243,36 @@ public struct Koerperlage: Sendable {
 
     // MARK: Massstab und Schwelle
 
-    private func massstab(_ s: Seitenstand) -> Double {
-        gemessenerMassstab ?? max(Self.mindestMassstab, s.ausschlag)
+    private func massstab(_ i: Int, _ s: Seitenstand) -> Double {
+        massstaebe[platz(i)] ?? max(Self.mindestMassstab, s.ausschlag)
     }
-    private func schwelle(_ s: Seitenstand) -> Double {
-        max(Self.grundSchwelle, Self.schwelleAnteil * massstab(s))
+    private func schwelle(_ i: Int, _ s: Seitenstand) -> Double {
+        max(Self.grundSchwelle, Self.schwelleAnteil * massstab(i, s))
     }
 
-    private mutating func wiederholungGezaehlt(_ w: Koerperwiederholung, ausschlag: Double) {
-        wiederholungen.append(w)
+    private mutating func wiederholungGezaehlt(_ i: Int, _ w: Koerperwiederholung, ausschlag: Double) {
+        let p = platz(i)
+        seitenWiederholungen[p].append(w)
+        let anzahl = seitenWiederholungen[p].count
         let g = Self.maxAenderungJeWiederholung
-        if let alt = gemessenerMassstab, gemerkterHub != nil || wiederholungen.count >= 3 {
-            gemessenerMassstab = min(max(ausschlag, alt * (1 - g)), alt * (1 + g))
-        } else if let alt = gemessenerMassstab {
-            gemessenerMassstab = (alt + ausschlag) / 2
+        if let alt = massstaebe[p], gemerkterHub != nil || anzahl >= 3 {
+            massstaebe[p] = min(max(ausschlag, alt * (1 - g)), alt * (1 + g))
+        } else if let alt = massstaebe[p] {
+            massstaebe[p] = (alt + ausschlag) / 2
         } else {
-            gemessenerMassstab = ausschlag
+            massstaebe[p] = ausschlag
         }
+        wiederholungenZusammenfuehren()
     }
+
+    private mutating func wiederholungenZusammenfuehren() {
+        wiederholungen = wahl == .jede
+            ? (seitenWiederholungen[0] + seitenWiederholungen[1]).sorted { $0.beginn < $1.beginn }
+            : seitenWiederholungen[0]
+    }
+
+    /// Bei `jede` zaehlt jede Seite fuer sich, sonst nur die fuehrende.
+    private func zaehlt(_ i: Int) -> Bool { wahl == .jede || fuehrendeSeite == Self.seite(i) }
 
     // MARK: Umkehrpunkte
 
@@ -247,12 +282,15 @@ public struct Koerperlage: Sendable {
             for e in ereignisse {
                 switch e {
                 case .oberer:
-                    if fuehrendeSeite == nil { fuehrendeSeite = waehleSeite() }
+                    if wahl == .beide, fuehrendeSeite == nil { fuehrendeSeite = waehleSeite() }
                 case .fertig(let w, let ausschlag):
-                    if fuehrendeSeite == Self.seite(i) { wiederholungGezaehlt(w, ausschlag: ausschlag) }
+                    if zaehlt(i) { wiederholungGezaehlt(i, w, ausschlag: ausschlag) }
                 case .endeKorrigiert(let ende):
-                    if fuehrendeSeite == Self.seite(i), let l = wiederholungen.last {
-                        wiederholungen[wiederholungen.count - 1] = Koerperwiederholung(beginn: l.beginn, umkehr: l.umkehr, ende: ende)
+                    let p = platz(i)
+                    if zaehlt(i), let l = seitenWiederholungen[p].last {
+                        seitenWiederholungen[p][seitenWiederholungen[p].count - 1] =
+                            Koerperwiederholung(beginn: l.beginn, umkehr: l.umkehr, ende: ende)
+                        wiederholungenZusammenfuehren()
                     }
                 }
             }
@@ -277,7 +315,7 @@ public struct Koerperlage: Sendable {
         defer { seiten[i] = s }
         let dev = w - start
         s.ausschlag = max(s.ausschlag, abs(dev))
-        let sw = schwelle(s)
+        let sw = schwelle(i, s)
         let u = s.vorzeichen * dev
         var ereignisse: [Ereignis] = []
 
@@ -310,7 +348,7 @@ public struct Koerperlage: Sendable {
             // Kleine Totzone gegen Zittern: erst ein Anstieg ueber das Talband kehrt die Richtung um.
             if s.umkehr != nil, u > s.tief.u + Self.talband { s.talRichtung = .hin }
             let steigt = u >= s.tief.u + sw
-            if !s.gezaehlt, let um = s.umkehr, steigt || u <= Self.rueckkehrLage * massstab(s) {
+            if !s.gezaehlt, let um = s.umkehr, steigt || u <= Self.rueckkehrLage * massstab(i, s) {
                 s.letztesEnde = ende(s)
                 ereignisse.append(.fertig(Koerperwiederholung(beginn: s.beginn, umkehr: um.t, ende: s.letztesEnde),
                                           ausschlag: um.u - s.tiefVorher))
@@ -360,13 +398,13 @@ public struct Koerperlage: Sendable {
             return Lage(t: t, lage: letzteLage, richtung: .unbekannt, sicher: false)
         }
         let s = seiten[i]
-        let sicher = hubBekannt
+        let sicher = hubBekannt(platz(i))
         guard let start = s.start else {
             return Lage(t: t, lage: 0, richtung: .unbekannt, sicher: sicher)
         }
         let dev = w - start
         let vz = s.vorzeichen != 0 ? s.vorzeichen : (dev >= 0 ? 1 : -1)
-        let lage = vz * dev / massstab(s)
+        let lage = vz * dev / massstab(i, s)
         letzteLage = lage
         let richtung: Wegrichtung
         switch s.phase {

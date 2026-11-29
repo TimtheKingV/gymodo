@@ -415,4 +415,4 @@ export {
   type UebungTempo,
 } from "./kamera.js";
 export { flowDauerS, listFlows, pruefeFlowRun, recordFlowRun } from "./flows.js";
-export type { Flow, FlowRunEingabe, FlowSchritt } from "./flows.js";
+export type { Flow, FlowRunEingabe, FlowRunSchritt, FlowSchritt } from "./flows.js";
