@@ -1,0 +1,139 @@
+import XCTest
+@testable import Koerperbild
+
+/// Spielt Tims echte Frontal-Aufnahmen (Handy vor der Matte, Spec
+/// docs/superpowers/specs/2026-11-29-flow-frontal-design.md) durch den `FlowZaehler`.
+/// Daten: `data/koerperbild/frontal/<key>.skelett.json` (nur Gelenkpunkte, die Videos bleiben bei Tim)
+/// und `data/koerperbild/frontal/wahrheit.json` (von Hand gezaehlt, mit Pruefabschnitt).
+/// Jede Aufnahme laeuft einmal ueber ihren Abschnitt (Start = Tim ist in der Startlage), kein Loop.
+/// Ein Schluessel steht genau dann in `data/koerperbild/flow-zuordnung.json`, wenn er hier besteht.
+final class FlowFrontalAbspielTests: XCTestCase {
+    private static let wurzel: String = URL(fileURLWithPath: #filePath)
+        .deletingLastPathComponent() // KoerperbildTests
+        .deletingLastPathComponent() // Tests
+        .deletingLastPathComponent() // Koerperbild
+        .deletingLastPathComponent() // Packages
+        .deletingLastPathComponent() // ios-member
+        .deletingLastPathComponent() // apps
+        .deletingLastPathComponent() // Repo
+        .path
+
+    struct Fall {
+        let key: String
+        let profil: Kameraprofil
+        let signal: Signal
+        let seite: Seitenwahl
+        let beginntMit: Tempophase
+    }
+
+    /// Frontale Einrichtung je Uebung; die Ergebnisse stehen in docs/flows/hiit-20-min-frontal-bericht.md.
+    static let faelle: [Fall] = [
+        // Liegestuetz von vorn: Huefte und Beine verdeckt (Huefte 9 % sicher), Arme 60-80 %.
+        Fall(key: "bw_pushup", profil: .oberkoerper, signal: .ellbogen, seite: .beide, beginntMit: .senken),
+    ]
+
+    struct Wahrheit: Decodable {
+        let quelle: String
+        let abschnitt: [Double]
+        let art: String
+        let wahrheit: Double
+        let zeitpunkte: [Double]
+        let gegenproben: [Gegenprobe]
+        struct Gegenprobe: Decodable { let signal: String; let abschnitt: [Double]; let grund: String }
+        var bereich: ClosedRange<Double> { abschnitt[0]...abschnitt[1] }
+    }
+
+    struct Ergebnis {
+        let gezaehlt: Int
+        let gehalten: TimeInterval
+        let erkanntAnteil: Double
+    }
+
+    static func wahrheiten() throws -> [String: Wahrheit] {
+        try JSONDecoder().decode([String: Wahrheit].self, from: Data(contentsOf: URL(
+            fileURLWithPath: wurzel + "/data/koerperbild/frontal/wahrheit.json")))
+    }
+
+    static func folge(_ key: String) throws -> Skelettfolge {
+        try Skelettfolge(daten: Data(contentsOf: URL(
+            fileURLWithPath: wurzel + "/data/koerperbild/frontal/\(key).skelett.json")))
+    }
+
+    static func flowZuordnung() throws -> [String: [String: Any]] {
+        try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: URL(
+            fileURLWithPath: wurzel + "/data/koerperbild/flow-zuordnung.json"))) as? [String: [String: Any]])
+    }
+
+    /// Ein Durchlauf ueber `abschnitt`: `start` beim ersten Bild darin, Tempo 1 / 0 / 1.
+    static func spiele(_ fall: Fall, abschnitt: ClosedRange<Double>) throws -> Ergebnis {
+        let folge = try folge(fall.key)
+        let vorgabe = try XCTUnwrap(Kameravorgabe(profil: fall.profil, signal: fall.signal, seite: fall.seite))
+        var z = FlowZaehler(vorgabe: vorgabe, tempo: Uebungstempo(senken: 1, halten: 0, heben: 1, beginntMit: fall.beginntMit))
+        var gestartet = false
+        var bilder = 0
+        var erkannt = 0
+        for (i, bild) in folge.bilder.enumerated() {
+            let t = Double(i) / folge.bildrate
+            guard abschnitt.contains(t) else { continue }
+            if !gestartet { z.start(t: t); gestartet = true }
+            z.bild(t: t, skelett: bild)
+            bilder += 1
+            if z.erkannt { erkannt += 1 }
+        }
+        return Ergebnis(gezaehlt: z.wiederholungen, gehalten: z.haltezaehler?.gehalten ?? 0,
+                        erkanntAnteil: bilder == 0 ? 0 : Double(erkannt) / Double(bilder))
+    }
+
+    /// Zaehlen: Abweichung hoechstens max(1, Wahrheit / 10). Halten: 0,9 bis 1,1 x Wahrheit.
+    static func bestanden(_ e: Ergebnis, _ w: Wahrheit, halten: Bool) -> Bool {
+        if halten { return e.gehalten >= 0.9 * w.wahrheit && e.gehalten <= 1.1 * w.wahrheit }
+        let soll = Int(w.wahrheit.rounded())
+        return abs(e.gezaehlt - soll) <= max(1, soll / 10)
+    }
+
+    func testFlowZuordnungEnthaeltGenauDieFrontalBestandenen() throws {
+        let wahrheiten = try Self.wahrheiten()
+        let zuordnung = try Self.flowZuordnung()
+        var bestandene = Set<String>()
+        for fall in Self.faelle {
+            let w = try XCTUnwrap(wahrheiten[fall.key], fall.key)
+            let halten = fall.signal.istHaltung
+            XCTAssertEqual(w.art, halten ? "halten" : "zaehlen", fall.key)
+            let e = try Self.spiele(fall, abschnitt: w.bereich)
+            let ok = Self.bestanden(e, w, halten: halten)
+            if ok { bestandene.insert(fall.key) }
+            print(String(format: "FlowFrontalAbspiel %@ %@/%@/%@/%@ %@ wahrheit %.1f erkannt %.1f %% %@",
+                         fall.key, fall.profil.rawValue, fall.signal.rawValue, fall.seite.rawValue, fall.beginntMit.rawValue,
+                         halten ? String(format: "gehalten %.2f s", e.gehalten) : "gezaehlt \(e.gezaehlt)",
+                         w.wahrheit, e.erkanntAnteil * 100, ok ? "bestanden" : "durchgefallen"))
+        }
+        // Bis die Seitenansicht-Eintraege entfernt sind (Plan Task 7), nur ueber die Faelle hier.
+        XCTAssertEqual(Set(zuordnung.keys).intersection(Self.faelle.map(\.key)), bestandene)
+    }
+
+    /// Nur Auskunft: dieselben Faelle ab t = 0 ueber die ganze Aufnahme (mit Hinlegen bzw. Aufstellen).
+    func testAuskunftAbNull() throws {
+        for fall in Self.faelle {
+            let e = try Self.spiele(fall, abschnitt: 0...Double.greatestFiniteMagnitude)
+            print(String(format: "FlowFrontalAbspiel Auskunft ab 0 %@ gezaehlt %d gehalten %.2f s erkannt %.1f %%",
+                         fall.key, e.gezaehlt, e.gehalten, e.erkanntAnteil * 100))
+        }
+    }
+
+    /// Gegenproben aus wahrheit.json: in diesen Abschnitten darf das Signal nichts zaehlen bzw. halten.
+    /// Signalnamen, die es (noch) nicht gibt, werden uebersprungen.
+    func testGegenproben() throws {
+        for (key, w) in try Self.wahrheiten().sorted(by: { $0.key < $1.key }) {
+            for probe in w.gegenproben {
+                guard let signal = Signal(rawValue: probe.signal) else { continue }
+                let fall = Fall(key: key, profil: .frontalKopf, signal: signal,
+                                seite: signal.istGeteilt ? .jede : .beide, beginntMit: .heben)
+                let e = try Self.spiele(fall, abschnitt: probe.abschnitt[0]...probe.abschnitt[1])
+                print(String(format: "FlowFrontalAbspiel Gegenprobe %@ als %@ (%@) gezaehlt %d gehalten %.2f s",
+                             key, probe.signal, probe.grund, e.gezaehlt, e.gehalten))
+                XCTAssertEqual(e.gezaehlt, 0, "\(key) als \(probe.signal): \(probe.grund)")
+                XCTAssertEqual(e.gehalten, 0, "\(key) als \(probe.signal): \(probe.grund)")
+            }
+        }
+    }
+}

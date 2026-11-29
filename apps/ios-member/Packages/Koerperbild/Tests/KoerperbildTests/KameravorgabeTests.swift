@@ -16,6 +16,11 @@ final class KameravorgabeTests: XCTestCase {
         XCTAssertTrue(v.pflichtgelenke(.links).isSuperset(of: [.handL, .handR, .schulterL, .schulterR]))
         XCTAssertNotNil(Kameravorgabe(profil: .stuetzBoden, signal: .haltungPlank, seite: .beide))
     }
+    func testFrontalKopfVerlangtNurNaseUndSchulter() {
+        let v = Kameravorgabe(profil: .frontalKopf, signal: .ellbogen, seite: .beide)!
+        XCTAssertEqual(Kameraprofil(rawValue: "frontal_kopf"), .frontalKopf)
+        XCTAssertEqual(v.pflichtgelenke(.links), [.nase, .schulterL, .ellbogenL, .handL])
+    }
     func testPflichtgelenkeLiegendNurSignal() {
         let v = Kameravorgabe(profil: .liegend, signal: .ellbogen, seite: .beide)!
         XCTAssertEqual(v.pflichtgelenke(.rechts), [.schulterR, .ellbogenR, .handR])
