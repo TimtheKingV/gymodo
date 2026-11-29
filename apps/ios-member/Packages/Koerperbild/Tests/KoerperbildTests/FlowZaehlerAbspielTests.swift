@@ -4,8 +4,9 @@ import XCTest
 /// Spielt die vorgerechneten Skelette der Uebungsvideos aus dem Flow "HIIT 20 Minuten" durch den
 /// `FlowZaehler`: Start bei t = 0, das Video laeuft in Schleife, bis 40 s erreicht sind.
 /// Erwartet sind die Wiederholungen im Loop mal die Durchlaeufe, Toleranz hoechstens 1 oder ein Zehntel.
-/// Eine Uebung steht genau dann in `data/koerperbild/flow-zuordnung.json`, wenn sie so zaehlt;
-/// durchgefallene Uebungen laufen im Flow mit der Uhr (Bericht: docs/flows/hiit-20-min-kamera-bericht.md).
+/// Seit 29.11.2026 (Flow frontal) entscheidet dieser Test nicht mehr ueber `data/koerperbild/flow-zuordnung.json`;
+/// das tut `FlowFrontalAbspielTests` an Tims Frontal-Aufnahmen. Hier bleibt die Seitenansicht als Beleg
+/// (Bericht: docs/flows/hiit-20-min-kamera-bericht.md): `bestehenSeitlich` haelt fest, welche Faelle bestehen.
 final class FlowZaehlerAbspielTests: XCTestCase {
     private let wurzel: String = URL(fileURLWithPath: #filePath)
         .deletingLastPathComponent() // KoerperbildTests
@@ -29,6 +30,13 @@ final class FlowZaehlerAbspielTests: XCTestCase {
         /// Aus dem Video bestimmt: Umkehrpunkte des Signalwinkels und Sichtpruefung der Einzelbilder.
         let wiederholungenImLoop: Int
     }
+
+    /// Seitenansicht-Faelle, die am Katalogvideo bestehen (Stand Bericht 29.11.2026); Scissor und Flutter Kicks nicht.
+    static let bestehenSeitlich: Set<String> = [
+        "bw_jumping_jack", "bw_squat_floor_touch", "bw_squat_pulse", "bw_burpee_slow", "bw_burpee_jump", "bw_pushup",
+        "bw_back_extension_floor", "bw_reverse_lunge", "bw_leg_raise_lying", "bw_v_up", "bw_squat_jump",
+        "bw_high_kicks", "bw_mountain_climber", "bw_skater_jump", "bw_russian_twist", "bw_plank", "bw_crunch_hold",
+    ]
 
     /// Profile wie in der Planvorgabe, Seite beide, Tempo 1 / 0 / 1.
     static let faelle: [Fall] = [
@@ -169,13 +177,12 @@ final class FlowZaehlerAbspielTests: XCTestCase {
     }
 
     func testHalteuebungenMessenDieHaltezeit() throws {
-        let zuordnung = try flowZuordnung()
         for fall in Self.haltefaelle {
             let e = try spieleHalten(key: fall.key, profil: fall.profil, signal: fall.signal, erwartet: fall.erwartet)
             print(String(format: "FlowZaehlerAbspiel %@ gehalten %.2f s erwartet %.2f s (%d Durchlaeufe, Bilder in Lage %.2f s) %@",
                          fall.key, e.gehalten, e.erwartet, e.durchlaeufe, e.videozeitInLage,
                          e.bestanden ? "bestanden" : "durchgefallen"))
-            XCTAssertEqual(zuordnung[fall.key] != nil, e.bestanden,
+            XCTAssertEqual(Self.bestehenSeitlich.contains(fall.key), e.bestanden,
                            "\(fall.key): gehalten \(e.gehalten) s, erwartet \(e.erwartet) s")
         }
         for probe in Self.gegenproben {
@@ -242,22 +249,15 @@ final class FlowZaehlerAbspielTests: XCTestCase {
                         skelettAnteil: Double(mitSkelett) / Double(folge.bilder.count))
     }
 
-    private func flowZuordnung() throws -> [String: [String: Any]] {
-        try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: URL(
-            fileURLWithPath: wurzel + "/data/koerperbild/flow-zuordnung.json"))) as? [String: [String: Any]])
-    }
 
-    func testFlowZuordnungEnthaeltGenauDieUebungenDieRichtigZaehlen() throws {
-        let zuordnung = try flowZuordnung()
-        XCTAssertEqual(Set(zuordnung.keys).subtracting(Self.faelle.map(\.key) + Self.haltefaelle.map(\.key)), [],
-                       "Eintrag ohne Pruefung gegen das Video")
+    func testSeitenansichtZaehltWieImBericht() throws {
         for fall in Self.faelle {
             let e = try spiele(fall)
             print(String(format: "FlowZaehlerAbspiel %@ gezaehlt %d erwartet %d (%d Durchlaeufe) erkannt %.1f %% Skelett %.1f %% %@",
                          fall.key, e.gezaehlt, e.erwartet, e.durchlaeufe, e.erkanntAnteil * 100, e.skelettAnteil * 100,
                          e.bestanden ? "bestanden" : "durchgefallen"))
-            XCTAssertEqual(zuordnung[fall.key] != nil, e.bestanden,
-                           "\(fall.key): gezaehlt \(e.gezaehlt), erwartet \(e.erwartet), Abweichung unter \(e.durchlaeufe) noetig")
+            XCTAssertEqual(Self.bestehenSeitlich.contains(fall.key), e.bestanden,
+                           "\(fall.key): gezaehlt \(e.gezaehlt), erwartet \(e.erwartet)")
         }
     }
 
@@ -277,31 +277,5 @@ final class FlowZaehlerAbspielTests: XCTestCase {
         // Ab 20 erwarteten Wiederholungen ein Zehntel.
         XCTAssertTrue(ergebnis(36, 40, 40).bestanden)
         XCTAssertFalse(ergebnis(35, 40, 40).bestanden)
-    }
-
-    /// Die verbliebenen Eintraege tragen die Werte, mit denen hier gezaehlt wurde.
-    func testEintraegeStimmenMitDerVorgabeUeberein() throws {
-        let zuordnung = try flowZuordnung()
-        for fall in Self.faelle {
-            guard let eintrag = zuordnung[fall.key] else { continue }
-            let kamera = try XCTUnwrap(eintrag["kamera"] as? [String: Any], fall.key)
-            XCTAssertEqual(kamera["profil"] as? String, fall.profil.rawValue, fall.key)
-            XCTAssertEqual(kamera["signal"] as? String, fall.signal.rawValue, fall.key)
-            XCTAssertEqual(kamera["seite"] as? String, fall.seite.rawValue, fall.key)
-            XCTAssertEqual(kamera["beginnt_mit"] as? String, fall.beginntMit.rawValue, fall.key)
-            let tempo = try XCTUnwrap(eintrag["tempo"] as? [String: Double], fall.key)
-            XCTAssertEqual(tempo, ["senken_s": 1, "halten_s": 0, "heben_s": 1], fall.key)
-        }
-        // Halteuebungen: Seite beide; Tempo und Beginn braucht nur das Einlesen in der App.
-        for fall in Self.haltefaelle {
-            guard let eintrag = zuordnung[fall.key] else { continue }
-            let kamera = try XCTUnwrap(eintrag["kamera"] as? [String: Any], fall.key)
-            XCTAssertEqual(kamera["profil"] as? String, fall.profil.rawValue, fall.key)
-            XCTAssertEqual(kamera["signal"] as? String, fall.signal.rawValue, fall.key)
-            XCTAssertEqual(kamera["seite"] as? String, Seitenwahl.beide.rawValue, fall.key)
-            XCTAssertEqual(kamera["beginnt_mit"] as? String, Tempophase.senken.rawValue, fall.key)
-            let tempo = try XCTUnwrap(eintrag["tempo"] as? [String: Double], fall.key)
-            XCTAssertEqual(tempo, ["senken_s": 1, "halten_s": 0, "heben_s": 1], fall.key)
-        }
     }
 }

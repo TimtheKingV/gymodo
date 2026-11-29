@@ -119,8 +119,22 @@ final class FlowFrontalAbspielTests: XCTestCase {
                          halten ? String(format: "gehalten %.2f s", e.gehalten) : "gezaehlt \(e.gezaehlt)",
                          w.wahrheit, e.erkanntAnteil * 100, ok ? "bestanden" : "durchgefallen"))
         }
-        // Bis die Seitenansicht-Eintraege entfernt sind (Plan Task 7), nur ueber die Faelle hier.
-        XCTAssertEqual(Set(zuordnung.keys).intersection(Self.faelle.map(\.key)), bestandene)
+        XCTAssertEqual(Set(zuordnung.keys), bestandene)
+    }
+
+    /// Die Eintraege tragen genau die Werte, mit denen hier gezaehlt wurde, Tempo 1 / 0 / 1.
+    func testEintraegeStimmenMitDemFallUeberein() throws {
+        let zuordnung = try Self.flowZuordnung()
+        for fall in Self.faelle {
+            guard let eintrag = zuordnung[fall.key] else { continue }
+            let kamera = try XCTUnwrap(eintrag["kamera"] as? [String: Any], fall.key)
+            XCTAssertEqual(kamera["profil"] as? String, fall.profil.rawValue, fall.key)
+            XCTAssertEqual(kamera["signal"] as? String, fall.signal.rawValue, fall.key)
+            XCTAssertEqual(kamera["seite"] as? String, fall.seite.rawValue, fall.key)
+            XCTAssertEqual(kamera["beginnt_mit"] as? String, fall.beginntMit.rawValue, fall.key)
+            let tempo = try XCTUnwrap(eintrag["tempo"] as? [String: Double], fall.key)
+            XCTAssertEqual(tempo, ["senken_s": 1, "halten_s": 0, "heben_s": 1], fall.key)
+        }
     }
 
     /// Nur Auskunft: dieselben Faelle ab t = 0 ueber die ganze Aufnahme (mit Hinlegen bzw. Aufstellen).
