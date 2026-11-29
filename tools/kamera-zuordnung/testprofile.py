@@ -6,9 +6,9 @@ catalog/gymtavo.json und schreibt
 apps/ios-member/FitnessMember/Resources/KameraTestprofile.json: je Uebung mit
 Profil ganzkoerper_stehend oder oberkoerper Name, Schluessel, Kamera und Tempo,
 sortiert nach Schluessel. Die Eintraege der Flow-Zuordnung (Kamera-Schritte der
-Follow-along-Flows) kommen unabhaengig vom Profil hinzu und ersetzen einen
-gleichen Schluessel aus dem Zuordnungsvorschlag; sie tragen "flow": true, damit
-der Flow sie bei gleichem Namen vorzieht. Nur Standardbibliothek; aus der Repo-Wurzel starten:
+Follow-along-Flows, frontal geprueft) kommen unabhaengig vom Profil als eigene
+Eintraege mit "flow": true hinzu, auch neben einem gleichen Schluessel aus dem
+Zuordnungsvorschlag: der Flow liest nur sie, das normale Training nur die anderen. Nur Standardbibliothek; aus der Repo-Wurzel starten:
 
     python3 tools/kamera-zuordnung/testprofile.py
 
@@ -32,15 +32,16 @@ def main() -> None:
     zuordnung = json.loads(ZUORDNUNG.read_text("utf-8"))
     gewaehlt = {key: z for key, z in zuordnung.items() if z["kamera"]["profil"] in PROFILE}
     flow = json.loads(FLOW_ZUORDNUNG.read_text("utf-8"))
-    gewaehlt.update(flow)
     eintraege = []
-    for key in sorted(gewaehlt):
-        z = gewaehlt[key]
-        eintrag = {"name": namen[key], "key": key, "kamera": z["kamera"], "tempo": z["tempo"]}
+    # Training und Flow nebeneinander, auch bei gleichem Schluessel: der Flow ist frontal
+    # geprueft und gilt nur dort ("flow": true), das Training liest nur die anderen.
+    for key in sorted(set(gewaehlt) | set(flow)):
+        if key in gewaehlt:
+            z = gewaehlt[key]
+            eintraege.append({"name": namen[key], "key": key, "kamera": z["kamera"], "tempo": z["tempo"]})
         if key in flow:
-            # Kennzeichen: im Flow gewinnt dieser Eintrag bei gleichem Namen.
-            eintrag["flow"] = True
-        eintraege.append(eintrag)
+            z = flow[key]
+            eintraege.append({"name": namen[key], "key": key, "kamera": z["kamera"], "tempo": z["tempo"], "flow": True})
     AUSGABE.write_text(json.dumps(eintraege, ensure_ascii=False, indent=2) + "\n", "utf-8")
     print(f"{len(eintraege)} Testprofile -> {AUSGABE.relative_to(WURZEL)}")
 

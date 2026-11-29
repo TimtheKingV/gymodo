@@ -77,12 +77,10 @@ struct FlowUebungen {
 }
 
 extension Kameraprofil {
-    /// Wohin das Mitglied schaut oder steht, wenn die Kamera zaehlt; nil ohne Kamera.
+    /// Wohin das Mitglied schaut, wenn die Kamera im Flow zaehlt; nil ohne Kamera. Seit 29.11.2026 wird der
+    /// Flow nur frontal geprueft (Handy fest vor der Matte, Spec docs/superpowers/specs/2026-11-29-flow-frontal-design.md):
+    /// eine Ansage fuer alle Profile. Liegend auf dem Ruecken Fuesse, auf dem Bauch und im Stuetz Kopf zur Kamera.
     var blickzeile: String? {
-        switch self {
-        case .ganzkoerperStehend, .stuetzBoden, .liegend: "Stell dich seitlich zur Kamera"
-        case .oberkoerper, .zugHaengend, .ganzkoerperFrontal: "Schau zur Kamera"
-        case .ohneKamera: nil
-        }
+        self == .ohneKamera ? nil : "Handy vor die Matte – schau zur Kamera"
     }
 }

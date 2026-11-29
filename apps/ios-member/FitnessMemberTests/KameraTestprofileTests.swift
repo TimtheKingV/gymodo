@@ -27,36 +27,41 @@ struct KameraTestprofileTests {
         #expect(KameraTestprofile.katalogKey(name: "Dips") == "assisted_dip")
     }
 
-    /// Die Flow-Uebungen (data/koerperbild/flow-zuordnung.json) kommen unabhaengig
-    /// vom Profil-Filter hinzu; die Eintraege aus dem Zuordnungsvorschlag bleiben.
+    /// Die Flow-Uebungen (data/koerperbild/flow-zuordnung.json, frontal geprueft) stehen als eigene Eintraege
+    /// mit `"flow": true` in der Datei und wirken nur im Flow.
     @Test func flowUebungenHabenEinTestprofil() {
-        let liegestuetz = KameraTestprofile.eintraege["Liegestütz"]
+        let liegestuetz = KameraTestprofile.flowEintraege["Liegestütz"]
         #expect(liegestuetz?.key == "bw_pushup")
-        #expect(liegestuetz?.kamera.profil == "stuetz_boden")
+        #expect(liegestuetz?.kamera.profil == "oberkoerper")
         #expect(liegestuetz?.kamera.signal == "ellbogen")
         #expect(liegestuetz?.tempo.senkenS == 1)
         #expect(liegestuetz?.tempo.haltenS == 0)
         #expect(liegestuetz?.tempo.hebenS == 1)
-        let jack = KameraTestprofile.eintraege["Jumping Jack"]
-        #expect(jack?.key == "bw_jumping_jack")
-        #expect(jack?.kamera.profil == "oberkoerper")
-        #expect(jack?.kamera.signal == "schulter")
-        #expect(jack?.kamera.beginntMit == "heben")
+        let plank = KameraTestprofile.flowEintraege["Plank"]
+        #expect(plank?.kamera.profil == "frontal_kopf")
+        #expect(plank?.kamera.signal == "haltung_plank_frontal")
         #expect(KameraTestprofile.eintraege["Dips"]?.key == "assisted_dip")
         #expect(KameraTestprofile.eintraege["Bizepscurl"]?.key == "bb_curl")
     }
 
-    /// Vier Katalogübungen heißen „Ausfallschritt – rückwärts“. Der Flow nutzt
-    /// `bw_reverse_lunge` mit dem Flow-Tempo; das normale Training behält den
-    /// ersten Eintrag nach Schlüssel (`bb_reverse_lunge`, 3 / 1 / 2).
+    /// Das normale Training nimmt keine Flow-Eintraege: Frontal-Profile (Liegestuetz `oberkoerper`,
+    /// Russian Twist und Klappmesser mit Kamera) sollen dort nichts aendern (Spec Flow frontal, 5.2).
+    @Test func trainingNimmtKeineFlowEintraege() {
+        #expect(KameraTestprofile.eintraege.values.allSatisfy { $0.flow != true })
+        #expect(KameraTestprofile.eintraege["Liegestütz"] == nil)
+        #expect(KameraTestprofile.eintraege["Klappmesser"] == nil)
+        let normal = KameraTestprofile.ergaenzt(Self.uebung(name: "Russian Twist"), eingeschaltet: true)
+        #expect(normal.kamera == nil)
+    }
+
+    /// Drei Katalogübungen heißen „Russian Twist“. Der Flow nutzt `bw_russian_twist` mit seinem
+    /// Frontal-Eintrag; das normale Training bekommt keinen.
     @Test func flowLoestGleichnamigeUebungAufIhrenFlowEintragAuf() {
-        let flow = KameraTestprofile.ergaenzt(Self.uebung(name: "Ausfallschritt – rückwärts"),
-                                              eingeschaltet: true, imFlow: true)
+        let flow = KameraTestprofile.ergaenzt(Self.uebung(name: "Russian Twist"), eingeschaltet: true, imFlow: true)
+        #expect(flow.kamera?.signal == "kopf_seitlich")
         #expect(flow.tempo == TempoDTO(senkenS: 1, haltenS: 0, hebenS: 1))
-        #expect(KameraTestprofile.flowKatalogKey(name: "Ausfallschritt – rückwärts") == "bw_reverse_lunge")
-        let normal = KameraTestprofile.ergaenzt(Self.uebung(name: "Ausfallschritt – rückwärts"), eingeschaltet: true)
-        #expect(normal.tempo == TempoDTO(senkenS: 3, haltenS: 1, hebenS: 2))
-        #expect(KameraTestprofile.katalogKey(name: "Ausfallschritt – rückwärts") == "bb_reverse_lunge")
+        #expect(KameraTestprofile.flowKatalogKey(name: "Russian Twist") == "bw_russian_twist")
+        #expect(KameraTestprofile.katalogKey(name: "Russian Twist") == nil)
     }
 
     /// Jede Übung aus data/koerperbild/flow-zuordnung.json löst im Flow auf ihren

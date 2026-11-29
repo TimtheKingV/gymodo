@@ -12,7 +12,7 @@ extension BootstrapResponse.Exercise {
     /// oder unbekannter Seite sowie bei einem Kameraprofil ohne Signal. Fehlende
     /// Seite (null bei `ohne_kamera`) gilt als `.beide`.
     /// Ausserhalb des Flows (`imFlow: false`) zusaetzlich nil bei Sekunden-
-    /// Uebungen, beim Profil `ganzkoerper_frontal`, bei der Seite `jede` und bei
+    /// Uebungen, bei den Profilen `ganzkoerper_frontal` und `frontal_kopf`, bei der Seite `jede` und bei
     /// allen Signalen ausser den vier Gelenkwinkeln: `KameraSatzAblauf` bekommt
     /// nie ein Halte- oder Positionssignal. Im Flow (Spec 5.1a) gilt jedes
     /// bekannte Signal, auch an Sekunden-Uebungen (Plank, Mountain Climber).
@@ -21,7 +21,7 @@ extension BootstrapResponse.Exercise {
         guard umfangPasst, let kamera,
               tempophase(kamera.beginntMit) != nil,
               let profil = Kameraprofil(rawValue: kamera.profil),
-              imFlow || profil != .ganzkoerperFrontal else { return nil }
+              imFlow || (profil != .ganzkoerperFrontal && profil != .frontalKopf) else { return nil }
         var signal: Signal?
         if let roh = kamera.signal {
             guard let bekannt = Signal(rawValue: roh), imFlow || bekannt.istWinkel else { return nil }

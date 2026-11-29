@@ -82,7 +82,7 @@ struct FlowSeiteTests {
         #expect(s.name == "Kniebeuge")
         #expect(s.schrittIndex == 2)
         #expect(s.anteil == 14.0 / 20)
-        #expect(s.blickzeile == "Stell dich seitlich zur Kamera")
+        #expect(s.blickzeile == "Handy vor die Matte – schau zur Kamera")
     }
 
     @Test func pauseOhneKameraOhneBlickzeile() throws {
@@ -105,7 +105,7 @@ struct FlowSeiteTests {
         #expect(s.name == "Kniebeuge")
         #expect(s.flaeche == .video(exerciseId: "knie"))
         #expect(s.anteil == 3.0 / Double(FlowAblauf.countdownS))
-        #expect(s.blickzeile == "Stell dich seitlich zur Kamera")
+        #expect(s.blickzeile == "Handy vor die Matte – schau zur Kamera")
     }
 
     @Test func schrittOhneUebungBleibtRing() throws {

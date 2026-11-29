@@ -98,4 +98,11 @@ struct UebungKameraTests {
         let u = try dekodiere(#"{"id":"e1","name":"Lauf","volumeKind":"meters","targetMin":100,"targetMax":200,"kamera":{"profil":"ganzkoerper_stehend","signal":"knie","seite":"beide","beginntMit":"senken"}}"#)
         #expect(u.kameravorgabe(imFlow: true) == nil)
     }
+
+    /// `frontal_kopf` (Handy vor der Matte) gilt nur im Flow, wie `ganzkoerper_frontal`.
+    @Test func frontalKopfNurImFlow() throws {
+        let u = try dekodiere(#"{"id":"e1","name":"Klappmesser","volumeKind":"reps","targetMin":10,"targetMax":20,"kamera":{"profil":"frontal_kopf","signal":"kopf_hoehe","seite":"beide","beginntMit":"heben"}}"#)
+        #expect(u.kameravorgabe(imFlow: false) == nil)
+        #expect(u.kameravorgabe(imFlow: true) == Kameravorgabe(profil: .frontalKopf, signal: .kopfHoehe, seite: .beide))
+    }
 }
