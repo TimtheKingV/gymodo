@@ -8,7 +8,7 @@ Seit diesem Stand gilt der Flow nur noch **frontal**: Das Handy steht hochkant f
 
 - **Aufnahmen:** Tim, 29.11.2026, iPhone hochkant am Boden vor der Matte, in seiner Wohnung. Die Videos bleiben auf seinem Mac. Im Repo liegen nur die Skelette (`data/koerperbild/frontal/<key>.skelett.json`, gerechnet mit `skelette-rechnen`, Apples Vision wie in der App) und die Wahrheit (`data/koerperbild/frontal/wahrheit.json`).
 - **Wahrheit:** von Hand gezählt an Kontaktbögen (2–4 Bilder je Sekunde), dazu ein Blick auf Ellbogenwinkel bzw. Nasenlage. Je Aufnahme ein **Prüfabschnitt**, der beginnt, sobald Tim in der Startlage ist. Im Flow nimmt man die Startlage in der Pause davor ein.
-- **Test:** `FlowFrontalAbspielTests` spielt jede Aufnahme einmal über ihren Abschnitt durch den `FlowZaehler` (Tempo 1 / 0 / 1, kein Loop).
+- **Test:** `FlowFrontalAbspielTests` spielt jede Aufnahme einmal über ihren Abschnitt durch den `FlowZaehler` (Tempo 1 / 0 / 1, kein Loop). Wie in der App bekommt der Zähler schon 1,5 s vor dem Abschnitt Bilder (Vorlauf, ohne `start`), so dass die Erkennung beim Start bestanden ist.
   - Zählen besteht bei einer Abweichung von höchstens `max(1, Wahrheit / 10)`.
   - Halten besteht bei 0,9 bis 1,1 × Wahrheit.
   - Ein Schlüssel steht genau dann in `data/koerperbild/flow-zuordnung.json`, wenn er besteht.
@@ -24,10 +24,10 @@ swift test --filter FlowFrontalAbspielTests
 
 | Schritt | Übung | Schlüssel | Profil / Signal / Seite / beginnt mit | Abschnitt | Wahrheit | Gezählt bzw. gehalten | Erkannt | Ab 0 (Auskunft) | Ergebnis |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | High Kicks | `bw_high_kicks` | frontal_kopf / fuss_luecke / jede / heben | 1,5–15,0 s | 10 | 9 | 100 % | 9 | bestanden (Hypothese) |
-| 4 | Klappmesser | `bw_v_up` | frontal_kopf / kopf_hoehe / beide / heben | 2,3–17,6 s | 6 | 5 | 100 % | 6 | bestanden |
+| 1 | High Kicks | `bw_high_kicks` | frontal_kopf / fuss_luecke / jede / heben | 1,5–15,0 s | 10 | 10 | 100 % | 10 | bestanden (Hypothese) |
+| 4 | Klappmesser | `bw_v_up` | frontal_kopf / kopf_hoehe / beide / heben | 2,7–17,6 s | 6 | 6 | 100 % | 6 | bestanden |
 | 8 | Plank | `bw_plank` | frontal_kopf / haltung_plank_frontal / beide | 1,5–14,7 s | 9,5 s | 9,53 s | 88 % | 10,15 s | bestanden (Halten) |
-| 10 | Russian Twist | `bw_russian_twist` | frontal_kopf / kopf_seitlich / jede / heben | 2,3–13,0 s | 8 | 7 | 100 % | 8 | bestanden |
+| 10 | Russian Twist | `bw_russian_twist` | frontal_kopf / kopf_seitlich / jede / heben | 2,3–13,0 s | 8 | 8 | 100 % | 8 | bestanden |
 | 12 | Liegestütz | `bw_pushup` | oberkoerper / ellbogen / beide / senken | 2,6–14,8 s | 5 | 5 | 100 % | 8 | bestanden |
 
 Gegenproben, alle 0:
@@ -49,13 +49,13 @@ Beim Plank liegt Tim ab 11,5 s flach auf dem Bauch. Der Abschnitt schließt das 
 - **Profil `frontal_kopf`:** Pflicht ist nur die Nase, alles Weitere bringt das Signal mit. Hüfte, Knie und Füße sind frontal am Boden fast nie sicher (Plank 0 %, Liegestütz 9 %, Klappmesser 0 %). Gilt nur im Flow. Die Person gilt erst nach **2 s** ohne Pflichtgelenke als verloren (sonst 1 s), weil beim Klappmesser die Füße in der Liegephase bis 1,6 s die ganze Person verdecken. Mit 1 s kostete jede Rückkehr eine Wiederholung (3 statt 6).
 - **`kopf_seitlich`:** Nase gegen Schultermitte, geteilt durch die Schulterbreite. Je Seite der Ausschlag zu ihr. In der Drehung ±60 bis ±130, in Ruhe ±5.
 - **`kopf_hoehe`:** Nasenhöhe im Bild × 500, ohne Bezug auf die Schultern (beim Klappmesser nur in ~45 % der Bilder sicher). Je Wiederholung etwa 95.
-- **`fuss_luecke`:** je Seite 100, wenn der eigene Fuß unsicher ist und der andere sicher, sonst 0. Beide Hüften müssen sicher sein.
+- **`fuss_luecke`:** je Seite 100, wenn der eigene Fuß unsicher ist und der andere sicher, sonst 0. Beide Hüften müssen sicher sein. Der Ausschlag gilt erst, wenn der Fuß mindestens 0,2 s fehlt (Fußgelenke flackern; ein Einzelbild ohne Fuß zählte sonst als Kick). Bilder ohne Wert bis 0,25 s unterbrechen eine Lücke nicht.
 - **`haltung_plank_frontal`:** beide Hände mindestens 0,6 Schulterbreiten unter ihrer Schulter (Stütz: 0,92–1,10), Nase höchstens 0,35 Schulterbreiten über der Schultermitte (Stütz 0,13–0,21, Stehen ab 0,41, Sitzen Median 0,56). Keine Ruheregel.
 - **Liegestütz** braucht kein neues Signal: Profil `oberkoerper`, Ellbogenwinkel.
 
 ## Schritte mit Uhr (bis ihre Frontal-Aufnahme besteht)
 
-Diese Schritte waren bis 29.11.2026 an Seitenansicht-Videos geprüft. Frontal sind sie noch nicht belegt und laufen deshalb mit der Uhr. Ihre Seitenwerte stehen in `docs/flows/hiit-20-min-kamera-bericht.md` und in der Git-Geschichte von `flow-zuordnung.json`.
+Diese Schritte waren bis 29.11.2026 an Seitenansicht-Videos geprüft. Frontal sind sie noch nicht belegt und laufen deshalb mit der Uhr. Ihre Seitenwerte stehen in `data/koerperbild/seitlich-geprueft.json` (gelten weiter im Debug-Training außerhalb des Flows) und in `docs/flows/hiit-20-min-kamera-bericht.md`.
 
 | # | Schritt | Schlüssel | Lage zur Kamera |
 |---|---|---|---|
@@ -79,10 +79,10 @@ Wie man sie aufnimmt und einträgt: `docs/flows/frontal-aufnahme.md`.
 ## Vorbehalte
 
 - **Eine Person, ein Raum, eine Kleidung, Gegenlicht.** Alle Schwellen sind an Tims Aufnahmen gemessen. Vor einer Freigabe braucht es weitere Personen.
-- **Erste Wiederholung:** Die Erkennung braucht 1 s, bis sie besteht. Wer sofort loslegt, verliert die erste Wiederholung: Klappmesser 5 statt 6 und Russian Twist 7 statt 8 im Abschnitt, ab Sekunde 0 jeweils voll. Kommt die Kamera schon in der Pause davor ins Bild, entfällt das.
+- **Erste Wiederholung:** Die Erkennung braucht 1 s, bis sie besteht. Die App füttert den Zähler schon im Vorlauf vor dem Schritt; ohne diesen Vorlauf (etwa wenn man erst mit dem Start ins Bild kommt) fiele die erste Wiederholung weg (so zählte der Test ohne Vorlauf Klappmesser 5 statt 6 und Russian Twist 7 statt 8).
 - **Liegestütz beim Hinlegen:** Ab Sekunde 0 zählt die Aufnahme 8 statt 5. Beim Hinlegen und beim Wechsel in die Schrägansicht entstehen Fehlzählungen. Im Flow liegt man zu Beginn der Arbeitsphase schon.
 - **Liegestütz nur aus ~2 m:** Sehr nah an der Kamera (unter 1 m) wird die Person kaum erkannt, schräg zählt es 2 von 5.
-- **High Kicks beruhen auf einer Erkennungslücke,** nicht auf einer Messung. Andere Kleidung, anderes Licht oder ein Kick, der den Fuß sichtbar lässt, kann das kippen. 9 von 10 ohne Reserve.
+- **High Kicks beruhen auf einer Erkennungslücke,** nicht auf einer Messung. Andere Kleidung, anderes Licht oder ein Kick, der den Fuß sichtbar lässt, kann das kippen. Ein Fuß, der länger als 0,2 s im Gegenlicht verschwindet, zählt als Kick.
 - **Plank frontal** unterscheidet nicht, ob man auf den Füßen oder auf den Knien stützt. Ist eine Hand verdeckt, ruht die Zeit (beide Hände sind Pflicht, sonst liefen im Sitzen 0,3 s).
 - **Klappmesser ohne Schulterbezug:** Der Wert hängt vom Abstand zur Kamera ab. Bei deutlich weniger als 2 m wird der Ausschlag größer, bei mehr kleiner.
 - **2 s bis „nicht erkannt“** bei Frontal-Schritten: Der Hinweis „Kamera sieht dich gerade nicht“ kommt 1 s später als sonst.

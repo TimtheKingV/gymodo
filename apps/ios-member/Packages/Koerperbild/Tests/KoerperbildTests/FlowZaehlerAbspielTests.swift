@@ -6,7 +6,8 @@ import XCTest
 /// Erwartet sind die Wiederholungen im Loop mal die Durchlaeufe, Toleranz hoechstens 1 oder ein Zehntel.
 /// Seit 29.11.2026 (Flow frontal) entscheidet dieser Test nicht mehr ueber `data/koerperbild/flow-zuordnung.json`;
 /// das tut `FlowFrontalAbspielTests` an Tims Frontal-Aufnahmen. Hier bleibt die Seitenansicht als Beleg
-/// (Bericht: docs/flows/hiit-20-min-kamera-bericht.md): `bestehenSeitlich` haelt fest, welche Faelle bestehen.
+/// (Bericht: docs/flows/hiit-20-min-kamera-bericht.md): `bestehenSeitlich` haelt fest, welche Faelle bestehen;
+/// genau sie stehen in `data/koerperbild/seitlich-geprueft.json` und gelten im Debug-Training.
 final class FlowZaehlerAbspielTests: XCTestCase {
     private let wurzel: String = URL(fileURLWithPath: #filePath)
         .deletingLastPathComponent() // KoerperbildTests
@@ -251,6 +252,10 @@ final class FlowZaehlerAbspielTests: XCTestCase {
 
 
     func testSeitenansichtZaehltWieImBericht() throws {
+        // data/koerperbild/seitlich-geprueft.json (Testprofile des Trainings) nennt genau die bestandenen Faelle.
+        let seitlich = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: URL(
+            fileURLWithPath: wurzel + "/data/koerperbild/seitlich-geprueft.json"))) as? [String: Any])
+        XCTAssertEqual(Set(seitlich.keys), Self.bestehenSeitlich)
         for fall in Self.faelle {
             let e = try spiele(fall)
             print(String(format: "FlowZaehlerAbspiel %@ gezaehlt %d erwartet %d (%d Durchlaeufe) erkannt %.1f %% Skelett %.1f %% %@",

@@ -44,14 +44,20 @@ struct KameraTestprofileTests {
         #expect(KameraTestprofile.eintraege["Bizepscurl"]?.key == "bb_curl")
     }
 
-    /// Das normale Training nimmt keine Flow-Eintraege: Frontal-Profile (Liegestuetz `oberkoerper`,
-    /// Russian Twist und Klappmesser mit Kamera) sollen dort nichts aendern (Spec Flow frontal, 5.2).
+    /// Das normale Training nimmt keine Flow-Eintraege (frontal), behaelt aber die seitlich am Video
+    /// geprueften Profile (data/koerperbild/seitlich-geprueft.json) wie vor dem Flow frontal (Review-Befund I1).
     @Test func trainingNimmtKeineFlowEintraege() {
         #expect(KameraTestprofile.eintraege.values.allSatisfy { $0.flow != true })
-        #expect(KameraTestprofile.eintraege["Liegestütz"] == nil)
-        #expect(KameraTestprofile.eintraege["Klappmesser"] == nil)
+        let liegestuetz = KameraTestprofile.eintraege["Liegestütz"]
+        #expect(liegestuetz?.key == "bw_pushup")
+        #expect(liegestuetz?.kamera.profil == "stuetz_boden")
+        #expect(liegestuetz?.kamera.signal == "ellbogen")
+        let jack = KameraTestprofile.eintraege["Jumping Jack"]
+        #expect(jack?.kamera.profil == "oberkoerper")
+        #expect(jack?.kamera.signal == "schulter")
+        #expect(KameraTestprofile.eintraege["Klappmesser"]?.kamera.profil == "liegend")
         let normal = KameraTestprofile.ergaenzt(Self.uebung(name: "Russian Twist"), eingeschaltet: true)
-        #expect(normal.kamera == nil)
+        #expect(normal.kamera?.signal == "haende_seitlich")
     }
 
     /// Drei Katalogübungen heißen „Russian Twist“. Der Flow nutzt `bw_russian_twist` mit seinem
@@ -61,7 +67,7 @@ struct KameraTestprofileTests {
         #expect(flow.kamera?.signal == "kopf_seitlich")
         #expect(flow.tempo == TempoDTO(senkenS: 1, haltenS: 0, hebenS: 1))
         #expect(KameraTestprofile.flowKatalogKey(name: "Russian Twist") == "bw_russian_twist")
-        #expect(KameraTestprofile.katalogKey(name: "Russian Twist") == nil)
+        #expect(KameraTestprofile.katalogKey(name: "Russian Twist") == "bw_russian_twist")
     }
 
     /// Jede Übung aus data/koerperbild/flow-zuordnung.json löst im Flow auf ihren
