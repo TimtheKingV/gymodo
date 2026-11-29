@@ -36,6 +36,10 @@ final class FlowFrontalAbspielTests: XCTestCase {
         // Klappmesser von vorn, Fuesse zur Kamera: Huefte 0 % sicher, Nase und Schultern um 45-63 %; der Kopf
         // steigt je Wiederholung um etwa 0,19 Bildhoehen (Nase y 0,63 -> 0,44).
         Fall(key: "bw_v_up", profil: .frontalKopf, signal: .kopfHoehe, seite: .beide, beginntMit: .heben),
+        // High Kicks von vorn (Hypothese aus einer Aufnahme): das Bein kommt auf die Kamera zu, der Abstand im Bild
+        // aendert sich kaum; dafuer wird der Fuss des Kickbeins 0,3-0,7 s unsicher, waehrend Hueften und der andere
+        // Fuss sicher bleiben, abwechselnd links und rechts.
+        Fall(key: "bw_high_kicks", profil: .frontalKopf, signal: .fussLuecke, seite: .jede, beginntMit: .heben),
     ]
 
     struct Wahrheit: Decodable {

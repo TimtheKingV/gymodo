@@ -193,4 +193,29 @@ final class SignalTests: XCTestCase {
         }
         XCTAssertEqual(z.wiederholungen, 4)
     }
+
+    private func beine(fussL: Double, fussR: Double, huefte: Double = 1) -> Skelett {
+        Skelett(punkte: [
+            .hueftL: Punkt(x: 0.45, y: 0.5, sicherheit: huefte),
+            .hueftR: Punkt(x: 0.55, y: 0.5, sicherheit: huefte),
+            .fussL: Punkt(x: 0.45, y: 0.95, sicherheit: fussL),
+            .fussR: Punkt(x: 0.55, y: 0.95, sicherheit: fussR),
+        ], seitenverhaeltnis: 1)
+    }
+
+    func testFussLueckeSchlaegtAufDerFehlendenSeiteAus() throws {
+        let s = beine(fussL: 0.1, fussR: 0.8)
+        XCTAssertEqual(try XCTUnwrap(s.wert(.fussLuecke, seite: .links)), 100)
+        XCTAssertEqual(try XCTUnwrap(s.wert(.fussLuecke, seite: .rechts)), 0)
+        let stehen = beine(fussL: 0.9, fussR: 0.9)
+        XCTAssertEqual(try XCTUnwrap(stehen.wert(.fussLuecke, seite: .links)), 0)
+        XCTAssertTrue(Signal.fussLuecke.istGeteilt)
+        XCTAssertEqual(Signal.fussLuecke.gelenke(.links), [.hueftL, .hueftR])
+    }
+
+    func testFussLueckeNilWennBeideFuesseFehlen() {
+        XCTAssertNil(beine(fussL: 0.1, fussR: 0.1).wert(.fussLuecke, seite: .links))
+        XCTAssertNil(beine(fussL: 0.1, fussR: 0.1).wert(.fussLuecke, seite: .rechts))
+        XCTAssertNil(beine(fussL: 0.1, fussR: 0.8, huefte: 0.1).wert(.fussLuecke, seite: .links))
+    }
 }

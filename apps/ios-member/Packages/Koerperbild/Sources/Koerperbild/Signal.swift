@@ -27,6 +27,10 @@ public enum Signal: String, CaseIterable, Sendable {
     /// Der Nullpunkt ist egal (gezaehlt wird gegen die Startlage), der Bezug macht den Wert unabhaengig vom
     /// Abstand. Beide Seiten liefern denselben Wert. Huefte und Beine sind dort verdeckt.
     case kopfHoehe = "kopf_hoehe"
+    /// Von vorn (High Kicks), Hypothese aus Tims Aufnahme (29.11.2026): Das Kickbein kommt auf die Kamera zu,
+    /// die Lage im Bild aendert sich kaum, aber Vision verliert den Fuss dieses Beins fuer 0,3-0,7 s. Je Seite 100,
+    /// wenn der eigene Fuss unsicher und der andere sicher ist, sonst 0; nil ohne sichere Hueften oder ohne Fuesse.
+    case fussLuecke = "fuss_luecke"
     /// Nur fuer den Haltezaehler.
     case haltungPlank = "haltung_plank"
     case haltungCrunch = "haltung_crunch"
@@ -37,7 +41,7 @@ public enum Signal: String, CaseIterable, Sendable {
     public var istHaltung: Bool { self == .haltungPlank || self == .haltungCrunch }
     /// Je Seite nur der Ausschlag zu dieser Seite (Werte ab 0, 0 = Mitte): `Koerperlage` nimmt den
     /// Nullpunkt der Aufteilung als Ruhelage statt der Startlage beim Los.
-    public var istGeteilt: Bool { self == .haendeSeitlich || self == .kopfSeitlich }
+    public var istGeteilt: Bool { self == .haendeSeitlich || self == .kopfSeitlich || self == .fussLuecke }
 
     /// Pflichtgelenke des Signals auf dieser Seite.
     public func gelenke(_ seite: Koerperseite) -> Set<Gelenk> {
@@ -58,6 +62,7 @@ public enum Signal: String, CaseIterable, Sendable {
         case .haendeSeitlich: return [.schulterL, .schulterR, .handL, .handR]
         case .kopfSeitlich: return [.nase, .schulterL, .schulterR]
         case .kopfHoehe: return [.nase]
+        case .fussLuecke: return [.hueftL, .hueftR]
         case .haltungPlank: return [schulter, huefte, knie, hand]
         case .haltungCrunch: return [schulter, huefte, knie, fuss]
         case .ellbogen, .schulter, .huefte, .knie: return []   // oben behandelt
@@ -116,6 +121,12 @@ extension Skelett {
         case .kopfHoehe:
             guard let nase = sicher(.nase) else { return nil }
             return -nase.y * Self.kopfHoeheMassstab
+        case .fussLuecke:
+            guard sicher(.hueftL) != nil, sicher(.hueftR) != nil else { return nil }
+            let eigener = sicher(l ? .fussL : .fussR) != nil
+            let anderer = sicher(l ? .fussR : .fussL) != nil
+            guard eigener || anderer else { return nil }
+            return !eigener && anderer ? 100 : 0
         case .haltungPlank, .haltungCrunch, .ellbogen, .schulter, .huefte, .knie:
             return nil
         }
