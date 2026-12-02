@@ -276,7 +276,7 @@ struct FlowFernSchritt: View {
 
 #Preview("Pause mit Blickzeile") {
     FlowFernVorschau.ansicht(FlowFernVorschau.seite(.video(exerciseId: "x"), pille: "PAUSE", zaehler: nil,
-                                                    alsNaechstes: true, blickzeile: "Stell dich seitlich zur Kamera"),
+                                                    alsNaechstes: true, blickzeile: "Handy vor die Matte – schau zur Kamera"),
                              video: FlowFernVorschau.videoDatei)
 }
 
@@ -289,7 +289,7 @@ struct FlowFernSchritt: View {
 #Preview("Pause, langer Name, iPhone SE") {
     FlowFernVorschau.ansicht(FlowFernVorschau.seite(.video(exerciseId: "x"), name: "Kniebeuge mit Bodenberührung",
                                                     pille: "START", zaehler: nil, alsNaechstes: true,
-                                                    blickzeile: "Stell dich seitlich zur Kamera"),
+                                                    blickzeile: "Handy vor die Matte – schau zur Kamera"),
                              video: FlowFernVorschau.videoDatei)
         .frame(width: 375, height: 667)
 }

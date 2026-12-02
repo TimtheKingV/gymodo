@@ -1,6 +1,6 @@
 // Rechnet die Uebungsvideos des Katalogs zu Skelett-Dateien:
 //
-//   swift run -c release skelette-rechnen <Ordner mit mp4> <Ausgabeordner>
+//   swift run -c release skelette-rechnen <Ordner mit mp4/mov> <Ausgabeordner>
 //
 // Je Video entsteht <Name>.skelett.json (eine `Skelettfolge`) und eine Zeile
 // `<key> <Bilder> <Anteil erkannt %>`.
@@ -14,7 +14,7 @@ import KoerperErkennung
 
 let argumente = CommandLine.arguments
 guard argumente.count == 3 else {
-    print("Aufruf: skelette-rechnen <Ordner mit mp4> <Ausgabeordner>")
+    print("Aufruf: skelette-rechnen <Ordner mit mp4/mov> <Ausgabeordner>")
     exit(2)
 }
 let eingabe = URL(fileURLWithPath: argumente[1])
@@ -72,7 +72,7 @@ func rechnen(_ datei: URL) async throws -> Ergebnis {
 }
 
 let dateien = try FileManager.default.contentsOfDirectory(at: eingabe, includingPropertiesForKeys: nil)
-    .filter { $0.pathExtension == "mp4" }
+    .filter { ["mp4", "mov"].contains($0.pathExtension.lowercased()) }
     .sorted { $0.lastPathComponent < $1.lastPathComponent }
 
 var fehler = 0

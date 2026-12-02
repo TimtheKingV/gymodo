@@ -192,8 +192,7 @@
       "senken_s": 1,
       "halten_s": 0,
       "heben_s": 1
-    },
-    "flow": true
+    }
   },
   {
     "name": "Burpee mit Strecksprung",
@@ -208,8 +207,7 @@
       "senken_s": 1,
       "halten_s": 0,
       "heben_s": 1
-    },
-    "flow": true
+    }
   },
   {
     "name": "Burpee",
@@ -224,8 +222,7 @@
       "senken_s": 1,
       "halten_s": 0,
       "heben_s": 1
-    },
-    "flow": true
+    }
   },
   {
     "name": "Crunch-Halten",
@@ -240,8 +237,7 @@
       "senken_s": 1,
       "halten_s": 0,
       "heben_s": 1
-    },
-    "flow": true
+    }
   },
   {
     "name": "High Kicks",
@@ -251,6 +247,21 @@
       "signal": "fuss_zu_schulter",
       "seite": "jede",
       "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    }
+  },
+  {
+    "name": "High Kicks",
+    "key": "bw_high_kicks",
+    "kamera": {
+      "profil": "frontal_kopf",
+      "signal": "fuss_luecke",
+      "seite": "jede",
+      "beginnt_mit": "heben"
     },
     "tempo": {
       "senken_s": 1,
@@ -272,8 +283,7 @@
       "senken_s": 1,
       "halten_s": 0,
       "heben_s": 1
-    },
-    "flow": true
+    }
   },
   {
     "name": "Beinheben – liegend",
@@ -288,8 +298,7 @@
       "senken_s": 1,
       "halten_s": 0,
       "heben_s": 1
-    },
-    "flow": true
+    }
   },
   {
     "name": "Mountain Climber",
@@ -304,8 +313,7 @@
       "senken_s": 1,
       "halten_s": 0,
       "heben_s": 1
-    },
-    "flow": true
+    }
   },
   {
     "name": "Plank",
@@ -313,6 +321,21 @@
     "kamera": {
       "profil": "stuetz_boden",
       "signal": "haltung_plank",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    }
+  },
+  {
+    "name": "Plank",
+    "key": "bw_plank",
+    "kamera": {
+      "profil": "frontal_kopf",
+      "signal": "haltung_plank_frontal",
       "seite": "beide",
       "beginnt_mit": "senken"
     },
@@ -328,6 +351,21 @@
     "key": "bw_pushup",
     "kamera": {
       "profil": "stuetz_boden",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    }
+  },
+  {
+    "name": "Liegestütz",
+    "key": "bw_pushup",
+    "kamera": {
+      "profil": "oberkoerper",
       "signal": "ellbogen",
       "seite": "beide",
       "beginnt_mit": "senken"
@@ -352,8 +390,7 @@
       "senken_s": 1,
       "halten_s": 0,
       "heben_s": 1
-    },
-    "flow": true
+    }
   },
   {
     "name": "Russian Twist",
@@ -361,6 +398,21 @@
     "kamera": {
       "profil": "oberkoerper",
       "signal": "haende_seitlich",
+      "seite": "jede",
+      "beginnt_mit": "heben"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    }
+  },
+  {
+    "name": "Russian Twist",
+    "key": "bw_russian_twist",
+    "kamera": {
+      "profil": "frontal_kopf",
+      "signal": "kopf_seitlich",
       "seite": "jede",
       "beginnt_mit": "heben"
     },
@@ -384,8 +436,7 @@
       "senken_s": 1,
       "halten_s": 0,
       "heben_s": 1
-    },
-    "flow": true
+    }
   },
   {
     "name": "Kniebeuge",
@@ -415,8 +466,7 @@
       "senken_s": 1,
       "halten_s": 0,
       "heben_s": 1
-    },
-    "flow": true
+    }
   },
   {
     "name": "Strecksprung",
@@ -431,8 +481,7 @@
       "senken_s": 1,
       "halten_s": 0,
       "heben_s": 1
-    },
-    "flow": true
+    }
   },
   {
     "name": "Squat-Pulse",
@@ -447,8 +496,7 @@
       "senken_s": 1,
       "halten_s": 0,
       "heben_s": 1
-    },
-    "flow": true
+    }
   },
   {
     "name": "Klappmesser",
@@ -456,6 +504,21 @@
     "kamera": {
       "profil": "liegend",
       "signal": "huefte",
+      "seite": "beide",
+      "beginnt_mit": "heben"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    }
+  },
+  {
+    "name": "Klappmesser",
+    "key": "bw_v_up",
+    "kamera": {
+      "profil": "frontal_kopf",
+      "signal": "kopf_hoehe",
       "seite": "beide",
       "beginnt_mit": "heben"
     },

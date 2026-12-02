@@ -141,6 +141,12 @@ extension Skelett {
     /// Crunch-Halten: Fuss und Huefte hoechstens so weit (je Rumpflaenge) auseinander in der Hoehe, d.h. liegend.
     /// Am Skelett: bw_crunch_hold (Video 29.11.2026) 0,04-0,12, bw_crunch bis 0,21; die Hocke (bw_squat_floor_touch) ab 0,89.
     static let crunchFussHoechstens = 0.3
+    /// Plank von vorn: Hand mindestens so weit (je Schulterbreite) unter der Schulter, d.h. aufgestuetzt.
+    /// Tims Aufnahme (29.11.2026): Unterarmstuetz 0,92-1,10; Klappmesser (Arme nach oben) -2,45 bis -0,68.
+    static let plankFrontalHandUnterSchulter = 0.6
+    /// Plank von vorn: Nase hoechstens so weit (je Schulterbreite) ueber der Schultermitte. Im Stuetz liegt der Kopf
+    /// fast auf Schulterhoehe (0,13-0,21), stehend (High Kicks) 0,41-0,80, sitzend (Russian Twist) Median 0,56.
+    static let plankFrontalKopfUeberSchulter = 0.35
 
     /// Haltung erkannt, wenn mindestens eine Seite mit sicheren Punkten die Lage zeigt und keine sichere Seite
     /// dagegen spricht (wie im `Haltezaehler`, ohne die Ruhe, die er beim Crunch-Halten zusaetzlich verlangt).
@@ -156,6 +162,22 @@ extension Skelett {
     func haltungSeite(_ s: Signal, seite: Koerperseite) -> (inLage: Bool, huefte: Double)? {
         guard s.istHaltung else { return nil }
         let l = seite == .links
+        if s == .haltungPlankFrontal {
+            // Ohne Huefte: Stuetz heisst beide Haende deutlich unter ihrer Schulter und Kopf etwa auf Schulterhoehe.
+            // Beide Haende muessen sicher sein: in der tiefen Drehung des Russian Twist sinkt der Kopf, und mit nur
+            // einer sicheren Hand liefen dort 0,3 s Plank-Zeit. Kein Hueftwinkel (keine Ruheregel), daher 0.
+            guard let schulter = sicher(l ? .schulterL : .schulterR), sicher(l ? .ellbogenL : .ellbogenR) != nil,
+                  let hand = sicher(l ? .handL : .handR), let nase = sicher(.nase),
+                  let andere = sicher(l ? .schulterR : .schulterL),
+                  let andereHand = sicher(l ? .handR : .handL) else { return nil }
+            let breite = hypot((schulter.x - andere.x) * seitenverhaeltnis, schulter.y - andere.y)
+            guard breite >= Self.mindestBezug else { return nil }
+            let mitteY = (schulter.y + andere.y) / 2
+            let grenze = Self.plankFrontalHandUnterSchulter * breite
+            let inLage = hand.y - schulter.y >= grenze && andereHand.y - andere.y >= grenze
+                && mitteY - nase.y <= Self.plankFrontalKopfUeberSchulter * breite
+            return (inLage, 0)
+        }
         guard let schulter = sicher(l ? .schulterL : .schulterR),
               let huefte = sicher(l ? .hueftL : .hueftR),
               let winkel = winkel(.huefte, seite: seite).map(abs) else { return nil }

@@ -46,9 +46,10 @@ enum KameraTestprofile {
 
     /// Je Name der erste Eintrag nach Schluessel (die Datei ist danach sortiert):
     /// mehrere Katalogschluessel teilen sich einen Namen, die Profile sind dort
-    /// gleich oder nahezu gleich.
+    /// gleich oder nahezu gleich. Ohne Flow-Eintraege: die sind frontal geprueft und
+    /// gelten nur im Flow (das normale Training bleibt seitlich).
     static let eintraege: [String: Eintrag] =
-        Dictionary(alle.map { ($0.name, $0) }, uniquingKeysWith: { erster, _ in erster })
+        Dictionary(alle.filter { $0.flow != true }.map { ($0.name, $0) }, uniquingKeysWith: { erster, _ in erster })
 
     /// Nur die Eintraege der Flow-Zuordnung, je Name. Im Flow gewinnen sie: ein Name
     /// kann im Katalog mehrfach vorkommen („Ausfallschritt – rückwärts“ viermal), der

@@ -131,4 +131,147 @@ final class SignalTests: XCTestCase {
         XCTAssertEqual(Signal.knie.gelenke(.links), [.hueftL, .knieL, .fussL])
         XCTAssertEqual(Signal.haendeSeitlich.gelenke(.links), Signal.haendeSeitlich.gelenke(.rechts))
     }
+
+    // MARK: Frontale Signale (Handy vor der Matte)
+
+    private func kopf(naseX: Double, naseY: Double = 0.3, schulterBreite: Double = 0.2, naseSicher: Double = 1) -> Skelett {
+        Skelett(punkte: [
+            .nase: Punkt(x: naseX, y: naseY, sicherheit: naseSicher),
+            .schulterL: Punkt(x: 0.5 - schulterBreite / 2, y: 0.5, sicherheit: 1),
+            .schulterR: Punkt(x: 0.5 + schulterBreite / 2, y: 0.5, sicherheit: 1),
+        ], seitenverhaeltnis: 1)
+    }
+
+    func testKopfSeitlichTeiltNachSeite() throws {
+        let rechts = kopf(naseX: 0.6)
+        XCTAssertEqual(try XCTUnwrap(rechts.wert(.kopfSeitlich, seite: .rechts)), 50, accuracy: 0.01)
+        XCTAssertEqual(try XCTUnwrap(rechts.wert(.kopfSeitlich, seite: .links)), 0, accuracy: 0.01)
+        let mitte = kopf(naseX: 0.5)
+        XCTAssertEqual(try XCTUnwrap(mitte.wert(.kopfSeitlich, seite: .links)), 0, accuracy: 0.01)
+        XCTAssertEqual(try XCTUnwrap(mitte.wert(.kopfSeitlich, seite: .rechts)), 0, accuracy: 0.01)
+        XCTAssertTrue(Signal.kopfSeitlich.istGeteilt)
+        XCTAssertEqual(Signal.kopfSeitlich.gelenke(.links), [.nase, .schulterL, .schulterR])
+    }
+
+    func testKopfSeitlichNilOhneNase() {
+        XCTAssertNil(kopf(naseX: 0.6, naseSicher: 0.1).wert(.kopfSeitlich, seite: .rechts))
+    }
+
+    func testKopfHoeheSteigtWennKopfHoeher() throws {
+        let hoch = try XCTUnwrap(kopf(naseX: 0.5, naseY: 0.4).wert(.kopfHoehe, seite: .links))
+        let tief = try XCTUnwrap(kopf(naseX: 0.5, naseY: 0.6).wert(.kopfHoehe, seite: .links))
+        XCTAssertGreaterThan(hoch, tief)
+        XCTAssertEqual(hoch - tief, 100, accuracy: 0.01)  // 0,2 Bildhoehen x 500
+        // Kein Bezug auf die Schultern: sie duerfen fehlen (Klappmesser von vorn, nur ~45 % sicher).
+        let ohneSchultern = Skelett(punkte: [.nase: Punkt(x: 0.5, y: 0.4, sicherheit: 1)], seitenverhaeltnis: 1)
+        XCTAssertEqual(try XCTUnwrap(ohneSchultern.wert(.kopfHoehe, seite: .rechts)), hoch, accuracy: 0.01)
+        XCTAssertNil(kopf(naseX: 0.5, naseSicher: 0.1).wert(.kopfHoehe, seite: .links))
+        XCTAssertFalse(Signal.kopfHoehe.istGeteilt)
+        XCTAssertEqual(Signal.kopfHoehe.gelenke(.rechts), [.nase])
+    }
+
+    /// Klappmesser von vorn: in der Liegephase verdecken die Fuesse den Koerper, Vision verliert die Person
+    /// bis zu 1,5 s (Tims Aufnahme 7,2-8,7 s). Die Wiederholungen danach muessen trotzdem zaehlen.
+    func testKopfHoeheUeberstehtLueckeInDerLiegephase() throws {
+        let vorgabe = try XCTUnwrap(Kameravorgabe(profil: .frontalKopf, signal: .kopfHoehe, seite: .beide))
+        var z = FlowZaehler(vorgabe: vorgabe, tempo: Uebungstempo(senken: 1, halten: 0, heben: 1, beginntMit: .heben))
+        let rate = 30.0
+        var i = 0
+        func bild(_ y: Double?) {
+            z.bild(t: Double(i) / rate, skelett: y.map { kopf(naseX: 0.5, naseY: $0) })
+            i += 1
+        }
+        z.start(t: 0)
+        for _ in 0..<Int(1.5 * rate) { bild(0.6) }
+        for _ in 0..<4 {
+            let n = Int(1.2 * rate)
+            for k in 0..<n { bild(0.6 - 0.2 * (1 - cos(.pi * Double(k) / Double(n))) / 2) }
+            for k in 0..<n { bild(0.4 + 0.2 * (1 - cos(.pi * Double(k) / Double(n))) / 2) }
+            for _ in 0..<Int(0.3 * rate) { bild(0.6) }
+            for _ in 0..<Int(1.2 * rate) { bild(nil) }
+            for _ in 0..<Int(0.3 * rate) { bild(0.6) }
+        }
+        XCTAssertEqual(z.wiederholungen, 4)
+    }
+
+    private func beine(fussL: Double, fussR: Double, huefte: Double = 1) -> Skelett {
+        Skelett(punkte: [
+            .hueftL: Punkt(x: 0.45, y: 0.5, sicherheit: huefte),
+            .hueftR: Punkt(x: 0.55, y: 0.5, sicherheit: huefte),
+            .fussL: Punkt(x: 0.45, y: 0.95, sicherheit: fussL),
+            .fussR: Punkt(x: 0.55, y: 0.95, sicherheit: fussR),
+        ], seitenverhaeltnis: 1)
+    }
+
+    func testFussLueckeSchlaegtAufDerFehlendenSeiteAus() throws {
+        let s = beine(fussL: 0.1, fussR: 0.8)
+        XCTAssertEqual(try XCTUnwrap(s.wert(.fussLuecke, seite: .links)), 100)
+        XCTAssertEqual(try XCTUnwrap(s.wert(.fussLuecke, seite: .rechts)), 0)
+        let stehen = beine(fussL: 0.9, fussR: 0.9)
+        XCTAssertEqual(try XCTUnwrap(stehen.wert(.fussLuecke, seite: .links)), 0)
+        XCTAssertTrue(Signal.fussLuecke.istGeteilt)
+        XCTAssertEqual(Signal.fussLuecke.gelenke(.links), [.hueftL, .hueftR])
+    }
+
+    func testFussLueckeNilWennBeideFuesseFehlen() {
+        XCTAssertNil(beine(fussL: 0.1, fussR: 0.1).wert(.fussLuecke, seite: .links))
+        XCTAssertNil(beine(fussL: 0.1, fussR: 0.1).wert(.fussLuecke, seite: .rechts))
+        XCTAssertNil(beine(fussL: 0.1, fussR: 0.8, huefte: 0.1).wert(.fussLuecke, seite: .links))
+    }
+
+    /// Spielt `bilder` (je Bild Sicherheit linker und rechter Fuss, nil = kein Skelett) mit 30 Bildern/s durch einen
+    /// FlowZaehler mit fuss_luecke / jede.
+    private func zaehleFussLuecke(_ bilder: [(Double, Double)?]) throws -> Int {
+        let vorgabe = try XCTUnwrap(Kameravorgabe(profil: .frontalKopf, signal: .fussLuecke, seite: .jede))
+        var z = FlowZaehler(vorgabe: vorgabe, tempo: Uebungstempo(senken: 1, halten: 0, heben: 1, beginntMit: .heben))
+        var nase = beine(fussL: 1, fussR: 1)
+        z.start(t: 0)
+        for (i, b) in bilder.enumerated() {
+            var skelett: Skelett?
+            if let (l, r) = b {
+                nase = beine(fussL: l, fussR: r)
+                nase.punkte[.nase] = Punkt(x: 0.5, y: 0.1, sicherheit: 1)
+                skelett = nase
+            }
+            z.bild(t: Double(i) / 30, skelett: skelett)
+        }
+        return z.wiederholungen
+    }
+
+    /// Review-Befund C1: Fussgelenke flackern; ein Einzelbild ohne Fuss ist kein Kick.
+    func testFussLueckeZaehltKeineKurzenAussetzer() throws {
+        var stehen: [(Double, Double)?] = Array(repeating: (0.9, 0.9), count: 30)
+        for _ in 0..<10 {
+            stehen += Array(repeating: (0.9, 0.9), count: 57)
+            stehen += Array(repeating: (0.1, 0.9), count: 3)   // 0,1 s linker Fuss weg
+        }
+        XCTAssertEqual(try zaehleFussLuecke(stehen), 0)
+        // Gegenlicht wandert: links 1 Bild, beide 6 Bilder, rechts 1 Bild.
+        var wandern: [(Double, Double)?] = Array(repeating: (0.9, 0.9), count: 30)
+        for _ in 0..<5 {
+            wandern += Array(repeating: (0.9, 0.9), count: 52)
+            wandern += [(0.1, 0.9)] + Array(repeating: (0.1, 0.1), count: 6) + [(0.9, 0.1)]
+        }
+        XCTAssertEqual(try zaehleFussLuecke(wandern), 0)
+        // Kurz weg, dann kein Skelett, dann wieder kurz weg: die Luecken addieren sich nicht.
+        var getrennt: [(Double, Double)?] = Array(repeating: (0.9, 0.9), count: 30)
+        for _ in 0..<5 {
+            getrennt += Array(repeating: (0.9, 0.9), count: 40)
+            getrennt += Array(repeating: (0.1, 0.9), count: 4)
+            getrennt += Array(repeating: nil, count: 9)
+            getrennt += Array(repeating: (0.1, 0.9), count: 4)
+        }
+        XCTAssertEqual(try zaehleFussLuecke(getrennt), 0)
+    }
+
+    /// Echte Kicks: der Fuss des Kickbeins ist 0,3-0,7 s weg (Tims Aufnahme), abwechselnd.
+    func testFussLueckeZaehltEchteKicks() throws {
+        var kicks: [(Double, Double)?] = Array(repeating: (0.9, 0.9), count: 45)
+        for k in 0..<6 {
+            kicks += Array(repeating: (0.9, 0.9), count: 25)
+            kicks += Array(repeating: k % 2 == 0 ? (0.1, 0.9) : (0.9, 0.1), count: 12)  // 0,4 s
+        }
+        kicks += Array(repeating: (0.9, 0.9), count: 30)
+        XCTAssertEqual(try zaehleFussLuecke(kicks), 6)
+    }
 }

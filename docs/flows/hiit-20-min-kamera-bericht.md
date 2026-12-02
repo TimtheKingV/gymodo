@@ -1,5 +1,7 @@
 # HIIT 20 Minuten: Kamera-Zählung gegen die Übungsvideos
 
+> **Seit 29.11.2026 (Flow frontal) entscheidet dieser Bericht nicht mehr über den Flow.** Der Flow wird nur noch frontal geprüft, an Tims echten Aufnahmen mit dem Handy vor der Matte: `docs/flows/hiit-20-min-frontal-bericht.md`. Die Seitenansicht-Prüfung unten bleibt als Beleg (`FlowZaehlerAbspielTests`, Set `bestehenSeitlich`); ihre Einträge stehen nicht mehr in `flow-zuordnung.json`, sondern in `data/koerperbild/seitlich-geprueft.json` und gelten dort weiter für das Debug-Training außerhalb des Flows.
+
 Stand 29.11.2026 (Zählung für alle Bewegungen, Abschnitt „Nachtrag 29.11.2026“ unten), davor 27.11.2026 und „Flow vereinfacht“. Geprüft am Mac, ohne Simulator: Die Skelette der Übungsvideos laufen durch den `FlowZaehler` des Packages `Koerperbild`, so wie im Flow eine Arbeitsphase von 40 s. Gezählt wird bei Zähl-Übungen, gemessen bei Halte-Übungen (Plank, Crunch-Halten: gehaltene Sekunden). Test: `FlowZaehlerAbspielTests` (`apps/ios-member/Packages/Koerperbild`).
 
 ## Ablauf der Prüfung

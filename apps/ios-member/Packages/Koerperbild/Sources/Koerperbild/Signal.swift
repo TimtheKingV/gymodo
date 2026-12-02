@@ -19,17 +19,31 @@ public enum Signal: String, CaseIterable, Sendable {
     /// v = (Handmitte.x - Schultermitte.x) / Schulterbreite x 100; links max(0, -v), rechts max(0, v).
     /// Bezug Schultermitte statt Hueftmitte: sitzend (Russian Twist) verdecken die Beine die Huefte.
     case haendeSeitlich = "haende_seitlich"
+    /// Von vorn (Russian Twist): v = (Nase.x - Schultermitte.x) / Schulterbreite x 100; links max(0, -v),
+    /// rechts max(0, v). Die Haende sind sitzend von vorn oft unsicher, Nase und Schultern fast immer sicher;
+    /// in Tims Aufnahme (29.11.2026) Ausschlag +-60 bis +-130 je Drehung, in Ruhe +-5.
+    case kopfSeitlich = "kopf_seitlich"
+    /// Von vorn (Klappmesser, Fuesse zur Kamera): -Nase.y / Schulterbreite x 100, groesser = Kopf hoeher.
+    /// Der Nullpunkt ist egal (gezaehlt wird gegen die Startlage), der Bezug macht den Wert unabhaengig vom
+    /// Abstand. Beide Seiten liefern denselben Wert. Huefte und Beine sind dort verdeckt.
+    case kopfHoehe = "kopf_hoehe"
+    /// Von vorn (High Kicks), Hypothese aus Tims Aufnahme (29.11.2026): Das Kickbein kommt auf die Kamera zu,
+    /// die Lage im Bild aendert sich kaum, aber Vision verliert den Fuss dieses Beins fuer 0,3-0,7 s. Je Seite 100,
+    /// wenn der eigene Fuss unsicher und der andere sicher ist, sonst 0; nil ohne sichere Hueften oder ohne Fuesse.
+    case fussLuecke = "fuss_luecke"
     /// Nur fuer den Haltezaehler.
     case haltungPlank = "haltung_plank"
     case haltungCrunch = "haltung_crunch"
+    /// Plank von vorn (Handy vor der Matte): nur Oberkoerper, Huefte und Beine sind verdeckt.
+    case haltungPlankFrontal = "haltung_plank_frontal"
 
     /// Die vier Winkel-Faelle, sonst nil.
     public var gelenkwinkel: Gelenkwinkel? { Gelenkwinkel(rawValue: rawValue) }
     public var istWinkel: Bool { gelenkwinkel != nil }
-    public var istHaltung: Bool { self == .haltungPlank || self == .haltungCrunch }
+    public var istHaltung: Bool { self == .haltungPlank || self == .haltungCrunch || self == .haltungPlankFrontal }
     /// Je Seite nur der Ausschlag zu dieser Seite (Werte ab 0, 0 = Mitte): `Koerperlage` nimmt den
     /// Nullpunkt der Aufteilung als Ruhelage statt der Startlage beim Los.
-    public var istGeteilt: Bool { self == .haendeSeitlich }
+    public var istGeteilt: Bool { self == .haendeSeitlich || self == .kopfSeitlich || self == .fussLuecke }
 
     /// Pflichtgelenke des Signals auf dieser Seite.
     public func gelenke(_ seite: Koerperseite) -> Set<Gelenk> {
@@ -48,8 +62,12 @@ public enum Signal: String, CaseIterable, Sendable {
         case .knieZuSchulter: return [schulter, huefte, knie]
         case .handHoehe: return [schulter, huefte, hand, fuss]
         case .haendeSeitlich: return [.schulterL, .schulterR, .handL, .handR]
+        case .kopfSeitlich: return [.nase, .schulterL, .schulterR]
+        case .kopfHoehe: return [.nase]
+        case .fussLuecke: return [.hueftL, .hueftR]
         case .haltungPlank: return [schulter, huefte, knie, hand]
         case .haltungCrunch: return [schulter, huefte, knie, fuss]
+        case .haltungPlankFrontal: return [schulter, l ? .ellbogenL : .ellbogenR, hand]
         case .ellbogen, .schulter, .huefte, .knie: return []   // oben behandelt
         }
     }
@@ -58,6 +76,10 @@ public enum Signal: String, CaseIterable, Sendable {
 extension Skelett {
     /// Unter dieser Rumpflaenge bzw. Schulterbreite (Bildhoehen) gibt es keinen Wert.
     static let mindestBezug = 0.02
+    /// kopf_hoehe: Bildhoehen x 500. In Tims Klappmesser-Aufnahme (29.11.2026, ~2 m) steigt die Nase je
+    /// Wiederholung um etwa 0,19 Bildhoehen (y 0,63 -> 0,44), also um ~95; Ruhe schwankt um wenige Einheiten.
+    /// Kein Bezug auf die Schulterbreite: die Schultern sind dort nur in ~45 % der Bilder sicher, die Nase in 63 %.
+    static let kopfHoeheMassstab = 500.0
 
     /// Wert des Signals: Winkel bit-gleich zu `winkel`, Lagegroessen normiert (x 100).
     /// nil, wenn ein noetiger Punkt fehlt oder unsicher ist oder der Bezug zu klein.
@@ -94,7 +116,21 @@ extension Skelett {
                   let handX = mitteX(.handL, .handR) else { return nil }
             let v = (handX - schulterX) * seitenverhaeltnis / breite * 100
             return l ? max(0, -v) : max(0, v)
-        case .haltungPlank, .haltungCrunch, .ellbogen, .schulter, .huefte, .knie:
+        case .kopfSeitlich:
+            guard let breite = schulterbreite(), let schulterX = mitteX(.schulterL, .schulterR),
+                  let nase = sicher(.nase) else { return nil }
+            let v = (nase.x - schulterX) * seitenverhaeltnis / breite * 100
+            return l ? max(0, -v) : max(0, v)
+        case .kopfHoehe:
+            guard let nase = sicher(.nase) else { return nil }
+            return -nase.y * Self.kopfHoeheMassstab
+        case .fussLuecke:
+            guard sicher(.hueftL) != nil, sicher(.hueftR) != nil else { return nil }
+            let eigener = sicher(l ? .fussL : .fussR) != nil
+            let anderer = sicher(l ? .fussR : .fussL) != nil
+            guard eigener || anderer else { return nil }
+            return !eigener && anderer ? 100 : 0
+        case .haltungPlank, .haltungCrunch, .haltungPlankFrontal, .ellbogen, .schulter, .huefte, .knie:
             return nil
         }
     }

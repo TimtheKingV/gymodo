@@ -126,19 +126,20 @@ struct FlowUebungenTests {
         #expect(an.ansicht(Self.schritt("dips"), mitKamera: true) == .video(exerciseId: "dips"))
     }
 
-    /// Schritt 11 des HIIT-Flows: der Name ist viermal im Katalog, der Flow nimmt
-    /// den Eintrag aus der Flow-Zuordnung (Tempo 1 / 0 / 1, Video bw_reverse_lunge).
+    /// Schritt 10 des HIIT-Flows: „Russian Twist“ steht dreimal im Katalog, der Flow nimmt
+    /// den Eintrag aus der Flow-Zuordnung (Tempo 1 / 0 / 1, frontal, Video bw_russian_twist).
     @Test func testprofilDesFlowsGewinntBeiGleichemNamen() {
         let bootstrap = Self.bootstrap(maschinenUebungen: [],
-                                       katalogUebungen: [Self.uebung(id: "lunge", name: "Ausfallschritt – rückwärts")])
+                                       katalogUebungen: [Self.uebung(id: "twist", name: "Russian Twist")])
         let an = FlowUebungen(bootstrap: bootstrap, testprofile: true)
-        guard case .kamera(let start) = an.ansicht(Self.schritt("lunge"), mitKamera: true) else {
+        guard case .kamera(let start) = an.ansicht(Self.schritt("twist"), mitKamera: true) else {
             Issue.record("erwartet .kamera"); return
         }
         #expect(start.tempo.senken == 1)
         #expect(start.tempo.halten == 0)
         #expect(start.tempo.heben == 1)
-        #expect(start.katalogKey == "bw_reverse_lunge")
+        #expect(start.katalogKey == "bw_russian_twist")
+        #expect(start.vorgabe.signal == .kopfSeitlich)
     }
     #endif
 
@@ -155,14 +156,11 @@ struct FlowUebungenTests {
         #expect(wieder.uebungen.uebung(Self.schritt("k-ex"))?.name == "Kniebeuge")
     }
 
-    @Test func blickzeileJeProfil() {
-        let seitlich = "Stell dich seitlich zur Kamera"
-        #expect(Kameraprofil.ganzkoerperStehend.blickzeile == seitlich)
-        #expect(Kameraprofil.stuetzBoden.blickzeile == seitlich)
-        #expect(Kameraprofil.liegend.blickzeile == seitlich)
-        #expect(Kameraprofil.oberkoerper.blickzeile == "Schau zur Kamera")
-        #expect(Kameraprofil.zugHaengend.blickzeile == "Schau zur Kamera")
-        #expect(Kameraprofil.ganzkoerperFrontal.blickzeile == "Schau zur Kamera")
+    /// Flow frontal (29.11.2026): eine Ansage fuer alle Profile mit Kamera.
+    @Test func blickzeileEinheitlichFrontal() {
+        for profil in Kameraprofil.allCases where profil != .ohneKamera {
+            #expect(profil.blickzeile == "Handy vor die Matte – schau zur Kamera", "\(profil)")
+        }
         #expect(Kameraprofil.ohneKamera.blickzeile == nil)
     }
 }

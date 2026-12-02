@@ -117,4 +117,21 @@ final class ErkennungspruefungTests: XCTestCase {
         p.eingabe(t: 0, skelett: voll)
         XCTAssertEqual(p.fuehrendeSeite, .links)
     }
+
+    /// Frontal am Boden verschwindet die Person in der Liegephase bis 1,6 s (Klappmesser); das ist kein Verlust.
+    func testFrontalKopfVerliertErstNachZweiSekunden() {
+        let nase = Skelett(punkte: [.nase: Punkt(x: 0.5, y: 0.5, sicherheit: 1)], seitenverhaeltnis: 1)
+        var frontal = Erkennungspruefung(vorgabe: Kameravorgabe(profil: .frontalKopf, signal: .kopfHoehe, seite: .beide)!)
+        frontal.eingabe(t: 0, skelett: nase)
+        frontal.eingabe(t: 0.1, skelett: nil)
+        frontal.eingabe(t: 1.7, skelett: nil)
+        XCTAssertFalse(frontal.verloren)
+        frontal.eingabe(t: 2.2, skelett: nil)
+        XCTAssertTrue(frontal.verloren)
+        var seitlich = Erkennungspruefung(vorgabe: Kameravorgabe(profil: .liegend, signal: .kopfHoehe, seite: .beide)!)
+        seitlich.eingabe(t: 0, skelett: nase)
+        seitlich.eingabe(t: 0.1, skelett: nil)
+        seitlich.eingabe(t: 1.7, skelett: nil)
+        XCTAssertTrue(seitlich.verloren)
+    }
 }

@@ -9,6 +9,11 @@ public enum Kameraprofil: String, CaseIterable, Sendable {
     case stuetzBoden = "stuetz_boden"
     case liegend = "liegend"
     case zugHaengend = "zug_haengend"
+    /// Von vorn, Handy vor der Matte (nur im Flow): Huefte, Knie und Fuesse sind am Boden oft verdeckt
+    /// (Tims Aufnahmen 29.11.2026: Plank 0 %, Liegestuetz 9 %, Klappmesser 0 % sichere Huefte), Nase und
+    /// Schultern meist zu sehen. Pflicht ist nur die Nase, alles Weitere bringt das Signal mit (Klappmesser:
+    /// Schultern nur in ~45 % der Bilder sicher, die Nase in 63 %).
+    case frontalKopf = "frontal_kopf"
     case ohneKamera = "ohne_kamera"
 }
 
@@ -49,6 +54,7 @@ public struct Kameravorgabe: Sendable, Equatable {
         case .ganzkoerperStehend, .ganzkoerperFrontal: menge = [schulter, huefte, knie, fuss]
         case .oberkoerper, .zugHaengend: menge = [schulter, ellbogen, hand]
         case .stuetzBoden: menge = [schulter, ellbogen, hand, huefte]
+        case .frontalKopf: menge = [.nase]
         case .liegend, .ohneKamera: break
         }
         if let signal { menge.formUnion(signal.gelenke(seite)) }

@@ -223,14 +223,14 @@ struct FlowKameraModellTests {
          "catalog":{"studioId":"s1","equipmentTypes":[
            {"id":"em2","name":"Eigengewicht","manufacturer":null,"photoPath":null,"category":"kraft","loadUnit":"kg",
             "loadStep":1,"loadMin":0,"loadMax":null,"settingDefinitions":[],
-            "exercises":[\(Self.uebung(id: "lunge", name: "Ausfallschritt – rückwärts"))]}]}}
+            "exercises":[\(Self.uebung(id: "twist", name: "Russian Twist"))]}]}}
         """)
         let flow = Flow(id: "f3", studioId: "s1", key: "k3", titel: "Lunge", beschreibung: nil, level: nil,
-                        schritte: [Self.schritt(1, "lunge", name: "Ausfallschritt rückwärts")], dauerS: 60)
+                        schritte: [Self.schritt(1, "twist", name: "Russian Twist")], dauerS: 60)
         let a = Aufbau(flow: flow, uebungen: FlowUebungen(bootstrap: bootstrap, testprofile: true))
         await a.modell.aufstellenBeginnen()
         #expect(a.gebautFuer.count == 1)
-        #expect(a.gebautFuer.first?.katalogKey == "bw_reverse_lunge")
+        #expect(a.gebautFuer.first?.katalogKey == "bw_russian_twist")
         a.steht(sekunden: 1.1)
         await a.folge(.pause(naechster: 0, restS: 5))
         #expect(a.gebautFuer.count == 1)

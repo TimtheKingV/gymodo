@@ -5,6 +5,10 @@ import Foundation
 public struct Erkennungspruefung: Sendable {
     public static let bestandenNach: TimeInterval = 1.0
     public static let verlorenNach: TimeInterval = 1.0
+    /// Profil `frontal_kopf`: Am Boden von vorn verdecken die Fuesse in der Liegephase die ganze Person
+    /// (Tims Klappmesser-Aufnahme 29.11.2026: Luecken von 1,2 bis 1,6 s ohne Skelett). Mit 1 s galt die Person
+    /// dort als verloren, und die neue Startlage nach der Rueckkehr kostete jeweils die naechste Wiederholung.
+    public static let verlorenNachFrontal: TimeInterval = 2.0
     /// Gelenke naeher am Bildrand zaehlen nicht als im Rahmen.
     static let rand = 0.03
 
@@ -92,7 +96,7 @@ public struct Erkennungspruefung: Sendable {
 
     public var verloren: Bool {
         guard let seit = nichtAlleSicherSeit, let t = letzteZeit else { return false }
-        return t - seit > Self.verlorenNach
+        return t - seit > (vorgabe.profil == .frontalKopf ? Self.verlorenNachFrontal : Self.verlorenNach)
     }
 
     private var alleSicher: Bool {

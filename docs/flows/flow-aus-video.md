@@ -271,7 +271,9 @@ Ergebnis HIIT-Flow: 18 neue Videodateien im Katalog (14 neue Übungen plus Plank
 
 Die Kamera darf einen Schritt nur zählen, wenn sie es am Video nachweislich kann. Aus der Kamera-Spec für diesen Flow:
 
-**Regel: Ein Schritt steht in der Flow-Zuordnung (`data/koerperbild/flow-zuordnung.json`) genau dann, wenn die Zählung am Mac gegen das erzeugte Video stimmt.** Stimmt sie nicht, läuft der Schritt mit Uhr. Das ist kein Scheitern, nur eine Entscheidung.
+**Regel (seit 29.11.2026, Flow frontal): Ein Schritt steht in der Flow-Zuordnung (`data/koerperbild/flow-zuordnung.json`) genau dann, wenn die Zählung am Mac gegen eine echte Frontal-Aufnahme stimmt** (Handy vor der Matte, `FlowFrontalAbspielTests`; Aufnehmen und Einspielen: `docs/flows/frontal-aufnahme.md`, Stand: `docs/flows/hiit-20-min-frontal-bericht.md`). Stimmt sie nicht oder gibt es noch keine Aufnahme, läuft der Schritt mit Uhr. Das ist kein Scheitern, nur eine Entscheidung.
+
+Bis 29.11.2026 galt: genau dann, wenn die Zählung gegen das erzeugte KI-Video (Seitenansicht) stimmt. Die Abschnitte 6.2 bis 6.8 beschreiben diese Seitenprüfung; sie läuft weiter als Beleg, setzt aber keine Einträge mehr.
 
 ### 6.1 Was von vornherein auf die Uhr gehört
 
