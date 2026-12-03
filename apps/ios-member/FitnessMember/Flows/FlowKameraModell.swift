@@ -121,6 +121,8 @@ final class FlowKameraModell {
     private let anfragen: () async -> Kameraerlaubnis
     private let uhr: () -> TimeInterval
     private let leerlaufTakt: Duration?
+    /// Nur Debug: schreibt die Gelenkpunkte je Kamera-Schritt mit (`FlowMitschnittDateien`).
+    @ObservationIgnored private let mitschnitt: FlowMitschnitt?
 
     private var aktiveQuelle: (any Bildquelle)?
     /// Die zuletzt gebaute Quelle und fuer welche Uebung: dieselbe Uebung (Aufstellen und erster Schritt,
@@ -156,7 +158,8 @@ final class FlowKameraModell {
          erlaubnis: @escaping () -> Kameraerlaubnis = { .aktuell },
          anfragen: @escaping () async -> Kameraerlaubnis = Kameraerlaubnis.anfragen,
          uhr: @escaping () -> TimeInterval = CACurrentMediaTime,
-         leerlaufTakt: Duration? = .milliseconds(250)) {
+         leerlaufTakt: Duration? = .milliseconds(250),
+         mitschnitt: FlowMitschnitt? = nil) {
         schritte = flow.schritte
         let ansichten = flow.schritte.map { uebungen.ansicht($0, mitKamera: true) }
         arten = ansichten.map(FlowKameraPlan.art)
@@ -174,6 +177,7 @@ final class FlowKameraModell {
         self.anfragen = anfragen
         self.uhr = uhr
         self.leerlaufTakt = leerlaufTakt
+        self.mitschnitt = mitschnitt
     }
 
     // MARK: Vor dem Start
@@ -261,13 +265,17 @@ final class FlowKameraModell {
     /// ein Ausfall in dieser Zeit sperrt keinen Schritt. Zurueck in `.active` darf `folge` sie wieder starten.
     func szeneAktiv(_ aktiv: Bool) {
         nichtAktiv = !aktiv
-        if !aktiv { kameraAus() }
+        if !aktiv {
+            kameraAus()
+            mitschnittSichern()
+        }
     }
 
     /// Kamera aus und Leerlauf-Takt beendet (Abbrechen, Fertig, Verlassen); der Stand der Zaehlung bleibt,
     /// der Idle-Timer unberuehrt. Ein spaeteres `folge` in einer Arbeitsphase startet beides wieder.
     func schliessen() {
         kameraAus()
+        mitschnittSichern()
         leerlauf?.cancel()
         leerlauf = nil
     }
@@ -283,6 +291,7 @@ final class FlowKameraModell {
         if kameraLaeuft, let letzter = letzterBildEmpfang, jetzt - letzter < Self.bildluecke { return }
         z.bild(t: jetzt, skelett: nil)
         zaehler = z
+        mitschnitt?.bild(t: jetzt, skelett: nil)
         letztesSkelett = nil
         hinweisAktualisieren()
     }
@@ -292,7 +301,9 @@ final class FlowKameraModell {
         var z = FlowZaehler(vorgabe: start.vorgabe, tempo: start.tempo)
         if let v = vorbereitet, v.schritt == k { z = v.zaehler }
         vorbereitet = nil
-        z.start(t: uhr())
+        let jetzt = uhr()
+        z.start(t: jetzt)
+        mitschnitt?.schrittBegonnen(schritt: k, start: start, t: jetzt)
         zaehler = z
         aktiverSchritt = k
         bilderImSchritt = false
@@ -300,8 +311,15 @@ final class FlowKameraModell {
         leerlaufStarten()
     }
 
+    /// Der angefangene Schritt kommt in die Datei, mit dem Stand, den die App gerade zeigt.
+    /// Auch ein Schritt, der nur im Vorlauf war (Abbruch im Countdown oder in der Pause).
+    private func mitschnittSichern() {
+        mitschnitt?.schrittBeendet(messwert: aktiverSchritt.flatMap { messwerte[$0] })
+    }
+
     private func schrittAbschliessen() {
         if let k = aktiverSchritt, let z = zaehler, bilderImSchritt { gemessen[k] = z.messwert }
+        mitschnittSichern()
         leerlauf?.cancel()
         leerlauf = nil
         zaehler = nil
@@ -312,7 +330,14 @@ final class FlowKameraModell {
 
     private func anhaltenAnwenden(_ pausiert: Bool) {
         guard var z = zaehler, pausiert != angehalten else { return }
-        if pausiert { z.anhalten(t: uhr()) } else { z.fortsetzen(t: uhr()) }
+        let jetzt = uhr()
+        if pausiert {
+            z.anhalten(t: jetzt)
+            mitschnitt?.angehalten(t: jetzt)
+        } else {
+            z.fortsetzen(t: jetzt)
+            mitschnitt?.fortgesetzt(t: jetzt)
+        }
         zaehler = z
         angehalten = pausiert
     }
@@ -425,11 +450,15 @@ final class FlowKameraModell {
             if i == aktiverSchritt, var z = zaehler {
                 z.bild(t: t, skelett: bild.skelett)
                 zaehler = z
+                mitschnitt?.bild(t: t, skelett: bild.skelett)
                 bilderImSchritt = true
                 hinweisAktualisieren()
             } else if var v = vorbereitet, v.schritt == i {
                 v.zaehler.bild(t: t, skelett: bild.skelett)
                 vorbereitet = v
+                if let start = kameraStarts[i] {
+                    mitschnitt?.vorlaufBild(schritt: i, start: start, t: t, skelett: bild.skelett)
+                }
             }
         }
     }

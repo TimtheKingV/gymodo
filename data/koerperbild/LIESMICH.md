@@ -36,3 +36,43 @@ Je Video eine Zeile `<key> <Bilder> <Anteil erkannt %>`.
 - `FlowZaehlerAbspielTests` zaehlt damit die Kamera-Schritte des Flows nach
   (Bericht: `docs/flows/hiit-20-min-kamera-bericht.md`).
 - Nachgerechnet am 27.11.2026: `bw_v_up` (61,2 %) und `bw_squat_jump` (100 %), gleiche Einstellung.
+
+## Mitschnitte aus der App
+
+Der Debug-Build der Member-App schreibt bei jedem Flow je Kamera-Schritt die erkannten
+Gelenkpunkte mit (`FlowMitschnittDateien`, nur `#if DEBUG`, Release schreibt nichts). So lassen
+sich Geraetetests ohne Bildschirmaufnahme nachrechnen; die Aufnahme verfaelscht die Punkte
+(Vorschau-Ausschnitt, gezeichnetes Skelett).
+
+- Ort auf dem iPhone: `Documents/Flowaufnahmen/<yyyy-MM-dd-HHmmss>/<NN>-<key>.mitschnitt.json`,
+  ein Ordner je Flow-Lauf (Startzeit; zwei Laeufe in derselben Sekunde bekommen `-2`),
+  `NN` = Schritt des Flows ab 01, `key` = Katalogschluessel
+  (aus den Testprofilen bzw. der Flow-Zuordnung, sonst die Uebungs-ID).
+- Inhalt (`Skelettmitschnitt` im Paket `Koerperbild`): `key`, `vorgabe` (profil, signal, seite),
+  `tempo`, `start` (Beginn der Arbeitsphase auf der Flow-Uhr; `null` = nur Vorlauf), `ergebnis`
+  (`{"wiederholungen": n}` oder `{"gehalten": s}`, was die App gezeigt hat; `null` = keine Bilder),
+  `seitenverhaeltnis` und `bilder`: je Bild `t` und `punkte` (Gelenk -> [x, y, sicherheit] wie in
+  `Skelettfolge`, `null` = niemand erkannt). Die Bilder beginnen mit dem Vorlauf (5 s vor der
+  Arbeit) und enthalten die leeren Bilder des Leerlaufs (kein Kamerabild fuer 0,5 s).
+  `marken` (`art` = start, anhalten, fortsetzen; `t`; `nachBildern`) sagen, an welcher Stelle der
+  Bildfolge die App den Zaehler gestartet, angehalten oder fortgesetzt hat. Die Stelle zaehlt,
+  nicht `t`: Die Bildzeit kann gegen die Uhr der App leicht versetzt sein.
+- Geschrieben wird am Ende des Schritts, beim Abbrechen/Fertig und wenn die App in den
+  Hintergrund geht (auch ein Schritt, der nur im Vorlauf war); laeuft der Schritt danach weiter,
+  wird die Datei neu geschrieben. Schreibfehler stehen nur im Log (Kategorie `flow`), der Flow
+  merkt nichts.
+
+### Vom iPhone holen
+
+Dateien-App -> Auf meinem iPhone -> Gymtavo -> Flowaufnahmen, den Ordner des Laufs lange
+druecken -> Teilen -> AirDrop an den Mac. (Alternativ Finder -> iPhone -> Dateien -> Gymtavo.)
+
+### Nachzaehlen
+
+    let m = try Skelettmitschnitt(daten: Data(contentsOf: url))
+    print(m.ergebnis as Any, m.nachzaehlen())
+
+`nachzaehlen()` spielt Bilder und Marken in ihrer Reihenfolge durch einen neuen `FlowZaehler`.
+Bei unveraendertem Zaehler stimmt es mit `ergebnis` ueberein; nach einer Aenderung am Zaehler
+zeigt der Vergleich, was sie am echten Lauf bewirkt. Mitschnitte enthalten keine Bilder, kommen
+aber trotzdem nur nach Tims Freigabe ins Repo.
