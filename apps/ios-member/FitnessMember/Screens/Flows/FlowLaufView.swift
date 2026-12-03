@@ -37,7 +37,13 @@ struct FlowLaufView: View {
         ansichtenMitKamera = flow.schritte.map { uebungen.ansicht($0, mitKamera: true) }
         _videoStand = State(initialValue: FlowVideoStand(vorgeladen: vorgeladen))
         _lauf = State(initialValue: FlowLauf(flow: flow))
-        _kamera = State(initialValue: FlowKameraModell(flow: flow, uebungen: uebungen))
+        #if DEBUG
+        // Debug: Gelenkpunkte je Kamera-Schritt nach Documents/Flowaufnahmen (data/koerperbild/LIESMICH.md).
+        let mitschnitt: FlowMitschnitt? = FlowMitschnittDateien()
+        #else
+        let mitschnitt: FlowMitschnitt? = nil
+        #endif
+        _kamera = State(initialValue: FlowKameraModell(flow: flow, uebungen: uebungen, mitschnitt: mitschnitt))
     }
 
     /// Was die Kamera-Phase ausloest: jeder Zustand (also jede Sekunde) und Anhalten/Weiter.
