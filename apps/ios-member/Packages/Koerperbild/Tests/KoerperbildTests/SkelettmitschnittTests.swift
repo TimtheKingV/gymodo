@@ -63,6 +63,51 @@ final class SkelettmitschnittTests: XCTestCase {
         XCTAssertTrue([.wiederholungen(9), .wiederholungen(10)].contains(m.nachzaehlen()), "\(m.nachzaehlen())")
     }
 
+    /// Die Bildzeit liegt gegen die Uhr der App versetzt (hier 1,5 s darunter): Arbeitsbilder nach `start` tragen
+    /// ein `t` vor `start`. Die Marke haelt fest, wo `start` in der Bildfolge wirklich kam.
+    func testStartMarkeGiltStattZeit() {
+        // Eingang nach der Uhr wie in `kniebeugen()`, Bildzeit 1,5 s darunter; `start` kommt bei Uhr 2.
+        let eingang = kniebeugen()
+        let bilder = eingang.map { Skelettmitschnitt.Bild(t: $0.t - 1.5, skelett: $0.skelett) }
+        let vorher = eingang.filter { $0.t < 2 }.count
+        var z = FlowZaehler(vorgabe: kniebeuge, tempo: tempo)
+        for b in bilder[..<vorher] { z.bild(t: b.t, skelett: b.skelett) }
+        z.start(t: 2)
+        for b in bilder[vorher...] { z.bild(t: b.t, skelett: b.skelett) }
+
+        let m = Skelettmitschnitt(key: "bw_squat", vorgabe: kniebeuge, tempo: tempo, start: 2, bilder: bilder,
+                                  ergebnis: nil, marken: [.init(art: .start, t: 2, nachBildern: vorher)])
+        XCTAssertEqual(m.nachzaehlen(), z.messwert)
+        // Die Stelle der Marke gilt, nicht die Zeit: Start nach dem letzten Bild zaehlt nichts mehr.
+        let spaet = Skelettmitschnitt(key: "bw_squat", vorgabe: kniebeuge, tempo: tempo, start: 2, bilder: bilder,
+                                      ergebnis: nil, marken: [.init(art: .start, t: 2, nachBildern: bilder.count)])
+        XCTAssertEqual(spaet.nachzaehlen(), .wiederholungen(0))
+    }
+
+    func testAnhaltenUndFortsetzenWerdenNachgespielt() throws {
+        let bilder = kniebeugen()
+        let bisPause = bilder.filter { $0.t < 12 }.count
+        // 5 s angehalten: die Bilder danach kommen 5 s spaeter auf der Uhr.
+        let danach = bilder[bisPause...].map { Skelettmitschnitt.Bild(t: $0.t + 5, skelett: $0.skelett) }
+        let alle = Array(bilder[..<bisPause]) + danach
+        let start = bilder.filter { $0.t < 2 }.count
+        var z = FlowZaehler(vorgabe: kniebeuge, tempo: tempo)
+        for (i, b) in alle.enumerated() {
+            if i == start { z.start(t: 2) }
+            if i == bisPause { z.anhalten(t: 12); z.fortsetzen(t: 17) }
+            z.bild(t: b.t, skelett: b.skelett)
+        }
+        let m = Skelettmitschnitt(key: "bw_squat", vorgabe: kniebeuge, tempo: tempo, start: 2, bilder: alle,
+                                  ergebnis: z.messwert,
+                                  marken: [.init(art: .start, t: 2, nachBildern: start),
+                                           .init(art: .anhalten, t: 12, nachBildern: bisPause),
+                                           .init(art: .fortsetzen, t: 17, nachBildern: bisPause)])
+        XCTAssertEqual(m.nachzaehlen(), z.messwert)
+        let zurueck = try Skelettmitschnitt(daten: try m.daten())
+        XCTAssertEqual(zurueck.marken, m.marken)
+        XCTAssertEqual(zurueck.nachzaehlen(), z.messwert)
+    }
+
     func testOhneStartNachzaehlenIstNull() {
         let m = Skelettmitschnitt(key: "bw_squat", vorgabe: kniebeuge, tempo: tempo, start: nil,
                                   bilder: kniebeugen(), ergebnis: nil)

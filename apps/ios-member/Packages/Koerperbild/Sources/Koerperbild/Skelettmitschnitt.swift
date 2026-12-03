@@ -7,7 +7,8 @@ import Foundation
 /// JSON wie `Skelettfolge` (Gelenkname -> [x, y, sicherheit], vier Nachkommastellen, Schluessel sortiert),
 /// dazu je Bild `t` (Sekunden auf der Flow-Uhr der App, ebenfalls vier Nachkommastellen). Das Seitenverhaeltnis
 /// steht einmal oben und gilt fuer alle Bilder (eine Kamera je Schritt).
-/// Anhalten und Fortsetzen des Flows stehen nicht im Mitschnitt; in angehaltener Zeit kamen keine Bilder.
+/// `marken` halten fest, an welcher Stelle der Bildfolge die App `start`, `anhalten` und `fortsetzen` gerufen hat:
+/// Die Bildzeit kann gegen die Uhr der App versetzt sein, die Reihenfolge allein ist verlaesslich.
 public struct Skelettmitschnitt: Sendable, Equatable {
     public struct Bild: Sendable, Equatable {
         public let t: TimeInterval
@@ -15,6 +16,19 @@ public struct Skelettmitschnitt: Sendable, Equatable {
         public init(t: TimeInterval, skelett: Skelett?) {
             self.t = t
             self.skelett = skelett
+        }
+    }
+
+    /// Ein Aufruf am Zaehler zwischen den Bildern: nach `nachBildern` Bildern mit Zeit `t`.
+    public struct Marke: Sendable, Equatable {
+        public enum Art: String, Sendable { case start, anhalten, fortsetzen }
+        public let art: Art
+        public let t: TimeInterval
+        public let nachBildern: Int
+        public init(art: Art, t: TimeInterval, nachBildern: Int) {
+            self.art = art
+            self.t = t
+            self.nachBildern = nachBildern
         }
     }
 
@@ -28,31 +42,50 @@ public struct Skelettmitschnitt: Sendable, Equatable {
     public var bilder: [Bild]
     /// Was die App angezeigt hat; nil = nichts gemessen (keine Bilder im Schritt).
     public var ergebnis: FlowMesswert?
+    /// In der Reihenfolge der Aufrufe. Ohne Start-Marke gilt `start` nach der Zeit der Bilder.
+    public var marken: [Marke]
 
     public init(key: String, vorgabe: Kameravorgabe, tempo: Uebungstempo, start: TimeInterval?,
-                bilder: [Bild], ergebnis: FlowMesswert?) {
+                bilder: [Bild], ergebnis: FlowMesswert?, marken: [Marke] = []) {
         self.key = key
         self.vorgabe = vorgabe
         self.tempo = tempo
         self.start = start
         self.bilder = bilder
         self.ergebnis = ergebnis
+        self.marken = marken
     }
 
-    /// Spielt `bilder` durch einen neuen `FlowZaehler`; `start` faellt zwischen das letzte Bild davor und das
-    /// erste ab `start`. Ohne `start` wird nichts gezaehlt (Messwert 0).
+    /// Spielt `bilder` und `marken` in ihrer Reihenfolge durch einen neuen `FlowZaehler`. Ohne Start-Marke faellt
+    /// `start` zwischen das letzte Bild davor und das erste ab `start`. Ohne `start` wird nichts gezaehlt (0).
     public func nachzaehlen() -> FlowMesswert {
         var z = FlowZaehler(vorgabe: vorgabe, tempo: tempo)
         guard let start else { return z.messwert }
-        var begonnen = false
-        for bild in bilder {
-            if !begonnen, bild.t >= start {
-                z.start(t: start)
-                begonnen = true
+        var folge = marken
+        if !folge.contains(where: { $0.art == .start }) {
+            let vorher = bilder.firstIndex { $0.t >= start } ?? bilder.count
+            folge.insert(Marke(art: .start, t: start, nachBildern: vorher), at: 0)
+        }
+        // Stabil nach Stelle sortiert: Marken an derselben Stelle behalten ihre Reihenfolge.
+        folge = folge.enumerated().sorted { ($0.element.nachBildern, $0.offset) < ($1.element.nachBildern, $1.offset) }
+            .map(\.element)
+        var naechste = 0
+        func markenBis(_ i: Int) {
+            while naechste < folge.count, folge[naechste].nachBildern <= i {
+                let m = folge[naechste]
+                switch m.art {
+                case .start: z.start(t: m.t)
+                case .anhalten: z.anhalten(t: m.t)
+                case .fortsetzen: z.fortsetzen(t: m.t)
+                }
+                naechste += 1
             }
+        }
+        for (i, bild) in bilder.enumerated() {
+            markenBis(i)
             z.bild(t: bild.t, skelett: bild.skelett)
         }
-        if !begonnen { z.start(t: start) }
+        markenBis(Int.max)
         return z.messwert
     }
 
@@ -63,6 +96,7 @@ public struct Skelettmitschnitt: Sendable, Equatable {
         struct Tempo: Codable { var senken: Double; var halten: Double; var heben: Double; var beginntMit: String }
         struct Messwert: Codable { var wiederholungen: Int?; var gehalten: Int? }
         struct Eintrag: Codable { var t: Double; var punkte: [String: [Double]]? }
+        struct MarkeDatei: Codable { var art: String; var t: Double; var nachBildern: Int }
 
         var key: String
         var vorgabe: Vorgabe
@@ -71,6 +105,7 @@ public struct Skelettmitschnitt: Sendable, Equatable {
         var ergebnis: Messwert?
         var seitenverhaeltnis: Double
         var bilder: [Eintrag]
+        var marken: [MarkeDatei]?
     }
 
     private static func gerundet(_ z: Double) -> Double { (z * 10_000).rounded() / 10_000 }
@@ -116,7 +151,12 @@ public struct Skelettmitschnitt: Sendable, Equatable {
             }
             bilder.append(Bild(t: eintrag.t, skelett: Skelett(punkte: punkte, seitenverhaeltnis: datei.seitenverhaeltnis)))
         }
-        self.init(key: datei.key, vorgabe: vorgabe, tempo: tempo, start: datei.start, bilder: bilder, ergebnis: ergebnis)
+        let marken = try (datei.marken ?? []).map { m in
+            guard let art = Marke.Art(rawValue: m.art) else { throw Self.kaputt("Marke unbekannt: \(m.art)") }
+            return Marke(art: art, t: m.t, nachBildern: m.nachBildern)
+        }
+        self.init(key: datei.key, vorgabe: vorgabe, tempo: tempo, start: datei.start, bilder: bilder, ergebnis: ergebnis,
+                  marken: marken)
     }
 
     public func daten() throws -> Data {
@@ -140,7 +180,8 @@ public struct Skelettmitschnitt: Sendable, Equatable {
             tempo: .init(senken: tempo.senken, halten: tempo.halten, heben: tempo.heben, beginntMit: tempo.beginntMit.rawValue),
             start: start.map(g), ergebnis: messwert,
             seitenverhaeltnis: bilder.lazy.compactMap(\.skelett).first?.seitenverhaeltnis ?? 1,
-            bilder: eintraege)
+            bilder: eintraege,
+            marken: marken.map { Datei.MarkeDatei(art: $0.art.rawValue, t: g($0.t), nachBildern: $0.nachBildern) })
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys]
         return try encoder.encode(datei)

@@ -9,9 +9,12 @@ import Koerperbild
     func vorlaufBild(schritt: Int, start: KameraStart, t: TimeInterval, skelett: Skelett?)
     /// Die Arbeitsphase beginnt (`FlowZaehler.start` bei `t`).
     func schrittBegonnen(schritt: Int, start: KameraStart, t: TimeInterval)
+    /// Der Flow haelt an bzw. laeuft weiter (`FlowZaehler.anhalten`/`fortsetzen` bei `t`).
+    func angehalten(t: TimeInterval)
+    func fortgesetzt(t: TimeInterval)
     /// Ein Bild an den Zaehler des laufenden Schritts, auch die leeren des Leerlaufs.
     func bild(t: TimeInterval, skelett: Skelett?)
-    /// Der Stand, den die App jetzt zeigt (nil: noch kein Bild im Schritt). Schreibt die Datei; kommen danach
+    /// Der Stand, den die App jetzt zeigt (nil: noch kein Bild im Schritt oder nur Vorlauf). Schreibt die Datei; kommen danach
     /// weitere Bilder desselben Schritts (Rueckkehr aus dem Hintergrund), schreibt der naechste Aufruf sie neu.
     func schrittBeendet(messwert: FlowMesswert?)
 }
@@ -20,8 +23,9 @@ import Koerperbild
 import os
 
 /// Schreibt je Kamera-Schritt eine Datei
-/// `<wurzel>/<yyyy-MM-dd-HHmm>/<NN>-<key>.mitschnitt.json` (`Skelettmitschnitt`, NN = Schritt ab 01).
-/// Der Zeitstempel-Ordner gilt fuer einen Flow-Lauf (eine Instanz). Fehler landen nur im Log.
+/// `<wurzel>/<yyyy-MM-dd-HHmmss>/<NN>-<key>.mitschnitt.json` (`Skelettmitschnitt`, NN = Schritt ab 01).
+/// Der Zeitstempel-Ordner gilt fuer einen Flow-Lauf (eine Instanz); gibt es ihn schon (zweiter Lauf in derselben
+/// Sekunde), bekommt der Lauf `-2`, `-3`, ... angehaengt. Fehler landen nur im Log.
 @MainActor
 final class FlowMitschnittDateien: FlowMitschnitt {
     private static let log = Logger(subsystem: "de.gymtaro.member", category: "flow")
@@ -36,14 +40,18 @@ final class FlowMitschnittDateien: FlowMitschnitt {
         var ungeschrieben: Bool
     }
 
-    private let ordner: URL
+    private let wurzel: URL
+    private let stempel: String
+    /// Beim ersten Schreiben gewaehlt, damit kein anderer Lauf ueberschrieben wird.
+    private var ordner: URL?
     private var laufend: Laufend?
 
     init(wurzel: URL = FlowMitschnittDateien.standardWurzel, jetzt: Date = Date()) {
         let format = DateFormatter()
         format.locale = Locale(identifier: "en_US_POSIX")
-        format.dateFormat = "yyyy-MM-dd-HHmm"
-        ordner = wurzel.appendingPathComponent(format.string(from: jetzt))
+        format.dateFormat = "yyyy-MM-dd-HHmmss"
+        self.wurzel = wurzel
+        stempel = format.string(from: jetzt)
     }
 
     /// Katalogschluessel der Uebung: der der Abspielquelle (Testprofile), sonst ueber den Namen aus der
@@ -60,13 +68,19 @@ final class FlowMitschnittDateien: FlowMitschnitt {
     }
 
     func schrittBegonnen(schritt: Int, start: KameraStart, t: TimeInterval) {
-        if let l = laufend, l.schritt == schritt, l.mitschnitt.start == nil {
-            let m = l.mitschnitt
-            laufend?.mitschnitt = Skelettmitschnitt(key: m.key, vorgabe: m.vorgabe, tempo: m.tempo, start: t,
-                                                    bilder: m.bilder, ergebnis: m.ergebnis)
-        } else if laufend?.schritt != schritt {
-            oeffnen(schritt: schritt, start: start, beginn: t)
-        }
+        oeffnen(schritt: schritt, start: start)
+        guard let m = laufend?.mitschnitt, m.start == nil else { return }
+        laufend?.mitschnitt = Skelettmitschnitt(key: m.key, vorgabe: m.vorgabe, tempo: m.tempo, start: t,
+                                                bilder: m.bilder, ergebnis: m.ergebnis, marken: m.marken)
+        marke(.start, t: t)
+    }
+
+    func angehalten(t: TimeInterval) { marke(.anhalten, t: t) }
+    func fortgesetzt(t: TimeInterval) { marke(.fortsetzen, t: t) }
+
+    private func marke(_ art: Skelettmitschnitt.Marke.Art, t: TimeInterval) {
+        guard let n = laufend?.mitschnitt.bilder.count else { return }
+        laufend?.mitschnitt.marken.append(.init(art: art, t: t, nachBildern: n))
         laufend?.ungeschrieben = true
     }
 
@@ -85,12 +99,12 @@ final class FlowMitschnittDateien: FlowMitschnitt {
     }
 
     /// Ein anderer Schritt beginnt: den bisherigen (z. B. nur Vorlauf) noch schreiben, dann neu anfangen.
-    private func oeffnen(schritt: Int, start: KameraStart, beginn: TimeInterval? = nil) {
+    private func oeffnen(schritt: Int, start: KameraStart) {
         guard laufend?.schritt != schritt else { return }
         schreiben()
         laufend = Laufend(schritt: schritt,
                           mitschnitt: Skelettmitschnitt(key: Self.key(start), vorgabe: start.vorgabe, tempo: start.tempo,
-                                                        start: beginn, bilder: [], ergebnis: nil),
+                                                        start: nil, bilder: [], ergebnis: nil),
                           ungeschrieben: true)
     }
 
@@ -99,10 +113,27 @@ final class FlowMitschnittDateien: FlowMitschnitt {
         laufend?.ungeschrieben = false
         let name = String(format: "%02d-", l.schritt + 1) + Self.dateiname(l.mitschnitt.key) + ".mitschnitt.json"
         do {
-            try FileManager.default.createDirectory(at: ordner, withIntermediateDirectories: true)
+            let ordner = try ordnerAnlegen()
             try l.mitschnitt.daten().write(to: ordner.appendingPathComponent(name), options: .atomic)
         } catch {
             Self.log.error("Flow-Mitschnitt \(name, privacy: .public) nicht geschrieben: \(error.localizedDescription, privacy: .public)")
+        }
+    }
+
+    private func ordnerAnlegen() throws -> URL {
+        if let ordner { return ordner }
+        let fm = FileManager.default
+        try fm.createDirectory(at: wurzel, withIntermediateDirectories: true)
+        var nummer = 1
+        while true {
+            let name = nummer == 1 ? stempel : "\(stempel)-\(nummer)"
+            let kandidat = wurzel.appendingPathComponent(name)
+            if !fm.fileExists(atPath: kandidat.path) {
+                try fm.createDirectory(at: kandidat, withIntermediateDirectories: false)
+                ordner = kandidat
+                return kandidat
+            }
+            nummer += 1
         }
     }
 

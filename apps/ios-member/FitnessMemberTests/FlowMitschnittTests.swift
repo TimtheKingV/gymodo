@@ -185,6 +185,62 @@ struct FlowMitschnittTests {
         #expect(gelesen.ergebnis == angezeigt)
     }
 
+    @Test func startMarkeStehtNachDemVorlauf() async throws {
+        let wurzel = Self.tempOrdner()
+        defer { try? FileManager.default.removeItem(at: wurzel) }
+        let a = Aufbau(mitschnitt: FlowMitschnittDateien(wurzel: wurzel))
+        await a.ersterSchritt(sekunden: 4)
+        a.modell.schliessen()
+        let gelesen = try Skelettmitschnitt(daten: Data(contentsOf: try #require(Self.dateien(wurzel).first)))
+        #expect(gelesen.marken.map(\.art) == [.start])
+        #expect(gelesen.marken.first?.nachBildern == 5 * 30)
+    }
+
+    @Test func anhaltenUndFortsetzenStehenImMitschnittUndWerdenNachgespielt() async throws {
+        let wurzel = Self.tempOrdner()
+        defer { try? FileManager.default.removeItem(at: wurzel) }
+        let a = Aufbau(mitschnitt: FlowMitschnittDateien(wurzel: wurzel))
+        await a.ersterSchritt(sekunden: 7)
+        await a.modell.folge(.arbeit(schritt: 0, restS: 33), pausiert: true)
+        a.bilder(sekunden: 4) { _ in 170 }
+        await a.modell.folge(.arbeit(schritt: 0, restS: 33), pausiert: false)
+        a.kniebeugen(sekunden: 9)
+        let angezeigt = try #require(a.modell.messwerte[0])
+        a.modell.schliessen()
+
+        let gelesen = try Skelettmitschnitt(daten: Data(contentsOf: try #require(Self.dateien(wurzel).first)))
+        #expect(gelesen.marken.map(\.art) == [.start, .anhalten, .fortsetzen])
+        #expect(gelesen.ergebnis == angezeigt)
+        #expect(gelesen.nachzaehlen() == angezeigt)
+    }
+
+    @Test func abbruchImVorlaufSchreibtDenVorlauf() async throws {
+        let wurzel = Self.tempOrdner()
+        defer { try? FileManager.default.removeItem(at: wurzel) }
+        let a = Aufbau(mitschnitt: FlowMitschnittDateien(wurzel: wurzel))
+        await a.modell.aufstellenBeginnen()
+        a.bilder(sekunden: 1.1) { _ in 170 }
+        await a.modell.folge(.countdown(restS: 5), pausiert: false)
+        a.bilder(sekunden: 2) { _ in 170 }
+        a.modell.schliessen()
+        let gelesen = try Skelettmitschnitt(daten: Data(contentsOf: try #require(Self.dateien(wurzel).first)))
+        #expect(gelesen.start == nil)
+        #expect(gelesen.bilder.count == 60)
+    }
+
+    @Test func zweiLaeufeInDerselbenMinuteUeberschreibenSichNicht() {
+        let wurzel = Self.tempOrdner()
+        defer { try? FileManager.default.removeItem(at: wurzel) }
+        let jetzt = Date(timeIntervalSince1970: 1_796_000_000)
+        for _ in 0..<2 {
+            let m = FlowMitschnittDateien(wurzel: wurzel, jetzt: jetzt)
+            m.schrittBegonnen(schritt: 0, start: Self.start, t: 0)
+            m.bild(t: 0, skelett: nil)
+            m.schrittBeendet(messwert: .wiederholungen(0))
+        }
+        #expect(Self.dateien(wurzel).count == 2)
+    }
+
     @Test func schreibfehlerStoertDenFlowNicht() async throws {
         let kaputt = Self.tempOrdner()
         try Data("keine Ordner".utf8).write(to: kaputt)

@@ -312,9 +312,9 @@ final class FlowKameraModell {
     }
 
     /// Der angefangene Schritt kommt in die Datei, mit dem Stand, den die App gerade zeigt.
+    /// Auch ein Schritt, der nur im Vorlauf war (Abbruch im Countdown oder in der Pause).
     private func mitschnittSichern() {
-        guard let k = aktiverSchritt else { return }
-        mitschnitt?.schrittBeendet(messwert: messwerte[k])
+        mitschnitt?.schrittBeendet(messwert: aktiverSchritt.flatMap { messwerte[$0] })
     }
 
     private func schrittAbschliessen() {
@@ -330,7 +330,14 @@ final class FlowKameraModell {
 
     private func anhaltenAnwenden(_ pausiert: Bool) {
         guard var z = zaehler, pausiert != angehalten else { return }
-        if pausiert { z.anhalten(t: uhr()) } else { z.fortsetzen(t: uhr()) }
+        let jetzt = uhr()
+        if pausiert {
+            z.anhalten(t: jetzt)
+            mitschnitt?.angehalten(t: jetzt)
+        } else {
+            z.fortsetzen(t: jetzt)
+            mitschnitt?.fortgesetzt(t: jetzt)
+        }
         zaehler = z
         angehalten = pausiert
     }
