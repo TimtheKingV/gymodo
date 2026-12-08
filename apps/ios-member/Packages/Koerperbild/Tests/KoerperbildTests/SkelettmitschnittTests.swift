@@ -113,4 +113,39 @@ final class SkelettmitschnittTests: XCTestCase {
                                   bilder: kniebeugen(), ergebnis: nil)
         XCTAssertEqual(m.nachzaehlen(), .wiederholungen(0))
     }
+    // MARK: Schritte ohne Zaehlung
+
+    let aufstellen = Kameravorgabe(profil: .ganzkoerperStehend, signal: .knie, seite: .beide)!
+
+    func testOhneZaehlungHinUndZurueckGleich() throws {
+        let m = Skelettmitschnitt(key: "bw_burpee_slow", vorgabe: aufstellen, tempo: .standard(beginntMit: .senken),
+                                  start: 0.5,
+                                  bilder: [.init(t: 0.4, skelett: Skelett(punkte: [.nase: Punkt(x: 0.5, y: 0.2, sicherheit: 0.9)], seitenverhaeltnis: 0.5625)), .init(t: 0.6, skelett: nil)],
+                                  ergebnis: nil, zaehlt: false)
+        let daten = try m.daten()
+        XCTAssertEqual(try Skelettmitschnitt(daten: daten), m)
+        let json = try XCTUnwrap(String(data: daten, encoding: .utf8))
+        XCTAssertTrue(json.contains("\"zaehlt\":false"), json)
+    }
+
+    func testAlteDateiOhneZaehltGiltAlsZaehlend() throws {
+        let m = Skelettmitschnitt(key: "bw_squat", vorgabe: kniebeuge, tempo: tempo, start: 1,
+                                  bilder: [.init(t: 1, skelett: kniebeugeSkelett(knie: 170))], ergebnis: .wiederholungen(0))
+        XCTAssertTrue(m.zaehlt)
+        let json = try XCTUnwrap(String(data: try m.daten(), encoding: .utf8))
+        XCTAssertFalse(json.contains("zaehlt"), json)
+        // Eine Datei aus PR #123 (ohne Feld) liest sich weiter als zaehlend.
+        let alt = #"{"bilder":[],"key":"bw_squat","seitenverhaeltnis":1,"start":1,"tempo":{"beginntMit":"senken","halten":0,"heben":1,"senken":2},"vorgabe":{"profil":"ganzkoerper_stehend","seite":"links","signal":"knie"}}"#
+        XCTAssertTrue(try Skelettmitschnitt(daten: Data(alt.utf8)).zaehlt)
+    }
+
+    /// Ein Uhr-Schritt traegt nur die Aufstell-Vorgabe; nachgezaehlt wird mit der Vorgabe, die man pruefen will.
+    func testNachzaehlenMitFremderVorgabe() {
+        let m = Skelettmitschnitt(key: "bw_squat", vorgabe: aufstellen, tempo: .standard(beginntMit: .senken), start: 2,
+                                  bilder: kniebeugen(), ergebnis: nil, zaehlt: false)
+        let gezaehlt = m.nachzaehlen(vorgabe: kniebeuge, tempo: tempo)
+        XCTAssertTrue(gezaehlt == .wiederholungen(9) || gezaehlt == .wiederholungen(10), "\(gezaehlt)")
+        let eigen = Skelettmitschnitt(key: "bw_squat", vorgabe: kniebeuge, tempo: tempo, start: 2, bilder: kniebeugen(), ergebnis: nil)
+        XCTAssertEqual(gezaehlt, eigen.nachzaehlen())
+    }
 }
