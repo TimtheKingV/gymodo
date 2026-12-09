@@ -1,14 +1,15 @@
 import Foundation
 import Koerperbild
 
-/// Nimmt die Gelenkpunkte jedes Kamera-Schritts eines Flows mit (Debug-Mitschnitt), damit ein Geraetetest
+/// Nimmt die Gelenkpunkte jedes Schritts mit Kamera eines Flows mit (auch der Uhr-Schritte, in denen sie nur das Bild zeigt) (Debug-Mitschnitt), damit ein Geraetetest
 /// ohne Bildschirmaufnahme nachgerechnet werden kann. `FlowKameraModell` ruft das nur, wenn ein Mitschnitt
 /// gesetzt ist; gebaut wird er nur im Debug-Build. Nichts hier darf den Flow aufhalten oder etwas werfen.
 @MainActor protocol FlowMitschnitt: AnyObject {
-    /// Ein Bild, das der vorbereitete Zaehler eines kommenden Schritts im Vorlauf sieht.
-    func vorlaufBild(schritt: Int, start: KameraStart, t: TimeInterval, skelett: Skelett?)
-    /// Die Arbeitsphase beginnt (`FlowZaehler.start` bei `t`).
-    func schrittBegonnen(schritt: Int, start: KameraStart, t: TimeInterval)
+    /// Ein Bild im Vorlauf eines kommenden Schritts. `zaehlt` false: Uhr-Schritt, `start.vorgabe` ist nur die
+    /// Aufstell-Vorgabe.
+    func vorlaufBild(schritt: Int, start: KameraStart, t: TimeInterval, skelett: Skelett?, zaehlt: Bool)
+    /// Die Arbeitsphase beginnt (bei Zaehlschritten `FlowZaehler.start` bei `t`).
+    func schrittBegonnen(schritt: Int, start: KameraStart, t: TimeInterval, zaehlt: Bool)
     /// Der Flow haelt an bzw. laeuft weiter (`FlowZaehler.anhalten`/`fortsetzen` bei `t`).
     func angehalten(t: TimeInterval)
     func fortgesetzt(t: TimeInterval)
@@ -61,17 +62,18 @@ final class FlowMitschnittDateien: FlowMitschnitt {
             ?? KameraTestprofile.katalogKey(name: start.name) ?? start.exerciseId
     }
 
-    func vorlaufBild(schritt: Int, start: KameraStart, t: TimeInterval, skelett: Skelett?) {
-        oeffnen(schritt: schritt, start: start)
+    func vorlaufBild(schritt: Int, start: KameraStart, t: TimeInterval, skelett: Skelett?, zaehlt: Bool) {
+        oeffnen(schritt: schritt, start: start, zaehlt: zaehlt)
         laufend?.mitschnitt.bilder.append(.init(t: t, skelett: skelett))
         laufend?.ungeschrieben = true
     }
 
-    func schrittBegonnen(schritt: Int, start: KameraStart, t: TimeInterval) {
-        oeffnen(schritt: schritt, start: start)
+    func schrittBegonnen(schritt: Int, start: KameraStart, t: TimeInterval, zaehlt: Bool) {
+        oeffnen(schritt: schritt, start: start, zaehlt: zaehlt)
         guard let m = laufend?.mitschnitt, m.start == nil else { return }
         laufend?.mitschnitt = Skelettmitschnitt(key: m.key, vorgabe: m.vorgabe, tempo: m.tempo, start: t,
-                                                bilder: m.bilder, ergebnis: m.ergebnis, marken: m.marken)
+                                                bilder: m.bilder, ergebnis: m.ergebnis, marken: m.marken,
+                                                zaehlt: m.zaehlt)
         marke(.start, t: t)
     }
 
@@ -99,12 +101,12 @@ final class FlowMitschnittDateien: FlowMitschnitt {
     }
 
     /// Ein anderer Schritt beginnt: den bisherigen (z. B. nur Vorlauf) noch schreiben, dann neu anfangen.
-    private func oeffnen(schritt: Int, start: KameraStart) {
+    private func oeffnen(schritt: Int, start: KameraStart, zaehlt: Bool) {
         guard laufend?.schritt != schritt else { return }
         schreiben()
         laufend = Laufend(schritt: schritt,
                           mitschnitt: Skelettmitschnitt(key: Self.key(start), vorgabe: start.vorgabe, tempo: start.tempo,
-                                                        start: nil, bilder: [], ergebnis: nil),
+                                                        start: nil, bilder: [], ergebnis: nil, zaehlt: zaehlt),
                           ungeschrieben: true)
     }
 

@@ -145,6 +145,9 @@ final class FlowKameraModell {
     /// Der Zaehler des kommenden Schritts sieht schon im Vorlauf Bilder (Startlage), zaehlt aber nicht.
     @ObservationIgnored private var vorbereitet: (schritt: Int, zaehler: FlowZaehler)?
     @ObservationIgnored private var bilderImSchritt = false
+    /// Der laufende Uhr-Schritt, dessen Bilder in den Mitschnitt gehen (nur mit Mitschnitt gesetzt).
+    @ObservationIgnored private var bildSchritt: Int?
+    @ObservationIgnored private var bildAngehalten = false
     @ObservationIgnored private var angehalten = false
     @ObservationIgnored private var flowPausiert = false
     @ObservationIgnored private var leerlauf: Task<Void, Never>?
@@ -234,6 +237,7 @@ final class FlowKameraModell {
             : .aus
         flowPausiert = pausiert
         if let aktiv = aktiverSchritt, soll != .zaehlen(aktiv) { schrittAbschliessen() }
+        if let b = bildSchritt, soll != .bild(b) { bildSchrittAbschliessen() }
         switch soll {
         case .aus:
             zielSchritt = nil
@@ -256,6 +260,8 @@ final class FlowKameraModell {
         case .bild(let k):
             zielSchritt = k
             vorbereitet = nil
+            if bildSchritt != k { bildSchrittBeginnen(k) }
+            bildAnhaltenAnwenden(pausiert)
             hinweisAktualisieren()
             await schrittKameraAn(k)
         }
@@ -303,7 +309,7 @@ final class FlowKameraModell {
         vorbereitet = nil
         let jetzt = uhr()
         z.start(t: jetzt)
-        mitschnitt?.schrittBegonnen(schritt: k, start: start, t: jetzt)
+        mitschnitt?.schrittBegonnen(schritt: k, start: start, t: jetzt, zaehlt: true)
         zaehler = z
         aktiverSchritt = k
         bilderImSchritt = false
@@ -326,6 +332,27 @@ final class FlowKameraModell {
         aktiverSchritt = nil
         bilderImSchritt = false
         angehalten = false
+    }
+
+    /// Uhr-Schritt: nichts wird gezaehlt, nur der Mitschnitt bekommt Start, Bilder und Pausen.
+    private func bildSchrittBeginnen(_ k: Int) {
+        guard let mitschnitt, let start = kameraStarts[k] else { return }
+        mitschnitt.schrittBegonnen(schritt: k, start: start, t: uhr(), zaehlt: false)
+        bildSchritt = k
+        bildAngehalten = false
+    }
+
+    private func bildSchrittAbschliessen() {
+        mitschnitt?.schrittBeendet(messwert: nil)
+        bildSchritt = nil
+        bildAngehalten = false
+    }
+
+    private func bildAnhaltenAnwenden(_ pausiert: Bool) {
+        guard bildSchritt != nil, pausiert != bildAngehalten else { return }
+        let jetzt = uhr()
+        if pausiert { mitschnitt?.angehalten(t: jetzt) } else { mitschnitt?.fortgesetzt(t: jetzt) }
+        bildAngehalten = pausiert
     }
 
     private func anhaltenAnwenden(_ pausiert: Bool) {
@@ -457,8 +484,13 @@ final class FlowKameraModell {
                 v.zaehler.bild(t: t, skelett: bild.skelett)
                 vorbereitet = v
                 if let start = kameraStarts[i] {
-                    mitschnitt?.vorlaufBild(schritt: i, start: start, t: t, skelett: bild.skelett)
+                    mitschnitt?.vorlaufBild(schritt: i, start: start, t: t, skelett: bild.skelett, zaehlt: true)
                 }
+            } else if i == bildSchritt {
+                mitschnitt?.bild(t: t, skelett: bild.skelett)
+            } else if arten[i] == .bild, zielSchritt == i, let start = kameraStarts[i] {
+                // Vorlauf eines Uhr-Schritts: kein Zaehler, nur der Mitschnitt.
+                mitschnitt?.vorlaufBild(schritt: i, start: start, t: t, skelett: bild.skelett, zaehlt: false)
             }
         }
     }
