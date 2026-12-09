@@ -57,6 +57,10 @@ sich Geraetetests ohne Bildschirmaufnahme nachrechnen; die Aufnahme verfaelscht 
   `marken` (`art` = start, anhalten, fortsetzen; `t`; `nachBildern`) sagen, an welcher Stelle der
   Bildfolge die App den Zaehler gestartet, angehalten oder fortgesetzt hat. Die Stelle zaehlt,
   nicht `t`: Die Bildzeit kann gegen die Uhr der App leicht versetzt sein.
+- Auch Uhr-Schritte (Uebung mit Video, die Kamera zeigt nur das Bild) werden mitgeschrieben, sobald
+  der Flow ueberhaupt mit Kamera laeuft: Sie tragen `"zaehlt": false`, `vorgabe` ist dann nur die
+  Aufstell-Vorgabe (`ganzkoerper_stehend`, knie, beide), `ergebnis` ist `null`; `marken` und Bilder
+  wie bei Zaehlschritten. Fehlt das Feld `zaehlt`, gilt true (Dateien von davor).
 - Geschrieben wird am Ende des Schritts, beim Abbrechen/Fertig und wenn die App in den
   Hintergrund geht (auch ein Schritt, der nur im Vorlauf war); laeuft der Schritt danach weiter,
   wird die Datei neu geschrieben. Schreibfehler stehen nur im Log (Kategorie `flow`), der Flow
@@ -74,5 +78,11 @@ druecken -> Teilen -> AirDrop an den Mac. (Alternativ Finder -> iPhone -> Dateie
 
 `nachzaehlen()` spielt Bilder und Marken in ihrer Reihenfolge durch einen neuen `FlowZaehler`.
 Bei unveraendertem Zaehler stimmt es mit `ergebnis` ueberein; nach einer Aenderung am Zaehler
-zeigt der Vergleich, was sie am echten Lauf bewirkt. Mitschnitte enthalten keine Bilder, kommen
+zeigt der Vergleich, was sie am echten Lauf bewirkt. Uhr-Schritte zaehlt man probeweise mit der
+Vorgabe, die man pruefen will:
+
+    m.nachzaehlen(vorgabe: Kameravorgabe(profil: .ganzkoerperStehend, signal: .kopfHoehe, seite: .beide)!,
+                  tempo: Uebungstempo(senken: 1, halten: 0, heben: 1, beginntMit: .senken))
+
+ Mitschnitte enthalten keine Bilder, kommen
 aber trotzdem nur nach Tims Freigabe ins Repo.

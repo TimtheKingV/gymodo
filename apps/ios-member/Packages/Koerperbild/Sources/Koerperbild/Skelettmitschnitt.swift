@@ -44,9 +44,12 @@ public struct Skelettmitschnitt: Sendable, Equatable {
     public var ergebnis: FlowMesswert?
     /// In der Reihenfolge der Aufrufe. Ohne Start-Marke gilt `start` nach der Zeit der Bilder.
     public var marken: [Marke]
+    /// false = der Schritt lief mit der Uhr; `vorgabe` ist dann nur die Aufstell-Vorgabe der Kamera, und
+    /// `nachzaehlen(vorgabe:tempo:)` zaehlt mit der Vorgabe, die man pruefen will.
+    public let zaehlt: Bool
 
     public init(key: String, vorgabe: Kameravorgabe, tempo: Uebungstempo, start: TimeInterval?,
-                bilder: [Bild], ergebnis: FlowMesswert?, marken: [Marke] = []) {
+                bilder: [Bild], ergebnis: FlowMesswert?, marken: [Marke] = [], zaehlt: Bool = true) {
         self.key = key
         self.vorgabe = vorgabe
         self.tempo = tempo
@@ -54,11 +57,17 @@ public struct Skelettmitschnitt: Sendable, Equatable {
         self.bilder = bilder
         self.ergebnis = ergebnis
         self.marken = marken
+        self.zaehlt = zaehlt
     }
 
     /// Spielt `bilder` und `marken` in ihrer Reihenfolge durch einen neuen `FlowZaehler`. Ohne Start-Marke faellt
     /// `start` zwischen das letzte Bild davor und das erste ab `start`. Ohne `start` wird nichts gezaehlt (0).
     public func nachzaehlen() -> FlowMesswert {
+        nachzaehlen(vorgabe: vorgabe, tempo: tempo)
+    }
+
+    /// Wie `nachzaehlen()`, aber mit einem Zaehler fuer `vorgabe` und `tempo` statt der gespeicherten.
+    public func nachzaehlen(vorgabe: Kameravorgabe, tempo: Uebungstempo) -> FlowMesswert {
         var z = FlowZaehler(vorgabe: vorgabe, tempo: tempo)
         guard let start else { return z.messwert }
         var folge = marken
@@ -106,6 +115,8 @@ public struct Skelettmitschnitt: Sendable, Equatable {
         var seitenverhaeltnis: Double
         var bilder: [Eintrag]
         var marken: [MarkeDatei]?
+        /// Nur geschrieben, wenn false; fehlt es, gilt true (Dateien aus der Zeit davor).
+        var zaehlt: Bool?
     }
 
     private static func gerundet(_ z: Double) -> Double { (z * 10_000).rounded() / 10_000 }
@@ -156,7 +167,7 @@ public struct Skelettmitschnitt: Sendable, Equatable {
             return Marke(art: art, t: m.t, nachBildern: m.nachBildern)
         }
         self.init(key: datei.key, vorgabe: vorgabe, tempo: tempo, start: datei.start, bilder: bilder, ergebnis: ergebnis,
-                  marken: marken)
+                  marken: marken, zaehlt: datei.zaehlt ?? true)
     }
 
     public func daten() throws -> Data {
@@ -181,7 +192,8 @@ public struct Skelettmitschnitt: Sendable, Equatable {
             start: start.map(g), ergebnis: messwert,
             seitenverhaeltnis: bilder.lazy.compactMap(\.skelett).first?.seitenverhaeltnis ?? 1,
             bilder: eintraege,
-            marken: marken.map { Datei.MarkeDatei(art: $0.art.rawValue, t: g($0.t), nachBildern: $0.nachBildern) })
+            marken: marken.map { Datei.MarkeDatei(art: $0.art.rawValue, t: g($0.t), nachBildern: $0.nachBildern) },
+            zaehlt: zaehlt ? nil : false)
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys]
         return try encoder.encode(datei)

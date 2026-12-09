@@ -21,7 +21,8 @@ struct FlowMitschnittTests {
      "catalog":{"studioId":"s1","equipmentTypes":[
        {"id":"em2","name":"Eigengewicht","manufacturer":null,"photoPath":null,"category":"kraft","loadUnit":"kg",
         "loadStep":1,"loadMin":0,"loadMax":null,"settingDefinitions":[],
-        "exercises":[{"id":"knie","name":"Mitschnittbeuge","volumeKind":"reps","targetMin":8,"targetMax":12\(kniebeuge)}]}]}}
+        "exercises":[{"id":"knie","name":"Mitschnittbeuge","volumeKind":"reps","targetMin":8,"targetMax":12\(kniebeuge)},
+                     {"id":"video","name":"Mitschnittsprung","volumeKind":"reps","targetMin":8,"targetMax":12}]}]}}
     """)
     private static let uebungen = FlowUebungen(bootstrap: bootstrap, testprofile: false)
     /// 0 und 1: Kniebeuge mit Kamera.
@@ -29,6 +30,14 @@ struct FlowMitschnittTests {
         id: "f1", studioId: "s1", key: "k", titel: "HIIT", beschreibung: nil, level: nil,
         schritte: [FlowSchritt(position: 1, name: "Mitschnittbeuge", beschreibung: nil, workS: 40, restS: 20,
                                istWarmup: false, exerciseId: "knie"),
+                   FlowSchritt(position: 2, name: "Mitschnittbeuge", beschreibung: nil, workS: 40, restS: 20,
+                               istWarmup: false, exerciseId: "knie")],
+        dauerS: 120)
+    /// 0: Video (Uhr, Kamera zeigt nur das Bild), 1: Kniebeuge mit Kamera.
+    private static let flowMitBild = Flow(
+        id: "f2", studioId: "s1", key: "k2", titel: "HIIT", beschreibung: nil, level: nil,
+        schritte: [FlowSchritt(position: 1, name: "Mitschnittsprung", beschreibung: nil, workS: 40, restS: 20,
+                               istWarmup: false, exerciseId: "video"),
                    FlowSchritt(position: 2, name: "Mitschnittbeuge", beschreibung: nil, workS: 40, restS: 20,
                                istWarmup: false, exerciseId: "knie")],
         dauerS: 120)
@@ -64,9 +73,9 @@ struct FlowMitschnittTests {
         var t = 100.0
         var modell: FlowKameraModell!
 
-        init(mitschnitt: FlowMitschnitt?) {
+        init(mitschnitt: FlowMitschnitt?, flow: Flow = FlowMitschnittTests.flow) {
             modell = FlowKameraModell(
-                flow: FlowMitschnittTests.flow, uebungen: FlowMitschnittTests.uebungen,
+                flow: flow, uebungen: FlowMitschnittTests.uebungen,
                 quelle: { [unowned self] _ in quelle },
                 erlaubnis: { .erlaubt }, anfragen: { .erlaubt },
                 uhr: { [unowned self] in t }, leerlaufTakt: nil,
@@ -104,8 +113,8 @@ struct FlowMitschnittTests {
         let wurzel = Self.tempOrdner()
         defer { try? FileManager.default.removeItem(at: wurzel) }
         let m = FlowMitschnittDateien(wurzel: wurzel)
-        for i in 0..<3 { m.vorlaufBild(schritt: 0, start: Self.start, t: Double(i), skelett: Self.skelett(knie: 170)) }
-        m.schrittBegonnen(schritt: 0, start: Self.start, t: 3)
+        for i in 0..<3 { m.vorlaufBild(schritt: 0, start: Self.start, t: Double(i), skelett: Self.skelett(knie: 170), zaehlt: true) }
+        m.schrittBegonnen(schritt: 0, start: Self.start, t: 3, zaehlt: true)
         for i in 3..<8 { m.bild(t: Double(i), skelett: i == 5 ? nil : Self.skelett(knie: 120)) }
         m.schrittBeendet(messwert: .wiederholungen(2))
 
@@ -125,8 +134,8 @@ struct FlowMitschnittTests {
         let wurzel = Self.tempOrdner()
         defer { try? FileManager.default.removeItem(at: wurzel) }
         let m = FlowMitschnittDateien(wurzel: wurzel)
-        m.vorlaufBild(schritt: 0, start: Self.start, t: 0, skelett: nil)
-        m.schrittBegonnen(schritt: 1, start: Self.start, t: 1)
+        m.vorlaufBild(schritt: 0, start: Self.start, t: 0, skelett: nil, zaehlt: true)
+        m.schrittBegonnen(schritt: 1, start: Self.start, t: 1, zaehlt: true)
         m.bild(t: 1, skelett: nil)
         m.schrittBeendet(messwert: nil)
 
@@ -234,7 +243,7 @@ struct FlowMitschnittTests {
         let jetzt = Date(timeIntervalSince1970: 1_796_000_000)
         for _ in 0..<2 {
             let m = FlowMitschnittDateien(wurzel: wurzel, jetzt: jetzt)
-            m.schrittBegonnen(schritt: 0, start: Self.start, t: 0)
+            m.schrittBegonnen(schritt: 0, start: Self.start, t: 0, zaehlt: true)
             m.bild(t: 0, skelett: nil)
             m.schrittBeendet(messwert: .wiederholungen(0))
         }
@@ -256,6 +265,103 @@ struct FlowMitschnittTests {
         #expect(mit.modell.messwerte == ohne.modell.messwerte)
         #expect(mit.modell.messwerte[0] != nil)
         #expect(mit.modell.hinweis == ohne.modell.hinweis)
+    }
+    // MARK: Uhr-Schritte (Kamera zeigt nur das Bild)
+
+    /// Aufstellen, Vorlauf 5 s stehen, dann Arbeit im Bild-Schritt 0.
+    private static func bildSchrittBeginnen(_ a: Aufbau) async {
+        await a.modell.aufstellenBeginnen()
+        a.bilder(sekunden: 1.1) { _ in 170 }
+        await a.modell.folge(.countdown(restS: 5), pausiert: false)
+        a.bilder(sekunden: 5) { _ in 170 }
+        await a.modell.folge(.arbeit(schritt: 0, restS: 40), pausiert: false)
+    }
+
+    @Test func bildSchrittSchreibtMitschnittOhneZaehlung() async throws {
+        let wurzel = Self.tempOrdner()
+        defer { try? FileManager.default.removeItem(at: wurzel) }
+        let a = Aufbau(mitschnitt: FlowMitschnittDateien(wurzel: wurzel), flow: Self.flowMitBild)
+        await Self.bildSchrittBeginnen(a)
+        a.bilder(sekunden: 5.0 / Self.rate) { _ in 120 }
+        await a.modell.folge(.pause(naechster: 1, restS: 20), pausiert: false)
+
+        let dateien = Self.dateien(wurzel)
+        #expect(dateien.count == 1)
+        let datei = try #require(dateien.first)
+        #expect(datei.lastPathComponent.hasPrefix("01-"))
+        let gelesen = try Skelettmitschnitt(daten: Data(contentsOf: datei))
+        #expect(!gelesen.zaehlt)
+        #expect(gelesen.vorgabe == FlowKameraModell.aufstellVorgabe)
+        #expect(gelesen.ergebnis == nil)
+        #expect(gelesen.start != nil)
+        #expect(gelesen.marken.map(\.art) == [.start])
+        let vorlauf = 150
+        #expect(gelesen.marken.first?.nachBildern == vorlauf)
+        #expect(gelesen.bilder.count == vorlauf + 5)
+    }
+
+    @Test func bildSchrittHaeltPausenFest() async throws {
+        let wurzel = Self.tempOrdner()
+        defer { try? FileManager.default.removeItem(at: wurzel) }
+        let a = Aufbau(mitschnitt: FlowMitschnittDateien(wurzel: wurzel), flow: Self.flowMitBild)
+        await Self.bildSchrittBeginnen(a)
+        a.bilder(sekunden: 1) { _ in 120 }
+        await a.modell.folge(.arbeit(schritt: 0, restS: 39), pausiert: true)
+        a.bilder(sekunden: 2) { _ in 170 }
+        await a.modell.folge(.arbeit(schritt: 0, restS: 39), pausiert: false)
+        a.bilder(sekunden: 1) { _ in 120 }
+        a.modell.schliessen()
+
+        let gelesen = try Skelettmitschnitt(daten: Data(contentsOf: try #require(Self.dateien(wurzel).first)))
+        #expect(gelesen.marken.map(\.art) == [.start, .anhalten, .fortsetzen])
+        // Bilder waehrend der Pause fehlen wie bei Zaehlschritten.
+        let erwartet = 150 + 60
+        #expect(gelesen.bilder.count == erwartet)
+        #expect(gelesen.marken[1].nachBildern == gelesen.marken[2].nachBildern)
+    }
+
+    @Test func bildUndZaehlSchrittNacheinander() async throws {
+        let wurzel = Self.tempOrdner()
+        defer { try? FileManager.default.removeItem(at: wurzel) }
+        let a = Aufbau(mitschnitt: FlowMitschnittDateien(wurzel: wurzel), flow: Self.flowMitBild)
+        await Self.bildSchrittBeginnen(a)
+        a.bilder(sekunden: 2) { _ in 120 }
+        await a.modell.folge(.pause(naechster: 1, restS: 5), pausiert: false)
+        a.bilder(sekunden: 5) { _ in 170 }
+        await a.modell.folge(.arbeit(schritt: 1, restS: 40), pausiert: false)
+        a.kniebeugen(sekunden: 7)
+        let angezeigt = try #require(a.modell.messwerte[1])
+        a.modell.schliessen()
+
+        let dateien = Self.dateien(wurzel)
+        #expect(dateien.count == 2)
+        let bild = try Skelettmitschnitt(daten: Data(contentsOf: dateien[0]))
+        let zaehl = try Skelettmitschnitt(daten: Data(contentsOf: dateien[1]))
+        #expect(dateien[1].lastPathComponent == "02-knie.mitschnitt.json")
+        #expect(!bild.zaehlt)
+        #expect(zaehl.zaehlt)
+        let imBild: Int = 150 + 60, imZaehl: Int = 150 + 210
+        #expect(bild.bilder.count == imBild)
+        #expect(zaehl.bilder.count == imZaehl)
+        #expect(zaehl.ergebnis == angezeigt)
+        #expect(zaehl.nachzaehlen() == angezeigt)
+        #expect(a.modell.messwerte[0] == nil)
+    }
+
+    @Test func ohneKameraSchreibtNichts() async {
+        let wurzel = Self.tempOrdner()
+        defer { try? FileManager.default.removeItem(at: wurzel) }
+        let a = Aufbau(mitschnitt: FlowMitschnittDateien(wurzel: wurzel), flow: Self.flowMitBild)
+        a.modell.ohneKameraStarten()
+        await a.modell.folge(.countdown(restS: 5), pausiert: false)
+        await a.modell.folge(.arbeit(schritt: 0, restS: 40), pausiert: false)
+        a.bilder(sekunden: 1) { _ in 120 }
+        await a.modell.folge(.pause(naechster: 1, restS: 5), pausiert: false)
+        await a.modell.folge(.arbeit(schritt: 1, restS: 40), pausiert: false)
+        a.kniebeugen(sekunden: 2)
+        await a.modell.folge(.fertig, pausiert: false)
+        a.modell.schliessen()
+        #expect(!FileManager.default.fileExists(atPath: wurzel.path))
     }
 }
 #endif
