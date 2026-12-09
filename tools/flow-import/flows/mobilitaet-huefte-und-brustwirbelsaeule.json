@@ -1,0 +1,60 @@
+{
+  "key": "mobilitaet-huefte-und-brustwirbelsaeule",
+  "titel": "Mobilität · Hüfte & Brustwirbelsäule",
+  "beschreibung": "Nach der Kindhaltung und den Rotationen folgt der Hüftsitz auf beiden Seiten. Erst für die letzte Übung geht es in den Stand. Matte optional.",
+  "level": "einsteiger",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=lPKRiU9u_Hc",
+    "kanal": "Tom Merrick"
+  },
+  "schritte": [
+    {
+      "name": "Kindhaltung",
+      "beschreibung": "Schiebe die Hüfte zu den Fersen und strecke die Arme nach vorn. Bleib in einer bequemen Position und atme ruhig.",
+      "workS": 50,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_child_pose"
+    },
+    {
+      "name": "Brustwirbelsäulenrotation im Vierfüßler rechts",
+      "beschreibung": "Führe den genannten Arm unter dem Stützarm hindurch. Drehe den oberen Rücken sanft mit und komme zurück.",
+      "workS": 50,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_thread_the_needle"
+    },
+    {
+      "name": "Brustwirbelsäulenrotation im Vierfüßler links",
+      "beschreibung": "Führe den genannten Arm unter dem Stützarm hindurch. Drehe den oberen Rücken sanft mit und komme zurück.",
+      "workS": 50,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_thread_the_needle"
+    },
+    {
+      "name": "90/90-Hüftsitz rechts",
+      "beschreibung": "Das genannte Bein liegt vorn, das andere seitlich hinten. Bleib aufrecht im Sitz und lasse beide Knie entspannt.",
+      "workS": 50,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_hip_90_90_hold"
+    },
+    {
+      "name": "90/90-Hüftsitz links",
+      "beschreibung": "Das genannte Bein liegt vorn, das andere seitlich hinten. Bleib aufrecht im Sitz und lasse beide Knie entspannt.",
+      "workS": 50,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_hip_90_90_hold"
+    },
+    {
+      "name": "Ruhige Kniebeuge ohne Zusatzlast",
+      "beschreibung": "Bleib in einem ruhigen, bequemen Bewegungsumfang. Schieb die Hüfte nach hinten und richte dich über den ganzen Fuß wieder auf. Die Knie folgen den Fußspitzen.",
+      "workS": 50,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_squat"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "key": "kettlebell-schulter-und-arme-im-stand",
+  "titel": "Kettlebell · Schulter & Arme im Stand",
+  "beschreibung": "Beim Halo wechselt die Drehrichtung, bei der Push Press die Seite. Curls und Trizepsstrecken schließen die Runde ab. 1 leichte Kettlebell, freie Standfläche.",
+  "level": "mittel",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=Ku7aCLEMm5Y",
+    "kanal": "Workout With Roxanne"
+  },
+  "schritte": [
+    {
+      "name": "Halo im Uhrzeigersinn",
+      "beschreibung": "Führe die Kugel mit beiden Händen in der angegebenen Richtung um den Kopf. Halte Kopf und Rumpf ruhig.",
+      "workS": 30,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "kb_halo"
+    },
+    {
+      "name": "Halo gegen den Uhrzeigersinn",
+      "beschreibung": "Führe die Kugel mit beiden Händen in der angegebenen Richtung um den Kopf. Halte Kopf und Rumpf ruhig.",
+      "workS": 30,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "kb_halo"
+    },
+    {
+      "name": "Push Press rechts",
+      "beschreibung": "Beuge die Knie kurz und drücke die Kugel mit Unterstützung der Beine über Kopf. Senke sie kontrolliert zur Schulter.",
+      "workS": 30,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "kb_push_press"
+    },
+    {
+      "name": "Push Press links",
+      "beschreibung": "Beuge die Knie kurz und drücke die Kugel mit Unterstützung der Beine über Kopf. Senke sie kontrolliert zur Schulter.",
+      "workS": 30,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "kb_push_press"
+    },
+    {
+      "name": "Goblet Curl",
+      "beschreibung": "Greife beide Griffseiten und beuge die Ellenbogen. Hebe die Kugel vor die Brust und senke sie ohne Schwung.",
+      "workS": 30,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "kb_goblet_curl"
+    },
+    {
+      "name": "Überkopf-Trizepsstrecken",
+      "beschreibung": "Halte die Oberarme ruhig neben dem Kopf. Beuge die Ellenbogen, senke die Kugel hinter den Kopf und strecke die Arme wieder.",
+      "workS": 30,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "kb_triceps_extension_overhead"
+    },
+    {
+      "name": "Halo im Uhrzeigersinn",
+      "beschreibung": "Führe die Kugel mit beiden Händen in der angegebenen Richtung um den Kopf. Halte Kopf und Rumpf ruhig.",
+      "workS": 30,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "kb_halo"
+    },
+    {
+      "name": "Halo gegen den Uhrzeigersinn",
+      "beschreibung": "Führe die Kugel mit beiden Händen in der angegebenen Richtung um den Kopf. Halte Kopf und Rumpf ruhig.",
+      "workS": 30,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "kb_halo"
+    },
+    {
+      "name": "Push Press rechts",
+      "beschreibung": "Beuge die Knie kurz und drücke die Kugel mit Unterstützung der Beine über Kopf. Senke sie kontrolliert zur Schulter.",
+      "workS": 30,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "kb_push_press"
+    },
+    {
+      "name": "Push Press links",
+      "beschreibung": "Beuge die Knie kurz und drücke die Kugel mit Unterstützung der Beine über Kopf. Senke sie kontrolliert zur Schulter.",
+      "workS": 30,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "kb_push_press"
+    },
+    {
+      "name": "Goblet Curl",
+      "beschreibung": "Greife beide Griffseiten und beuge die Ellenbogen. Hebe die Kugel vor die Brust und senke sie ohne Schwung.",
+      "workS": 30,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "kb_goblet_curl"
+    },
+    {
+      "name": "Überkopf-Trizepsstrecken",
+      "beschreibung": "Halte die Oberarme ruhig neben dem Kopf. Beuge die Ellenbogen, senke die Kugel hinter den Kopf und strecke die Arme wieder.",
+      "workS": 30,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "kb_triceps_extension_overhead"
+    }
+  ]
+}

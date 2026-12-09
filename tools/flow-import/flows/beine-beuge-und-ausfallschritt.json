@@ -1,0 +1,108 @@
+{
+  "key": "beine-beuge-und-ausfallschritt",
+  "titel": "Beine · Beuge & Ausfallschritt",
+  "beschreibung": "Die stehende Runde verbindet Kniebeugen mit Ausfallschritten nach hinten und zur Seite. Komplett im Stand.",
+  "level": "einsteiger",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=Hp39axsuFs8",
+    "kanal": "Fitness Blender"
+  },
+  "schritte": [
+    {
+      "name": "Kniebeuge",
+      "beschreibung": "Schieb die Hüfte nach hinten und richte dich über den ganzen Fuß wieder auf. Die Knie folgen den Fußspitzen.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": true,
+      "uebung": "bw_squat"
+    },
+    {
+      "name": "High Kicks (kleine Höhe)",
+      "beschreibung": "Hebe die Beine abwechselnd nur ein kleines Stück nach vorn. Halte den Rumpf aufrecht.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": true,
+      "uebung": "bw_high_kicks"
+    },
+    {
+      "name": "Kniebeuge",
+      "beschreibung": "Schieb die Hüfte nach hinten und richte dich über den ganzen Fuß wieder auf. Die Knie folgen den Fußspitzen.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_squat"
+    },
+    {
+      "name": "Rückwärts-Ausfallschritt",
+      "beschreibung": "Tritt zurück und senke das hintere Knie kontrolliert. Drück dich über den vorderen Fuß wieder hoch. Wechsle nach jeder Wiederholung die Seite.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_reverse_lunge"
+    },
+    {
+      "name": "Kniebeugen-Puls",
+      "beschreibung": "Bleib in einer stabilen Kniebeuge und bewege die Hüfte nur ein kleines Stück auf und ab.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_squat_pulse"
+    },
+    {
+      "name": "Seit-Ausfallschritt",
+      "beschreibung": "Setze einen Fuß zur Seite. Schiebe die Hüfte über dem gebeugten Bein zurück und drücke dich wieder zur Mitte. Wechsle nach jeder Wiederholung die Seite.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_lateral_lunge"
+    },
+    {
+      "name": "Wadenheben",
+      "beschreibung": "Hebe beide Fersen an, stabilisiere oben kurz und senke sie langsam wieder ab.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_calf_raise"
+    },
+    {
+      "name": "Kniebeuge",
+      "beschreibung": "Schieb die Hüfte nach hinten und richte dich über den ganzen Fuß wieder auf. Die Knie folgen den Fußspitzen.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_squat"
+    },
+    {
+      "name": "Rückwärts-Ausfallschritt",
+      "beschreibung": "Tritt zurück und senke das hintere Knie kontrolliert. Drück dich über den vorderen Fuß wieder hoch. Wechsle nach jeder Wiederholung die Seite.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_reverse_lunge"
+    },
+    {
+      "name": "Kniebeugen-Puls",
+      "beschreibung": "Bleib in einer stabilen Kniebeuge und bewege die Hüfte nur ein kleines Stück auf und ab.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_squat_pulse"
+    },
+    {
+      "name": "Seit-Ausfallschritt",
+      "beschreibung": "Setze einen Fuß zur Seite. Schiebe die Hüfte über dem gebeugten Bein zurück und drücke dich wieder zur Mitte. Wechsle nach jeder Wiederholung die Seite.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_lateral_lunge"
+    },
+    {
+      "name": "Wadenheben",
+      "beschreibung": "Hebe beide Fersen an, stabilisiere oben kurz und senke sie langsam wieder ab.",
+      "workS": 40,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_calf_raise"
+    }
+  ]
+}

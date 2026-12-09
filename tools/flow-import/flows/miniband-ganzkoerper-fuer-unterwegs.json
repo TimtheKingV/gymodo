@@ -1,0 +1,52 @@
+{
+  "key": "miniband-ganzkoerper-fuer-unterwegs",
+  "titel": "Miniband · Ganzkörper für unterwegs",
+  "beschreibung": "Nach den Kniebeugen wechselt das Band zu den Händen. Nach dem Pull-apart wird es für die Bodenübungen abgelegt. 1 leichtes kurzes Miniband und Matte.",
+  "level": "einsteiger",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=qBcbFpMuPao",
+    "kanal": "Heather Robertson"
+  },
+  "schritte": [
+    {
+      "name": "Miniband-Seitwärtsschritte",
+      "beschreibung": "Bleib leicht in der Kniebeuge und gehe zwei kleine Schritte zu jeder Seite. Lass das Band unter Spannung.",
+      "workS": 40,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "band_lateral_walk"
+    },
+    {
+      "name": "Miniband-Kniebeuge",
+      "beschreibung": "Halte das Band oberhalb der Knie auf Spannung. Setze dich nach hinten unten und drücke dich über beide Füße hoch. Nimm danach das Band in die Hände.",
+      "workS": 40,
+      "restS": 40,
+      "istWarmup": false,
+      "uebung": "band_squat"
+    },
+    {
+      "name": "Miniband-Pull-apart",
+      "beschreibung": "Halte die Arme vor der Brust und ziehe das Band mit weichen Ellenbogen auseinander. Kehre langsam zur Ausgangsbreite zurück. Lege danach das Band ab.",
+      "workS": 40,
+      "restS": 40,
+      "istWarmup": false,
+      "uebung": "band_pull_apart"
+    },
+    {
+      "name": "Knie-Liegestütz",
+      "beschreibung": "Halte von den Knien bis zum Kopf eine Linie. Senke die Brust kontrolliert und drücke dich wieder hoch.",
+      "workS": 40,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_pushup_knee"
+    },
+    {
+      "name": "Dead Bug",
+      "beschreibung": "Strecke in Rückenlage den gegenüberliegenden Arm und das Bein aus. Bleib im Rumpf stabil und wechsle die Seite.",
+      "workS": 40,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_dead_bug"
+    }
+  ]
+}

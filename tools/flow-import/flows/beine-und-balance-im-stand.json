@@ -1,0 +1,124 @@
+{
+  "key": "beine-und-balance-im-stand",
+  "titel": "Beine & Balance im Stand",
+  "beschreibung": "Die Runde kombiniert Beinkraft und Balance. Die Kicks bleiben niedrig, die Ausfallschritte beginnen mit kurzen Schritten. Komplett im Stand.",
+  "level": "einsteiger",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=VYSSy4Ztsy0",
+    "kanal": "VFIT WITH VERA"
+  },
+  "schritte": [
+    {
+      "name": "Marschieren am Platz",
+      "beschreibung": "Gehe auf der Stelle. Schwinge die Arme gegengleich und halte immer einen Fuß am Boden.",
+      "workS": 30,
+      "restS": 10,
+      "istWarmup": true,
+      "uebung": "bw_march_in_place"
+    },
+    {
+      "name": "Kniebeuge",
+      "beschreibung": "Schieb die Hüfte nach hinten und richte dich über den ganzen Fuß wieder auf. Die Knie folgen den Fußspitzen.",
+      "workS": 30,
+      "restS": 10,
+      "istWarmup": true,
+      "uebung": "bw_squat"
+    },
+    {
+      "name": "Kniebeuge",
+      "beschreibung": "Schieb die Hüfte nach hinten und richte dich über den ganzen Fuß wieder auf. Die Knie folgen den Fußspitzen.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_squat"
+    },
+    {
+      "name": "Rückwärts-Ausfallschritt",
+      "beschreibung": "Tritt zurück und senke das hintere Knie kontrolliert. Drück dich über den vorderen Fuß wieder hoch. Wechsle nach jeder Wiederholung die Seite.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_reverse_lunge"
+    },
+    {
+      "name": "Seit-Ausfallschritt",
+      "beschreibung": "Setze einen Fuß zur Seite. Schiebe die Hüfte über dem gebeugten Bein zurück und drücke dich wieder zur Mitte. Wechsle nach jeder Wiederholung die Seite.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_lateral_lunge"
+    },
+    {
+      "name": "High Kicks (kleine Höhe)",
+      "beschreibung": "Hebe die Beine abwechselnd nur ein kleines Stück nach vorn. Halte den Rumpf aufrecht.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_high_kicks"
+    },
+    {
+      "name": "Kniebeuge",
+      "beschreibung": "Schieb die Hüfte nach hinten und richte dich über den ganzen Fuß wieder auf. Die Knie folgen den Fußspitzen.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_squat"
+    },
+    {
+      "name": "Rückwärts-Ausfallschritt",
+      "beschreibung": "Tritt zurück und senke das hintere Knie kontrolliert. Drück dich über den vorderen Fuß wieder hoch. Wechsle nach jeder Wiederholung die Seite.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_reverse_lunge"
+    },
+    {
+      "name": "Seit-Ausfallschritt",
+      "beschreibung": "Setze einen Fuß zur Seite. Schiebe die Hüfte über dem gebeugten Bein zurück und drücke dich wieder zur Mitte. Wechsle nach jeder Wiederholung die Seite.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_lateral_lunge"
+    },
+    {
+      "name": "High Kicks (kleine Höhe)",
+      "beschreibung": "Hebe die Beine abwechselnd nur ein kleines Stück nach vorn. Halte den Rumpf aufrecht.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_high_kicks"
+    },
+    {
+      "name": "Kniebeuge",
+      "beschreibung": "Schieb die Hüfte nach hinten und richte dich über den ganzen Fuß wieder auf. Die Knie folgen den Fußspitzen.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_squat"
+    },
+    {
+      "name": "Rückwärts-Ausfallschritt",
+      "beschreibung": "Tritt zurück und senke das hintere Knie kontrolliert. Drück dich über den vorderen Fuß wieder hoch. Wechsle nach jeder Wiederholung die Seite.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_reverse_lunge"
+    },
+    {
+      "name": "Seit-Ausfallschritt",
+      "beschreibung": "Setze einen Fuß zur Seite. Schiebe die Hüfte über dem gebeugten Bein zurück und drücke dich wieder zur Mitte. Wechsle nach jeder Wiederholung die Seite.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_lateral_lunge"
+    },
+    {
+      "name": "High Kicks (kleine Höhe)",
+      "beschreibung": "Hebe die Beine abwechselnd nur ein kleines Stück nach vorn. Halte den Rumpf aufrecht.",
+      "workS": 35,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_high_kicks"
+    }
+  ]
+}

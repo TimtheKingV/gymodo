@@ -1,0 +1,92 @@
+{
+  "key": "bauch-finisher-6",
+  "titel": "Bauch-Finisher 6",
+  "beschreibung": "Der kurze Abschluss wechselt zwischen Rückenlage und Sitz. Nach den dynamischen Crunches folgt ein Halteintervall. Matte optional.",
+  "level": "mittel",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=2ffdTD6la3A",
+    "kanal": "Dan the HIIT Man"
+  },
+  "schritte": [
+    {
+      "name": "Crunch",
+      "beschreibung": "Rolle die Schulterblätter beim Ausatmen von der Matte und lege sie langsam ab. Halte den Nacken lang.",
+      "workS": 25,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_crunch"
+    },
+    {
+      "name": "Crunch halten",
+      "beschreibung": "Rolle die Schulterblätter leicht auf und halte sie über der Matte. Atme ruhig weiter und halte den Nacken lang.",
+      "workS": 25,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_crunch_hold"
+    },
+    {
+      "name": "Russian Twist",
+      "beschreibung": "Bleib im Sitzen lang im Rücken und drehe den Brustkorb kontrolliert von Seite zu Seite.",
+      "workS": 25,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_russian_twist"
+    },
+    {
+      "name": "Kleine Scherenkicks",
+      "beschreibung": "Bewege die langen Beine in kleinen Scherenbewegungen. Hebe die Beine höher, wenn sich der untere Rücken löst.",
+      "workS": 25,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_scissor_kicks"
+    },
+    {
+      "name": "Flutter Kicks",
+      "beschreibung": "Bewege die gestreckten Beine abwechselnd in kleinen Ausschlägen auf und ab. Stabilisiere den unteren Rücken.",
+      "workS": 25,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_flutter_kicks"
+    },
+    {
+      "name": "Crunch",
+      "beschreibung": "Rolle die Schulterblätter beim Ausatmen von der Matte und lege sie langsam ab. Halte den Nacken lang.",
+      "workS": 25,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_crunch"
+    },
+    {
+      "name": "Crunch halten",
+      "beschreibung": "Rolle die Schulterblätter leicht auf und halte sie über der Matte. Atme ruhig weiter und halte den Nacken lang.",
+      "workS": 25,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_crunch_hold"
+    },
+    {
+      "name": "Russian Twist",
+      "beschreibung": "Bleib im Sitzen lang im Rücken und drehe den Brustkorb kontrolliert von Seite zu Seite.",
+      "workS": 25,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_russian_twist"
+    },
+    {
+      "name": "Kleine Scherenkicks",
+      "beschreibung": "Bewege die langen Beine in kleinen Scherenbewegungen. Hebe die Beine höher, wenn sich der untere Rücken löst.",
+      "workS": 25,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_scissor_kicks"
+    },
+    {
+      "name": "Flutter Kicks",
+      "beschreibung": "Bewege die gestreckten Beine abwechselnd in kleinen Ausschlägen auf und ab. Stabilisiere den unteren Rücken.",
+      "workS": 25,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_flutter_kicks"
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "key": "cardio-rhythmus-im-stand",
+  "titel": "Cardio-Rhythmus im Stand",
+  "beschreibung": "Drei Blöcke im Stand setzen nacheinander den Schwerpunkt auf Fußarbeit, Arme und Knie. Komplett im Stand.",
+  "level": "mittel",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=Uci74Cq5Q9A",
+    "kanal": "MadFit"
+  },
+  "schritte": [
+    {
+      "name": "Marschieren am Platz",
+      "beschreibung": "Gehe auf der Stelle. Schwinge die Arme gegengleich und halte immer einen Fuß am Boden.",
+      "workS": 35,
+      "restS": 5,
+      "istWarmup": true,
+      "uebung": "bw_march_in_place"
+    },
+    {
+      "name": "Step Touch",
+      "beschreibung": "Gehe einen Schritt zur Seite, tippe mit dem zweiten Fuß an und kehre zur anderen Seite zurück.",
+      "workS": 35,
+      "restS": 5,
+      "istWarmup": true,
+      "uebung": "bw_step_touch"
+    },
+    {
+      "name": "Step Touch",
+      "beschreibung": "Gehe einen Schritt zur Seite, tippe mit dem zweiten Fuß an und kehre zur anderen Seite zurück.",
+      "workS": 30,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_step_touch"
+    },
+    {
+      "name": "Step Jack",
+      "beschreibung": "Tippe abwechselnd zur Seite und hebe dabei die Arme im Bogen. Schließe die Füße ohne Sprung.",
+      "workS": 30,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_step_jack"
+    },
+    {
+      "name": "Zehentippen nach vorn",
+      "beschreibung": "Tippe abwechselnd mit einer Fußspitze nach vorn und bringe den Fuß wieder unter die Hüfte.",
+      "workS": 30,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_toe_tap_forward"
+    },
+    {
+      "name": "Step Touch",
+      "beschreibung": "Gehe einen Schritt zur Seite, tippe mit dem zweiten Fuß an und kehre zur anderen Seite zurück.",
+      "workS": 30,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_step_touch"
+    },
+    {
+      "name": "Step Jack",
+      "beschreibung": "Tippe abwechselnd zur Seite und hebe dabei die Arme im Bogen. Schließe die Füße ohne Sprung.",
+      "workS": 30,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_step_jack"
+    },
+    {
+      "name": "Zehentippen nach vorn",
+      "beschreibung": "Tippe abwechselnd mit einer Fußspitze nach vorn und bringe den Fuß wieder unter die Hüfte.",
+      "workS": 30,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_toe_tap_forward"
+    },
+    {
+      "name": "Gerade Boxstöße im Stand",
+      "beschreibung": "Strecke die Arme abwechselnd gerade nach vorn und ziehe sie wieder zur Brust. Halte die Schultern locker.",
+      "workS": 30,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_straight_punch"
+    },
+    {
+      "name": "Marschieren am Platz",
+      "beschreibung": "Gehe auf der Stelle. Schwinge die Arme gegengleich und halte immer einen Fuß am Boden.",
+      "workS": 30,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_march_in_place"
+    },
+    {
+      "name": "Fersen zum Gesäß im Wechsel",
+      "beschreibung": "Führe abwechselnd eine Ferse zum Gesäß. Halte die Knie nah beieinander und bleib ohne Sprung.",
+      "workS": 30,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_butt_kicks"
+    },
+    {
+      "name": "Gerade Boxstöße im Stand",
+      "beschreibung": "Strecke die Arme abwechselnd gerade nach vorn und ziehe sie wieder zur Brust. Halte die Schultern locker.",
+      "workS": 30,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_straight_punch"
+    },
+    {
+      "name": "Marschieren am Platz",
+      "beschreibung": "Gehe auf der Stelle. Schwinge die Arme gegengleich und halte immer einen Fuß am Boden.",
+      "workS": 30,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_march_in_place"
+    },
+    {
+      "name": "Fersen zum Gesäß im Wechsel",
+      "beschreibung": "Führe abwechselnd eine Ferse zum Gesäß. Halte die Knie nah beieinander und bleib ohne Sprung.",
+      "workS": 30,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_butt_kicks"
+    },
+    {
+      "name": "Knieheben im Stand",
+      "beschreibung": "Hebe abwechselnd die Knie vor dem Körper und setze die Füße kontrolliert ab. Halte den Oberkörper aufrecht.",
+      "workS": 30,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_standing_knee_raise"
+    },
+    {
+      "name": "Step Touch",
+      "beschreibung": "Gehe einen Schritt zur Seite, tippe mit dem zweiten Fuß an und kehre zur anderen Seite zurück.",
+      "workS": 30,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_step_touch"
+    },
+    {
+      "name": "Step Jack",
+      "beschreibung": "Tippe abwechselnd zur Seite und hebe dabei die Arme im Bogen. Schließe die Füße ohne Sprung.",
+      "workS": 30,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_step_jack"
+    },
+    {
+      "name": "Knieheben im Stand",
+      "beschreibung": "Hebe abwechselnd die Knie vor dem Körper und setze die Füße kontrolliert ab. Halte den Oberkörper aufrecht.",
+      "workS": 30,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_standing_knee_raise"
+    },
+    {
+      "name": "Step Touch",
+      "beschreibung": "Gehe einen Schritt zur Seite, tippe mit dem zweiten Fuß an und kehre zur anderen Seite zurück.",
+      "workS": 30,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_step_touch"
+    },
+    {
+      "name": "Step Jack",
+      "beschreibung": "Tippe abwechselnd zur Seite und hebe dabei die Arme im Bogen. Schließe die Füße ohne Sprung.",
+      "workS": 30,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_step_jack"
+    }
+  ]
+}

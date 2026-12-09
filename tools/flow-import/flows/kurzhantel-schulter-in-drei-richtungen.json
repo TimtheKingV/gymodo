@@ -1,0 +1,84 @@
+{
+  "key": "kurzhantel-schulter-in-drei-richtungen",
+  "titel": "Kurzhantel · Schulter in drei Richtungen",
+  "beschreibung": "Drei Bewegungen decken das Drücken über Kopf sowie das seitliche und vorgebeugte Heben ab. 2 leichte Kurzhanteln.",
+  "level": "mittel",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=Aq7qermvmXM",
+    "kanal": "Caroline Girvan"
+  },
+  "schritte": [
+    {
+      "name": "Schulterdrücken im Stand",
+      "beschreibung": "Drücke die Hanteln von den Schultern nach oben. Halte den Rumpf stabil und senke sie kontrolliert.",
+      "workS": 30,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "db_press_standing"
+    },
+    {
+      "name": "Seitheben",
+      "beschreibung": "Hebe die Hanteln mit leicht gebeugten Armen seitlich bis etwa Schulterhöhe und senke sie ohne Schwung.",
+      "workS": 30,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "db_lateral_raise"
+    },
+    {
+      "name": "Reverse Fly",
+      "beschreibung": "Hebe die Hanteln mit leicht gebeugten Ellenbogen seitlich an. Halte den Rücken lang und senke die Arme ruhig.",
+      "workS": 30,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "db_reverse_fly"
+    },
+    {
+      "name": "Schulterdrücken im Stand",
+      "beschreibung": "Drücke die Hanteln von den Schultern nach oben. Halte den Rumpf stabil und senke sie kontrolliert.",
+      "workS": 30,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "db_press_standing"
+    },
+    {
+      "name": "Seitheben",
+      "beschreibung": "Hebe die Hanteln mit leicht gebeugten Armen seitlich bis etwa Schulterhöhe und senke sie ohne Schwung.",
+      "workS": 30,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "db_lateral_raise"
+    },
+    {
+      "name": "Reverse Fly",
+      "beschreibung": "Hebe die Hanteln mit leicht gebeugten Ellenbogen seitlich an. Halte den Rücken lang und senke die Arme ruhig.",
+      "workS": 30,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "db_reverse_fly"
+    },
+    {
+      "name": "Schulterdrücken im Stand",
+      "beschreibung": "Drücke die Hanteln von den Schultern nach oben. Halte den Rumpf stabil und senke sie kontrolliert.",
+      "workS": 30,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "db_press_standing"
+    },
+    {
+      "name": "Seitheben",
+      "beschreibung": "Hebe die Hanteln mit leicht gebeugten Armen seitlich bis etwa Schulterhöhe und senke sie ohne Schwung.",
+      "workS": 30,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "db_lateral_raise"
+    },
+    {
+      "name": "Reverse Fly",
+      "beschreibung": "Hebe die Hanteln mit leicht gebeugten Ellenbogen seitlich an. Halte den Rücken lang und senke die Arme ruhig.",
+      "workS": 30,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "db_reverse_fly"
+    }
+  ]
+}

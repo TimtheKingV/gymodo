@@ -1,0 +1,92 @@
+{
+  "key": "core-kontrolle",
+  "titel": "Core: Kontrolle statt Tempo",
+  "beschreibung": "Zwei kompakte Mattenrunden. Halte die Bewegungen kontrolliert und nutze die Pausen für die Positionswechsel.",
+  "level": "einsteiger",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=31O70ckvY3c",
+    "kanal": "Heather Robertson"
+  },
+  "schritte": [
+    {
+      "name": "Dead Bug",
+      "beschreibung": "Streck aus der Rückenlage einen Arm und das gegenüberliegende Bein. Wechsle, ohne den Rücken anzuheben.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_dead_bug"
+    },
+    {
+      "name": "Crunch",
+      "beschreibung": "Heb die Schulterblätter ein kleines Stück an und leg sie langsam wieder ab.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_crunch"
+    },
+    {
+      "name": "Bird Dog",
+      "beschreibung": "Streck im Vierfüßlerstand einen Arm und das Gegenbein. Halte das Becken ruhig und wechsle.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_bird_dog"
+    },
+    {
+      "name": "Plank",
+      "beschreibung": "Stütz dich auf die Unterarme, bleib lang und atme weiter.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_plank"
+    },
+    {
+      "name": "Glute Bridge",
+      "beschreibung": "Stell die Füße auf. Heb das Becken, bis Oberschenkel und Oberkörper eine Linie bilden.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_glute_bridge"
+    },
+    {
+      "name": "Dead Bug",
+      "beschreibung": "Streck aus der Rückenlage einen Arm und das gegenüberliegende Bein. Wechsle, ohne den Rücken anzuheben.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_dead_bug"
+    },
+    {
+      "name": "Crunch",
+      "beschreibung": "Heb die Schulterblätter ein kleines Stück an und leg sie langsam wieder ab.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_crunch"
+    },
+    {
+      "name": "Bird Dog",
+      "beschreibung": "Streck im Vierfüßlerstand einen Arm und das Gegenbein. Halte das Becken ruhig und wechsle.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_bird_dog"
+    },
+    {
+      "name": "Plank",
+      "beschreibung": "Stütz dich auf die Unterarme, bleib lang und atme weiter.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_plank"
+    },
+    {
+      "name": "Glute Bridge",
+      "beschreibung": "Stell die Füße auf. Heb das Becken, bis Oberschenkel und Oberkörper eine Linie bilden.",
+      "workS": 35,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_glute_bridge"
+    }
+  ]
+}

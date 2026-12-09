@@ -1,0 +1,124 @@
+{
+  "key": "hiit-ohne-wiederholungen",
+  "titel": "HIIT ohne Wiederholungen",
+  "beschreibung": "Jede Übung im Hauptteil kommt einmal vor. Nach dem Wechsel auf die Matte bleibt der Rest der Einheit am Boden. Platz für Sprünge.",
+  "level": "mittel",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=ZH-Fi8H0-Kg",
+    "kanal": "Heather Robertson"
+  },
+  "schritte": [
+    {
+      "name": "Kniebeuge",
+      "beschreibung": "Schieb die Hüfte nach hinten und richte dich über den ganzen Fuß wieder auf. Die Knie folgen den Fußspitzen.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": true,
+      "uebung": "bw_squat"
+    },
+    {
+      "name": "Rückwärts-Ausfallschritt",
+      "beschreibung": "Tritt zurück und senke das hintere Knie kontrolliert. Drück dich über den vorderen Fuß wieder hoch. Wechsle nach jeder Wiederholung die Seite.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": true,
+      "uebung": "bw_reverse_lunge"
+    },
+    {
+      "name": "High Kicks",
+      "beschreibung": "Hebe die Beine abwechselnd nach vorn. Bleib aufrecht und setze jeden Fuß ruhig ab.",
+      "workS": 30,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "bw_high_kicks"
+    },
+    {
+      "name": "Jumping Jack",
+      "beschreibung": "Öffne Beine und Arme zusammen und springe weich in den schmalen Stand zurück.",
+      "workS": 30,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "bw_jumping_jack"
+    },
+    {
+      "name": "Skater-Sprung",
+      "beschreibung": "Springe seitlich auf ein Bein. Fange die Landung stabil ab, bevor du die Richtung wechselst.",
+      "workS": 30,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "bw_skater_jump"
+    },
+    {
+      "name": "Kniebeugen-Puls",
+      "beschreibung": "Bleib in einer stabilen Kniebeuge und bewege die Hüfte nur ein kleines Stück auf und ab.",
+      "workS": 30,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "bw_squat_pulse"
+    },
+    {
+      "name": "Strecksprung",
+      "beschreibung": "Beuge Hüfte und Knie, springe nach oben und lande leise mit weichen Knien.",
+      "workS": 30,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "bw_squat_jump"
+    },
+    {
+      "name": "Burpee ohne Sprung",
+      "beschreibung": "Setze die Hände auf, steige Fuß für Fuß in den Stütz und wieder nach vorn. Richte dich ohne Sprung auf.",
+      "workS": 30,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "bw_burpee_slow"
+    },
+    {
+      "name": "Mountain Climber",
+      "beschreibung": "Ziehe im hohen Stütz abwechselnd ein Knie zur Brust. Halte die Schultern über den Händen und das Becken ruhig.",
+      "workS": 30,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "bw_mountain_climber"
+    },
+    {
+      "name": "Kniender Liegestütz",
+      "beschreibung": "Halte von den Knien bis zum Kopf eine Linie. Senke die Brust kontrolliert und drücke dich wieder hoch.",
+      "workS": 30,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "bw_pushup_knee"
+    },
+    {
+      "name": "Dead Bug",
+      "beschreibung": "Strecke in Rückenlage den gegenüberliegenden Arm und das Bein aus. Bleib im Rumpf stabil und wechsle die Seite.",
+      "workS": 30,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "bw_dead_bug"
+    },
+    {
+      "name": "Unterarmstütz",
+      "beschreibung": "Stütze die Unterarme unter den Schultern auf. Halte Schulter, Hüfte und Füße in einer Linie und atme ruhig.",
+      "workS": 30,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "bw_plank"
+    },
+    {
+      "name": "Crunch",
+      "beschreibung": "Rolle die Schulterblätter beim Ausatmen von der Matte und lege sie langsam ab. Halte den Nacken lang.",
+      "workS": 30,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "bw_crunch"
+    },
+    {
+      "name": "Glute Bridge",
+      "beschreibung": "Hebe das Becken über den Druck der Füße an. Halte das Becken gerade und senke es wieder ab.",
+      "workS": 30,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_glute_bridge"
+    }
+  ]
+}

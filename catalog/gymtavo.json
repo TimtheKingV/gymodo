@@ -563,7 +563,14 @@
         "db_reverse_fly_incline",
         "db_external_rotation_side",
         "db_wrist_curl",
-        "db_wrist_extension"
+        "db_wrist_extension",
+        "db_glute_bridge",
+        "db_crunch_chest_loaded",
+        "db_floor_fly",
+        "db_floor_press",
+        "db_wood_chop_high_low",
+        "db_front_hold_march",
+        "db_triceps_extension_floor"
       ]
     },
     {
@@ -2496,7 +2503,23 @@
         "bw_skater_jump",
         "bw_crunch_hold",
         "bw_burpee_jump",
-        "bw_squat_jump"
+        "bw_squat_jump",
+        "bw_hip_90_90_hold",
+        "bw_thread_the_needle",
+        "bw_glute_bridge_march",
+        "bw_standing_cross_knee",
+        "bw_donkey_kick",
+        "bw_butt_kicks",
+        "bw_supine_heel_tap",
+        "bw_straight_punch",
+        "bw_inchworm",
+        "bw_child_pose",
+        "bw_squat_hold",
+        "bw_standing_knee_raise",
+        "bw_march_in_place",
+        "bw_step_jack",
+        "bw_step_touch",
+        "bw_toe_tap_forward"
       ]
     },
     {
@@ -2537,7 +2560,35 @@
         "kb_russian_twist",
         "kb_farmers_walk",
         "kb_suitcase_carry",
-        "kb_overhead_carry"
+        "kb_overhead_carry",
+        "kb_goblet_curl",
+        "kb_triceps_extension_overhead",
+        "kb_floor_press_single",
+        "kb_row_bent_single"
+      ]
+    },
+    {
+      "key": "miniband",
+      "name": "Miniband",
+      "label": "Miniband",
+      "category": "kraft",
+      "group": "gummiband",
+      "manufacturer": null,
+      "photo": null,
+      "load_unit": "level",
+      "load_step": 1,
+      "load_min": 1,
+      "load_max": null,
+      "load_start": 2,
+      "secondary": null,
+      "settings": [],
+      "exercises": [
+        "band_supine_hip_abduction",
+        "band_fire_hydrant",
+        "band_glute_bridge",
+        "band_squat",
+        "band_pull_apart",
+        "band_lateral_walk"
       ]
     }
   ],
@@ -12670,6 +12721,844 @@
         },
         {
           "muscle": "triceps",
+          "role": "secondary"
+        }
+      ],
+      "review": "draft",
+      "sources": []
+    },
+    {
+      "key": "band_supine_hip_abduction",
+      "name": "Knie öffnen in Rückenlage",
+      "description": "Einstellen:\n- Miniband flach oberhalb der Knie.\n- Auf den Rücken legen, Knie beugen, Füße hüftbreit aufstellen.\n\nBewegung:\n- Beide Knie gegen das Band nach außen öffnen.\n- Langsam zurückführen, das Band bleibt leicht gespannt.\n\nAchte auf:\n- Becken bleibt auf der Matte.\n- Füße rollen nicht mit.",
+      "volume_kind": "reps",
+      "target_min": 10,
+      "target_max": 15,
+      "video": null,
+      "grip": "none",
+      "muscles": [
+        {
+          "muscle": "abductors",
+          "role": "primary"
+        },
+        {
+          "muscle": "glutes",
+          "role": "secondary"
+        }
+      ],
+      "review": "draft",
+      "sources": []
+    },
+    {
+      "key": "band_fire_hydrant",
+      "name": "Fire Hydrant",
+      "description": "Einstellen:\n- Miniband oberhalb der Knie.\n- Vierfüßlerstand, Hände unter den Schultern, Knie unter der Hüfte.\n\nBewegung:\n- Ein gebeugtes Knie seitlich anheben.\n- Kontrolliert absenken, eine Seite pro Intervall.\n\nAchte auf:\n- Becken dreht nicht zur Seite auf.\n- Rücken bleibt ruhig.",
+      "volume_kind": "reps",
+      "target_min": 8,
+      "target_max": 12,
+      "video": null,
+      "grip": "none",
+      "muscles": [
+        {
+          "muscle": "abductors",
+          "role": "primary"
+        },
+        {
+          "muscle": "glutes",
+          "role": "secondary"
+        },
+        {
+          "muscle": "deep_core",
+          "role": "secondary"
+        }
+      ],
+      "review": "draft",
+      "sources": []
+    },
+    {
+      "key": "band_glute_bridge",
+      "name": "Glute Bridge",
+      "description": "Einstellen:\n- Miniband flach oberhalb der Knie.\n- Auf den Rücken legen, Füße hüftbreit aufstellen.\n\nBewegung:\n- Becken anheben, bis Oberkörper und Oberschenkel eine Linie bilden.\n- Langsam ablegen, ohne die Bandspannung zu verlieren.\n\nAchte auf:\n- Knie bleiben über den Füßen.\n- Kein Hohlkreuz.",
+      "volume_kind": "reps",
+      "target_min": 10,
+      "target_max": 15,
+      "video": null,
+      "grip": "none",
+      "muscles": [
+        {
+          "muscle": "glutes",
+          "role": "primary"
+        },
+        {
+          "muscle": "hamstrings",
+          "role": "secondary"
+        },
+        {
+          "muscle": "abductors",
+          "role": "secondary"
+        }
+      ],
+      "review": "draft",
+      "sources": []
+    },
+    {
+      "key": "band_squat",
+      "name": "Kniebeuge",
+      "description": "Einstellen:\n- Miniband flach oberhalb der Knie.\n- Füße etwa schulterbreit.\n\nBewegung:\n- Hüfte und Knie beugen, so tief es kontrolliert geht.\n- Über die ganzen Füße aufstehen.\n\nAchte auf:\n- Knie zeigen in Richtung der Zehen.\n- Fersen bleiben am Boden.",
+      "volume_kind": "reps",
+      "target_min": 8,
+      "target_max": 12,
+      "video": null,
+      "grip": "none",
+      "muscles": [
+        {
+          "muscle": "quads",
+          "role": "primary"
+        },
+        {
+          "muscle": "glutes",
+          "role": "primary"
+        },
+        {
+          "muscle": "abductors",
+          "role": "secondary"
+        }
+      ],
+      "review": "draft",
+      "sources": []
+    },
+    {
+      "key": "band_pull_apart",
+      "name": "Pull-apart",
+      "description": "Einstellen:\n- Leichtes Miniband mit beiden Händen greifen.\n- Arme vor der Brust, Ellenbogen leicht gebeugt.\n\nBewegung:\n- Hände seitlich auseinanderziehen, bis das Band spannt.\n- Langsam zurück zur Ausgangsbreite.\n\nAchte auf:\n- Schultern bleiben unten.\n- Nicht ruckartig ziehen.",
+      "volume_kind": "reps",
+      "target_min": 10,
+      "target_max": 15,
+      "video": null,
+      "grip": "none",
+      "muscles": [
+        {
+          "muscle": "deltoid_posterior",
+          "role": "primary"
+        },
+        {
+          "muscle": "upper_back",
+          "role": "primary"
+        },
+        {
+          "muscle": "rotator_cuff",
+          "role": "secondary"
+        }
+      ],
+      "review": "draft",
+      "sources": []
+    },
+    {
+      "key": "band_lateral_walk",
+      "name": "Seitwärtsschritte",
+      "description": "Einstellen:\n- Miniband oberhalb der Knie.\n- Leichte Kniebeuge, Hüfte etwas zurück, Zehen nach vorn.\n\nBewegung:\n- Zwei kleine Schritte nach rechts, dann zwei nach links.\n- Das nachgezogene Bein bleibt außen.\n\nAchte auf:\n- Das Band wird nie schlaff.\n- Knie ziehen nicht nach innen.",
+      "volume_kind": "seconds",
+      "target_min": 20,
+      "target_max": 40,
+      "video": null,
+      "grip": "none",
+      "muscles": [
+        {
+          "muscle": "abductors",
+          "role": "primary"
+        },
+        {
+          "muscle": "glutes",
+          "role": "secondary"
+        },
+        {
+          "muscle": "quads",
+          "role": "secondary"
+        }
+      ],
+      "review": "draft",
+      "sources": []
+    },
+    {
+      "key": "bw_hip_90_90_hold",
+      "name": "90/90-Hüftsitz",
+      "description": "Einstellen:\n- Auf den Boden setzen, ein Schienbein vorn, das andere seitlich hinten.\n- Beide Knie etwa 90° gebeugt, bei Bedarf mit den Fingern abstützen.\n\nBewegung:\n- Aufrecht sitzen oder leicht über das vordere Schienbein neigen.\n- Position halten und ruhig weiteratmen.\n\nAchte auf:\n- Kein Knie in den Boden drücken.\n- Zum Seitenwechsel erst aufrichten.",
+      "volume_kind": "seconds",
+      "target_min": 20,
+      "target_max": 50,
+      "video": null,
+      "grip": "none",
+      "muscles": [
+        {
+          "muscle": "glutes",
+          "role": "primary"
+        },
+        {
+          "muscle": "adductors",
+          "role": "secondary"
+        },
+        {
+          "muscle": "hip_flexors",
+          "role": "secondary"
+        }
+      ],
+      "review": "draft",
+      "sources": []
+    },
+    {
+      "key": "bw_thread_the_needle",
+      "name": "Brustwirbelsäulenrotation im Vierfüßler",
+      "description": "Einstellen:\n- Vierfüßlerstand, Hände unter den Schultern, Knie unter der Hüfte.\n\nBewegung:\n- Einen Arm mit der Handfläche nach oben unter dem Stützarm hindurchführen.\n- Den oberen Rücken sanft mitdrehen.\n- Arm zurückführen und die Hand wieder aufsetzen.\n\nAchte auf:\n- Hüfte bleibt über den Knien.\n- Die Drehung kommt aus dem oberen Rücken.",
+      "volume_kind": "reps",
+      "target_min": 5,
+      "target_max": 8,
+      "video": null,
+      "grip": "none",
+      "muscles": [
+        {
+          "muscle": "upper_back",
+          "role": "primary"
+        },
+        {
+          "muscle": "obliques",
+          "role": "secondary"
+        },
+        {
+          "muscle": "deltoid_posterior",
+          "role": "secondary"
+        }
+      ],
+      "review": "draft",
+      "sources": []
+    },
+    {
+      "key": "bw_glute_bridge_march",
+      "name": "Brückenmarsch",
+      "description": "Einstellen:\n- Auf den Rücken legen, Füße hüftbreit aufstellen.\n- Becken anheben, bis Oberkörper und Oberschenkel eine Linie bilden.\n\nBewegung:\n- Einen Fuß wenige Zentimeter anheben und wieder absetzen.\n- Dann die Seite wechseln.\n\nAchte auf:\n- Becken kippt nicht zur Seite.\n- Kein Hohlkreuz.",
+      "volume_kind": "seconds",
+      "target_min": 20,
+      "target_max": 40,
+      "video": null,
+      "grip": "none",
+      "muscles": [
+        {
+          "muscle": "glutes",
+          "role": "primary"
+        },
+        {
+          "muscle": "hamstrings",
+          "role": "secondary"
+        },
+        {
+          "muscle": "deep_core",
+          "role": "secondary"
+        }
+      ],
+      "review": "draft",
+      "sources": []
+    },
+    {
+      "key": "bw_standing_cross_knee",
+      "name": "Diagonales Knieheben",
+      "description": "Einstellen:\n- Hüftbreit stehen, Fingerspitzen locker hinter die Ohren.\n\nBewegung:\n- Ein Knie heben und den gegenüberliegenden Ellenbogen dazu drehen.\n- Fuß absetzen und die Seite wechseln.\n\nAchte auf:\n- Nicht am Kopf ziehen.\n- Oberkörper bleibt aufrecht.",
+      "volume_kind": "seconds",
+      "target_min": 20,
+      "target_max": 40,
+      "video": null,
+      "grip": "none",
+      "muscles": [
+        {
+          "muscle": "obliques",
+          "role": "primary"
+        },
+        {
+          "muscle": "hip_flexors",
+          "role": "secondary"
+        },
+        {
+          "muscle": "abs",
+          "role": "secondary"
+        }
+      ],
+      "review": "draft",
+      "sources": []
+    },
+    {
+      "key": "bw_donkey_kick",
+      "name": "Donkey Kick",
+      "description": "Einstellen:\n- Vierfüßlerstand, Hände unter den Schultern, Knie unter der Hüfte.\n\nBewegung:\n- Ein gebeugtes Bein aus der Hüfte anheben, bis der Oberschenkel waagerecht ist.\n- Kontrolliert absenken, eine Seite pro Intervall.\n\nAchte auf:\n- Becken bleibt parallel zum Boden.\n- Kein Hohlkreuz.",
+      "volume_kind": "reps",
+      "target_min": 8,
+      "target_max": 12,
+      "video": null,
+      "grip": "none",
+      "muscles": [
+        {
+          "muscle": "glutes",
+          "role": "primary"
+        },
+        {
+          "muscle": "hamstrings",
+          "role": "secondary"
+        },
+        {
+          "muscle": "deep_core",
+          "role": "secondary"
+        }
+      ],
+      "review": "draft",
+      "sources": []
+    },
+    {
+      "key": "bw_butt_kicks",
+      "name": "Fersen zum Gesäß im Wechsel",
+      "description": "Einstellen:\n- Aufrecht stehen, Füße hüftbreit.\n\nBewegung:\n- Abwechselnd eine Ferse Richtung Gesäß führen.\n- Fuß ruhig absetzen, ohne zu springen.\n\nAchte auf:\n- Knie bleiben nah beieinander.\n- Oberkörper bleibt aufrecht.",
+      "volume_kind": "seconds",
+      "target_min": 20,
+      "target_max": 40,
+      "video": null,
+      "grip": "none",
+      "muscles": [
+        {
+          "muscle": "hamstrings",
+          "role": "primary"
+        },
+        {
+          "muscle": "calves",
+          "role": "secondary"
+        }
+      ],
+      "review": "draft",
+      "sources": []
+    },
+    {
+      "key": "bw_supine_heel_tap",
+      "name": "Fersentippen aus Tischposition",
+      "description": "Einstellen:\n- Auf den Rücken legen.\n- Knie über der Hüfte, etwa 90° gebeugt.\n\nBewegung:\n- Eine Ferse langsam zum Boden senken und leicht antippen.\n- Bein zurückführen, dann die Seite wechseln.\n\nAchte auf:\n- Unterer Rücken bleibt auf der Matte.\n- Knie bleibt gebeugt.",
+      "volume_kind": "reps",
+      "target_min": 8,
+      "target_max": 12,
+      "video": null,
+      "grip": "none",
+      "muscles": [
+        {
+          "muscle": "deep_core",
+          "role": "primary"
+        },
+        {
+          "muscle": "abs",
+          "role": "primary"
+        },
+        {
+          "muscle": "hip_flexors",
+          "role": "secondary"
+        }
+      ],
+      "review": "draft",
+      "sources": []
+    },
+    {
+      "key": "bw_straight_punch",
+      "name": "Gerade Boxstöße im Stand",
+      "description": "Einstellen:\n- Stabil stehen, Knie leicht gebeugt.\n- Hände vor der Brust.\n\nBewegung:\n- Abwechselnd einen Arm gerade nach vorn strecken.\n- Hand jeweils zügig zurückführen.\n\nAchte auf:\n- Ellenbogen nicht durchdrücken.\n- Schultern bleiben locker.",
+      "volume_kind": "seconds",
+      "target_min": 20,
+      "target_max": 40,
+      "video": null,
+      "grip": "none",
+      "muscles": [
+        {
+          "muscle": "deltoid_anterior",
+          "role": "primary"
+        },
+        {
+          "muscle": "triceps",
+          "role": "primary"
+        },
+        {
+          "muscle": "serratus_anterior",
+          "role": "secondary"
+        },
+        {
+          "muscle": "obliques",
+          "role": "secondary"
+        }
+      ],
+      "review": "draft",
+      "sources": []
+    },
+    {
+      "key": "bw_inchworm",
+      "name": "Handlauf in den Stütz",
+      "description": "Einstellen:\n- Hüftbreit stehen, Knie leicht gebeugt.\n\nBewegung:\n- Aus der Hüfte nach vorn beugen und die Hände aufsetzen.\n- Mit den Händen bis in den hohen Stütz laufen.\n- Zurücklaufen und aufrichten.\n\nAchte auf:\n- Becken bleibt im Stütz stabil.\n- Kein Liegestütz, kein Hüpfen.",
+      "volume_kind": "reps",
+      "target_min": 5,
+      "target_max": 8,
+      "video": null,
+      "grip": "none",
+      "muscles": [
+        {
+          "muscle": "deep_core",
+          "role": "primary"
+        },
+        {
+          "muscle": "deltoid_anterior",
+          "role": "secondary"
+        },
+        {
+          "muscle": "hamstrings",
+          "role": "secondary"
+        }
+      ],
+      "review": "draft",
+      "sources": []
+    },
+    {
+      "key": "bw_child_pose",
+      "name": "Kindhaltung",
+      "description": "Einstellen:\n- Vierfüßlerstand auf der Matte.\n\nBewegung:\n- Hüfte zu den Fersen schieben und die Arme nach vorn strecken.\n- Stirn ablegen, wenn es bequem ist, und ruhig atmen.\n\nAchte auf:\n- Bei Druck in Knie oder Sprunggelenk den Weg verkürzen.\n- Ellenbogen bleiben locker.",
+      "volume_kind": "seconds",
+      "target_min": 20,
+      "target_max": 50,
+      "video": null,
+      "grip": "none",
+      "muscles": [
+        {
+          "muscle": "lats",
+          "role": "primary"
+        },
+        {
+          "muscle": "erectors",
+          "role": "secondary"
+        },
+        {
+          "muscle": "glutes",
+          "role": "secondary"
+        }
+      ],
+      "review": "draft",
+      "sources": []
+    },
+    {
+      "key": "bw_squat_hold",
+      "name": "Kniebeugen-Halt",
+      "description": "Einstellen:\n- Füße etwa schulterbreit.\n\nBewegung:\n- In eine bequeme Kniebeugentiefe gehen.\n- Position halten, ruhig weiteratmen, dann aufstehen.\n\nAchte auf:\n- Knie zeigen in Richtung der Zehen.\n- Ganze Füße bleiben am Boden.",
+      "volume_kind": "seconds",
+      "target_min": 15,
+      "target_max": 30,
+      "video": null,
+      "grip": "none",
+      "muscles": [
+        {
+          "muscle": "quads",
+          "role": "primary"
+        },
+        {
+          "muscle": "glutes",
+          "role": "secondary"
+        },
+        {
+          "muscle": "deep_core",
+          "role": "secondary"
+        }
+      ],
+      "review": "draft",
+      "sources": []
+    },
+    {
+      "key": "bw_standing_knee_raise",
+      "name": "Knieheben im Stand",
+      "description": "Einstellen:\n- Aufrecht stehen, Füße hüftbreit.\n\nBewegung:\n- Ein Knie vor dem Körper anheben.\n- Fuß kontrolliert absetzen und die Seite wechseln.\n\nAchte auf:\n- Oberkörper lehnt nicht nach hinten.\n- Standbein bleibt stabil.",
+      "volume_kind": "seconds",
+      "target_min": 20,
+      "target_max": 40,
+      "video": null,
+      "grip": "none",
+      "muscles": [
+        {
+          "muscle": "hip_flexors",
+          "role": "primary"
+        },
+        {
+          "muscle": "abs",
+          "role": "secondary"
+        }
+      ],
+      "review": "draft",
+      "sources": []
+    },
+    {
+      "key": "bw_march_in_place",
+      "name": "Marschieren am Platz",
+      "description": "Einstellen:\n- Aufrecht stehen, Füße hüftbreit.\n\nBewegung:\n- Abwechselnd die Knie heben und die Füße leise absetzen.\n- Arme schwingen locker gegengleich mit.\n\nAchte auf:\n- Immer ein Fuß am Boden.\n- Für mehr Tempo kürzere Schritte statt Sprünge.",
+      "volume_kind": "seconds",
+      "target_min": 30,
+      "target_max": 60,
+      "video": null,
+      "grip": "none",
+      "muscles": [
+        {
+          "muscle": "hip_flexors",
+          "role": "primary"
+        },
+        {
+          "muscle": "quads",
+          "role": "secondary"
+        },
+        {
+          "muscle": "calves",
+          "role": "secondary"
+        }
+      ],
+      "review": "draft",
+      "sources": []
+    },
+    {
+      "key": "bw_step_jack",
+      "name": "Step Jack",
+      "description": "Einstellen:\n- Füße zusammen, Arme seitlich am Körper.\n\nBewegung:\n- Einen Fuß seitlich auftippen und die Arme im Bogen heben.\n- Zurückführen und die Seite wechseln.\n\nAchte auf:\n- Ohne Sprung, ein Fuß bleibt am Boden.\n- Schultern bleiben locker.",
+      "volume_kind": "seconds",
+      "target_min": 20,
+      "target_max": 40,
+      "video": null,
+      "grip": "none",
+      "muscles": [
+        {
+          "muscle": "abductors",
+          "role": "primary"
+        },
+        {
+          "muscle": "deltoid_lateral",
+          "role": "secondary"
+        },
+        {
+          "muscle": "calves",
+          "role": "secondary"
+        }
+      ],
+      "review": "draft",
+      "sources": []
+    },
+    {
+      "key": "bw_step_touch",
+      "name": "Step Touch",
+      "description": "Einstellen:\n- Aufrecht stehen, Knie locker.\n\nBewegung:\n- Einen Schritt zur Seite machen und den anderen Fuß daneben tippen.\n- Zur Gegenseite zurückgehen.\n\nAchte auf:\n- Immer ein Fuß am Boden.\n- Gleichmäßiger Rhythmus.",
+      "volume_kind": "seconds",
+      "target_min": 20,
+      "target_max": 40,
+      "video": null,
+      "grip": "none",
+      "muscles": [
+        {
+          "muscle": "abductors",
+          "role": "primary"
+        },
+        {
+          "muscle": "quads",
+          "role": "secondary"
+        },
+        {
+          "muscle": "calves",
+          "role": "secondary"
+        }
+      ],
+      "review": "draft",
+      "sources": []
+    },
+    {
+      "key": "bw_toe_tap_forward",
+      "name": "Zehentippen nach vorn",
+      "description": "Einstellen:\n- Hüftbreit stehen, Knie leicht gebeugt.\n\nBewegung:\n- Mit einer Fußspitze kurz vor dir auftippen.\n- Fuß zurücksetzen und die Seite wechseln.\n\nAchte auf:\n- Gewicht bleibt über dem Standbein.\n- Oberkörper bleibt aufrecht.",
+      "volume_kind": "seconds",
+      "target_min": 20,
+      "target_max": 40,
+      "video": null,
+      "grip": "none",
+      "muscles": [
+        {
+          "muscle": "hip_flexors",
+          "role": "primary"
+        },
+        {
+          "muscle": "quads",
+          "role": "secondary"
+        }
+      ],
+      "review": "draft",
+      "sources": []
+    },
+    {
+      "key": "db_glute_bridge",
+      "name": "Glute Bridge – Zusatzgewicht",
+      "description": "Einstellen:\n- Auf den Rücken legen, Füße hüftbreit aufstellen.\n- Eine Kurzhantel quer auf die Hüfte legen und mit beiden Händen sichern.\n\nBewegung:\n- Becken anheben, bis Schultern, Hüfte und Knie eine Linie bilden.\n- Kurz halten und langsam ablegen.\n\nAchte auf:\n- Kein Hohlkreuz.\n- Die Hantel bleibt sicher gehalten.",
+      "volume_kind": "reps",
+      "target_min": 8,
+      "target_max": 12,
+      "video": null,
+      "grip": "neutral",
+      "muscles": [
+        {
+          "muscle": "glutes",
+          "role": "primary"
+        },
+        {
+          "muscle": "hamstrings",
+          "role": "secondary"
+        }
+      ],
+      "review": "draft",
+      "sources": []
+    },
+    {
+      "key": "db_crunch_chest_loaded",
+      "name": "Crunch – Gewicht vor der Brust",
+      "description": "Einstellen:\n- Auf den Rücken legen, Knie beugen, Füße aufstellen.\n- Eine leichte Kurzhantel mit beiden Händen dicht vor der Brust halten.\n\nBewegung:\n- Ausatmen und die Schulterblätter vom Boden lösen.\n- Langsam wieder abrollen.\n\nAchte auf:\n- Becken bleibt unten, Nacken lang.\n- Kein Sit-up.",
+      "volume_kind": "reps",
+      "target_min": 8,
+      "target_max": 12,
+      "video": null,
+      "grip": "neutral",
+      "muscles": [
+        {
+          "muscle": "abs",
+          "role": "primary"
+        },
+        {
+          "muscle": "obliques",
+          "role": "secondary"
+        }
+      ],
+      "review": "draft",
+      "sources": []
+    },
+    {
+      "key": "db_floor_fly",
+      "name": "Floor Fly",
+      "description": "Einstellen:\n- Auf den Rücken legen, Füße aufstellen.\n- Kurzhanteln im Neutralgriff über der Brust, Ellenbogen leicht gebeugt.\n\nBewegung:\n- Arme seitlich im Bogen öffnen, bis die Oberarme den Boden leicht berühren.\n- Über denselben Bogen zusammenführen.\n\nAchte auf:\n- Ellenbogenwinkel bleibt gleich.\n- Nicht in eine Druckbewegung wechseln.",
+      "volume_kind": "reps",
+      "target_min": 8,
+      "target_max": 12,
+      "video": null,
+      "grip": "neutral",
+      "muscles": [
+        {
+          "muscle": "pectorals",
+          "role": "primary"
+        },
+        {
+          "muscle": "deltoid_anterior",
+          "role": "secondary"
+        }
+      ],
+      "review": "draft",
+      "sources": []
+    },
+    {
+      "key": "db_floor_press",
+      "name": "Floor Press – Neutralgriff",
+      "description": "Einstellen:\n- Auf den Rücken legen, Füße aufstellen.\n- Je eine Kurzhantel, Handflächen zueinander, Oberarme leicht am Boden.\n\nBewegung:\n- Beide Hanteln über die Brust drücken.\n- Langsam absenken, bis die Oberarme den Boden berühren.\n\nAchte auf:\n- Oberarme etwa 30–45° vom Rumpf.\n- Nicht am Boden abfedern.",
+      "volume_kind": "reps",
+      "target_min": 8,
+      "target_max": 12,
+      "video": null,
+      "grip": "neutral",
+      "muscles": [
+        {
+          "muscle": "pectorals",
+          "role": "primary"
+        },
+        {
+          "muscle": "triceps",
+          "role": "secondary"
+        },
+        {
+          "muscle": "deltoid_anterior",
+          "role": "secondary"
+        }
+      ],
+      "review": "draft",
+      "sources": []
+    },
+    {
+      "key": "db_wood_chop_high_low",
+      "name": "Chop von oben nach unten",
+      "description": "Einstellen:\n- Hüft- bis schulterbreit stehen.\n- Eine Kurzhantel beidhändig vor einer Schulter halten.\n\nBewegung:\n- Die Hantel diagonal vor dem Körper zur gegenüberliegenden Hüfte führen.\n- Auf demselben Weg zurück, eine Richtung pro Intervall.\n\nAchte auf:\n- Brustkorb und Knie dürfen mitdrehen.\n- Nicht schwingen, kein Hohlkreuz.",
+      "volume_kind": "reps",
+      "target_min": 8,
+      "target_max": 12,
+      "video": null,
+      "grip": "neutral",
+      "muscles": [
+        {
+          "muscle": "obliques",
+          "role": "primary"
+        },
+        {
+          "muscle": "abs",
+          "role": "secondary"
+        },
+        {
+          "muscle": "deltoid_anterior",
+          "role": "secondary"
+        }
+      ],
+      "review": "draft",
+      "sources": []
+    },
+    {
+      "key": "db_front_hold_march",
+      "name": "Marsch – Gewicht vor der Brust",
+      "description": "Einstellen:\n- Aufrecht stehen.\n- Eine Kurzhantel mit beiden Händen dicht vor der Brust halten.\n\nBewegung:\n- Abwechselnd ein Knie bis knapp unter Hüfthöhe heben.\n- Fuß leise absetzen und die Seite wechseln.\n\nAchte auf:\n- Oberkörper lehnt nicht nach hinten.\n- Becken bleibt ruhig.",
+      "volume_kind": "seconds",
+      "target_min": 20,
+      "target_max": 40,
+      "video": null,
+      "grip": "neutral",
+      "muscles": [
+        {
+          "muscle": "hip_flexors",
+          "role": "primary"
+        },
+        {
+          "muscle": "deep_core",
+          "role": "primary"
+        },
+        {
+          "muscle": "deltoid_anterior",
+          "role": "secondary"
+        },
+        {
+          "muscle": "abs",
+          "role": "secondary"
+        }
+      ],
+      "review": "draft",
+      "sources": []
+    },
+    {
+      "key": "db_triceps_extension_floor",
+      "name": "Trizepsstrecken am Boden",
+      "description": "Einstellen:\n- Auf den Rücken legen, Füße aufstellen.\n- Eine Kurzhantel mit beiden Händen über den Schultern halten.\n\nBewegung:\n- Nur die Ellenbogen beugen und die Hantel hinter den Kopf senken.\n- Vor dem Boden umkehren und die Arme strecken.\n\nAchte auf:\n- Oberarme bleiben ruhig.\n- Hantel am Ende seitlich ablegen.",
+      "volume_kind": "reps",
+      "target_min": 8,
+      "target_max": 12,
+      "video": null,
+      "grip": "neutral",
+      "muscles": [
+        {
+          "muscle": "triceps",
+          "role": "primary"
+        },
+        {
+          "muscle": "deltoid_anterior",
+          "role": "secondary"
+        }
+      ],
+      "review": "draft",
+      "sources": []
+    },
+    {
+      "key": "kb_goblet_curl",
+      "name": "Goblet Curl",
+      "description": "Einstellen:\n- Aufrecht stehen.\n- Die Kettlebell mit beiden Händen an den Griffseiten vor der Hüfte halten.\n\nBewegung:\n- Ellenbogen beugen, bis die Kugel vor der Brust ist.\n- Kontrolliert absenken.\n\nAchte auf:\n- Ellenbogen bleiben am Rumpf.\n- Kein Schwung aus der Hüfte.",
+      "volume_kind": "reps",
+      "target_min": 8,
+      "target_max": 12,
+      "video": null,
+      "grip": "neutral",
+      "muscles": [
+        {
+          "muscle": "biceps",
+          "role": "primary"
+        },
+        {
+          "muscle": "forearms",
+          "role": "secondary"
+        }
+      ],
+      "review": "draft",
+      "sources": []
+    },
+    {
+      "key": "kb_triceps_extension_overhead",
+      "name": "Überkopf-Trizepsstrecken",
+      "description": "Einstellen:\n- Aufrecht stehen.\n- Eine leichte Kettlebell beidhändig an den Griffseiten über dem Kopf halten.\n\nBewegung:\n- Ellenbogen beugen und die Kugel hinter den Kopf senken.\n- Arme wieder strecken.\n\nAchte auf:\n- Oberarme bleiben ruhig.\n- Kein Hohlkreuz.",
+      "volume_kind": "reps",
+      "target_min": 8,
+      "target_max": 12,
+      "video": null,
+      "grip": "neutral",
+      "muscles": [
+        {
+          "muscle": "triceps",
+          "role": "primary"
+        },
+        {
+          "muscle": "deep_core",
+          "role": "secondary"
+        }
+      ],
+      "review": "draft",
+      "sources": []
+    },
+    {
+      "key": "kb_floor_press_single",
+      "name": "Floor Press – einarmig",
+      "description": "Einstellen:\n- Auf den Rücken legen, Füße aufstellen.\n- Kettlebell in einer Hand, Unterarm senkrecht, freie Hand am Boden.\n\nBewegung:\n- Die Kettlebell über die Schulter nach oben drücken.\n- Kontrolliert absenken, bis der Oberarm den Boden berührt.\n\nAchte auf:\n- Brustkorb kippt nicht zur Seite.\n- Handgelenk bleibt gerade.",
+      "volume_kind": "reps",
+      "target_min": 8,
+      "target_max": 12,
+      "video": null,
+      "grip": "neutral",
+      "muscles": [
+        {
+          "muscle": "pectorals",
+          "role": "primary"
+        },
+        {
+          "muscle": "triceps",
+          "role": "secondary"
+        },
+        {
+          "muscle": "deltoid_anterior",
+          "role": "secondary"
+        },
+        {
+          "muscle": "obliques",
+          "role": "secondary"
+        }
+      ],
+      "review": "draft",
+      "sources": []
+    },
+    {
+      "key": "kb_row_bent_single",
+      "name": "Rudern – einarmig, ohne Bank",
+      "description": "Einstellen:\n- Versetzt stehen, Hüfte nach hinten schieben.\n- Freie Hand auf den vorderen Oberschenkel, Kettlebell hängt unter der Schulter.\n\nBewegung:\n- Ellenbogen Richtung Hüfte ziehen.\n- Kontrolliert strecken, eine Seite pro Intervall.\n\nAchte auf:\n- Rücken bleibt gerade.\n- Oberkörper dreht nicht auf.",
+      "volume_kind": "reps",
+      "target_min": 8,
+      "target_max": 12,
+      "video": null,
+      "grip": "neutral",
+      "muscles": [
+        {
+          "muscle": "lats",
+          "role": "primary"
+        },
+        {
+          "muscle": "upper_back",
+          "role": "primary"
+        },
+        {
+          "muscle": "biceps",
+          "role": "secondary"
+        },
+        {
+          "muscle": "deltoid_posterior",
+          "role": "secondary"
+        },
+        {
+          "muscle": "erectors",
           "role": "secondary"
         }
       ],

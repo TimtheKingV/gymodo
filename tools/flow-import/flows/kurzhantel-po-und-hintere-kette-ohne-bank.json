@@ -1,0 +1,92 @@
+{
+  "key": "kurzhantel-po-und-hintere-kette-ohne-bank",
+  "titel": "Kurzhantel · Po & hintere Kette ohne Bank",
+  "beschreibung": "Auf zwei Übungen im Stand folgen die beidbeinige Brücke mit Hantel und die einbeinigen Varianten ohne Zusatzgewicht. 2 Kurzhanteln, Matte.",
+  "level": "mittel",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=PLSVz456neY",
+    "kanal": "Caroline Girvan"
+  },
+  "schritte": [
+    {
+      "name": "Sumo-Kniebeuge",
+      "beschreibung": "Stelle die Füße breit auf und halte die Hantel zwischen den Beinen. Beuge Knie und Hüfte und richte dich kontrolliert auf.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_sumo_squat"
+    },
+    {
+      "name": "Rumänisches Kreuzheben",
+      "beschreibung": "Schiebe die Hüfte zurück und führe die Hanteln nah an den Beinen abwärts. Strecke die Hüfte wieder.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_romanian_deadlift"
+    },
+    {
+      "name": "Sumo-Kniebeuge",
+      "beschreibung": "Stelle die Füße breit auf und halte die Hantel zwischen den Beinen. Beuge Knie und Hüfte und richte dich kontrolliert auf.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_sumo_squat"
+    },
+    {
+      "name": "Rumänisches Kreuzheben",
+      "beschreibung": "Schiebe die Hüfte zurück und führe die Hanteln nah an den Beinen abwärts. Strecke die Hüfte wieder.",
+      "workS": 40,
+      "restS": 60,
+      "istWarmup": false,
+      "uebung": "db_romanian_deadlift"
+    },
+    {
+      "name": "Bodenbrücke mit Kurzhantel",
+      "beschreibung": "Sichere die Hantel mit beiden Händen an der Hüfte. Hebe und senke das Becken, ohne ins Hohlkreuz auszuweichen.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_glute_bridge"
+    },
+    {
+      "name": "Einbeinige Glute Bridge rechts",
+      "beschreibung": "Der genannte Fuß bleibt aufgestellt. Hebe und senke das Becken, ohne zur freien Seite zu kippen.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_glute_bridge_single"
+    },
+    {
+      "name": "Einbeinige Glute Bridge links",
+      "beschreibung": "Der genannte Fuß bleibt aufgestellt. Hebe und senke das Becken, ohne zur freien Seite zu kippen.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_glute_bridge_single"
+    },
+    {
+      "name": "Bodenbrücke mit Kurzhantel",
+      "beschreibung": "Sichere die Hantel mit beiden Händen an der Hüfte. Hebe und senke das Becken, ohne ins Hohlkreuz auszuweichen.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_glute_bridge"
+    },
+    {
+      "name": "Einbeinige Glute Bridge rechts",
+      "beschreibung": "Der genannte Fuß bleibt aufgestellt. Hebe und senke das Becken, ohne zur freien Seite zu kippen.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_glute_bridge_single"
+    },
+    {
+      "name": "Einbeinige Glute Bridge links",
+      "beschreibung": "Der genannte Fuß bleibt aufgestellt. Hebe und senke das Becken, ohne zur freien Seite zu kippen.",
+      "workS": 40,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_glute_bridge_single"
+    }
+  ]
+}

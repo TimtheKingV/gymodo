@@ -1,0 +1,92 @@
+{
+  "key": "kurzhantel-ruecken-und-bizeps",
+  "titel": "Kurzhantel · Rücken & Bizeps",
+  "beschreibung": "Nach dem Rudern pro Seite und den Reverse Flys folgen zwei Curl-Varianten mit unterschiedlichem Griff. 2 Kurzhanteln, stabile Trainingsbank als Abstützung.",
+  "level": "mittel",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=V_cqoVYN6wU",
+    "kanal": "Caroline Girvan"
+  },
+  "schritte": [
+    {
+      "name": "Abgestütztes Rudern rechts",
+      "beschreibung": "Stütze dich mit der freien Hand auf der Bank ab. Ziehe den Ellenbogen zur Hüfte und senke die Hantel langsam.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_row_supported"
+    },
+    {
+      "name": "Abgestütztes Rudern links",
+      "beschreibung": "Stütze dich mit der freien Hand auf der Bank ab. Ziehe den Ellenbogen zur Hüfte und senke die Hantel langsam.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_row_supported"
+    },
+    {
+      "name": "Reverse Fly",
+      "beschreibung": "Hebe die Hanteln mit leicht gebeugten Ellenbogen seitlich an. Halte den Rücken lang und senke die Arme ruhig.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_reverse_fly"
+    },
+    {
+      "name": "Cross-Body-Hammercurl",
+      "beschreibung": "Führe die Hantel im Hammergriff zur gegenüberliegenden Schulter. Senke sie ruhig und wechsle die Seite.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_cross_hammer"
+    },
+    {
+      "name": "Bizepscurl im Stand",
+      "beschreibung": "Beuge die Ellenbogen und führe die Hanteln zu den Schultern. Halte die Oberarme nah am Körper und senke langsam ab.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_curl_standing"
+    },
+    {
+      "name": "Abgestütztes Rudern rechts",
+      "beschreibung": "Stütze dich mit der freien Hand auf der Bank ab. Ziehe den Ellenbogen zur Hüfte und senke die Hantel langsam.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_row_supported"
+    },
+    {
+      "name": "Abgestütztes Rudern links",
+      "beschreibung": "Stütze dich mit der freien Hand auf der Bank ab. Ziehe den Ellenbogen zur Hüfte und senke die Hantel langsam.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_row_supported"
+    },
+    {
+      "name": "Reverse Fly",
+      "beschreibung": "Hebe die Hanteln mit leicht gebeugten Ellenbogen seitlich an. Halte den Rücken lang und senke die Arme ruhig.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_reverse_fly"
+    },
+    {
+      "name": "Cross-Body-Hammercurl",
+      "beschreibung": "Führe die Hantel im Hammergriff zur gegenüberliegenden Schulter. Senke sie ruhig und wechsle die Seite.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_cross_hammer"
+    },
+    {
+      "name": "Bizepscurl im Stand",
+      "beschreibung": "Beuge die Ellenbogen und führe die Hanteln zu den Schultern. Halte die Oberarme nah am Körper und senke langsam ab.",
+      "workS": 35,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "db_curl_standing"
+    }
+  ]
+}

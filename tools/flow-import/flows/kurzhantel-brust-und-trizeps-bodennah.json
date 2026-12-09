@@ -1,0 +1,76 @@
+{
+  "key": "kurzhantel-brust-und-trizeps-bodennah",
+  "titel": "Kurzhantel · Brust & Trizeps · Bodennah",
+  "beschreibung": "Jede Übung kommt zweimal direkt hintereinander. Nach den Hantelübungen am Boden folgen enge Liegestütze. 2 Kurzhanteln, Matte.",
+  "level": "mittel",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=Hww8Y6GxVbw",
+    "kanal": "Caroline Girvan"
+  },
+  "schritte": [
+    {
+      "name": "Floor Press im Neutralgriff",
+      "beschreibung": "Drücke die Hanteln mit zueinander gerichteten Handflächen über die Brust. Senke die Oberarme sanft bis zur Matte.",
+      "workS": 35,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "db_floor_press"
+    },
+    {
+      "name": "Floor Press im Neutralgriff",
+      "beschreibung": "Drücke die Hanteln mit zueinander gerichteten Handflächen über die Brust. Senke die Oberarme sanft bis zur Matte.",
+      "workS": 35,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "db_floor_press"
+    },
+    {
+      "name": "Floor Fly",
+      "beschreibung": "Öffne die leicht gebeugten Arme im Bogen, bis die Oberarme sanft die Matte erreichen. Führe sie im Bogen wieder zusammen.",
+      "workS": 35,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "db_floor_fly"
+    },
+    {
+      "name": "Floor Fly",
+      "beschreibung": "Öffne die leicht gebeugten Arme im Bogen, bis die Oberarme sanft die Matte erreichen. Führe sie im Bogen wieder zusammen.",
+      "workS": 35,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "db_floor_fly"
+    },
+    {
+      "name": "Trizepsstrecken am Boden",
+      "beschreibung": "Halte die Oberarme ruhig. Beuge die Ellenbogen und führe die Hantel knapp hinter den Kopf. Strecke die Arme wieder.",
+      "workS": 35,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "db_triceps_extension_floor"
+    },
+    {
+      "name": "Trizepsstrecken am Boden",
+      "beschreibung": "Halte die Oberarme ruhig. Beuge die Ellenbogen und führe die Hantel knapp hinter den Kopf. Strecke die Arme wieder.",
+      "workS": 35,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "db_triceps_extension_floor"
+    },
+    {
+      "name": "Enger Liegestütz",
+      "beschreibung": "Platziere die Hände etwa schulterbreit. Führe die Ellenbogen beim Absenken nah am Rumpf und drücke dich wieder hoch.",
+      "workS": 35,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "bw_pushup_close"
+    },
+    {
+      "name": "Enger Liegestütz",
+      "beschreibung": "Platziere die Hände etwa schulterbreit. Führe die Ellenbogen beim Absenken nah am Rumpf und drücke dich wieder hoch.",
+      "workS": 35,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_pushup_close"
+    }
+  ]
+}

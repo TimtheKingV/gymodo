@@ -1,0 +1,108 @@
+{
+  "key": "kurzhantel-beine-mit-stufe",
+  "titel": "Kurzhantel · Beine mit Stufe",
+  "beschreibung": "Bei Step-ups zählt das Führungsbein, beim Ausfallschritt das Arbeitsbein. Beide Seiten bekommen eigene Intervalle. 2 Kurzhanteln und niedrige, rutschfeste Trainingsstufe.",
+  "level": "mittel",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=UY6vVRtl1Yk",
+    "kanal": "Caroline Girvan"
+  },
+  "schritte": [
+    {
+      "name": "Goblet Squat",
+      "beschreibung": "Halte die Hantel nah vor der Brust. Beuge Knie und Hüfte und drücke dich über beide Füße nach oben.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_goblet_squat"
+    },
+    {
+      "name": "Step-up rechts",
+      "beschreibung": "Setze den genannten Fuß ganz auf die Stufe. Drücke dich über das obere Bein hoch und steige kontrolliert zurück.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_step_up"
+    },
+    {
+      "name": "Step-up links",
+      "beschreibung": "Setze den genannten Fuß ganz auf die Stufe. Drücke dich über das obere Bein hoch und steige kontrolliert zurück.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_step_up"
+    },
+    {
+      "name": "Reverse Lunge rechts",
+      "beschreibung": "Das genannte Bein bleibt vorn. Steige mit dem anderen Fuß zurück und richte dich über den vorderen Fuß wieder auf.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_reverse_lunge"
+    },
+    {
+      "name": "Reverse Lunge links",
+      "beschreibung": "Das genannte Bein bleibt vorn. Steige mit dem anderen Fuß zurück und richte dich über den vorderen Fuß wieder auf.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_reverse_lunge"
+    },
+    {
+      "name": "Rumänisches Kreuzheben",
+      "beschreibung": "Schiebe die Hüfte zurück und führe die Hanteln nah an den Beinen abwärts. Strecke die Hüfte wieder.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_romanian_deadlift"
+    },
+    {
+      "name": "Goblet Squat",
+      "beschreibung": "Halte die Hantel nah vor der Brust. Beuge Knie und Hüfte und drücke dich über beide Füße nach oben.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_goblet_squat"
+    },
+    {
+      "name": "Step-up rechts",
+      "beschreibung": "Setze den genannten Fuß ganz auf die Stufe. Drücke dich über das obere Bein hoch und steige kontrolliert zurück.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_step_up"
+    },
+    {
+      "name": "Step-up links",
+      "beschreibung": "Setze den genannten Fuß ganz auf die Stufe. Drücke dich über das obere Bein hoch und steige kontrolliert zurück.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_step_up"
+    },
+    {
+      "name": "Reverse Lunge rechts",
+      "beschreibung": "Das genannte Bein bleibt vorn. Steige mit dem anderen Fuß zurück und richte dich über den vorderen Fuß wieder auf.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_reverse_lunge"
+    },
+    {
+      "name": "Reverse Lunge links",
+      "beschreibung": "Das genannte Bein bleibt vorn. Steige mit dem anderen Fuß zurück und richte dich über den vorderen Fuß wieder auf.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_reverse_lunge"
+    },
+    {
+      "name": "Rumänisches Kreuzheben",
+      "beschreibung": "Schiebe die Hüfte zurück und führe die Hanteln nah an den Beinen abwärts. Strecke die Hüfte wieder.",
+      "workS": 35,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "db_romanian_deadlift"
+    }
+  ]
+}

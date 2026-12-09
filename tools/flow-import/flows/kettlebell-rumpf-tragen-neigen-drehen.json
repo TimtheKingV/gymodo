@@ -1,0 +1,108 @@
+{
+  "key": "kettlebell-rumpf-tragen-neigen-drehen",
+  "titel": "Kettlebell · Rumpf · Tragen, Neigen, Drehen",
+  "beschreibung": "Erst kommen einseitiges Tragen und Windmills, dann Rotation und Reverse Crunch am Boden. Der Flow setzt eine sichere Windmill voraus. 1 leichte Kettlebell, kurze freie Gehstrecke, Matte optional.",
+  "level": "fortgeschritten",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=YjpYpk_BiVU",
+    "kanal": "Workout With Roxanne"
+  },
+  "schritte": [
+    {
+      "name": "Suitcase Carry rechts",
+      "beschreibung": "Trage die Kugel seitlich in der genannten Hand. Gehe aufrecht, ohne zur Seite zu kippen, und wende langsam.",
+      "workS": 30,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_suitcase_carry"
+    },
+    {
+      "name": "Suitcase Carry links",
+      "beschreibung": "Trage die Kugel seitlich in der genannten Hand. Gehe aufrecht, ohne zur Seite zu kippen, und wende langsam.",
+      "workS": 30,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_suitcase_carry"
+    },
+    {
+      "name": "Windmill rechts",
+      "beschreibung": "Halte die Kugel stabil über der genannten Schulter. Schiebe die Hüfte zur Lastseite und neige dich nur so weit, wie die Schulter stabil bleibt.",
+      "workS": 30,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_windmill"
+    },
+    {
+      "name": "Windmill links",
+      "beschreibung": "Halte die Kugel stabil über der genannten Schulter. Schiebe die Hüfte zur Lastseite und neige dich nur so weit, wie die Schulter stabil bleibt.",
+      "workS": 30,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_windmill"
+    },
+    {
+      "name": "Russian Twist",
+      "beschreibung": "Halte die Kugel nah am Brustkorb. Drehe den Oberkörper kontrolliert zu beiden Seiten und lasse die Fersen auf der Matte.",
+      "workS": 30,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_russian_twist"
+    },
+    {
+      "name": "Reverse Crunch",
+      "beschreibung": "Ziehe die gebeugten Knie zum Rumpf und rolle das Becken leicht auf. Senke es ohne Schwung zurück.",
+      "workS": 30,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_reverse_crunch"
+    },
+    {
+      "name": "Suitcase Carry rechts",
+      "beschreibung": "Trage die Kugel seitlich in der genannten Hand. Gehe aufrecht, ohne zur Seite zu kippen, und wende langsam.",
+      "workS": 30,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_suitcase_carry"
+    },
+    {
+      "name": "Suitcase Carry links",
+      "beschreibung": "Trage die Kugel seitlich in der genannten Hand. Gehe aufrecht, ohne zur Seite zu kippen, und wende langsam.",
+      "workS": 30,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_suitcase_carry"
+    },
+    {
+      "name": "Windmill rechts",
+      "beschreibung": "Halte die Kugel stabil über der genannten Schulter. Schiebe die Hüfte zur Lastseite und neige dich nur so weit, wie die Schulter stabil bleibt.",
+      "workS": 30,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_windmill"
+    },
+    {
+      "name": "Windmill links",
+      "beschreibung": "Halte die Kugel stabil über der genannten Schulter. Schiebe die Hüfte zur Lastseite und neige dich nur so weit, wie die Schulter stabil bleibt.",
+      "workS": 30,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_windmill"
+    },
+    {
+      "name": "Russian Twist",
+      "beschreibung": "Halte die Kugel nah am Brustkorb. Drehe den Oberkörper kontrolliert zu beiden Seiten und lasse die Fersen auf der Matte.",
+      "workS": 30,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_russian_twist"
+    },
+    {
+      "name": "Reverse Crunch",
+      "beschreibung": "Ziehe die gebeugten Knie zum Rumpf und rolle das Becken leicht auf. Senke es ohne Schwung zurück.",
+      "workS": 30,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_reverse_crunch"
+    }
+  ]
+}

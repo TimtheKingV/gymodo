@@ -1,0 +1,124 @@
+{
+  "key": "bodyweight-ganzkoerper-b",
+  "titel": "Bodyweight Ganzkörper B",
+  "beschreibung": "Bei gleicher Laufzeit wie B07 ersetzen volle Liegestütze und Unterarmstütz die leichteren Varianten. Matte optional.",
+  "level": "mittel",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=t1uZG3OhH4c",
+    "kanal": "Heather Robertson"
+  },
+  "schritte": [
+    {
+      "name": "Kniebeuge",
+      "beschreibung": "Schieb die Hüfte nach hinten und richte dich über den ganzen Fuß wieder auf. Die Knie folgen den Fußspitzen.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": true,
+      "uebung": "bw_squat"
+    },
+    {
+      "name": "Glute Bridge",
+      "beschreibung": "Hebe das Becken über den Druck der Füße an. Halte das Becken gerade und senke es wieder ab.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": true,
+      "uebung": "bw_glute_bridge"
+    },
+    {
+      "name": "Kniebeuge",
+      "beschreibung": "Schieb die Hüfte nach hinten und richte dich über den ganzen Fuß wieder auf. Die Knie folgen den Fußspitzen.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_squat"
+    },
+    {
+      "name": "Liegestütz",
+      "beschreibung": "Senke den ganzen Körper als Einheit ab und drücke dich hoch. Halte den Rumpf stabil.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_pushup"
+    },
+    {
+      "name": "Glute Bridge",
+      "beschreibung": "Hebe das Becken über den Druck der Füße an. Halte das Becken gerade und senke es wieder ab.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_glute_bridge"
+    },
+    {
+      "name": "Rückenstrecken in Bauchlage",
+      "beschreibung": "Hebe in Bauchlage den Brustkorb ein kleines Stück an und senke ihn langsam wieder. Der Blick bleibt zur Matte gerichtet.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_back_extension_floor"
+    },
+    {
+      "name": "Rückwärts-Ausfallschritt",
+      "beschreibung": "Tritt zurück und senke das hintere Knie kontrolliert. Drück dich über den vorderen Fuß wieder hoch. Wechsle nach jeder Wiederholung die Seite.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_reverse_lunge"
+    },
+    {
+      "name": "Unterarmstütz",
+      "beschreibung": "Stütze die Unterarme unter den Schultern auf. Halte Schulter, Hüfte und Füße in einer Linie und atme ruhig.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_plank"
+    },
+    {
+      "name": "Kniebeuge",
+      "beschreibung": "Schieb die Hüfte nach hinten und richte dich über den ganzen Fuß wieder auf. Die Knie folgen den Fußspitzen.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_squat"
+    },
+    {
+      "name": "Liegestütz",
+      "beschreibung": "Senke den ganzen Körper als Einheit ab und drücke dich hoch. Halte den Rumpf stabil.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_pushup"
+    },
+    {
+      "name": "Glute Bridge",
+      "beschreibung": "Hebe das Becken über den Druck der Füße an. Halte das Becken gerade und senke es wieder ab.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_glute_bridge"
+    },
+    {
+      "name": "Rückenstrecken in Bauchlage",
+      "beschreibung": "Hebe in Bauchlage den Brustkorb ein kleines Stück an und senke ihn langsam wieder. Der Blick bleibt zur Matte gerichtet.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_back_extension_floor"
+    },
+    {
+      "name": "Rückwärts-Ausfallschritt",
+      "beschreibung": "Tritt zurück und senke das hintere Knie kontrolliert. Drück dich über den vorderen Fuß wieder hoch. Wechsle nach jeder Wiederholung die Seite.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_reverse_lunge"
+    },
+    {
+      "name": "Unterarmstütz",
+      "beschreibung": "Stütze die Unterarme unter den Schultern auf. Halte Schulter, Hüfte und Füße in einer Linie und atme ruhig.",
+      "workS": 35,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_plank"
+    }
+  ]
+}

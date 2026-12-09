@@ -167,6 +167,15 @@ describe("catalog/gymtavo.json Planuebungen", () => {
       "bw_squat_pulse", "bw_lunge_kick", "bw_leg_drop_pull",
       "bw_broad_jump_touch", "bw_squat_floor_touch", "bw_flutter_kicks", "bw_skater_jump", "bw_crunch_hold",
       "bw_burpee_jump", "bw_squat_jump",
+      // Flow-Paket vom 9.12.2026 (58 Flows): 33 Uebungen nur fuer Flows, bewusst ohne Plan-Merkmale.
+      "band_supine_hip_abduction", "band_fire_hydrant", "band_glute_bridge", "band_squat", "band_pull_apart",
+      "band_lateral_walk", "bw_hip_90_90_hold", "bw_thread_the_needle", "bw_glute_bridge_march",
+      "bw_standing_cross_knee", "bw_donkey_kick", "bw_butt_kicks", "bw_supine_heel_tap", "bw_straight_punch",
+      "bw_inchworm", "bw_child_pose", "bw_squat_hold", "bw_standing_knee_raise", "bw_march_in_place",
+      "bw_step_jack", "bw_step_touch", "bw_toe_tap_forward", "db_glute_bridge", "db_crunch_chest_loaded",
+      "db_floor_fly", "db_floor_press", "db_wood_chop_high_low", "db_front_hold_march",
+      "db_triceps_extension_floor", "kb_goblet_curl", "kb_triceps_extension_overhead", "kb_floor_press_single",
+      "kb_row_bent_single",
     ];
     const sekunden = k.exercises
       .filter((u) => u.volume_kind === "seconds" && !cardio.has(u.key) && !flowUebungen.includes(u.key))
@@ -192,7 +201,7 @@ describe("catalog/gymtavo.json Planuebungen", () => {
     const typen = katalog().equipment.filter((g) => g.group === "eigengewicht");
     expect(typen.map((g) => [g.key, g.label, g.load_start])).toEqual([["bodyweight", "Körpergewicht", 0]]);
     expect(typen[0]!.exercises.every((u) => u.startsWith("bw_"))).toBe(true);
-    expect(typen[0]!.exercises).toHaveLength(63);
+    expect(typen[0]!.exercises).toHaveLength(79);
   });
 
   // Flow vereinfacht (27.11.2026): eine Bewegung je Schritt.
@@ -220,7 +229,7 @@ describe("catalog/gymtavo.json Planuebungen", () => {
     const typ = typen[0]!;
     expect([typ.load_step, typ.load_min, typ.load_max, typ.load_start]).toEqual([2, 4, null, 8]);
     expect(typ.exercises.every((u) => u.startsWith("kb_"))).toBe(true);
-    expect(typ.exercises).toHaveLength(23);
+    expect(typ.exercises).toHaveLength(27);
     // Umgekehrt: keine kb_-Uebung haengt an einem anderen Typ.
     const kb = katalog().exercises.filter((u) => u.key.startsWith("kb_")).map((u) => u.key);
     expect(new Set(kb)).toEqual(new Set(typ.exercises));

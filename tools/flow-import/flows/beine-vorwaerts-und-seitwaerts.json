@@ -1,0 +1,108 @@
+{
+  "key": "beine-vorwaerts-und-seitwaerts",
+  "titel": "Beine · Vorwärts & seitwärts",
+  "beschreibung": "Vorwärts und seitwärts bekommt jedes Bein ein eigenes Intervall. Die Runde endet mit der Glute Bridge. Matte optional.",
+  "level": "mittel",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=LPNPTTjdIhQ",
+    "kanal": "Nourish Move Love"
+  },
+  "schritte": [
+    {
+      "name": "Vorwärts-Ausfallschritt rechts",
+      "beschreibung": "Setze das genannte Bein nach vorn. Beuge beide Knie kontrolliert und drücke dich über den ganzen vorderen Fuß zurück.",
+      "workS": 40,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_forward_lunge"
+    },
+    {
+      "name": "Vorwärts-Ausfallschritt links",
+      "beschreibung": "Setze das genannte Bein nach vorn. Beuge beide Knie kontrolliert und drücke dich über den ganzen vorderen Fuß zurück.",
+      "workS": 40,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_forward_lunge"
+    },
+    {
+      "name": "Seitlicher Ausfallschritt rechts",
+      "beschreibung": "Setze einen Fuß zur Seite. Schiebe die Hüfte über dem gebeugten Bein zurück und drücke dich wieder zur Mitte.",
+      "workS": 40,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_lateral_lunge"
+    },
+    {
+      "name": "Seitlicher Ausfallschritt links",
+      "beschreibung": "Setze einen Fuß zur Seite. Schiebe die Hüfte über dem gebeugten Bein zurück und drücke dich wieder zur Mitte.",
+      "workS": 40,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_lateral_lunge"
+    },
+    {
+      "name": "Wadenheben",
+      "beschreibung": "Hebe beide Fersen an, stabilisiere oben kurz und senke sie langsam wieder ab.",
+      "workS": 40,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_calf_raise"
+    },
+    {
+      "name": "Glute Bridge",
+      "beschreibung": "Hebe das Becken über den Druck der Füße an. Halte das Becken gerade und senke es wieder ab.",
+      "workS": 40,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_glute_bridge"
+    },
+    {
+      "name": "Vorwärts-Ausfallschritt rechts",
+      "beschreibung": "Setze das genannte Bein nach vorn. Beuge beide Knie kontrolliert und drücke dich über den ganzen vorderen Fuß zurück.",
+      "workS": 40,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_forward_lunge"
+    },
+    {
+      "name": "Vorwärts-Ausfallschritt links",
+      "beschreibung": "Setze das genannte Bein nach vorn. Beuge beide Knie kontrolliert und drücke dich über den ganzen vorderen Fuß zurück.",
+      "workS": 40,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_forward_lunge"
+    },
+    {
+      "name": "Seitlicher Ausfallschritt rechts",
+      "beschreibung": "Setze einen Fuß zur Seite. Schiebe die Hüfte über dem gebeugten Bein zurück und drücke dich wieder zur Mitte.",
+      "workS": 40,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_lateral_lunge"
+    },
+    {
+      "name": "Seitlicher Ausfallschritt links",
+      "beschreibung": "Setze einen Fuß zur Seite. Schiebe die Hüfte über dem gebeugten Bein zurück und drücke dich wieder zur Mitte.",
+      "workS": 40,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_lateral_lunge"
+    },
+    {
+      "name": "Wadenheben",
+      "beschreibung": "Hebe beide Fersen an, stabilisiere oben kurz und senke sie langsam wieder ab.",
+      "workS": 40,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_calf_raise"
+    },
+    {
+      "name": "Glute Bridge",
+      "beschreibung": "Hebe das Becken über den Druck der Füße an. Halte das Becken gerade und senke es wieder ab.",
+      "workS": 40,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_glute_bridge"
+    }
+  ]
+}

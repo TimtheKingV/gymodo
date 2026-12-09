@@ -1,0 +1,156 @@
+{
+  "key": "ganzkoerper-in-drei-kraftbloecken",
+  "titel": "Ganzkörper in drei Kraftblöcken",
+  "beschreibung": "Jeder Körperbereich hat einen eigenen Block. Nach dem Beintraining bleibt der Ablauf am Boden. Matte optional.",
+  "level": "mittel",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=VgbOCmWT34Q",
+    "kanal": "Caroline Girvan"
+  },
+  "schritte": [
+    {
+      "name": "Kniebeuge",
+      "beschreibung": "Schieb die Hüfte nach hinten und richte dich über den ganzen Fuß wieder auf. Die Knie folgen den Fußspitzen.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": true,
+      "uebung": "bw_squat"
+    },
+    {
+      "name": "Rückwärts-Ausfallschritt",
+      "beschreibung": "Tritt zurück und senke das hintere Knie kontrolliert. Drück dich über den vorderen Fuß wieder hoch. Wechsle nach jeder Wiederholung die Seite.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": true,
+      "uebung": "bw_reverse_lunge"
+    },
+    {
+      "name": "Rückwärts-Ausfallschritt",
+      "beschreibung": "Tritt zurück und senke das hintere Knie kontrolliert. Drück dich über den vorderen Fuß wieder hoch. Wechsle nach jeder Wiederholung die Seite.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_reverse_lunge"
+    },
+    {
+      "name": "Kniebeugen-Puls",
+      "beschreibung": "Bleib in einer stabilen Kniebeuge und bewege die Hüfte nur ein kleines Stück auf und ab.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_squat_pulse"
+    },
+    {
+      "name": "Kniebeuge",
+      "beschreibung": "Schieb die Hüfte nach hinten und richte dich über den ganzen Fuß wieder auf. Die Knie folgen den Fußspitzen.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_squat"
+    },
+    {
+      "name": "Rückwärts-Ausfallschritt",
+      "beschreibung": "Tritt zurück und senke das hintere Knie kontrolliert. Drück dich über den vorderen Fuß wieder hoch. Wechsle nach jeder Wiederholung die Seite.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_reverse_lunge"
+    },
+    {
+      "name": "Kniebeugen-Puls",
+      "beschreibung": "Bleib in einer stabilen Kniebeuge und bewege die Hüfte nur ein kleines Stück auf und ab.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_squat_pulse"
+    },
+    {
+      "name": "Kniebeuge",
+      "beschreibung": "Schieb die Hüfte nach hinten und richte dich über den ganzen Fuß wieder auf. Die Knie folgen den Fußspitzen.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_squat"
+    },
+    {
+      "name": "Kniender Liegestütz",
+      "beschreibung": "Halte von den Knien bis zum Kopf eine Linie. Senke die Brust kontrolliert und drücke dich wieder hoch.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_pushup_knee"
+    },
+    {
+      "name": "Rückenstrecken in Bauchlage",
+      "beschreibung": "Hebe in Bauchlage den Brustkorb ein kleines Stück an und senke ihn langsam wieder. Der Blick bleibt zur Matte gerichtet.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_back_extension_floor"
+    },
+    {
+      "name": "Kniender Liegestütz",
+      "beschreibung": "Halte von den Knien bis zum Kopf eine Linie. Senke die Brust kontrolliert und drücke dich wieder hoch.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_pushup_knee"
+    },
+    {
+      "name": "Rückenstrecken in Bauchlage",
+      "beschreibung": "Hebe in Bauchlage den Brustkorb ein kleines Stück an und senke ihn langsam wieder. Der Blick bleibt zur Matte gerichtet.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_back_extension_floor"
+    },
+    {
+      "name": "Dead Bug",
+      "beschreibung": "Strecke in Rückenlage den gegenüberliegenden Arm und das Bein aus. Bleib im Rumpf stabil und wechsle die Seite.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_dead_bug"
+    },
+    {
+      "name": "Bird Dog",
+      "beschreibung": "Strecke im Vierfüßlerstand den Arm und das gegenüberliegende Bein. Halte das Becken ruhig und wechsle die Seite.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_bird_dog"
+    },
+    {
+      "name": "Unterarmstütz",
+      "beschreibung": "Stütze die Unterarme unter den Schultern auf. Halte Schulter, Hüfte und Füße in einer Linie und atme ruhig.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_plank"
+    },
+    {
+      "name": "Dead Bug",
+      "beschreibung": "Strecke in Rückenlage den gegenüberliegenden Arm und das Bein aus. Bleib im Rumpf stabil und wechsle die Seite.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_dead_bug"
+    },
+    {
+      "name": "Bird Dog",
+      "beschreibung": "Strecke im Vierfüßlerstand den Arm und das gegenüberliegende Bein. Halte das Becken ruhig und wechsle die Seite.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_bird_dog"
+    },
+    {
+      "name": "Unterarmstütz",
+      "beschreibung": "Stütze die Unterarme unter den Schultern auf. Halte Schulter, Hüfte und Füße in einer Linie und atme ruhig.",
+      "workS": 35,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_plank"
+    }
+  ]
+}

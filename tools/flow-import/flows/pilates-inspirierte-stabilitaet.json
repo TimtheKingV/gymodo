@@ -1,0 +1,108 @@
+{
+  "key": "pilates-inspirierte-stabilitaet",
+  "titel": "Pilates-inspirierte Stabilität",
+  "beschreibung": "Die Position bestimmt den Block. Auf die Rückenlage folgen beide Seiten, dann Vierfüßlerstand und Stütz. Matte optional.",
+  "level": "einsteiger",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=ZyynP771rmE",
+    "kanal": "Heather Robertson"
+  },
+  "schritte": [
+    {
+      "name": "Dead Bug",
+      "beschreibung": "Strecke in Rückenlage den gegenüberliegenden Arm und das Bein aus. Bleib im Rumpf stabil und wechsle die Seite.",
+      "workS": 35,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "bw_dead_bug"
+    },
+    {
+      "name": "Glute Bridge mit langen Hebeln",
+      "beschreibung": "Stelle die Fersen etwas weiter vom Gesäß entfernt auf. Drücke sie in den Boden und hebe und senke das Becken.",
+      "workS": 35,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "bw_glute_bridge_long"
+    },
+    {
+      "name": "Dead Bug",
+      "beschreibung": "Strecke in Rückenlage den gegenüberliegenden Arm und das Bein aus. Bleib im Rumpf stabil und wechsle die Seite.",
+      "workS": 35,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "bw_dead_bug"
+    },
+    {
+      "name": "Glute Bridge mit langen Hebeln",
+      "beschreibung": "Stelle die Fersen etwas weiter vom Gesäß entfernt auf. Drücke sie in den Boden und hebe und senke das Becken.",
+      "workS": 35,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "bw_glute_bridge_long"
+    },
+    {
+      "name": "Beinheben in Seitlage rechts",
+      "beschreibung": "Hebe das oben liegende Bein lang an und senke es kontrolliert. Halte die Hüften übereinander.",
+      "workS": 35,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "bw_side_leg_raise"
+    },
+    {
+      "name": "Beinheben innen in Seitlage rechts",
+      "beschreibung": "Stelle in Seitlage den oberen Fuß vor dem unteren Bein ab. Hebe das gestreckte untere Bein leicht an und senke es wieder.",
+      "workS": 35,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "bw_side_adduction"
+    },
+    {
+      "name": "Beinheben in Seitlage links",
+      "beschreibung": "Hebe das oben liegende Bein lang an und senke es kontrolliert. Halte die Hüften übereinander.",
+      "workS": 35,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "bw_side_leg_raise"
+    },
+    {
+      "name": "Beinheben innen in Seitlage links",
+      "beschreibung": "Stelle in Seitlage den oberen Fuß vor dem unteren Bein ab. Hebe das gestreckte untere Bein leicht an und senke es wieder.",
+      "workS": 35,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "bw_side_adduction"
+    },
+    {
+      "name": "Bird Dog",
+      "beschreibung": "Strecke im Vierfüßlerstand den Arm und das gegenüberliegende Bein. Halte das Becken ruhig und wechsle die Seite.",
+      "workS": 35,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "bw_bird_dog"
+    },
+    {
+      "name": "Kniender Unterarmstütz",
+      "beschreibung": "Stütze dich auf Unterarme und Knie. Halte von den Schultern bis zu den Knien eine Linie und atme ruhig.",
+      "workS": 35,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "bw_plank_knee"
+    },
+    {
+      "name": "Bird Dog",
+      "beschreibung": "Strecke im Vierfüßlerstand den Arm und das gegenüberliegende Bein. Halte das Becken ruhig und wechsle die Seite.",
+      "workS": 35,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "bw_bird_dog"
+    },
+    {
+      "name": "Kniender Unterarmstütz",
+      "beschreibung": "Stütze dich auf Unterarme und Knie. Halte von den Schultern bis zu den Knien eine Linie und atme ruhig.",
+      "workS": 35,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_plank_knee"
+    }
+  ]
+}

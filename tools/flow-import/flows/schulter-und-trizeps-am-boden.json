@@ -1,0 +1,92 @@
+{
+  "key": "schulter-und-trizeps-am-boden",
+  "titel": "Schulter & Trizeps am Boden",
+  "beschreibung": "Pike Push-ups und enge Liegestütze belasten Schulter und Trizeps aus zwei Winkeln. B10 ist die leichtere Vorstufe. Matte optional.",
+  "level": "fortgeschritten",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=WomhbEXCYfQ",
+    "kanal": "Caroline Girvan"
+  },
+  "schritte": [
+    {
+      "name": "Bird Dog",
+      "beschreibung": "Strecke im Vierfüßlerstand den Arm und das gegenüberliegende Bein. Halte das Becken ruhig und wechsle die Seite.",
+      "workS": 25,
+      "restS": 20,
+      "istWarmup": true,
+      "uebung": "bw_bird_dog"
+    },
+    {
+      "name": "Kniender Liegestütz",
+      "beschreibung": "Halte von den Knien bis zum Kopf eine Linie. Senke die Brust kontrolliert und drücke dich wieder hoch.",
+      "workS": 25,
+      "restS": 20,
+      "istWarmup": true,
+      "uebung": "bw_pushup_knee"
+    },
+    {
+      "name": "Pike Push-up",
+      "beschreibung": "Schiebe die Hüfte hoch. Beuge die Ellenbogen und senke den Kopf kontrolliert zwischen die Hände, dann drücke dich hoch.",
+      "workS": 30,
+      "restS": 35,
+      "istWarmup": false,
+      "uebung": "bw_pike_pushup"
+    },
+    {
+      "name": "Rückenstrecken in Bauchlage",
+      "beschreibung": "Hebe in Bauchlage den Brustkorb ein kleines Stück an und senke ihn langsam wieder. Der Blick bleibt zur Matte gerichtet.",
+      "workS": 30,
+      "restS": 35,
+      "istWarmup": false,
+      "uebung": "bw_back_extension_floor"
+    },
+    {
+      "name": "Enger Liegestütz",
+      "beschreibung": "Platziere die Hände etwa schulterbreit. Führe die Ellenbogen beim Absenken nah am Rumpf und drücke dich wieder hoch.",
+      "workS": 30,
+      "restS": 35,
+      "istWarmup": false,
+      "uebung": "bw_pushup_close"
+    },
+    {
+      "name": "Unterarmstütz",
+      "beschreibung": "Stütze die Unterarme unter den Schultern auf. Halte Schulter, Hüfte und Füße in einer Linie und atme ruhig.",
+      "workS": 30,
+      "restS": 35,
+      "istWarmup": false,
+      "uebung": "bw_plank"
+    },
+    {
+      "name": "Pike Push-up",
+      "beschreibung": "Schiebe die Hüfte hoch. Beuge die Ellenbogen und senke den Kopf kontrolliert zwischen die Hände, dann drücke dich hoch.",
+      "workS": 30,
+      "restS": 35,
+      "istWarmup": false,
+      "uebung": "bw_pike_pushup"
+    },
+    {
+      "name": "Rückenstrecken in Bauchlage",
+      "beschreibung": "Hebe in Bauchlage den Brustkorb ein kleines Stück an und senke ihn langsam wieder. Der Blick bleibt zur Matte gerichtet.",
+      "workS": 30,
+      "restS": 35,
+      "istWarmup": false,
+      "uebung": "bw_back_extension_floor"
+    },
+    {
+      "name": "Enger Liegestütz",
+      "beschreibung": "Platziere die Hände etwa schulterbreit. Führe die Ellenbogen beim Absenken nah am Rumpf und drücke dich wieder hoch.",
+      "workS": 30,
+      "restS": 35,
+      "istWarmup": false,
+      "uebung": "bw_pushup_close"
+    },
+    {
+      "name": "Unterarmstütz",
+      "beschreibung": "Stütze die Unterarme unter den Schultern auf. Halte Schulter, Hüfte und Füße in einer Linie und atme ruhig.",
+      "workS": 30,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_plank"
+    }
+  ]
+}

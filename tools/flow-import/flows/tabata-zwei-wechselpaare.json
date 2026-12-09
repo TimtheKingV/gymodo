@@ -1,0 +1,140 @@
+{
+  "key": "tabata-zwei-wechselpaare",
+  "titel": "Tabata · Zwei Wechselpaare",
+  "beschreibung": "Pro Block wechseln sich zwei Übungen viermal ab. Zwischen den Paaren liegen insgesamt 30 Sekunden Pause. Rutschfester Boden mit Platz für Sprünge.",
+  "level": "fortgeschritten",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=qMSY4c6U-8M",
+    "kanal": "Heather Robertson"
+  },
+  "schritte": [
+    {
+      "name": "Jumping Jack",
+      "beschreibung": "Öffne Beine und Arme zusammen und springe weich in den schmalen Stand zurück.",
+      "workS": 20,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_jumping_jack"
+    },
+    {
+      "name": "Mountain Climber",
+      "beschreibung": "Ziehe im hohen Stütz abwechselnd ein Knie zur Brust. Halte die Schultern über den Händen und das Becken ruhig.",
+      "workS": 20,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_mountain_climber"
+    },
+    {
+      "name": "Jumping Jack",
+      "beschreibung": "Öffne Beine und Arme zusammen und springe weich in den schmalen Stand zurück.",
+      "workS": 20,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_jumping_jack"
+    },
+    {
+      "name": "Mountain Climber",
+      "beschreibung": "Ziehe im hohen Stütz abwechselnd ein Knie zur Brust. Halte die Schultern über den Händen und das Becken ruhig.",
+      "workS": 20,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_mountain_climber"
+    },
+    {
+      "name": "Jumping Jack",
+      "beschreibung": "Öffne Beine und Arme zusammen und springe weich in den schmalen Stand zurück.",
+      "workS": 20,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_jumping_jack"
+    },
+    {
+      "name": "Mountain Climber",
+      "beschreibung": "Ziehe im hohen Stütz abwechselnd ein Knie zur Brust. Halte die Schultern über den Händen und das Becken ruhig.",
+      "workS": 20,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_mountain_climber"
+    },
+    {
+      "name": "Jumping Jack",
+      "beschreibung": "Öffne Beine und Arme zusammen und springe weich in den schmalen Stand zurück.",
+      "workS": 20,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_jumping_jack"
+    },
+    {
+      "name": "Mountain Climber",
+      "beschreibung": "Ziehe im hohen Stütz abwechselnd ein Knie zur Brust. Halte die Schultern über den Händen und das Becken ruhig.",
+      "workS": 20,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "bw_mountain_climber"
+    },
+    {
+      "name": "Kniebeugensprung",
+      "beschreibung": "Beuge Hüfte und Knie, springe nach oben und lande leise mit weichen Knien.",
+      "workS": 20,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_squat_jump"
+    },
+    {
+      "name": "Knie-Liegestütz",
+      "beschreibung": "Halte von den Knien bis zum Kopf eine Linie. Senke die Brust kontrolliert und drücke dich wieder hoch.",
+      "workS": 20,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_pushup_knee"
+    },
+    {
+      "name": "Kniebeugensprung",
+      "beschreibung": "Beuge Hüfte und Knie, springe nach oben und lande leise mit weichen Knien.",
+      "workS": 20,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_squat_jump"
+    },
+    {
+      "name": "Knie-Liegestütz",
+      "beschreibung": "Halte von den Knien bis zum Kopf eine Linie. Senke die Brust kontrolliert und drücke dich wieder hoch.",
+      "workS": 20,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_pushup_knee"
+    },
+    {
+      "name": "Kniebeugensprung",
+      "beschreibung": "Beuge Hüfte und Knie, springe nach oben und lande leise mit weichen Knien.",
+      "workS": 20,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_squat_jump"
+    },
+    {
+      "name": "Knie-Liegestütz",
+      "beschreibung": "Halte von den Knien bis zum Kopf eine Linie. Senke die Brust kontrolliert und drücke dich wieder hoch.",
+      "workS": 20,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_pushup_knee"
+    },
+    {
+      "name": "Kniebeugensprung",
+      "beschreibung": "Beuge Hüfte und Knie, springe nach oben und lande leise mit weichen Knien.",
+      "workS": 20,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_squat_jump"
+    },
+    {
+      "name": "Knie-Liegestütz",
+      "beschreibung": "Halte von den Knien bis zum Kopf eine Linie. Senke die Brust kontrolliert und drücke dich wieder hoch.",
+      "workS": 20,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_pushup_knee"
+    }
+  ]
+}

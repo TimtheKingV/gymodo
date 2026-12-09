@@ -1,0 +1,76 @@
+{
+  "key": "kurzhantel-brust-und-ruecken-ohne-bank",
+  "titel": "Kurzhantel · Brust & Rücken ohne Bank",
+  "beschreibung": "Der Rückenblock kommt zuerst. Für Floor Press und kniende Liegestütze geht es pro Runde nur einmal auf die Matte. 2 Kurzhanteln und Matte.",
+  "level": "mittel",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=WnBtDt-mqsw",
+    "kanal": "Heather Robertson"
+  },
+  "schritte": [
+    {
+      "name": "Vorgebeugtes Rudern",
+      "beschreibung": "Neige den Oberkörper mit langem Rücken vor. Ziehe beide Ellenbogen zur Hüfte und senke die Hanteln kontrolliert.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_row_bent"
+    },
+    {
+      "name": "Reverse Fly",
+      "beschreibung": "Hebe die Hanteln mit leicht gebeugten Ellenbogen seitlich an. Halte den Rücken lang und senke die Arme ruhig.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_reverse_fly"
+    },
+    {
+      "name": "Floor Press im Neutralgriff",
+      "beschreibung": "Drücke die Hanteln mit zueinander gerichteten Handflächen über die Brust. Senke die Oberarme sanft bis zur Matte.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_floor_press"
+    },
+    {
+      "name": "Knie-Liegestütz",
+      "beschreibung": "Halte von den Knien bis zum Kopf eine Linie. Senke die Brust kontrolliert und drücke dich wieder hoch.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_pushup_knee"
+    },
+    {
+      "name": "Vorgebeugtes Rudern",
+      "beschreibung": "Neige den Oberkörper mit langem Rücken vor. Ziehe beide Ellenbogen zur Hüfte und senke die Hanteln kontrolliert.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_row_bent"
+    },
+    {
+      "name": "Reverse Fly",
+      "beschreibung": "Hebe die Hanteln mit leicht gebeugten Ellenbogen seitlich an. Halte den Rücken lang und senke die Arme ruhig.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_reverse_fly"
+    },
+    {
+      "name": "Floor Press im Neutralgriff",
+      "beschreibung": "Drücke die Hanteln mit zueinander gerichteten Handflächen über die Brust. Senke die Oberarme sanft bis zur Matte.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_floor_press"
+    },
+    {
+      "name": "Knie-Liegestütz",
+      "beschreibung": "Halte von den Knien bis zum Kopf eine Linie. Senke die Brust kontrolliert und drücke dich wieder hoch.",
+      "workS": 40,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_pushup_knee"
+    }
+  ]
+}

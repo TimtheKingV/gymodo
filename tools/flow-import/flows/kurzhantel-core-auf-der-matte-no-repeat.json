@@ -1,0 +1,68 @@
+{
+  "key": "kurzhantel-core-auf-der-matte-no-repeat",
+  "titel": "Kurzhantel · Core auf der Matte · No Repeat",
+  "beschreibung": "Sieben Intervalle auf der Matte. Beim Crunch liegt die Hantel am Brustbein, beim Seitstütz hat jede Seite ein eigenes Intervall. 1 leichte Kurzhantel, Matte.",
+  "level": "mittel",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=mUI4hXTmAkw",
+    "kanal": "Caroline Girvan"
+  },
+  "schritte": [
+    {
+      "name": "Crunch mit Kurzhantel am Brustbein",
+      "beschreibung": "Halte die Hantel nah am Brustbein. Rolle die Schulterblätter beim Ausatmen auf und lege sie langsam ab.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "db_crunch_chest_loaded"
+    },
+    {
+      "name": "Dead Bug",
+      "beschreibung": "Strecke in Rückenlage den gegenüberliegenden Arm und das Bein aus. Bleib im Rumpf stabil und wechsle die Seite.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_dead_bug"
+    },
+    {
+      "name": "Hollow Hold",
+      "beschreibung": "Hebe die Schulterblätter leicht an und halte den unteren Rücken an der Matte. Beuge bei Bedarf die Knie.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_hollow_hold"
+    },
+    {
+      "name": "Reverse Crunch",
+      "beschreibung": "Ziehe die gebeugten Knie zum Rumpf und rolle das Becken leicht auf. Senke es ohne Schwung zurück.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_reverse_crunch"
+    },
+    {
+      "name": "Russian Twist",
+      "beschreibung": "Halte die Hantel mit beiden Händen vor der Brust. Drehe den Brustkorb abwechselnd zur Seite. Die Fersen bleiben unten.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "db_russian_twist"
+    },
+    {
+      "name": "Seitstütz auf Knien rechts",
+      "beschreibung": "Stütze dich auf den Unterarm und die angewinkelten Knie der genannten Seite. Hebe und halte das Becken.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_side_plank_knee"
+    },
+    {
+      "name": "Seitstütz auf Knien links",
+      "beschreibung": "Stütze dich auf den Unterarm und die angewinkelten Knie der genannten Seite. Hebe und halte das Becken.",
+      "workS": 35,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_side_plank_knee"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "key": "core-fersentippen-und-beckenkippe",
+  "titel": "Core · Fersentippen & Beckenkippe",
+  "beschreibung": "Der Reverse Crunch kommt zweimal pro Runde vor, jeweils nach einer anderen Übung in Rückenlage. Matte optional.",
+  "level": "mittel",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=hPi79mq_1rE",
+    "kanal": "Caroline Girvan"
+  },
+  "schritte": [
+    {
+      "name": "Fersentippen aus Tischposition",
+      "beschreibung": "Senke aus der Tischposition eine Ferse zur Matte. Bringe das Bein zurück und wechsle, ohne das Becken zu kippen.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_supine_heel_tap"
+    },
+    {
+      "name": "Reverse Crunch",
+      "beschreibung": "Ziehe die gebeugten Knie zum Rumpf und rolle das Becken leicht auf. Senke es ohne Schwung zurück.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_reverse_crunch"
+    },
+    {
+      "name": "Beinheben im Liegen",
+      "beschreibung": "Hebe und senke die Beine langsam. Kehre um, bevor sich der untere Rücken von der Matte löst.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_leg_raise_lying"
+    },
+    {
+      "name": "Reverse Crunch",
+      "beschreibung": "Ziehe die gebeugten Knie zum Rumpf und rolle das Becken leicht auf. Senke es ohne Schwung zurück.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_reverse_crunch"
+    },
+    {
+      "name": "Fersentippen aus Tischposition",
+      "beschreibung": "Senke aus der Tischposition eine Ferse zur Matte. Bringe das Bein zurück und wechsle, ohne das Becken zu kippen.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_supine_heel_tap"
+    },
+    {
+      "name": "Reverse Crunch",
+      "beschreibung": "Ziehe die gebeugten Knie zum Rumpf und rolle das Becken leicht auf. Senke es ohne Schwung zurück.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_reverse_crunch"
+    },
+    {
+      "name": "Beinheben im Liegen",
+      "beschreibung": "Hebe und senke die Beine langsam. Kehre um, bevor sich der untere Rücken von der Matte löst.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_leg_raise_lying"
+    },
+    {
+      "name": "Reverse Crunch",
+      "beschreibung": "Ziehe die gebeugten Knie zum Rumpf und rolle das Becken leicht auf. Senke es ohne Schwung zurück.",
+      "workS": 30,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_reverse_crunch"
+    }
+  ]
+}

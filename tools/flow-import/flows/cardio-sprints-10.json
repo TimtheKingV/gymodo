@@ -1,0 +1,132 @@
+{
+  "key": "cardio-sprints-10",
+  "titel": "Cardio-Sprints 10",
+  "beschreibung": "Kurze Sprints im Stand mit seitlichen Sprüngen. Zwischen zwei Runden liegen insgesamt 45 Sekunden Pause. Platz für Sprünge.",
+  "level": "mittel",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=BkZz1aZLeII",
+    "kanal": "Kaleigh Cohen Strength"
+  },
+  "schritte": [
+    {
+      "name": "Kniebeuge",
+      "beschreibung": "Schieb die Hüfte nach hinten und richte dich über den ganzen Fuß wieder auf. Die Knie folgen den Fußspitzen.",
+      "workS": 30,
+      "restS": 10,
+      "istWarmup": true,
+      "uebung": "bw_squat"
+    },
+    {
+      "name": "Rückwärts-Ausfallschritt",
+      "beschreibung": "Tritt zurück und senke das hintere Knie kontrolliert. Drück dich über den vorderen Fuß wieder hoch. Wechsle nach jeder Wiederholung die Seite.",
+      "workS": 30,
+      "restS": 10,
+      "istWarmup": true,
+      "uebung": "bw_reverse_lunge"
+    },
+    {
+      "name": "High Kicks",
+      "beschreibung": "Hebe die Beine abwechselnd nach vorn. Bleib aufrecht und setze jeden Fuß ruhig ab.",
+      "workS": 30,
+      "restS": 10,
+      "istWarmup": true,
+      "uebung": "bw_high_kicks"
+    },
+    {
+      "name": "Jumping Jack",
+      "beschreibung": "Öffne Beine und Arme zusammen und springe weich in den schmalen Stand zurück.",
+      "workS": 20,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_jumping_jack"
+    },
+    {
+      "name": "Strecksprung",
+      "beschreibung": "Beuge Hüfte und Knie, springe nach oben und lande leise mit weichen Knien.",
+      "workS": 20,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_squat_jump"
+    },
+    {
+      "name": "Skater-Sprung",
+      "beschreibung": "Springe seitlich auf ein Bein. Fange die Landung stabil ab, bevor du die Richtung wechselst.",
+      "workS": 20,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_skater_jump"
+    },
+    {
+      "name": "Kniebeuge",
+      "beschreibung": "Schieb die Hüfte nach hinten und richte dich über den ganzen Fuß wieder auf. Die Knie folgen den Fußspitzen.",
+      "workS": 20,
+      "restS": 45,
+      "istWarmup": false,
+      "uebung": "bw_squat"
+    },
+    {
+      "name": "Jumping Jack",
+      "beschreibung": "Öffne Beine und Arme zusammen und springe weich in den schmalen Stand zurück.",
+      "workS": 20,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_jumping_jack"
+    },
+    {
+      "name": "Strecksprung",
+      "beschreibung": "Beuge Hüfte und Knie, springe nach oben und lande leise mit weichen Knien.",
+      "workS": 20,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_squat_jump"
+    },
+    {
+      "name": "Skater-Sprung",
+      "beschreibung": "Springe seitlich auf ein Bein. Fange die Landung stabil ab, bevor du die Richtung wechselst.",
+      "workS": 20,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_skater_jump"
+    },
+    {
+      "name": "Kniebeuge",
+      "beschreibung": "Schieb die Hüfte nach hinten und richte dich über den ganzen Fuß wieder auf. Die Knie folgen den Fußspitzen.",
+      "workS": 20,
+      "restS": 45,
+      "istWarmup": false,
+      "uebung": "bw_squat"
+    },
+    {
+      "name": "Jumping Jack",
+      "beschreibung": "Öffne Beine und Arme zusammen und springe weich in den schmalen Stand zurück.",
+      "workS": 20,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_jumping_jack"
+    },
+    {
+      "name": "Strecksprung",
+      "beschreibung": "Beuge Hüfte und Knie, springe nach oben und lande leise mit weichen Knien.",
+      "workS": 20,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_squat_jump"
+    },
+    {
+      "name": "Skater-Sprung",
+      "beschreibung": "Springe seitlich auf ein Bein. Fange die Landung stabil ab, bevor du die Richtung wechselst.",
+      "workS": 20,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_skater_jump"
+    },
+    {
+      "name": "Kniebeuge",
+      "beschreibung": "Schieb die Hüfte nach hinten und richte dich über den ganzen Fuß wieder auf. Die Knie folgen den Fußspitzen.",
+      "workS": 20,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_squat"
+    }
+  ]
+}

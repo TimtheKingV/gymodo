@@ -1,0 +1,132 @@
+{
+  "key": "cardio-trifft-core",
+  "titel": "Cardio trifft Core",
+  "beschreibung": "Die Sprünge und die Rumpfübungen bilden eigene Blöcke. Die längere Pause dazwischen erleichtert den Wechsel auf die Matte. Platz für Sprünge.",
+  "level": "mittel",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=grFXNFdIZLI",
+    "kanal": "Heather Robertson"
+  },
+  "schritte": [
+    {
+      "name": "Kniebeuge",
+      "beschreibung": "Schieb die Hüfte nach hinten und richte dich über den ganzen Fuß wieder auf. Die Knie folgen den Fußspitzen.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": true,
+      "uebung": "bw_squat"
+    },
+    {
+      "name": "Rückwärts-Ausfallschritt",
+      "beschreibung": "Tritt zurück und senke das hintere Knie kontrolliert. Drück dich über den vorderen Fuß wieder hoch. Wechsle nach jeder Wiederholung die Seite.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": true,
+      "uebung": "bw_reverse_lunge"
+    },
+    {
+      "name": "High Kicks",
+      "beschreibung": "Hebe die Beine abwechselnd nach vorn. Bleib aufrecht und setze jeden Fuß ruhig ab.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": true,
+      "uebung": "bw_high_kicks"
+    },
+    {
+      "name": "Jumping Jack",
+      "beschreibung": "Öffne Beine und Arme zusammen und springe weich in den schmalen Stand zurück.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_jumping_jack"
+    },
+    {
+      "name": "Skater-Sprung",
+      "beschreibung": "Springe seitlich auf ein Bein. Fange die Landung stabil ab, bevor du die Richtung wechselst.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_skater_jump"
+    },
+    {
+      "name": "Strecksprung",
+      "beschreibung": "Beuge Hüfte und Knie, springe nach oben und lande leise mit weichen Knien.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_squat_jump"
+    },
+    {
+      "name": "Jumping Jack",
+      "beschreibung": "Öffne Beine und Arme zusammen und springe weich in den schmalen Stand zurück.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_jumping_jack"
+    },
+    {
+      "name": "Skater-Sprung",
+      "beschreibung": "Springe seitlich auf ein Bein. Fange die Landung stabil ab, bevor du die Richtung wechselst.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_skater_jump"
+    },
+    {
+      "name": "Strecksprung",
+      "beschreibung": "Beuge Hüfte und Knie, springe nach oben und lande leise mit weichen Knien.",
+      "workS": 35,
+      "restS": 50,
+      "istWarmup": false,
+      "uebung": "bw_squat_jump"
+    },
+    {
+      "name": "Dead Bug",
+      "beschreibung": "Strecke in Rückenlage den gegenüberliegenden Arm und das Bein aus. Bleib im Rumpf stabil und wechsle die Seite.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_dead_bug"
+    },
+    {
+      "name": "Unterarmstütz",
+      "beschreibung": "Stütze die Unterarme unter den Schultern auf. Halte Schulter, Hüfte und Füße in einer Linie und atme ruhig.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_plank"
+    },
+    {
+      "name": "Russian Twist",
+      "beschreibung": "Bleib im Sitzen lang im Rücken und drehe den Brustkorb kontrolliert von Seite zu Seite.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_russian_twist"
+    },
+    {
+      "name": "Dead Bug",
+      "beschreibung": "Strecke in Rückenlage den gegenüberliegenden Arm und das Bein aus. Bleib im Rumpf stabil und wechsle die Seite.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_dead_bug"
+    },
+    {
+      "name": "Unterarmstütz",
+      "beschreibung": "Stütze die Unterarme unter den Schultern auf. Halte Schulter, Hüfte und Füße in einer Linie und atme ruhig.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_plank"
+    },
+    {
+      "name": "Russian Twist",
+      "beschreibung": "Bleib im Sitzen lang im Rücken und drehe den Brustkorb kontrolliert von Seite zu Seite.",
+      "workS": 35,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_russian_twist"
+    }
+  ]
+}

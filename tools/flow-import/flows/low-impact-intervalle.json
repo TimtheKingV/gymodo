@@ -1,0 +1,156 @@
+{
+  "key": "low-impact-intervalle",
+  "titel": "Low-Impact-Intervalle ohne Sprünge",
+  "beschreibung": "Kurze Ganzkörperintervalle ohne Sprünge. Die Füße werden bewusst gesetzt, nicht umgesetzt oder abgesprungen.",
+  "level": "einsteiger",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=VkyQ4VVj8b8",
+    "kanal": "growingannanas"
+  },
+  "schritte": [
+    {
+      "name": "Kniebeuge · ruhig",
+      "beschreibung": "Ruhig in die Bewegung starten. Setz die Hüfte nach hinten und drück dich über den ganzen Fuß wieder hoch.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": true,
+      "uebung": "bw_squat"
+    },
+    {
+      "name": "High Kicks · kleine Höhe",
+      "beschreibung": "Heb abwechselnd ein Bein nur so weit, wie du sicher stehen kannst. Setz den Fuß vor dem Wechsel ganz ab.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": true,
+      "uebung": "bw_high_kicks"
+    },
+    {
+      "name": "Ausfallschritt – rückwärts · kurzer Schritt",
+      "beschreibung": "Wähle zum Aufwärmen einen kurzen Schritt. Mach einen Schritt zurück, senk dich kontrolliert und komm wieder in den Stand. Wechsle das Bein.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": true,
+      "uebung": "bw_reverse_lunge"
+    },
+    {
+      "name": "Kniebeuge",
+      "beschreibung": "Setz die Hüfte nach hinten und drück dich über den ganzen Fuß wieder hoch.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_squat"
+    },
+    {
+      "name": "Ausfallschritt – rückwärts",
+      "beschreibung": "Mach einen Schritt zurück, senk dich kontrolliert und komm wieder in den Stand. Wechsle das Bein.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_reverse_lunge"
+    },
+    {
+      "name": "High Kicks · kleine Höhe",
+      "beschreibung": "Heb abwechselnd ein Bein nur so weit, wie du sicher stehen kannst. Setz den Fuß vor dem Wechsel ganz ab.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_high_kicks"
+    },
+    {
+      "name": "Mountain Climber · Schritt für Schritt",
+      "beschreibung": "Zieh aus dem hohen Stütz ein Knie nach vorn. Stell den Fuß wieder ab, bevor du wechselst.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_mountain_climber"
+    },
+    {
+      "name": "Burpee",
+      "beschreibung": "Setz die Hände ab und geh mit einzelnen Schritten in den Stütz und zurück. Steh ohne Sprung auf.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_burpee_slow"
+    },
+    {
+      "name": "Kniebeuge",
+      "beschreibung": "Setz die Hüfte nach hinten und drück dich über den ganzen Fuß wieder hoch.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_squat"
+    },
+    {
+      "name": "Ausfallschritt – rückwärts",
+      "beschreibung": "Mach einen Schritt zurück, senk dich kontrolliert und komm wieder in den Stand. Wechsle das Bein.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_reverse_lunge"
+    },
+    {
+      "name": "High Kicks · kleine Höhe",
+      "beschreibung": "Heb abwechselnd ein Bein nur so weit, wie du sicher stehen kannst. Setz den Fuß vor dem Wechsel ganz ab.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_high_kicks"
+    },
+    {
+      "name": "Mountain Climber · Schritt für Schritt",
+      "beschreibung": "Zieh aus dem hohen Stütz ein Knie nach vorn. Stell den Fuß wieder ab, bevor du wechselst.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_mountain_climber"
+    },
+    {
+      "name": "Burpee",
+      "beschreibung": "Setz die Hände ab und geh mit einzelnen Schritten in den Stütz und zurück. Steh ohne Sprung auf.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_burpee_slow"
+    },
+    {
+      "name": "Kniebeuge",
+      "beschreibung": "Setz die Hüfte nach hinten und drück dich über den ganzen Fuß wieder hoch.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_squat"
+    },
+    {
+      "name": "Ausfallschritt – rückwärts",
+      "beschreibung": "Mach einen Schritt zurück, senk dich kontrolliert und komm wieder in den Stand. Wechsle das Bein.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_reverse_lunge"
+    },
+    {
+      "name": "High Kicks · kleine Höhe",
+      "beschreibung": "Heb abwechselnd ein Bein nur so weit, wie du sicher stehen kannst. Setz den Fuß vor dem Wechsel ganz ab.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_high_kicks"
+    },
+    {
+      "name": "Mountain Climber · Schritt für Schritt",
+      "beschreibung": "Zieh aus dem hohen Stütz ein Knie nach vorn. Stell den Fuß wieder ab, bevor du wechselst.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_mountain_climber"
+    },
+    {
+      "name": "Burpee",
+      "beschreibung": "Setz die Hände ab und geh mit einzelnen Schritten in den Stütz und zurück. Steh ohne Sprung auf.",
+      "workS": 30,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_burpee_slow"
+    }
+  ]
+}

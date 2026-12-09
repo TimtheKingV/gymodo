@@ -1,0 +1,124 @@
+{
+  "key": "indoor-walking-einstieg",
+  "titel": "Indoor-Walking Einstieg",
+  "beschreibung": "Sechs Schrittvarianten auf kleinem Raum. Das Gehtempo lässt sich frei wählen. Komplett im Stand.",
+  "level": "einsteiger",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=6X9fCbH3Q-8",
+    "kanal": "BodyFit By Amy"
+  },
+  "schritte": [
+    {
+      "name": "Marschieren am Platz",
+      "beschreibung": "Gehe auf der Stelle. Schwinge die Arme gegengleich und halte immer einen Fuß am Boden.",
+      "workS": 35,
+      "restS": 5,
+      "istWarmup": true,
+      "uebung": "bw_march_in_place"
+    },
+    {
+      "name": "Step Touch",
+      "beschreibung": "Gehe einen Schritt zur Seite, tippe mit dem zweiten Fuß an und kehre zur anderen Seite zurück.",
+      "workS": 35,
+      "restS": 5,
+      "istWarmup": true,
+      "uebung": "bw_step_touch"
+    },
+    {
+      "name": "Marschieren am Platz",
+      "beschreibung": "Gehe auf der Stelle. Schwinge die Arme gegengleich und halte immer einen Fuß am Boden.",
+      "workS": 40,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_march_in_place"
+    },
+    {
+      "name": "Knieheben im Stand",
+      "beschreibung": "Hebe abwechselnd die Knie vor dem Körper und setze die Füße kontrolliert ab. Halte den Oberkörper aufrecht.",
+      "workS": 40,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_standing_knee_raise"
+    },
+    {
+      "name": "Fersen zum Gesäß im Wechsel",
+      "beschreibung": "Führe abwechselnd eine Ferse zum Gesäß. Halte die Knie nah beieinander und bleib ohne Sprung.",
+      "workS": 40,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_butt_kicks"
+    },
+    {
+      "name": "Step Touch",
+      "beschreibung": "Gehe einen Schritt zur Seite, tippe mit dem zweiten Fuß an und kehre zur anderen Seite zurück.",
+      "workS": 40,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_step_touch"
+    },
+    {
+      "name": "Step Jack",
+      "beschreibung": "Tippe abwechselnd zur Seite und hebe dabei die Arme im Bogen. Schließe die Füße ohne Sprung.",
+      "workS": 40,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_step_jack"
+    },
+    {
+      "name": "Zehentippen nach vorn",
+      "beschreibung": "Tippe abwechselnd mit einer Fußspitze nach vorn und bringe den Fuß wieder unter die Hüfte.",
+      "workS": 40,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "bw_toe_tap_forward"
+    },
+    {
+      "name": "Marschieren am Platz",
+      "beschreibung": "Gehe auf der Stelle. Schwinge die Arme gegengleich und halte immer einen Fuß am Boden.",
+      "workS": 40,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_march_in_place"
+    },
+    {
+      "name": "Knieheben im Stand",
+      "beschreibung": "Hebe abwechselnd die Knie vor dem Körper und setze die Füße kontrolliert ab. Halte den Oberkörper aufrecht.",
+      "workS": 40,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_standing_knee_raise"
+    },
+    {
+      "name": "Fersen zum Gesäß im Wechsel",
+      "beschreibung": "Führe abwechselnd eine Ferse zum Gesäß. Halte die Knie nah beieinander und bleib ohne Sprung.",
+      "workS": 40,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_butt_kicks"
+    },
+    {
+      "name": "Step Touch",
+      "beschreibung": "Gehe einen Schritt zur Seite, tippe mit dem zweiten Fuß an und kehre zur anderen Seite zurück.",
+      "workS": 40,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_step_touch"
+    },
+    {
+      "name": "Step Jack",
+      "beschreibung": "Tippe abwechselnd zur Seite und hebe dabei die Arme im Bogen. Schließe die Füße ohne Sprung.",
+      "workS": 40,
+      "restS": 10,
+      "istWarmup": false,
+      "uebung": "bw_step_jack"
+    },
+    {
+      "name": "Zehentippen nach vorn",
+      "beschreibung": "Tippe abwechselnd mit einer Fußspitze nach vorn und bringe den Fuß wieder unter die Hüfte.",
+      "workS": 40,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_toe_tap_forward"
+    }
+  ]
+}
