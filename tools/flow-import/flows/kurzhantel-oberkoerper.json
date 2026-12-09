@@ -1,0 +1,132 @@
+{
+  "key": "kurzhantel-oberkoerper",
+  "titel": "Kurzhantel Oberkörper: Zug & Druck",
+  "beschreibung": "Zwei Runden für Brust, Rücken und Schultern. Plane beim Bankwechsel genug Zeit ein.",
+  "level": "mittel",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=JZPzynsdYCE",
+    "kanal": "Caroline Girvan"
+  },
+  "schritte": [
+    {
+      "name": "Rudern – vorgebeugt · leicht",
+      "beschreibung": "Zum Aufwärmen leichte Hanteln wählen. Beug dich aus der Hüfte nach vorn. Zieh die Ellenbogen neben den Rumpf nach hinten.",
+      "workS": 30,
+      "restS": 25,
+      "istWarmup": true,
+      "uebung": "db_row_bent"
+    },
+    {
+      "name": "Bankdrücken · leicht",
+      "beschreibung": "Zum Aufwärmen leichte Hanteln wählen. Leg dich mit aufgestellten Füßen auf die Flachbank. Senk die Hanteln seitlich zur Brust und drück sie wieder hoch.",
+      "workS": 30,
+      "restS": 25,
+      "istWarmup": true,
+      "uebung": "db_bench_press"
+    },
+    {
+      "name": "Schulterdrücken – stehend · leicht",
+      "beschreibung": "Zum Aufwärmen leichte Hanteln wählen. Drück die Hanteln von Schulterhöhe nach oben, ohne Schwung aus den Knien.",
+      "workS": 30,
+      "restS": 25,
+      "istWarmup": true,
+      "uebung": "db_press_standing"
+    },
+    {
+      "name": "Rudern – vorgebeugt",
+      "beschreibung": "Beug dich aus der Hüfte nach vorn. Zieh die Ellenbogen neben den Rumpf nach hinten.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_row_bent"
+    },
+    {
+      "name": "Reverse Flys – vorgebeugt",
+      "beschreibung": "Neig den Oberkörper aus der Hüfte und heb die Hanteln mit leicht gebeugten Armen seitlich.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_reverse_fly"
+    },
+    {
+      "name": "Bankdrücken",
+      "beschreibung": "Leg dich mit aufgestellten Füßen auf die Flachbank. Senk die Hanteln seitlich zur Brust und drück sie wieder hoch.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_bench_press"
+    },
+    {
+      "name": "Überzüge",
+      "beschreibung": "Führ eine Hantel mit beiden Händen aus der Rückenlage auf der Bank in einem kleinen Bogen nach hinten und wieder zurück.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_pullover"
+    },
+    {
+      "name": "Schulterdrücken – stehend",
+      "beschreibung": "Drück die Hanteln von Schulterhöhe nach oben, ohne Schwung aus den Knien.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_press_standing"
+    },
+    {
+      "name": "Seitheben",
+      "beschreibung": "Heb die Hanteln seitlich so weit, wie die Schultern locker unten bleiben.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_lateral_raise"
+    },
+    {
+      "name": "Rudern – vorgebeugt",
+      "beschreibung": "Beug dich aus der Hüfte nach vorn. Zieh die Ellenbogen neben den Rumpf nach hinten.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_row_bent"
+    },
+    {
+      "name": "Reverse Flys – vorgebeugt",
+      "beschreibung": "Neig den Oberkörper aus der Hüfte und heb die Hanteln mit leicht gebeugten Armen seitlich.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_reverse_fly"
+    },
+    {
+      "name": "Bankdrücken",
+      "beschreibung": "Leg dich mit aufgestellten Füßen auf die Flachbank. Senk die Hanteln seitlich zur Brust und drück sie wieder hoch.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_bench_press"
+    },
+    {
+      "name": "Überzüge",
+      "beschreibung": "Führ eine Hantel mit beiden Händen aus der Rückenlage auf der Bank in einem kleinen Bogen nach hinten und wieder zurück.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_pullover"
+    },
+    {
+      "name": "Schulterdrücken – stehend",
+      "beschreibung": "Drück die Hanteln von Schulterhöhe nach oben, ohne Schwung aus den Knien.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_press_standing"
+    },
+    {
+      "name": "Seitheben",
+      "beschreibung": "Heb die Hanteln seitlich so weit, wie die Schultern locker unten bleiben.",
+      "workS": 40,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "db_lateral_raise"
+    }
+  ]
+}

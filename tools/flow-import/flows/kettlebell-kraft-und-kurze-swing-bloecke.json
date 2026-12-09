@@ -1,0 +1,124 @@
+{
+  "key": "kettlebell-kraft-und-kurze-swing-bloecke",
+  "titel": "Kettlebell · Kraft & kurze Swing-Blöcke",
+  "beschreibung": "Zwei Swing-Intervalle pro Runde rahmen Rudern und Schulterdrücken ein. Voraussetzung ist ein sicherer beidhändiger Swing. 1 Kettlebell, freie Fläche.",
+  "level": "fortgeschritten",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=VCcar3MA07w",
+    "kanal": "Caroline Girvan"
+  },
+  "schritte": [
+    {
+      "name": "Goblet Squat",
+      "beschreibung": "Halte die Kugel nah vor der Brust. Beuge Knie und Hüfte und drücke dich über beide Füße hoch.",
+      "workS": 30,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_goblet_squat"
+    },
+    {
+      "name": "Beidhändiger Swing",
+      "beschreibung": "Lass die Kugel mit der Hüfte nach hinten schwingen. Strecke die Hüfte zügig und lass die Arme lang.",
+      "workS": 30,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_swing"
+    },
+    {
+      "name": "Vorgebeugtes Rudern rechts",
+      "beschreibung": "Stütze die freie Hand am eigenen Oberschenkel ab. Ziehe die Kugel zur Flanke und senke sie ruhig. Die Brust bleibt zum Boden gerichtet.",
+      "workS": 30,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_row_bent_single"
+    },
+    {
+      "name": "Vorgebeugtes Rudern links",
+      "beschreibung": "Stütze die freie Hand am eigenen Oberschenkel ab. Ziehe die Kugel zur Flanke und senke sie ruhig. Die Brust bleibt zum Boden gerichtet.",
+      "workS": 30,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_row_bent_single"
+    },
+    {
+      "name": "Schulterdrücken rechts",
+      "beschreibung": "Drücke die Kugel von der Schulter ohne Schwung aus den Beinen nach oben. Senke sie kontrolliert zur Schulter zurück.",
+      "workS": 30,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_press_single"
+    },
+    {
+      "name": "Schulterdrücken links",
+      "beschreibung": "Drücke die Kugel von der Schulter ohne Schwung aus den Beinen nach oben. Senke sie kontrolliert zur Schulter zurück.",
+      "workS": 30,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_press_single"
+    },
+    {
+      "name": "Beidhändiger Swing",
+      "beschreibung": "Lass die Kugel mit der Hüfte nach hinten schwingen. Strecke die Hüfte zügig und lass die Arme lang.",
+      "workS": 30,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_swing"
+    },
+    {
+      "name": "Goblet Squat",
+      "beschreibung": "Halte die Kugel nah vor der Brust. Beuge Knie und Hüfte und drücke dich über beide Füße hoch.",
+      "workS": 30,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_goblet_squat"
+    },
+    {
+      "name": "Beidhändiger Swing",
+      "beschreibung": "Lass die Kugel mit der Hüfte nach hinten schwingen. Strecke die Hüfte zügig und lass die Arme lang.",
+      "workS": 30,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_swing"
+    },
+    {
+      "name": "Vorgebeugtes Rudern rechts",
+      "beschreibung": "Stütze die freie Hand am eigenen Oberschenkel ab. Ziehe die Kugel zur Flanke und senke sie ruhig. Die Brust bleibt zum Boden gerichtet.",
+      "workS": 30,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_row_bent_single"
+    },
+    {
+      "name": "Vorgebeugtes Rudern links",
+      "beschreibung": "Stütze die freie Hand am eigenen Oberschenkel ab. Ziehe die Kugel zur Flanke und senke sie ruhig. Die Brust bleibt zum Boden gerichtet.",
+      "workS": 30,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_row_bent_single"
+    },
+    {
+      "name": "Schulterdrücken rechts",
+      "beschreibung": "Drücke die Kugel von der Schulter ohne Schwung aus den Beinen nach oben. Senke sie kontrolliert zur Schulter zurück.",
+      "workS": 30,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_press_single"
+    },
+    {
+      "name": "Schulterdrücken links",
+      "beschreibung": "Drücke die Kugel von der Schulter ohne Schwung aus den Beinen nach oben. Senke sie kontrolliert zur Schulter zurück.",
+      "workS": 30,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_press_single"
+    },
+    {
+      "name": "Beidhändiger Swing",
+      "beschreibung": "Lass die Kugel mit der Hüfte nach hinten schwingen. Strecke die Hüfte zügig und lass die Arme lang.",
+      "workS": 30,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "kb_swing"
+    }
+  ]
+}

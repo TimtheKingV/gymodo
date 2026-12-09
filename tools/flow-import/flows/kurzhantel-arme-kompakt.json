@@ -1,0 +1,108 @@
+{
+  "key": "kurzhantel-arme-kompakt",
+  "titel": "Kurzhantel Arme kompakt",
+  "beschreibung": "Wechsle zwischen Beugen und Strecken der Ellbogen. Starte mit leichten Hanteln und plane den Wechsel zwischen Stand, Sitz und Bank ein.",
+  "level": "einsteiger",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=vnMPpx0wC-E",
+    "kanal": "fitbymik"
+  },
+  "schritte": [
+    {
+      "name": "Bizepscurl · leicht",
+      "beschreibung": "Zum Aufwärmen leichte Hanteln wählen. Beug die Ellbogen mit Handflächen nach oben. Lass die Oberarme nahe am Körper.",
+      "workS": 30,
+      "restS": 25,
+      "istWarmup": true,
+      "uebung": "db_curl_standing"
+    },
+    {
+      "name": "Trizepsstrecken über Kopf · leicht",
+      "beschreibung": "Zum Aufwärmen leichte Hanteln wählen. Setz dich auf die Bank. Beug die Ellbogen und senk eine Hantel kontrolliert hinter den Kopf.",
+      "workS": 30,
+      "restS": 25,
+      "istWarmup": true,
+      "uebung": "db_triceps_overhead"
+    },
+    {
+      "name": "Hammercurl",
+      "beschreibung": "Beug die Ellbogen mit den Daumen nach oben. Lass die Handgelenke gerade.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_hammer_curl"
+    },
+    {
+      "name": "Trizepsstrecken – liegend",
+      "beschreibung": "Leg dich auf die Flachbank. Beug die Ellbogen und senk die Hanteln neben den Kopf.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_triceps_lying"
+    },
+    {
+      "name": "Bizepscurl",
+      "beschreibung": "Beug die Ellbogen mit Handflächen nach oben. Lass die Oberarme nahe am Körper.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_curl_standing"
+    },
+    {
+      "name": "Trizepsstrecken über Kopf",
+      "beschreibung": "Setz dich auf die Bank. Beug die Ellbogen und senk eine Hantel kontrolliert hinter den Kopf.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_triceps_overhead"
+    },
+    {
+      "name": "Reverse Curl",
+      "beschreibung": "Beug die Ellbogen mit Handflächen nach unten und senk die Hanteln langsam.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_reverse_curl"
+    },
+    {
+      "name": "Hammercurl",
+      "beschreibung": "Beug die Ellbogen mit den Daumen nach oben. Lass die Handgelenke gerade.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_hammer_curl"
+    },
+    {
+      "name": "Trizepsstrecken – liegend",
+      "beschreibung": "Leg dich auf die Flachbank. Beug die Ellbogen und senk die Hanteln neben den Kopf.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_triceps_lying"
+    },
+    {
+      "name": "Bizepscurl",
+      "beschreibung": "Beug die Ellbogen mit Handflächen nach oben. Lass die Oberarme nahe am Körper.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_curl_standing"
+    },
+    {
+      "name": "Trizepsstrecken über Kopf",
+      "beschreibung": "Setz dich auf die Bank. Beug die Ellbogen und senk eine Hantel kontrolliert hinter den Kopf.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_triceps_overhead"
+    },
+    {
+      "name": "Reverse Curl",
+      "beschreibung": "Beug die Ellbogen mit Handflächen nach unten und senk die Hanteln langsam.",
+      "workS": 35,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "db_reverse_curl"
+    }
+  ]
+}

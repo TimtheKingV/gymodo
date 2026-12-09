@@ -1,0 +1,108 @@
+{
+  "key": "kettlebell-beine-und-balance",
+  "titel": "Kettlebell · Beine & Balance",
+  "beschreibung": "Auf Kniebeuge, Ausfallschritte und einbeiniges Kreuzheben folgt beidhändiges Kreuzheben. 1 Kettlebell.",
+  "level": "mittel",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=izY0xCiXQ5g",
+    "kanal": "Samuel Jordan"
+  },
+  "schritte": [
+    {
+      "name": "Goblet Squat",
+      "beschreibung": "Halte die Kugel nah vor der Brust. Beuge Knie und Hüfte und drücke dich über beide Füße hoch.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_goblet_squat"
+    },
+    {
+      "name": "Reverse Lunge rechts",
+      "beschreibung": "Halte die Kugel vor der Brust. Das genannte Bein bleibt vorn. Steige mit dem anderen Fuß zurück und richte dich wieder auf.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_reverse_lunge"
+    },
+    {
+      "name": "Reverse Lunge links",
+      "beschreibung": "Halte die Kugel vor der Brust. Das genannte Bein bleibt vorn. Steige mit dem anderen Fuß zurück und richte dich wieder auf.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_reverse_lunge"
+    },
+    {
+      "name": "Einbeiniges rumänisches Kreuzheben rechts",
+      "beschreibung": "Bleib auf dem genannten Bein, die Kugel in der Gegenhand. Schiebe die Hüfte zurück, strecke das freie Bein nach hinten und richte dich auf.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_single_leg_rdl"
+    },
+    {
+      "name": "Einbeiniges rumänisches Kreuzheben links",
+      "beschreibung": "Bleib auf dem genannten Bein, die Kugel in der Gegenhand. Schiebe die Hüfte zurück, strecke das freie Bein nach hinten und richte dich auf.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_single_leg_rdl"
+    },
+    {
+      "name": "Beidhändiger Deadlift",
+      "beschreibung": "Greife die Kugel zwischen den Füßen mit beiden Händen. Richte dich über Beine und Hüfte auf und setze die Kugel ruhig zurück.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_deadlift"
+    },
+    {
+      "name": "Goblet Squat",
+      "beschreibung": "Halte die Kugel nah vor der Brust. Beuge Knie und Hüfte und drücke dich über beide Füße hoch.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_goblet_squat"
+    },
+    {
+      "name": "Reverse Lunge rechts",
+      "beschreibung": "Halte die Kugel vor der Brust. Das genannte Bein bleibt vorn. Steige mit dem anderen Fuß zurück und richte dich wieder auf.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_reverse_lunge"
+    },
+    {
+      "name": "Reverse Lunge links",
+      "beschreibung": "Halte die Kugel vor der Brust. Das genannte Bein bleibt vorn. Steige mit dem anderen Fuß zurück und richte dich wieder auf.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_reverse_lunge"
+    },
+    {
+      "name": "Einbeiniges rumänisches Kreuzheben rechts",
+      "beschreibung": "Bleib auf dem genannten Bein, die Kugel in der Gegenhand. Schiebe die Hüfte zurück, strecke das freie Bein nach hinten und richte dich auf.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_single_leg_rdl"
+    },
+    {
+      "name": "Einbeiniges rumänisches Kreuzheben links",
+      "beschreibung": "Bleib auf dem genannten Bein, die Kugel in der Gegenhand. Schiebe die Hüfte zurück, strecke das freie Bein nach hinten und richte dich auf.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_single_leg_rdl"
+    },
+    {
+      "name": "Beidhändiger Deadlift",
+      "beschreibung": "Greife die Kugel zwischen den Füßen mit beiden Händen. Richte dich über Beine und Hüfte auf und setze die Kugel ruhig zurück.",
+      "workS": 35,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "kb_deadlift"
+    }
+  ]
+}

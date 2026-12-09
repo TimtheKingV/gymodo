@@ -1,0 +1,76 @@
+{
+  "key": "stuetz-und-ruecken-im-wechsel",
+  "titel": "Stütz & Rücken im Wechsel",
+  "beschreibung": "Handlauf, Schultertippen und Liegestütz bilden einzelne Schritte. Der Latzug in Bauchlage beendet die Runde. Matte optional.",
+  "level": "mittel",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=HRvFxrFGqA4",
+    "kanal": "Fitness Blender"
+  },
+  "schritte": [
+    {
+      "name": "Handlauf in den Stütz",
+      "beschreibung": "Gehe mit den Händen in den hohen Stütz. Halte das Becken stabil, laufe zurück und richte dich auf.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_inchworm"
+    },
+    {
+      "name": "Schultertippen im hohen Stütz",
+      "beschreibung": "Tippe mit einer Hand auf die gegenüberliegende Schulter. Stütze dich wieder ab und wechsle die Seite, ohne das Becken zu drehen.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_plank_shoulder_tap"
+    },
+    {
+      "name": "Knie-Liegestütz",
+      "beschreibung": "Halte von den Knien bis zum Kopf eine Linie. Senke die Brust kontrolliert und drücke dich wieder hoch.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_pushup_knee"
+    },
+    {
+      "name": "Lat-Zug in Bauchlage",
+      "beschreibung": "Ziehe die weit nach vorn gestreckten Arme mit den Ellenbogen zu den Rippen. Strecke sie wieder nach vorn.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_prone_lat_pull"
+    },
+    {
+      "name": "Handlauf in den Stütz",
+      "beschreibung": "Gehe mit den Händen in den hohen Stütz. Halte das Becken stabil, laufe zurück und richte dich auf.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_inchworm"
+    },
+    {
+      "name": "Schultertippen im hohen Stütz",
+      "beschreibung": "Tippe mit einer Hand auf die gegenüberliegende Schulter. Stütze dich wieder ab und wechsle die Seite, ohne das Becken zu drehen.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_plank_shoulder_tap"
+    },
+    {
+      "name": "Knie-Liegestütz",
+      "beschreibung": "Halte von den Knien bis zum Kopf eine Linie. Senke die Brust kontrolliert und drücke dich wieder hoch.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_pushup_knee"
+    },
+    {
+      "name": "Lat-Zug in Bauchlage",
+      "beschreibung": "Ziehe die weit nach vorn gestreckten Arme mit den Ellenbogen zu den Rippen. Strecke sie wieder nach vorn.",
+      "workS": 35,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_prone_lat_pull"
+    }
+  ]
+}

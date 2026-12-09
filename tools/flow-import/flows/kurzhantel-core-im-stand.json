@@ -1,0 +1,92 @@
+{
+  "key": "kurzhantel-core-im-stand",
+  "titel": "Kurzhantel · Core im Stand",
+  "beschreibung": "Die Hantel bleibt beim Marschieren vor der Brust. Für den diagonalen Chop gibt es je Richtung ein Intervall. 1 leichte Kurzhantel.",
+  "level": "mittel",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=fJtY0SDoDfg",
+    "kanal": "Heather Robertson"
+  },
+  "schritte": [
+    {
+      "name": "Seitneigen zur Hantelseite rechts",
+      "beschreibung": "Halte das Gewicht auf der genannten Seite. Neige den Rumpf zur Hantel und richte dich ohne Drehung wieder auf.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "db_side_bend"
+    },
+    {
+      "name": "Seitneigen zur Hantelseite links",
+      "beschreibung": "Halte das Gewicht auf der genannten Seite. Neige den Rumpf zur Hantel und richte dich ohne Drehung wieder auf.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "db_side_bend"
+    },
+    {
+      "name": "Kurzhantel-Chop von rechts nach links",
+      "beschreibung": "Führe die Hantel mit beiden Händen diagonal von der genannten Schulter zur gegenüberliegenden Hüfte und wieder zurück.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "db_wood_chop_high_low"
+    },
+    {
+      "name": "Kurzhantel-Chop von links nach rechts",
+      "beschreibung": "Führe die Hantel mit beiden Händen diagonal von der genannten Schulter zur gegenüberliegenden Hüfte und wieder zurück.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "db_wood_chop_high_low"
+    },
+    {
+      "name": "Marsch mit Hantel vor der Brust",
+      "beschreibung": "Halte die Hantel nah vor der Brust. Hebe die Knie abwechselnd an, ohne dich nach hinten zu lehnen.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "db_front_hold_march"
+    },
+    {
+      "name": "Seitneigen zur Hantelseite rechts",
+      "beschreibung": "Halte das Gewicht auf der genannten Seite. Neige den Rumpf zur Hantel und richte dich ohne Drehung wieder auf.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "db_side_bend"
+    },
+    {
+      "name": "Seitneigen zur Hantelseite links",
+      "beschreibung": "Halte das Gewicht auf der genannten Seite. Neige den Rumpf zur Hantel und richte dich ohne Drehung wieder auf.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "db_side_bend"
+    },
+    {
+      "name": "Kurzhantel-Chop von rechts nach links",
+      "beschreibung": "Führe die Hantel mit beiden Händen diagonal von der genannten Schulter zur gegenüberliegenden Hüfte und wieder zurück.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "db_wood_chop_high_low"
+    },
+    {
+      "name": "Kurzhantel-Chop von links nach rechts",
+      "beschreibung": "Führe die Hantel mit beiden Händen diagonal von der genannten Schulter zur gegenüberliegenden Hüfte und wieder zurück.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "db_wood_chop_high_low"
+    },
+    {
+      "name": "Marsch mit Hantel vor der Brust",
+      "beschreibung": "Halte die Hantel nah vor der Brust. Hebe die Knie abwechselnd an, ohne dich nach hinten zu lehnen.",
+      "workS": 35,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "db_front_hold_march"
+    }
+  ]
+}

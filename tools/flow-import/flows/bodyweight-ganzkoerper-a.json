@@ -1,0 +1,124 @@
+{
+  "key": "bodyweight-ganzkoerper-a",
+  "titel": "Bodyweight Ganzkörper A",
+  "beschreibung": "Beide Runden sind gleich aufgebaut. Kniende Liegestütze und Bird Dog erleichtern den Einstieg. Matte optional.",
+  "level": "einsteiger",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=v8LQXRJPy-w",
+    "kanal": "BodyFit By Amy"
+  },
+  "schritte": [
+    {
+      "name": "Kniebeuge",
+      "beschreibung": "Schieb die Hüfte nach hinten und richte dich über den ganzen Fuß wieder auf. Die Knie folgen den Fußspitzen.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": true,
+      "uebung": "bw_squat"
+    },
+    {
+      "name": "Glute Bridge",
+      "beschreibung": "Hebe das Becken über den Druck der Füße an. Halte das Becken gerade und senke es wieder ab.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": true,
+      "uebung": "bw_glute_bridge"
+    },
+    {
+      "name": "Kniebeuge",
+      "beschreibung": "Schieb die Hüfte nach hinten und richte dich über den ganzen Fuß wieder auf. Die Knie folgen den Fußspitzen.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_squat"
+    },
+    {
+      "name": "Kniender Liegestütz",
+      "beschreibung": "Halte von den Knien bis zum Kopf eine Linie. Senke die Brust kontrolliert und drücke dich wieder hoch.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_pushup_knee"
+    },
+    {
+      "name": "Glute Bridge",
+      "beschreibung": "Hebe das Becken über den Druck der Füße an. Halte das Becken gerade und senke es wieder ab.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_glute_bridge"
+    },
+    {
+      "name": "Rückenstrecken in Bauchlage",
+      "beschreibung": "Hebe in Bauchlage den Brustkorb ein kleines Stück an und senke ihn langsam wieder. Der Blick bleibt zur Matte gerichtet.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_back_extension_floor"
+    },
+    {
+      "name": "Rückwärts-Ausfallschritt",
+      "beschreibung": "Tritt zurück und senke das hintere Knie kontrolliert. Drück dich über den vorderen Fuß wieder hoch. Wechsle nach jeder Wiederholung die Seite.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_reverse_lunge"
+    },
+    {
+      "name": "Bird Dog",
+      "beschreibung": "Strecke im Vierfüßlerstand den Arm und das gegenüberliegende Bein. Halte das Becken ruhig und wechsle die Seite.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_bird_dog"
+    },
+    {
+      "name": "Kniebeuge",
+      "beschreibung": "Schieb die Hüfte nach hinten und richte dich über den ganzen Fuß wieder auf. Die Knie folgen den Fußspitzen.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_squat"
+    },
+    {
+      "name": "Kniender Liegestütz",
+      "beschreibung": "Halte von den Knien bis zum Kopf eine Linie. Senke die Brust kontrolliert und drücke dich wieder hoch.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_pushup_knee"
+    },
+    {
+      "name": "Glute Bridge",
+      "beschreibung": "Hebe das Becken über den Druck der Füße an. Halte das Becken gerade und senke es wieder ab.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_glute_bridge"
+    },
+    {
+      "name": "Rückenstrecken in Bauchlage",
+      "beschreibung": "Hebe in Bauchlage den Brustkorb ein kleines Stück an und senke ihn langsam wieder. Der Blick bleibt zur Matte gerichtet.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_back_extension_floor"
+    },
+    {
+      "name": "Rückwärts-Ausfallschritt",
+      "beschreibung": "Tritt zurück und senke das hintere Knie kontrolliert. Drück dich über den vorderen Fuß wieder hoch. Wechsle nach jeder Wiederholung die Seite.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_reverse_lunge"
+    },
+    {
+      "name": "Bird Dog",
+      "beschreibung": "Strecke im Vierfüßlerstand den Arm und das gegenüberliegende Bein. Halte das Becken ruhig und wechsle die Seite.",
+      "workS": 35,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_bird_dog"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "key": "kurzhantel-ganzkoerper-metcon-ohne-spruenge",
+  "titel": "Kurzhantel · Ganzkörper-MetCon ohne Sprünge",
+  "beschreibung": "Zwei Blöcke mit je sechs Übungen. Erst nach den Curls geht es auf die Matte. Mountain Climbers und Burpees bleiben ohne Sprung. 2 leichte Kurzhanteln, Matte.",
+  "level": "mittel",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=e3KvLC1voSs",
+    "kanal": "Heather Robertson"
+  },
+  "schritte": [
+    {
+      "name": "Goblet Squat",
+      "beschreibung": "Halte die Hantel nah vor der Brust. Beuge Knie und Hüfte und drücke dich über beide Füße nach oben.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "db_goblet_squat"
+    },
+    {
+      "name": "Schulterdrücken",
+      "beschreibung": "Drücke die Hanteln von den Schultern nach oben. Halte den Rumpf stabil und senke sie kontrolliert.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "db_press_standing"
+    },
+    {
+      "name": "Seitlicher Ausfallschritt rechts",
+      "beschreibung": "Steige zur genannten Seite aus, schiebe die Hüfte zurück und drücke dich mit dem gebeugten Bein wieder zur Mitte.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "db_lateral_lunge"
+    },
+    {
+      "name": "Seitlicher Ausfallschritt links",
+      "beschreibung": "Steige zur genannten Seite aus, schiebe die Hüfte zurück und drücke dich mit dem gebeugten Bein wieder zur Mitte.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "db_lateral_lunge"
+    },
+    {
+      "name": "Rudern vorgebeugt",
+      "beschreibung": "Neige den Oberkörper mit langem Rücken vor. Ziehe beide Ellenbogen zur Hüfte und senke die Hanteln kontrolliert.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "db_row_bent"
+    },
+    {
+      "name": "Wadenheben",
+      "beschreibung": "Drücke dich gleichmäßig auf beide Fußballen. Halte oben kurz und senke die Fersen langsam.",
+      "workS": 30,
+      "restS": 40,
+      "istWarmup": false,
+      "uebung": "db_calf_raise"
+    },
+    {
+      "name": "Rückwärts-Ausfallschritt rechts",
+      "beschreibung": "Das genannte Bein bleibt vorn. Steige mit dem anderen Fuß zurück und richte dich über den vorderen Fuß wieder auf.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "db_reverse_lunge"
+    },
+    {
+      "name": "Rückwärts-Ausfallschritt links",
+      "beschreibung": "Das genannte Bein bleibt vorn. Steige mit dem anderen Fuß zurück und richte dich über den vorderen Fuß wieder auf.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "db_reverse_lunge"
+    },
+    {
+      "name": "Bizepscurl",
+      "beschreibung": "Beuge die Ellenbogen und führe die Hanteln zu den Schultern. Halte die Oberarme nah am Körper und senke langsam ab.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "db_curl_standing"
+    },
+    {
+      "name": "Knie-Liegestütz",
+      "beschreibung": "Halte von den Knien bis zum Kopf eine Linie. Senke die Brust kontrolliert und drücke dich wieder hoch.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_pushup_knee"
+    },
+    {
+      "name": "Mountain Climber, einzeln steigen",
+      "beschreibung": "Steige im Stütz langsam Fuß für Fuß nach vorn und wieder zurück. Halte dabei das Becken stabil.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_mountain_climber"
+    },
+    {
+      "name": "Burpee ohne Sprung",
+      "beschreibung": "Setze die Hände auf, steige Fuß für Fuß in den Stütz und wieder nach vorn. Richte dich ohne Sprung auf.",
+      "workS": 30,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_burpee_slow"
+    }
+  ]
+}

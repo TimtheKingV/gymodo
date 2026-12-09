@@ -1,0 +1,108 @@
+{
+  "key": "ruecken-und-schulterblaetter",
+  "titel": "Rücken & Schulterblätter",
+  "beschreibung": "Alle fünf Übungen des Hauptteils finden in Bauchlage statt. Im Mittelpunkt steht die Bewegung der Schulterblätter. Matte optional.",
+  "level": "einsteiger",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=ES9E5W1kTjs",
+    "kanal": "Gritty Soldier"
+  },
+  "schritte": [
+    {
+      "name": "Rückenstrecken in Bauchlage",
+      "beschreibung": "Hebe in Bauchlage den Brustkorb ein kleines Stück an und senke ihn langsam wieder. Der Blick bleibt zur Matte gerichtet.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": true,
+      "uebung": "bw_back_extension_floor"
+    },
+    {
+      "name": "Bird Dog",
+      "beschreibung": "Strecke im Vierfüßlerstand den Arm und das gegenüberliegende Bein. Halte das Becken ruhig und wechsle die Seite.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": true,
+      "uebung": "bw_bird_dog"
+    },
+    {
+      "name": "Rudern in Bauchlage",
+      "beschreibung": "Ziehe in Bauchlage die Ellenbogen zu den Rippen und führe die Arme ruhig zurück. Halte den Nacken lang.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_prone_row"
+    },
+    {
+      "name": "Y-Heben in Bauchlage",
+      "beschreibung": "Strecke die Arme in Y-Form schräg nach vorn. Hebe die Hände leicht an und lege sie langsam wieder ab.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_y_raise_prone"
+    },
+    {
+      "name": "Latzug in Bauchlage",
+      "beschreibung": "Ziehe die weit nach vorn gestreckten Arme mit den Ellenbogen zu den Rippen. Strecke sie wieder nach vorn.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_prone_lat_pull"
+    },
+    {
+      "name": "Rückenstrecken in Bauchlage",
+      "beschreibung": "Hebe in Bauchlage den Brustkorb ein kleines Stück an und senke ihn langsam wieder. Der Blick bleibt zur Matte gerichtet.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_back_extension_floor"
+    },
+    {
+      "name": "Reverse Fly in Bauchlage",
+      "beschreibung": "Hebe die Arme in Bauchlage seitlich an und führe die Schulterblätter zusammen. Senke die Arme ruhig ab.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_reverse_fly_prone"
+    },
+    {
+      "name": "Rudern in Bauchlage",
+      "beschreibung": "Ziehe in Bauchlage die Ellenbogen zu den Rippen und führe die Arme ruhig zurück. Halte den Nacken lang.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_prone_row"
+    },
+    {
+      "name": "Y-Heben in Bauchlage",
+      "beschreibung": "Strecke die Arme in Y-Form schräg nach vorn. Hebe die Hände leicht an und lege sie langsam wieder ab.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_y_raise_prone"
+    },
+    {
+      "name": "Latzug in Bauchlage",
+      "beschreibung": "Ziehe die weit nach vorn gestreckten Arme mit den Ellenbogen zu den Rippen. Strecke sie wieder nach vorn.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_prone_lat_pull"
+    },
+    {
+      "name": "Rückenstrecken in Bauchlage",
+      "beschreibung": "Hebe in Bauchlage den Brustkorb ein kleines Stück an und senke ihn langsam wieder. Der Blick bleibt zur Matte gerichtet.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_back_extension_floor"
+    },
+    {
+      "name": "Reverse Fly in Bauchlage",
+      "beschreibung": "Hebe die Arme in Bauchlage seitlich an und führe die Schulterblätter zusammen. Senke die Arme ruhig ab.",
+      "workS": 35,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_reverse_fly_prone"
+    }
+  ]
+}

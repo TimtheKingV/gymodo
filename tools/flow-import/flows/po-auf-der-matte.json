@@ -1,0 +1,148 @@
+{
+  "key": "po-auf-der-matte",
+  "titel": "Po auf der Matte",
+  "beschreibung": "Die ersten drei Übungen der Runde wechseln jeweils die Seite. Die beidbeinige Brücke bildet den Abschluss. Matte optional.",
+  "level": "einsteiger",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=p-uUnrCdhR8",
+    "kanal": "Pamela Reif"
+  },
+  "schritte": [
+    {
+      "name": "Glute Bridge",
+      "beschreibung": "Hebe das Becken über den Druck der Füße an. Halte das Becken gerade und senke es wieder ab.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": true,
+      "uebung": "bw_glute_bridge"
+    },
+    {
+      "name": "Beinheben in Seitlage rechts",
+      "beschreibung": "Hebe das oben liegende Bein lang an und senke es kontrolliert. Halte die Hüften übereinander.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": true,
+      "uebung": "bw_side_leg_raise"
+    },
+    {
+      "name": "Beinheben in Seitlage links",
+      "beschreibung": "Hebe das oben liegende Bein lang an und senke es kontrolliert. Halte die Hüften übereinander.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": true,
+      "uebung": "bw_side_leg_raise"
+    },
+    {
+      "name": "Clamshell rechts",
+      "beschreibung": "Öffne in Seitlage das obere Knie und schließe es wieder. Die Fersen bleiben zusammen, das Becken bleibt ruhig.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "bw_clamshell"
+    },
+    {
+      "name": "Clamshell links",
+      "beschreibung": "Öffne in Seitlage das obere Knie und schließe es wieder. Die Fersen bleiben zusammen, das Becken bleibt ruhig.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "bw_clamshell"
+    },
+    {
+      "name": "Donkey Kick rechts",
+      "beschreibung": "Schiebe im Vierfüßlerstand die Ferse nach oben. Halte das Knie gebeugt und bringe es ohne Hohlkreuz zurück.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "bw_donkey_kick"
+    },
+    {
+      "name": "Donkey Kick links",
+      "beschreibung": "Schiebe im Vierfüßlerstand die Ferse nach oben. Halte das Knie gebeugt und bringe es ohne Hohlkreuz zurück.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "bw_donkey_kick"
+    },
+    {
+      "name": "Beinheben in Seitlage rechts",
+      "beschreibung": "Hebe das oben liegende Bein lang an und senke es kontrolliert. Halte die Hüften übereinander.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "bw_side_leg_raise"
+    },
+    {
+      "name": "Beinheben in Seitlage links",
+      "beschreibung": "Hebe das oben liegende Bein lang an und senke es kontrolliert. Halte die Hüften übereinander.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "bw_side_leg_raise"
+    },
+    {
+      "name": "Glute Bridge",
+      "beschreibung": "Hebe das Becken über den Druck der Füße an. Halte das Becken gerade und senke es wieder ab.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "bw_glute_bridge"
+    },
+    {
+      "name": "Clamshell rechts",
+      "beschreibung": "Öffne in Seitlage das obere Knie und schließe es wieder. Die Fersen bleiben zusammen, das Becken bleibt ruhig.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "bw_clamshell"
+    },
+    {
+      "name": "Clamshell links",
+      "beschreibung": "Öffne in Seitlage das obere Knie und schließe es wieder. Die Fersen bleiben zusammen, das Becken bleibt ruhig.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "bw_clamshell"
+    },
+    {
+      "name": "Donkey Kick rechts",
+      "beschreibung": "Schiebe im Vierfüßlerstand die Ferse nach oben. Halte das Knie gebeugt und bringe es ohne Hohlkreuz zurück.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "bw_donkey_kick"
+    },
+    {
+      "name": "Donkey Kick links",
+      "beschreibung": "Schiebe im Vierfüßlerstand die Ferse nach oben. Halte das Knie gebeugt und bringe es ohne Hohlkreuz zurück.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "bw_donkey_kick"
+    },
+    {
+      "name": "Beinheben in Seitlage rechts",
+      "beschreibung": "Hebe das oben liegende Bein lang an und senke es kontrolliert. Halte die Hüften übereinander.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "bw_side_leg_raise"
+    },
+    {
+      "name": "Beinheben in Seitlage links",
+      "beschreibung": "Hebe das oben liegende Bein lang an und senke es kontrolliert. Halte die Hüften übereinander.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "bw_side_leg_raise"
+    },
+    {
+      "name": "Glute Bridge",
+      "beschreibung": "Hebe das Becken über den Druck der Füße an. Halte das Becken gerade und senke es wieder ab.",
+      "workS": 30,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_glute_bridge"
+    }
+  ]
+}

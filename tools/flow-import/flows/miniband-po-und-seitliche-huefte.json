@@ -1,0 +1,92 @@
+{
+  "key": "miniband-po-und-seitliche-huefte",
+  "titel": "Miniband · Po & seitliche Hüfte",
+  "beschreibung": "Das Band bleibt oberhalb der Knie. Die Runde führt von der Rückenlage über den Vierfüßlerstand zu Kniebeugen im Stand. 1 kurzes Miniband und Matte.",
+  "level": "mittel",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=QBoWC7lgiqM",
+    "kanal": "Caroline Girvan"
+  },
+  "schritte": [
+    {
+      "name": "Knie öffnen in Rückenlage",
+      "beschreibung": "Öffne die Knie gegen das Band und führe sie langsam zurück. Das Becken bleibt auf der Matte.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "band_supine_hip_abduction"
+    },
+    {
+      "name": "Miniband-Glute-Bridge",
+      "beschreibung": "Halte leichten Druck gegen das Band über den Knien. Hebe das Becken an und senke es kontrolliert ab.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "band_glute_bridge"
+    },
+    {
+      "name": "Miniband-Fire-Hydrant rechts",
+      "beschreibung": "Hebe im Vierfüßlerstand das genannte Knie seitlich gegen das Band. Halte das Becken parallel zum Boden und senke das Bein wieder.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "band_fire_hydrant"
+    },
+    {
+      "name": "Miniband-Fire-Hydrant links",
+      "beschreibung": "Hebe im Vierfüßlerstand das genannte Knie seitlich gegen das Band. Halte das Becken parallel zum Boden und senke das Bein wieder.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "band_fire_hydrant"
+    },
+    {
+      "name": "Miniband-Kniebeuge",
+      "beschreibung": "Halte das Band oberhalb der Knie auf Spannung. Setze dich nach hinten unten und drücke dich über beide Füße hoch.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "band_squat"
+    },
+    {
+      "name": "Knie öffnen in Rückenlage",
+      "beschreibung": "Öffne die Knie gegen das Band und führe sie langsam zurück. Das Becken bleibt auf der Matte.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "band_supine_hip_abduction"
+    },
+    {
+      "name": "Miniband-Glute-Bridge",
+      "beschreibung": "Halte leichten Druck gegen das Band über den Knien. Hebe das Becken an und senke es kontrolliert ab.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "band_glute_bridge"
+    },
+    {
+      "name": "Miniband-Fire-Hydrant rechts",
+      "beschreibung": "Hebe im Vierfüßlerstand das genannte Knie seitlich gegen das Band. Halte das Becken parallel zum Boden und senke das Bein wieder.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "band_fire_hydrant"
+    },
+    {
+      "name": "Miniband-Fire-Hydrant links",
+      "beschreibung": "Hebe im Vierfüßlerstand das genannte Knie seitlich gegen das Band. Halte das Becken parallel zum Boden und senke das Bein wieder.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "band_fire_hydrant"
+    },
+    {
+      "name": "Miniband-Kniebeuge",
+      "beschreibung": "Halte das Band oberhalb der Knie auf Spannung. Setze dich nach hinten unten und drücke dich über beide Füße hoch.",
+      "workS": 35,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "band_squat"
+    }
+  ]
+}

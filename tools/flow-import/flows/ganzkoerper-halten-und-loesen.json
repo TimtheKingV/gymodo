@@ -1,0 +1,92 @@
+{
+  "key": "ganzkoerper-halten-und-loesen",
+  "titel": "Ganzkörper · Halten & Lösen",
+  "beschreibung": "Bewegung und Haltezeit sind getrennte Intervalle. Die Zeiten unterscheiden sich je Übung. Matte optional.",
+  "level": "mittel",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=I8AVTLgfM_s",
+    "kanal": "Heather Robertson"
+  },
+  "schritte": [
+    {
+      "name": "Kniebeuge",
+      "beschreibung": "Schieb die Hüfte nach hinten und richte dich über den ganzen Fuß wieder auf. Die Knie folgen den Fußspitzen.",
+      "workS": 35,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "bw_squat"
+    },
+    {
+      "name": "Kniebeugen-Halt",
+      "beschreibung": "Halte die Kniebeuge in einer bequemen Tiefe. Beide Füße bleiben vollständig am Boden. Atme ruhig weiter.",
+      "workS": 20,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_squat_hold"
+    },
+    {
+      "name": "Rückwärts-Ausfallschritt im Wechsel",
+      "beschreibung": "Tritt zurück und senke das hintere Knie kontrolliert. Drück dich über den vorderen Fuß wieder hoch. Wechsle nach jeder Wiederholung die Seite.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_reverse_lunge"
+    },
+    {
+      "name": "Unterarmstütz",
+      "beschreibung": "Stütze die Unterarme unter den Schultern auf. Halte Schulter, Hüfte und Füße in einer Linie und atme ruhig.",
+      "workS": 25,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "bw_plank"
+    },
+    {
+      "name": "Crunch-Halt",
+      "beschreibung": "Rolle die Schulterblätter leicht auf und halte sie über der Matte. Atme ruhig weiter und halte den Nacken lang.",
+      "workS": 20,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_crunch_hold"
+    },
+    {
+      "name": "Kniebeuge",
+      "beschreibung": "Schieb die Hüfte nach hinten und richte dich über den ganzen Fuß wieder auf. Die Knie folgen den Fußspitzen.",
+      "workS": 35,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "bw_squat"
+    },
+    {
+      "name": "Kniebeugen-Halt",
+      "beschreibung": "Halte die Kniebeuge in einer bequemen Tiefe. Beide Füße bleiben vollständig am Boden. Atme ruhig weiter.",
+      "workS": 20,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_squat_hold"
+    },
+    {
+      "name": "Rückwärts-Ausfallschritt im Wechsel",
+      "beschreibung": "Tritt zurück und senke das hintere Knie kontrolliert. Drück dich über den vorderen Fuß wieder hoch. Wechsle nach jeder Wiederholung die Seite.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_reverse_lunge"
+    },
+    {
+      "name": "Unterarmstütz",
+      "beschreibung": "Stütze die Unterarme unter den Schultern auf. Halte Schulter, Hüfte und Füße in einer Linie und atme ruhig.",
+      "workS": 25,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "bw_plank"
+    },
+    {
+      "name": "Crunch-Halt",
+      "beschreibung": "Rolle die Schulterblätter leicht auf und halte sie über der Matte. Atme ruhig weiter und halte den Nacken lang.",
+      "workS": 20,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_crunch_hold"
+    }
+  ]
+}

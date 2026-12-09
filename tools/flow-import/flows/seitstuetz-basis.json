@@ -1,0 +1,92 @@
+{
+  "key": "seitstuetz-basis",
+  "titel": "Seitstütz-Basis",
+  "beschreibung": "Der kniende Seitstütz eröffnet jede Runde. Beide Seiten erhalten jeweils 30 Sekunden. Matte optional.",
+  "level": "einsteiger",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=88TTPDwzTgg",
+    "kanal": "TIFF x DAN"
+  },
+  "schritte": [
+    {
+      "name": "Kniender Seitstütz rechts",
+      "beschreibung": "Stütze dich auf den Unterarm und die angewinkelten Knie der genannten Seite. Hebe und halte das Becken.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_side_plank_knee"
+    },
+    {
+      "name": "Kniender Seitstütz links",
+      "beschreibung": "Stütze dich auf den Unterarm und die angewinkelten Knie der genannten Seite. Hebe und halte das Becken.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_side_plank_knee"
+    },
+    {
+      "name": "Dead Bug",
+      "beschreibung": "Strecke in Rückenlage den gegenüberliegenden Arm und das Bein aus. Bleib im Rumpf stabil und wechsle die Seite.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_dead_bug"
+    },
+    {
+      "name": "Bird Dog",
+      "beschreibung": "Strecke im Vierfüßlerstand den Arm und das gegenüberliegende Bein. Halte das Becken ruhig und wechsle die Seite.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_bird_dog"
+    },
+    {
+      "name": "Unterarmstütz",
+      "beschreibung": "Stütze die Unterarme unter den Schultern auf. Halte Schulter, Hüfte und Füße in einer Linie und atme ruhig.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_plank"
+    },
+    {
+      "name": "Kniender Seitstütz rechts",
+      "beschreibung": "Stütze dich auf den Unterarm und die angewinkelten Knie der genannten Seite. Hebe und halte das Becken.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_side_plank_knee"
+    },
+    {
+      "name": "Kniender Seitstütz links",
+      "beschreibung": "Stütze dich auf den Unterarm und die angewinkelten Knie der genannten Seite. Hebe und halte das Becken.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_side_plank_knee"
+    },
+    {
+      "name": "Dead Bug",
+      "beschreibung": "Strecke in Rückenlage den gegenüberliegenden Arm und das Bein aus. Bleib im Rumpf stabil und wechsle die Seite.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_dead_bug"
+    },
+    {
+      "name": "Bird Dog",
+      "beschreibung": "Strecke im Vierfüßlerstand den Arm und das gegenüberliegende Bein. Halte das Becken ruhig und wechsle die Seite.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_bird_dog"
+    },
+    {
+      "name": "Unterarmstütz",
+      "beschreibung": "Stütze die Unterarme unter den Schultern auf. Halte Schulter, Hüfte und Füße in einer Linie und atme ruhig.",
+      "workS": 30,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_plank"
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "key": "bauch-beine-po-kompakt",
+  "titel": "Bauch, Beine, Po kompakt",
+  "beschreibung": "Nach den Beinübungen im Stand folgen Gesäß und Bauch in Rückenlage. Matte optional.",
+  "level": "einsteiger",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=OK50qTaTVEM",
+    "kanal": "Ergotopia"
+  },
+  "schritte": [
+    {
+      "name": "Kniebeuge",
+      "beschreibung": "Schieb die Hüfte nach hinten und richte dich über den ganzen Fuß wieder auf. Die Knie folgen den Fußspitzen.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": true,
+      "uebung": "bw_squat"
+    },
+    {
+      "name": "Rückwärts-Ausfallschritt",
+      "beschreibung": "Tritt zurück und senke das hintere Knie kontrolliert. Drück dich über den vorderen Fuß wieder hoch. Wechsle nach jeder Wiederholung die Seite.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": true,
+      "uebung": "bw_reverse_lunge"
+    },
+    {
+      "name": "Kniebeuge",
+      "beschreibung": "Schieb die Hüfte nach hinten und richte dich über den ganzen Fuß wieder auf. Die Knie folgen den Fußspitzen.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_squat"
+    },
+    {
+      "name": "Rückwärts-Ausfallschritt",
+      "beschreibung": "Tritt zurück und senke das hintere Knie kontrolliert. Drück dich über den vorderen Fuß wieder hoch. Wechsle nach jeder Wiederholung die Seite.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_reverse_lunge"
+    },
+    {
+      "name": "Kniebeuge",
+      "beschreibung": "Schieb die Hüfte nach hinten und richte dich über den ganzen Fuß wieder auf. Die Knie folgen den Fußspitzen.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_squat"
+    },
+    {
+      "name": "Rückwärts-Ausfallschritt",
+      "beschreibung": "Tritt zurück und senke das hintere Knie kontrolliert. Drück dich über den vorderen Fuß wieder hoch. Wechsle nach jeder Wiederholung die Seite.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_reverse_lunge"
+    },
+    {
+      "name": "Glute Bridge",
+      "beschreibung": "Hebe das Becken über den Druck der Füße an. Halte das Becken gerade und senke es wieder ab.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_glute_bridge"
+    },
+    {
+      "name": "Dead Bug",
+      "beschreibung": "Strecke in Rückenlage den gegenüberliegenden Arm und das Bein aus. Bleib im Rumpf stabil und wechsle die Seite.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_dead_bug"
+    },
+    {
+      "name": "Einbeinige Glute Bridge rechts",
+      "beschreibung": "Der genannte Fuß bleibt aufgestellt. Hebe und senke das Becken, ohne zur freien Seite zu kippen.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_glute_bridge_single"
+    },
+    {
+      "name": "Einbeinige Glute Bridge links",
+      "beschreibung": "Der genannte Fuß bleibt aufgestellt. Hebe und senke das Becken, ohne zur freien Seite zu kippen.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_glute_bridge_single"
+    },
+    {
+      "name": "Crunch",
+      "beschreibung": "Rolle die Schulterblätter beim Ausatmen von der Matte und lege sie langsam ab. Halte den Nacken lang.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_crunch"
+    },
+    {
+      "name": "Glute Bridge",
+      "beschreibung": "Hebe das Becken über den Druck der Füße an. Halte das Becken gerade und senke es wieder ab.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_glute_bridge"
+    },
+    {
+      "name": "Dead Bug",
+      "beschreibung": "Strecke in Rückenlage den gegenüberliegenden Arm und das Bein aus. Bleib im Rumpf stabil und wechsle die Seite.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_dead_bug"
+    },
+    {
+      "name": "Einbeinige Glute Bridge rechts",
+      "beschreibung": "Der genannte Fuß bleibt aufgestellt. Hebe und senke das Becken, ohne zur freien Seite zu kippen.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_glute_bridge_single"
+    },
+    {
+      "name": "Einbeinige Glute Bridge links",
+      "beschreibung": "Der genannte Fuß bleibt aufgestellt. Hebe und senke das Becken, ohne zur freien Seite zu kippen.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_glute_bridge_single"
+    },
+    {
+      "name": "Crunch",
+      "beschreibung": "Rolle die Schulterblätter beim Ausatmen von der Matte und lege sie langsam ab. Halte den Nacken lang.",
+      "workS": 35,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_crunch"
+    }
+  ]
+}

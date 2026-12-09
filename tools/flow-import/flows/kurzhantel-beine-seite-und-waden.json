@@ -1,0 +1,108 @@
+{
+  "key": "kurzhantel-beine-seite-und-waden",
+  "titel": "Kurzhantel · Beine · Seite & Waden",
+  "beschreibung": "Nur das einbeinige Wadenheben findet auf der Stufe statt. Für den zweiten Block geht es zurück auf den ebenen Boden. 2 Kurzhanteln, feste niedrige Stufe und stabile Abstützung fürs einbeinige Wadenheben.",
+  "level": "mittel",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=JGQ935Pvk_g",
+    "kanal": "TIFF x DAN"
+  },
+  "schritte": [
+    {
+      "name": "Wadenheben beidbeinig",
+      "beschreibung": "Drücke dich gleichmäßig auf beide Fußballen. Halte oben kurz und senke die Fersen langsam.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_calf_raise"
+    },
+    {
+      "name": "Wadenheben rechts",
+      "beschreibung": "Stütze dich mit der freien Hand ab. Hebe und senke die Ferse des genannten Standbeins kontrolliert auf der Stufe.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_calf_raise_single"
+    },
+    {
+      "name": "Wadenheben links",
+      "beschreibung": "Stütze dich mit der freien Hand ab. Hebe und senke die Ferse des genannten Standbeins kontrolliert auf der Stufe.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_calf_raise_single"
+    },
+    {
+      "name": "Wadenheben beidbeinig",
+      "beschreibung": "Drücke dich gleichmäßig auf beide Fußballen. Halte oben kurz und senke die Fersen langsam.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_calf_raise"
+    },
+    {
+      "name": "Wadenheben rechts",
+      "beschreibung": "Stütze dich mit der freien Hand ab. Hebe und senke die Ferse des genannten Standbeins kontrolliert auf der Stufe.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_calf_raise_single"
+    },
+    {
+      "name": "Wadenheben links",
+      "beschreibung": "Stütze dich mit der freien Hand ab. Hebe und senke die Ferse des genannten Standbeins kontrolliert auf der Stufe.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_calf_raise_single"
+    },
+    {
+      "name": "Sumo-Kniebeuge",
+      "beschreibung": "Stelle die Füße breit auf und halte die Hantel zwischen den Beinen. Beuge Knie und Hüfte und richte dich kontrolliert auf.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_sumo_squat"
+    },
+    {
+      "name": "Seitlicher Ausfallschritt rechts",
+      "beschreibung": "Steige zur genannten Seite aus, schiebe die Hüfte zurück und drücke dich mit dem gebeugten Bein wieder zur Mitte.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_lateral_lunge"
+    },
+    {
+      "name": "Seitlicher Ausfallschritt links",
+      "beschreibung": "Steige zur genannten Seite aus, schiebe die Hüfte zurück und drücke dich mit dem gebeugten Bein wieder zur Mitte.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_lateral_lunge"
+    },
+    {
+      "name": "Sumo-Kniebeuge",
+      "beschreibung": "Stelle die Füße breit auf und halte die Hantel zwischen den Beinen. Beuge Knie und Hüfte und richte dich kontrolliert auf.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_sumo_squat"
+    },
+    {
+      "name": "Seitlicher Ausfallschritt rechts",
+      "beschreibung": "Steige zur genannten Seite aus, schiebe die Hüfte zurück und drücke dich mit dem gebeugten Bein wieder zur Mitte.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_lateral_lunge"
+    },
+    {
+      "name": "Seitlicher Ausfallschritt links",
+      "beschreibung": "Steige zur genannten Seite aus, schiebe die Hüfte zurück und drücke dich mit dem gebeugten Bein wieder zur Mitte.",
+      "workS": 35,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "db_lateral_lunge"
+    }
+  ]
+}

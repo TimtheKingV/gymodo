@@ -1,0 +1,108 @@
+{
+  "key": "kettlebell-hintere-kette-ohne-kniebeugen-und-ausfallschritte",
+  "titel": "Kettlebell · Hintere Kette ohne Kniebeugen & Ausfallschritte",
+  "beschreibung": "Nach Kreuzheben und freiem Rudern wechselt der Ablauf einmal auf den Boden. Brücken und Dead Bug erfolgen ohne Gewicht. 1 Kettlebell, Matte optional.",
+  "level": "mittel",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=O24KNtgAhw0",
+    "kanal": "Workout With Roxanne"
+  },
+  "schritte": [
+    {
+      "name": "Kettlebell-Deadlift",
+      "beschreibung": "Greife die Kugel zwischen den Füßen mit beiden Händen. Richte dich über Beine und Hüfte auf und setze die Kugel ruhig zurück.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_deadlift"
+    },
+    {
+      "name": "Vorgebeugtes Rudern rechts",
+      "beschreibung": "Stütze die freie Hand am eigenen Oberschenkel ab. Ziehe die Kugel zur Flanke und senke sie ruhig. Die Brust bleibt zum Boden gerichtet.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_row_bent_single"
+    },
+    {
+      "name": "Vorgebeugtes Rudern links",
+      "beschreibung": "Stütze die freie Hand am eigenen Oberschenkel ab. Ziehe die Kugel zur Flanke und senke sie ruhig. Die Brust bleibt zum Boden gerichtet.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_row_bent_single"
+    },
+    {
+      "name": "Kettlebell-Deadlift",
+      "beschreibung": "Greife die Kugel zwischen den Füßen mit beiden Händen. Richte dich über Beine und Hüfte auf und setze die Kugel ruhig zurück.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_deadlift"
+    },
+    {
+      "name": "Vorgebeugtes Rudern rechts",
+      "beschreibung": "Stütze die freie Hand am eigenen Oberschenkel ab. Ziehe die Kugel zur Flanke und senke sie ruhig. Die Brust bleibt zum Boden gerichtet.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_row_bent_single"
+    },
+    {
+      "name": "Vorgebeugtes Rudern links",
+      "beschreibung": "Stütze die freie Hand am eigenen Oberschenkel ab. Ziehe die Kugel zur Flanke und senke sie ruhig. Die Brust bleibt zum Boden gerichtet.",
+      "workS": 40,
+      "restS": 45,
+      "istWarmup": false,
+      "uebung": "kb_row_bent_single"
+    },
+    {
+      "name": "Einbeinige Glute Bridge rechts",
+      "beschreibung": "Der genannte Fuß bleibt aufgestellt. Hebe und senke das Becken, ohne zur freien Seite zu kippen.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_glute_bridge_single"
+    },
+    {
+      "name": "Einbeinige Glute Bridge links",
+      "beschreibung": "Der genannte Fuß bleibt aufgestellt. Hebe und senke das Becken, ohne zur freien Seite zu kippen.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_glute_bridge_single"
+    },
+    {
+      "name": "Dead Bug",
+      "beschreibung": "Strecke in Rückenlage den gegenüberliegenden Arm und das Bein aus. Bleib im Rumpf stabil und wechsle die Seite.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_dead_bug"
+    },
+    {
+      "name": "Einbeinige Glute Bridge rechts",
+      "beschreibung": "Der genannte Fuß bleibt aufgestellt. Hebe und senke das Becken, ohne zur freien Seite zu kippen.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_glute_bridge_single"
+    },
+    {
+      "name": "Einbeinige Glute Bridge links",
+      "beschreibung": "Der genannte Fuß bleibt aufgestellt. Hebe und senke das Becken, ohne zur freien Seite zu kippen.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_glute_bridge_single"
+    },
+    {
+      "name": "Dead Bug",
+      "beschreibung": "Strecke in Rückenlage den gegenüberliegenden Arm und das Bein aus. Bleib im Rumpf stabil und wechsle die Seite.",
+      "workS": 40,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_dead_bug"
+    }
+  ]
+}

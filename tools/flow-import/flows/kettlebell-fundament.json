@@ -1,0 +1,148 @@
+{
+  "key": "kettlebell-fundament",
+  "titel": "Kettlebell Fundament",
+  "beschreibung": "Grundmuster mit einer Kettlebell, ohne Swing, Clean oder Snatch. Beim Rudern und Drücken ist jede Seite ein eigener Schritt.",
+  "level": "einsteiger",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=ptdB52ggDvo",
+    "kanal": "Samuel Jordan"
+  },
+  "schritte": [
+    {
+      "name": "Kniebeuge",
+      "beschreibung": "Setz die Hüfte nach hinten und drück dich über den ganzen Fuß wieder hoch.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": true,
+      "uebung": "bw_squat"
+    },
+    {
+      "name": "Glute Bridge",
+      "beschreibung": "Stell die Füße auf. Heb das Becken, bis Oberschenkel und Oberkörper eine Linie bilden.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": true,
+      "uebung": "bw_glute_bridge"
+    },
+    {
+      "name": "Ausfallschritt – rückwärts",
+      "beschreibung": "Mach einen Schritt zurück, senk dich kontrolliert und komm wieder in den Stand. Wechsle das Bein.",
+      "workS": 30,
+      "restS": 25,
+      "istWarmup": true,
+      "uebung": "bw_reverse_lunge"
+    },
+    {
+      "name": "Kreuzheben",
+      "beschreibung": "Greif die Kugel zwischen den Füßen mit beiden Händen und richte Hüfte und Knie gemeinsam auf.",
+      "workS": 35,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "kb_deadlift"
+    },
+    {
+      "name": "Goblet Squat",
+      "beschreibung": "Halte die Kugel mit beiden Händen vor der Brust und setz dich kontrolliert in die Kniebeuge.",
+      "workS": 35,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "kb_goblet_squat"
+    },
+    {
+      "name": "Rudern – einarmig, abgestützt · rechts",
+      "beschreibung": "Nur rechts arbeiten. Stütz die freie Hand und das gleichseitige Knie auf der Bank ab. Zieh die Kugel seitlich zum Rumpf.",
+      "workS": 35,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "kb_row_supported"
+    },
+    {
+      "name": "Rudern – einarmig, abgestützt · links",
+      "beschreibung": "Nur links arbeiten. Stütz die freie Hand und das gleichseitige Knie auf der Bank ab. Zieh die Kugel seitlich zum Rumpf.",
+      "workS": 35,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "kb_row_supported"
+    },
+    {
+      "name": "Schulterdrücken – einarmig · rechts",
+      "beschreibung": "Nur rechts arbeiten. Drück die Kugel aus Schulterhöhe nach oben. Bleib aufrecht und lass die Knie ruhig.",
+      "workS": 35,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "kb_press_single"
+    },
+    {
+      "name": "Schulterdrücken – einarmig · links",
+      "beschreibung": "Nur links arbeiten. Drück die Kugel aus Schulterhöhe nach oben. Bleib aufrecht und lass die Knie ruhig.",
+      "workS": 35,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "kb_press_single"
+    },
+    {
+      "name": "Plank",
+      "beschreibung": "Stütz dich auf die Unterarme, bleib lang und atme weiter.",
+      "workS": 35,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "bw_plank"
+    },
+    {
+      "name": "Kreuzheben",
+      "beschreibung": "Greif die Kugel zwischen den Füßen mit beiden Händen und richte Hüfte und Knie gemeinsam auf.",
+      "workS": 35,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "kb_deadlift"
+    },
+    {
+      "name": "Goblet Squat",
+      "beschreibung": "Halte die Kugel mit beiden Händen vor der Brust und setz dich kontrolliert in die Kniebeuge.",
+      "workS": 35,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "kb_goblet_squat"
+    },
+    {
+      "name": "Rudern – einarmig, abgestützt · rechts",
+      "beschreibung": "Nur rechts arbeiten. Stütz die freie Hand und das gleichseitige Knie auf der Bank ab. Zieh die Kugel seitlich zum Rumpf.",
+      "workS": 35,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "kb_row_supported"
+    },
+    {
+      "name": "Rudern – einarmig, abgestützt · links",
+      "beschreibung": "Nur links arbeiten. Stütz die freie Hand und das gleichseitige Knie auf der Bank ab. Zieh die Kugel seitlich zum Rumpf.",
+      "workS": 35,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "kb_row_supported"
+    },
+    {
+      "name": "Schulterdrücken – einarmig · rechts",
+      "beschreibung": "Nur rechts arbeiten. Drück die Kugel aus Schulterhöhe nach oben. Bleib aufrecht und lass die Knie ruhig.",
+      "workS": 35,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "kb_press_single"
+    },
+    {
+      "name": "Schulterdrücken – einarmig · links",
+      "beschreibung": "Nur links arbeiten. Drück die Kugel aus Schulterhöhe nach oben. Bleib aufrecht und lass die Knie ruhig.",
+      "workS": 35,
+      "restS": 30,
+      "istWarmup": false,
+      "uebung": "kb_press_single"
+    },
+    {
+      "name": "Plank",
+      "beschreibung": "Stütz dich auf die Unterarme, bleib lang und atme weiter.",
+      "workS": 35,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_plank"
+    }
+  ]
+}

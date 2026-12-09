@@ -1,0 +1,92 @@
+{
+  "key": "indoor-walk-tempowechsel",
+  "titel": "Indoor-Walk · Tempowechsel",
+  "beschreibung": "Jede Minute wechselt das Tempo. Der Grundschritt bleibt gleich und ein Fuß behält immer Bodenkontakt. Komplett im Stand.",
+  "level": "einsteiger",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=hVYdL-66KD8",
+    "kanal": "growwithjo"
+  },
+  "schritte": [
+    {
+      "name": "Marschieren locker",
+      "beschreibung": "Gehe locker auf der Stelle. Schwinge die Arme gegengleich und halte immer einen Fuß am Boden.",
+      "workS": 60,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_march_in_place"
+    },
+    {
+      "name": "Marschieren zügig",
+      "beschreibung": "Verkürze die Schritte und erhöhe das Tempo. Gehe auf der Stelle. Schwinge die Arme gegengleich und halte immer einen Fuß am Boden.",
+      "workS": 60,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_march_in_place"
+    },
+    {
+      "name": "Marschieren locker",
+      "beschreibung": "Gehe locker auf der Stelle. Schwinge die Arme gegengleich und halte immer einen Fuß am Boden.",
+      "workS": 60,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_march_in_place"
+    },
+    {
+      "name": "Marschieren zügig",
+      "beschreibung": "Verkürze die Schritte und erhöhe das Tempo. Gehe auf der Stelle. Schwinge die Arme gegengleich und halte immer einen Fuß am Boden.",
+      "workS": 60,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_march_in_place"
+    },
+    {
+      "name": "Marschieren locker",
+      "beschreibung": "Gehe locker auf der Stelle. Schwinge die Arme gegengleich und halte immer einen Fuß am Boden.",
+      "workS": 60,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_march_in_place"
+    },
+    {
+      "name": "Marschieren zügig",
+      "beschreibung": "Verkürze die Schritte und erhöhe das Tempo. Gehe auf der Stelle. Schwinge die Arme gegengleich und halte immer einen Fuß am Boden.",
+      "workS": 60,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_march_in_place"
+    },
+    {
+      "name": "Marschieren locker",
+      "beschreibung": "Gehe locker auf der Stelle. Schwinge die Arme gegengleich und halte immer einen Fuß am Boden.",
+      "workS": 60,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_march_in_place"
+    },
+    {
+      "name": "Marschieren zügig",
+      "beschreibung": "Verkürze die Schritte und erhöhe das Tempo. Gehe auf der Stelle. Schwinge die Arme gegengleich und halte immer einen Fuß am Boden.",
+      "workS": 60,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_march_in_place"
+    },
+    {
+      "name": "Marschieren locker",
+      "beschreibung": "Gehe locker auf der Stelle. Schwinge die Arme gegengleich und halte immer einen Fuß am Boden.",
+      "workS": 60,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_march_in_place"
+    },
+    {
+      "name": "Marschieren zügig",
+      "beschreibung": "Verkürze die Schritte und erhöhe das Tempo. Gehe auf der Stelle. Schwinge die Arme gegengleich und halte immer einen Fuß am Boden.",
+      "workS": 60,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_march_in_place"
+    }
+  ]
+}

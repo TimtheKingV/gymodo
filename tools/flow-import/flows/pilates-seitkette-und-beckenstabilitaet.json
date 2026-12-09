@@ -1,0 +1,108 @@
+{
+  "key": "pilates-seitkette-und-beckenstabilitaet",
+  "titel": "Pilates · Seitkette & Beckenstabilität",
+  "beschreibung": "Clamshell und kniender Seitstütz bleiben je Seite zusammen. Anschließend geht es über die Bauchlage in die Rückenlage. Matte optional.",
+  "level": "mittel",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=iDZSJf46N6w",
+    "kanal": "Heather Robertson"
+  },
+  "schritte": [
+    {
+      "name": "Clamshell rechts",
+      "beschreibung": "Öffne in Seitlage das obere Knie und schließe es wieder. Die Fersen bleiben zusammen, das Becken bleibt ruhig.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_clamshell"
+    },
+    {
+      "name": "Knie-Seitstütz rechts",
+      "beschreibung": "Stütze dich auf den Unterarm und die angewinkelten Knie der genannten Seite. Hebe und halte das Becken.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_side_plank_knee"
+    },
+    {
+      "name": "Clamshell links",
+      "beschreibung": "Öffne in Seitlage das obere Knie und schließe es wieder. Die Fersen bleiben zusammen, das Becken bleibt ruhig.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_clamshell"
+    },
+    {
+      "name": "Knie-Seitstütz links",
+      "beschreibung": "Stütze dich auf den Unterarm und die angewinkelten Knie der genannten Seite. Hebe und halte das Becken.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_side_plank_knee"
+    },
+    {
+      "name": "Y-Heben in Bauchlage",
+      "beschreibung": "Strecke die Arme in Y-Form schräg nach vorn. Hebe die Hände leicht an und lege sie langsam wieder ab.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_y_raise_prone"
+    },
+    {
+      "name": "Brückenmarsch",
+      "beschreibung": "Halte das Becken in der Brücke stabil. Löse einen Fuß leicht, setze ihn ab und wechsle dann die Seite.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_glute_bridge_march"
+    },
+    {
+      "name": "Clamshell rechts",
+      "beschreibung": "Öffne in Seitlage das obere Knie und schließe es wieder. Die Fersen bleiben zusammen, das Becken bleibt ruhig.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_clamshell"
+    },
+    {
+      "name": "Knie-Seitstütz rechts",
+      "beschreibung": "Stütze dich auf den Unterarm und die angewinkelten Knie der genannten Seite. Hebe und halte das Becken.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_side_plank_knee"
+    },
+    {
+      "name": "Clamshell links",
+      "beschreibung": "Öffne in Seitlage das obere Knie und schließe es wieder. Die Fersen bleiben zusammen, das Becken bleibt ruhig.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_clamshell"
+    },
+    {
+      "name": "Knie-Seitstütz links",
+      "beschreibung": "Stütze dich auf den Unterarm und die angewinkelten Knie der genannten Seite. Hebe und halte das Becken.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_side_plank_knee"
+    },
+    {
+      "name": "Y-Heben in Bauchlage",
+      "beschreibung": "Strecke die Arme in Y-Form schräg nach vorn. Hebe die Hände leicht an und lege sie langsam wieder ab.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_y_raise_prone"
+    },
+    {
+      "name": "Brückenmarsch",
+      "beschreibung": "Halte das Becken in der Brücke stabil. Löse einen Fuß leicht, setze ihn ab und wechsle dann die Seite.",
+      "workS": 35,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_glute_bridge_march"
+    }
+  ]
+}

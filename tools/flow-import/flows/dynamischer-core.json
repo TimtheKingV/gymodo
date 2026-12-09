@@ -1,0 +1,108 @@
+{
+  "key": "dynamischer-core",
+  "titel": "Dynamischer Core",
+  "beschreibung": "Beinheben, Einrollen des Beckens und Rotation sind getrennte Übungen. Der Unterarmstütz schließt jede Runde ab. Matte optional.",
+  "level": "mittel",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=2ffdTD6la3A",
+    "kanal": "Dan the HIIT Man"
+  },
+  "schritte": [
+    {
+      "name": "Dead Bug",
+      "beschreibung": "Strecke in Rückenlage den gegenüberliegenden Arm und das Bein aus. Bleib im Rumpf stabil und wechsle die Seite.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": true,
+      "uebung": "bw_dead_bug"
+    },
+    {
+      "name": "Glute Bridge",
+      "beschreibung": "Hebe das Becken über den Druck der Füße an. Halte das Becken gerade und senke es wieder ab.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": true,
+      "uebung": "bw_glute_bridge"
+    },
+    {
+      "name": "Beinheben in Rückenlage",
+      "beschreibung": "Hebe und senke die Beine langsam. Kehre um, bevor sich der untere Rücken von der Matte löst.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_leg_raise_lying"
+    },
+    {
+      "name": "Reverse Crunch",
+      "beschreibung": "Ziehe die gebeugten Knie zum Rumpf und rolle das Becken leicht auf. Senke es ohne Schwung zurück.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_reverse_crunch"
+    },
+    {
+      "name": "Russian Twist",
+      "beschreibung": "Bleib im Sitzen lang im Rücken und drehe den Brustkorb kontrolliert von Seite zu Seite.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_russian_twist"
+    },
+    {
+      "name": "Bicycle Crunch",
+      "beschreibung": "Drehe den Brustkorb zum gegenüberliegenden Knie und strecke das freie Bein. Wechsle ruhig die Seite.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_bicycle_crunch"
+    },
+    {
+      "name": "Unterarmstütz",
+      "beschreibung": "Stütze die Unterarme unter den Schultern auf. Halte Schulter, Hüfte und Füße in einer Linie und atme ruhig.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_plank"
+    },
+    {
+      "name": "Beinheben in Rückenlage",
+      "beschreibung": "Hebe und senke die Beine langsam. Kehre um, bevor sich der untere Rücken von der Matte löst.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_leg_raise_lying"
+    },
+    {
+      "name": "Reverse Crunch",
+      "beschreibung": "Ziehe die gebeugten Knie zum Rumpf und rolle das Becken leicht auf. Senke es ohne Schwung zurück.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_reverse_crunch"
+    },
+    {
+      "name": "Russian Twist",
+      "beschreibung": "Bleib im Sitzen lang im Rücken und drehe den Brustkorb kontrolliert von Seite zu Seite.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_russian_twist"
+    },
+    {
+      "name": "Bicycle Crunch",
+      "beschreibung": "Drehe den Brustkorb zum gegenüberliegenden Knie und strecke das freie Bein. Wechsle ruhig die Seite.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_bicycle_crunch"
+    },
+    {
+      "name": "Unterarmstütz",
+      "beschreibung": "Stütze die Unterarme unter den Schultern auf. Halte Schulter, Hüfte und Füße in einer Linie und atme ruhig.",
+      "workS": 35,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_plank"
+    }
+  ]
+}

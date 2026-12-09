@@ -1,0 +1,132 @@
+{
+  "key": "kettlebell-ganzkoerper-kraftpyramide-ohne-spruenge",
+  "titel": "Kettlebell · Ganzkörper · Kraftpyramide ohne Sprünge",
+  "beschreibung": "Die Pyramide wächst von einem auf fünf Intervalle und wird dann wieder kürzer. Zwischen den Stufen liegen 40 Sekunden Pause. 1 Kettlebell, freie Standfläche.",
+  "level": "mittel",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=CTocEi6Htho",
+    "kanal": "Nourish Move Love"
+  },
+  "schritte": [
+    {
+      "name": "Kettlebell-Deadlift",
+      "beschreibung": "Greife die Kugel zwischen den Füßen mit beiden Händen. Richte dich über Beine und Hüfte auf und setze die Kugel ruhig zurück.",
+      "workS": 30,
+      "restS": 40,
+      "istWarmup": false,
+      "uebung": "kb_deadlift"
+    },
+    {
+      "name": "Kettlebell-Deadlift",
+      "beschreibung": "Greife die Kugel zwischen den Füßen mit beiden Händen. Richte dich über Beine und Hüfte auf und setze die Kugel ruhig zurück.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "kb_deadlift"
+    },
+    {
+      "name": "Rückwärts-Ausfallschritt rechts",
+      "beschreibung": "Halte die Kugel vor der Brust. Das genannte Bein bleibt vorn. Steige mit dem anderen Fuß zurück und richte dich wieder auf.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "kb_reverse_lunge"
+    },
+    {
+      "name": "Rückwärts-Ausfallschritt links",
+      "beschreibung": "Halte die Kugel vor der Brust. Das genannte Bein bleibt vorn. Steige mit dem anderen Fuß zurück und richte dich wieder auf.",
+      "workS": 30,
+      "restS": 40,
+      "istWarmup": false,
+      "uebung": "kb_reverse_lunge"
+    },
+    {
+      "name": "Kettlebell-Deadlift",
+      "beschreibung": "Greife die Kugel zwischen den Füßen mit beiden Händen. Richte dich über Beine und Hüfte auf und setze die Kugel ruhig zurück.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "kb_deadlift"
+    },
+    {
+      "name": "Rückwärts-Ausfallschritt rechts",
+      "beschreibung": "Halte die Kugel vor der Brust. Das genannte Bein bleibt vorn. Steige mit dem anderen Fuß zurück und richte dich wieder auf.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "kb_reverse_lunge"
+    },
+    {
+      "name": "Rückwärts-Ausfallschritt links",
+      "beschreibung": "Halte die Kugel vor der Brust. Das genannte Bein bleibt vorn. Steige mit dem anderen Fuß zurück und richte dich wieder auf.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "kb_reverse_lunge"
+    },
+    {
+      "name": "Vorgebeugtes Rudern rechts",
+      "beschreibung": "Stütze die freie Hand am eigenen Oberschenkel ab. Ziehe die Kugel zur Flanke und senke sie ruhig. Die Brust bleibt zum Boden gerichtet.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "kb_row_bent_single"
+    },
+    {
+      "name": "Vorgebeugtes Rudern links",
+      "beschreibung": "Stütze die freie Hand am eigenen Oberschenkel ab. Ziehe die Kugel zur Flanke und senke sie ruhig. Die Brust bleibt zum Boden gerichtet.",
+      "workS": 30,
+      "restS": 40,
+      "istWarmup": false,
+      "uebung": "kb_row_bent_single"
+    },
+    {
+      "name": "Rückwärts-Ausfallschritt rechts",
+      "beschreibung": "Halte die Kugel vor der Brust. Das genannte Bein bleibt vorn. Steige mit dem anderen Fuß zurück und richte dich wieder auf.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "kb_reverse_lunge"
+    },
+    {
+      "name": "Rückwärts-Ausfallschritt links",
+      "beschreibung": "Halte die Kugel vor der Brust. Das genannte Bein bleibt vorn. Steige mit dem anderen Fuß zurück und richte dich wieder auf.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "kb_reverse_lunge"
+    },
+    {
+      "name": "Vorgebeugtes Rudern rechts",
+      "beschreibung": "Stütze die freie Hand am eigenen Oberschenkel ab. Ziehe die Kugel zur Flanke und senke sie ruhig. Die Brust bleibt zum Boden gerichtet.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "kb_row_bent_single"
+    },
+    {
+      "name": "Vorgebeugtes Rudern links",
+      "beschreibung": "Stütze die freie Hand am eigenen Oberschenkel ab. Ziehe die Kugel zur Flanke und senke sie ruhig. Die Brust bleibt zum Boden gerichtet.",
+      "workS": 30,
+      "restS": 40,
+      "istWarmup": false,
+      "uebung": "kb_row_bent_single"
+    },
+    {
+      "name": "Vorgebeugtes Rudern rechts",
+      "beschreibung": "Stütze die freie Hand am eigenen Oberschenkel ab. Ziehe die Kugel zur Flanke und senke sie ruhig. Die Brust bleibt zum Boden gerichtet.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "kb_row_bent_single"
+    },
+    {
+      "name": "Vorgebeugtes Rudern links",
+      "beschreibung": "Stütze die freie Hand am eigenen Oberschenkel ab. Ziehe die Kugel zur Flanke und senke sie ruhig. Die Brust bleibt zum Boden gerichtet.",
+      "workS": 30,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "kb_row_bent_single"
+    }
+  ]
+}

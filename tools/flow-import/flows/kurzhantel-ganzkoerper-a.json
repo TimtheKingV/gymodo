@@ -1,0 +1,164 @@
+{
+  "key": "kurzhantel-ganzkoerper-a",
+  "titel": "Kurzhantel Ganzkörper A",
+  "beschreibung": "Zwei ruhige Runden für Beine, Rücken, Schultern, Brust und Rumpf. Für die Schulterübung dürfen die Gewichte leichter sein.",
+  "level": "einsteiger",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=l9_SoClAO5g",
+    "kanal": "Caroline Girvan"
+  },
+  "schritte": [
+    {
+      "name": "Kniebeuge",
+      "beschreibung": "Setz die Hüfte nach hinten und drück dich über den ganzen Fuß wieder hoch.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": true,
+      "uebung": "bw_squat"
+    },
+    {
+      "name": "Glute Bridge",
+      "beschreibung": "Stell die Füße auf. Heb das Becken, bis Oberschenkel und Oberkörper eine Linie bilden.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": true,
+      "uebung": "bw_glute_bridge"
+    },
+    {
+      "name": "Rudern – vorgebeugt · leicht",
+      "beschreibung": "Zum Aufwärmen leichte Hanteln wählen. Beug dich aus der Hüfte nach vorn. Zieh die Ellenbogen neben den Rumpf nach hinten.",
+      "workS": 30,
+      "restS": 30,
+      "istWarmup": true,
+      "uebung": "db_row_bent"
+    },
+    {
+      "name": "Goblet Squat",
+      "beschreibung": "Halte eine Hantel vor der Brust und geh in eine kontrollierte Kniebeuge.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_goblet_squat"
+    },
+    {
+      "name": "Rudern – vorgebeugt",
+      "beschreibung": "Beug dich aus der Hüfte nach vorn. Zieh die Ellenbogen neben den Rumpf nach hinten.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_row_bent"
+    },
+    {
+      "name": "Rumänisches Kreuzheben",
+      "beschreibung": "Schieb die Hüfte zurück und führ die Hanteln dicht an den Beinen. Richte dich kontrolliert auf.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_romanian_deadlift"
+    },
+    {
+      "name": "Liegestütz – kniend",
+      "beschreibung": "Stütz dich auf Hände und Knie. Senk Brust und Hüfte gemeinsam und drück dich zurück.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_pushup_knee"
+    },
+    {
+      "name": "Ausfallschritt – rückwärts",
+      "beschreibung": "Lass die Hanteln seitlich hängen. Setz einen Fuß zurück und wechsle nach jeder Wiederholung.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_reverse_lunge"
+    },
+    {
+      "name": "Schulterdrücken – stehend",
+      "beschreibung": "Drück die Hanteln von Schulterhöhe nach oben, ohne Schwung aus den Knien.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_press_standing"
+    },
+    {
+      "name": "Dead Bug",
+      "beschreibung": "Streck aus der Rückenlage einen Arm und das gegenüberliegende Bein. Wechsle, ohne den Rücken anzuheben.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_dead_bug"
+    },
+    {
+      "name": "Plank",
+      "beschreibung": "Stütz dich auf die Unterarme, bleib lang und atme weiter.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_plank"
+    },
+    {
+      "name": "Goblet Squat",
+      "beschreibung": "Halte eine Hantel vor der Brust und geh in eine kontrollierte Kniebeuge.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_goblet_squat"
+    },
+    {
+      "name": "Rudern – vorgebeugt",
+      "beschreibung": "Beug dich aus der Hüfte nach vorn. Zieh die Ellenbogen neben den Rumpf nach hinten.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_row_bent"
+    },
+    {
+      "name": "Rumänisches Kreuzheben",
+      "beschreibung": "Schieb die Hüfte zurück und führ die Hanteln dicht an den Beinen. Richte dich kontrolliert auf.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_romanian_deadlift"
+    },
+    {
+      "name": "Liegestütz – kniend",
+      "beschreibung": "Stütz dich auf Hände und Knie. Senk Brust und Hüfte gemeinsam und drück dich zurück.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_pushup_knee"
+    },
+    {
+      "name": "Ausfallschritt – rückwärts",
+      "beschreibung": "Lass die Hanteln seitlich hängen. Setz einen Fuß zurück und wechsle nach jeder Wiederholung.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_reverse_lunge"
+    },
+    {
+      "name": "Schulterdrücken – stehend",
+      "beschreibung": "Drück die Hanteln von Schulterhöhe nach oben, ohne Schwung aus den Knien.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_press_standing"
+    },
+    {
+      "name": "Dead Bug",
+      "beschreibung": "Streck aus der Rückenlage einen Arm und das gegenüberliegende Bein. Wechsle, ohne den Rücken anzuheben.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_dead_bug"
+    },
+    {
+      "name": "Plank",
+      "beschreibung": "Stütz dich auf die Unterarme, bleib lang und atme weiter.",
+      "workS": 40,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_plank"
+    }
+  ]
+}

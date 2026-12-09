@@ -16,6 +16,12 @@ describe("Kamera-Zuordnung", () => {
     "bw_burpee_slow", "bw_jumping_jack", "bw_squat_pulse",
     "bw_lunge_kick", "bw_leg_drop_pull", "bw_broad_jump_touch", "bw_squat_floor_touch", "bw_skater_jump",
     "bw_burpee_jump", "bw_squat_jump",
+    // Flow-Paket vom 9.12.2026: neue Wiederholungsuebungen noch ohne Kameraprofil.
+    "band_supine_hip_abduction", "band_fire_hydrant", "band_glute_bridge", "band_squat", "band_pull_apart",
+    "bw_thread_the_needle", "bw_donkey_kick", "bw_supine_heel_tap", "bw_inchworm", "db_glute_bridge",
+    "db_crunch_chest_loaded", "db_floor_fly", "db_floor_press", "db_wood_chop_high_low",
+    "db_triceps_extension_floor", "kb_goblet_curl", "kb_triceps_extension_overhead", "kb_floor_press_single",
+    "kb_row_bent_single",
   ]);
   it("deckt genau die Uebungen mit Wiederholungen ab", () => {
     const reps = katalog.exercises

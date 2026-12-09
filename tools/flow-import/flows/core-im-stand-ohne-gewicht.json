@@ -1,0 +1,76 @@
+{
+  "key": "core-im-stand-ohne-gewicht",
+  "titel": "Core im Stand ohne Gewicht",
+  "beschreibung": "Das diagonale Knieheben erfolgt pro Seite. Dazwischen steht die Kniebeuge, zum Schluss folgt Marschieren. Komplett im Stand.",
+  "level": "mittel",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=KBlNwpGhsis",
+    "kanal": "Nourish Move Love"
+  },
+  "schritte": [
+    {
+      "name": "Diagonales Knieheben rechts",
+      "beschreibung": "Hebe das genannte Knie und drehe den Oberkörper leicht zu ihm. Setze den Fuß wieder ab und richte dich aus.",
+      "workS": 35,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "bw_standing_cross_knee"
+    },
+    {
+      "name": "Kniebeuge mit Bodenreichbewegung",
+      "beschreibung": "Beuge Knie und Hüfte. Reiche mit den Händen Richtung Boden und richte dich über die ganzen Füße wieder auf.",
+      "workS": 35,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "bw_squat_floor_touch"
+    },
+    {
+      "name": "Diagonales Knieheben links",
+      "beschreibung": "Hebe das genannte Knie und drehe den Oberkörper leicht zu ihm. Setze den Fuß wieder ab und richte dich aus.",
+      "workS": 35,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "bw_standing_cross_knee"
+    },
+    {
+      "name": "Marschieren",
+      "beschreibung": "Gehe auf der Stelle. Schwinge die Arme gegengleich und halte immer einen Fuß am Boden.",
+      "workS": 35,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "bw_march_in_place"
+    },
+    {
+      "name": "Diagonales Knieheben rechts",
+      "beschreibung": "Hebe das genannte Knie und drehe den Oberkörper leicht zu ihm. Setze den Fuß wieder ab und richte dich aus.",
+      "workS": 35,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "bw_standing_cross_knee"
+    },
+    {
+      "name": "Kniebeuge mit Bodenreichbewegung",
+      "beschreibung": "Beuge Knie und Hüfte. Reiche mit den Händen Richtung Boden und richte dich über die ganzen Füße wieder auf.",
+      "workS": 35,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "bw_squat_floor_touch"
+    },
+    {
+      "name": "Diagonales Knieheben links",
+      "beschreibung": "Hebe das genannte Knie und drehe den Oberkörper leicht zu ihm. Setze den Fuß wieder ab und richte dich aus.",
+      "workS": 35,
+      "restS": 15,
+      "istWarmup": false,
+      "uebung": "bw_standing_cross_knee"
+    },
+    {
+      "name": "Marschieren",
+      "beschreibung": "Gehe auf der Stelle. Schwinge die Arme gegengleich und halte immer einen Fuß am Boden.",
+      "workS": 35,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_march_in_place"
+    }
+  ]
+}

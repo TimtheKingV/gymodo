@@ -1,0 +1,156 @@
+{
+  "key": "beine-po-basis",
+  "titel": "Beine & Po: Kraft ohne Sprünge",
+  "beschreibung": "Kniebeuge, Hüftknick und einseitige Beinarbeit, dazu Glute Bridge am Boden. Beim Rückwärts-Ausfallschritt wechselst du nach jeder Wiederholung das Bein.",
+  "level": "mittel",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=R2QHkmtvRWA",
+    "kanal": "Heather Robertson"
+  },
+  "schritte": [
+    {
+      "name": "Kniebeuge",
+      "beschreibung": "Setz die Hüfte nach hinten und drück dich über den ganzen Fuß wieder hoch.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": true,
+      "uebung": "bw_squat"
+    },
+    {
+      "name": "Glute Bridge",
+      "beschreibung": "Stell die Füße auf. Heb das Becken, bis Oberschenkel und Oberkörper eine Linie bilden.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": true,
+      "uebung": "bw_glute_bridge"
+    },
+    {
+      "name": "Ausfallschritt – rückwärts",
+      "beschreibung": "Mach einen Schritt zurück, senk dich kontrolliert und komm wieder in den Stand. Wechsle das Bein.",
+      "workS": 35,
+      "restS": 20,
+      "istWarmup": true,
+      "uebung": "bw_reverse_lunge"
+    },
+    {
+      "name": "Goblet Squat",
+      "beschreibung": "Halte eine Hantel vor der Brust und geh in eine kontrollierte Kniebeuge.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_goblet_squat"
+    },
+    {
+      "name": "Rumänisches Kreuzheben",
+      "beschreibung": "Schieb die Hüfte zurück und führ die Hanteln dicht an den Beinen. Richte dich kontrolliert auf.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_romanian_deadlift"
+    },
+    {
+      "name": "Ausfallschritt – rückwärts",
+      "beschreibung": "Lass die Hanteln seitlich hängen. Setz einen Fuß zurück und wechsle nach jeder Wiederholung.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_reverse_lunge"
+    },
+    {
+      "name": "Wadenheben – stehend",
+      "beschreibung": "Heb die Fersen und senk sie langsam ab. Für mehr Stabilität kannst du eine Hantel weglassen und dich leicht abstützen.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_calf_raise"
+    },
+    {
+      "name": "Glute Bridge",
+      "beschreibung": "Stell die Füße auf. Heb das Becken, bis Oberschenkel und Oberkörper eine Linie bilden.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_glute_bridge"
+    },
+    {
+      "name": "Goblet Squat",
+      "beschreibung": "Halte eine Hantel vor der Brust und geh in eine kontrollierte Kniebeuge.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_goblet_squat"
+    },
+    {
+      "name": "Rumänisches Kreuzheben",
+      "beschreibung": "Schieb die Hüfte zurück und führ die Hanteln dicht an den Beinen. Richte dich kontrolliert auf.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_romanian_deadlift"
+    },
+    {
+      "name": "Ausfallschritt – rückwärts",
+      "beschreibung": "Lass die Hanteln seitlich hängen. Setz einen Fuß zurück und wechsle nach jeder Wiederholung.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_reverse_lunge"
+    },
+    {
+      "name": "Wadenheben – stehend",
+      "beschreibung": "Heb die Fersen und senk sie langsam ab. Für mehr Stabilität kannst du eine Hantel weglassen und dich leicht abstützen.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_calf_raise"
+    },
+    {
+      "name": "Glute Bridge",
+      "beschreibung": "Stell die Füße auf. Heb das Becken, bis Oberschenkel und Oberkörper eine Linie bilden.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "bw_glute_bridge"
+    },
+    {
+      "name": "Goblet Squat",
+      "beschreibung": "Halte eine Hantel vor der Brust und geh in eine kontrollierte Kniebeuge.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_goblet_squat"
+    },
+    {
+      "name": "Rumänisches Kreuzheben",
+      "beschreibung": "Schieb die Hüfte zurück und führ die Hanteln dicht an den Beinen. Richte dich kontrolliert auf.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_romanian_deadlift"
+    },
+    {
+      "name": "Ausfallschritt – rückwärts",
+      "beschreibung": "Lass die Hanteln seitlich hängen. Setz einen Fuß zurück und wechsle nach jeder Wiederholung.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_reverse_lunge"
+    },
+    {
+      "name": "Wadenheben – stehend",
+      "beschreibung": "Heb die Fersen und senk sie langsam ab. Für mehr Stabilität kannst du eine Hantel weglassen und dich leicht abstützen.",
+      "workS": 40,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "db_calf_raise"
+    },
+    {
+      "name": "Glute Bridge",
+      "beschreibung": "Stell die Füße auf. Heb das Becken, bis Oberschenkel und Oberkörper eine Linie bilden.",
+      "workS": 40,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_glute_bridge"
+    }
+  ]
+}

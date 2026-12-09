@@ -1,0 +1,156 @@
+{
+  "key": "kettlebell-clean-und-press-technik-minuten",
+  "titel": "Kettlebell · Clean & Press · Technik-Minuten",
+  "beschreibung": "Clean und Schulterdrücken sind getrennte Übungen mit einem Intervall je Seite. Der Flow setzt die Grundtechnik des Cleans voraus. 1 Kettlebell, freie Standfläche.",
+  "level": "mittel",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=dC4lMOH36CY",
+    "kanal": "Lebe Stark"
+  },
+  "schritte": [
+    {
+      "name": "Kettlebell-Deadlift",
+      "beschreibung": "Greife die Kugel zwischen den Füßen mit beiden Händen. Richte dich über Beine und Hüfte auf und setze die Kugel ruhig zurück.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_deadlift"
+    },
+    {
+      "name": "Goblet Squat",
+      "beschreibung": "Halte die Kugel nah vor der Brust. Beuge Knie und Hüfte und drücke dich über beide Füße hoch.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_goblet_squat"
+    },
+    {
+      "name": "Clean rechts",
+      "beschreibung": "Führe die Kugel mit kurzem Hüftimpuls eng am Körper nach oben. Lass sie weich an den Unterarm rollen und stabilisiere sie an der Schulter.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_clean"
+    },
+    {
+      "name": "Clean links",
+      "beschreibung": "Führe die Kugel mit kurzem Hüftimpuls eng am Körper nach oben. Lass sie weich an den Unterarm rollen und stabilisiere sie an der Schulter.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_clean"
+    },
+    {
+      "name": "Strict Press rechts",
+      "beschreibung": "Drücke die Kugel von der Schulter ohne Schwung aus den Beinen nach oben. Senke sie kontrolliert zur Schulter zurück.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_press_single"
+    },
+    {
+      "name": "Strict Press links",
+      "beschreibung": "Drücke die Kugel von der Schulter ohne Schwung aus den Beinen nach oben. Senke sie kontrolliert zur Schulter zurück.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_press_single"
+    },
+    {
+      "name": "Kettlebell-Deadlift",
+      "beschreibung": "Greife die Kugel zwischen den Füßen mit beiden Händen. Richte dich über Beine und Hüfte auf und setze die Kugel ruhig zurück.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_deadlift"
+    },
+    {
+      "name": "Goblet Squat",
+      "beschreibung": "Halte die Kugel nah vor der Brust. Beuge Knie und Hüfte und drücke dich über beide Füße hoch.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_goblet_squat"
+    },
+    {
+      "name": "Clean rechts",
+      "beschreibung": "Führe die Kugel mit kurzem Hüftimpuls eng am Körper nach oben. Lass sie weich an den Unterarm rollen und stabilisiere sie an der Schulter.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_clean"
+    },
+    {
+      "name": "Clean links",
+      "beschreibung": "Führe die Kugel mit kurzem Hüftimpuls eng am Körper nach oben. Lass sie weich an den Unterarm rollen und stabilisiere sie an der Schulter.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_clean"
+    },
+    {
+      "name": "Strict Press rechts",
+      "beschreibung": "Drücke die Kugel von der Schulter ohne Schwung aus den Beinen nach oben. Senke sie kontrolliert zur Schulter zurück.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_press_single"
+    },
+    {
+      "name": "Strict Press links",
+      "beschreibung": "Drücke die Kugel von der Schulter ohne Schwung aus den Beinen nach oben. Senke sie kontrolliert zur Schulter zurück.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_press_single"
+    },
+    {
+      "name": "Kettlebell-Deadlift",
+      "beschreibung": "Greife die Kugel zwischen den Füßen mit beiden Händen. Richte dich über Beine und Hüfte auf und setze die Kugel ruhig zurück.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_deadlift"
+    },
+    {
+      "name": "Goblet Squat",
+      "beschreibung": "Halte die Kugel nah vor der Brust. Beuge Knie und Hüfte und drücke dich über beide Füße hoch.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_goblet_squat"
+    },
+    {
+      "name": "Clean rechts",
+      "beschreibung": "Führe die Kugel mit kurzem Hüftimpuls eng am Körper nach oben. Lass sie weich an den Unterarm rollen und stabilisiere sie an der Schulter.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_clean"
+    },
+    {
+      "name": "Clean links",
+      "beschreibung": "Führe die Kugel mit kurzem Hüftimpuls eng am Körper nach oben. Lass sie weich an den Unterarm rollen und stabilisiere sie an der Schulter.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_clean"
+    },
+    {
+      "name": "Strict Press rechts",
+      "beschreibung": "Drücke die Kugel von der Schulter ohne Schwung aus den Beinen nach oben. Senke sie kontrolliert zur Schulter zurück.",
+      "workS": 35,
+      "restS": 25,
+      "istWarmup": false,
+      "uebung": "kb_press_single"
+    },
+    {
+      "name": "Strict Press links",
+      "beschreibung": "Drücke die Kugel von der Schulter ohne Schwung aus den Beinen nach oben. Senke sie kontrolliert zur Schulter zurück.",
+      "workS": 35,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "kb_press_single"
+    }
+  ]
+}

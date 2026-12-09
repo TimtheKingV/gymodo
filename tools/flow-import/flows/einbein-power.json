@@ -1,0 +1,140 @@
+{
+  "key": "einbein-power",
+  "titel": "Einbein-Power",
+  "beschreibung": "Beide Beine erhalten dieselbe Zeit. Auf die Balanceübungen im Stand folgen die Brücken am Boden. Matte optional.",
+  "level": "mittel",
+  "quelle": {
+    "url": "https://www.youtube.com/watch?v=Hp39axsuFs8",
+    "kanal": "Fitness Blender"
+  },
+  "schritte": [
+    {
+      "name": "Kniebeuge",
+      "beschreibung": "Schieb die Hüfte nach hinten und richte dich über den ganzen Fuß wieder auf. Die Knie folgen den Fußspitzen.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": true,
+      "uebung": "bw_squat"
+    },
+    {
+      "name": "Rückwärts-Ausfallschritt",
+      "beschreibung": "Tritt zurück und senke das hintere Knie kontrolliert. Drück dich über den vorderen Fuß wieder hoch. Wechsle nach jeder Wiederholung die Seite.",
+      "workS": 30,
+      "restS": 15,
+      "istWarmup": true,
+      "uebung": "bw_reverse_lunge"
+    },
+    {
+      "name": "Einbeiniger Hüftknick rechts",
+      "beschreibung": "Verlagere das Gewicht auf das genannte Bein. Schiebe die Hüfte zurück, strecke das freie Bein nach hinten und richte dich auf.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_single_leg_rdl"
+    },
+    {
+      "name": "Einbeiniger Hüftknick links",
+      "beschreibung": "Verlagere das Gewicht auf das genannte Bein. Schiebe die Hüfte zurück, strecke das freie Bein nach hinten und richte dich auf.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_single_leg_rdl"
+    },
+    {
+      "name": "Rückwärts-Ausfallschritt rechts",
+      "beschreibung": "Das genannte Bein bleibt vorn. Tritt zurück und senke das hintere Knie kontrolliert. Drück dich über den vorderen Fuß wieder hoch.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_reverse_lunge"
+    },
+    {
+      "name": "Rückwärts-Ausfallschritt links",
+      "beschreibung": "Das genannte Bein bleibt vorn. Tritt zurück und senke das hintere Knie kontrolliert. Drück dich über den vorderen Fuß wieder hoch.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_reverse_lunge"
+    },
+    {
+      "name": "Einbeiniger Hüftknick rechts",
+      "beschreibung": "Verlagere das Gewicht auf das genannte Bein. Schiebe die Hüfte zurück, strecke das freie Bein nach hinten und richte dich auf.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_single_leg_rdl"
+    },
+    {
+      "name": "Einbeiniger Hüftknick links",
+      "beschreibung": "Verlagere das Gewicht auf das genannte Bein. Schiebe die Hüfte zurück, strecke das freie Bein nach hinten und richte dich auf.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_single_leg_rdl"
+    },
+    {
+      "name": "Rückwärts-Ausfallschritt rechts",
+      "beschreibung": "Das genannte Bein bleibt vorn. Tritt zurück und senke das hintere Knie kontrolliert. Drück dich über den vorderen Fuß wieder hoch.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_reverse_lunge"
+    },
+    {
+      "name": "Rückwärts-Ausfallschritt links",
+      "beschreibung": "Das genannte Bein bleibt vorn. Tritt zurück und senke das hintere Knie kontrolliert. Drück dich über den vorderen Fuß wieder hoch.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_reverse_lunge"
+    },
+    {
+      "name": "Einbeinige Glute Bridge rechts",
+      "beschreibung": "Der genannte Fuß bleibt aufgestellt. Hebe und senke das Becken, ohne zur freien Seite zu kippen.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_glute_bridge_single"
+    },
+    {
+      "name": "Einbeinige Glute Bridge links",
+      "beschreibung": "Der genannte Fuß bleibt aufgestellt. Hebe und senke das Becken, ohne zur freien Seite zu kippen.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_glute_bridge_single"
+    },
+    {
+      "name": "Glute Bridge",
+      "beschreibung": "Hebe das Becken über den Druck der Füße an. Halte das Becken gerade und senke es wieder ab.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_glute_bridge"
+    },
+    {
+      "name": "Einbeinige Glute Bridge rechts",
+      "beschreibung": "Der genannte Fuß bleibt aufgestellt. Hebe und senke das Becken, ohne zur freien Seite zu kippen.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_glute_bridge_single"
+    },
+    {
+      "name": "Einbeinige Glute Bridge links",
+      "beschreibung": "Der genannte Fuß bleibt aufgestellt. Hebe und senke das Becken, ohne zur freien Seite zu kippen.",
+      "workS": 30,
+      "restS": 20,
+      "istWarmup": false,
+      "uebung": "bw_glute_bridge_single"
+    },
+    {
+      "name": "Glute Bridge",
+      "beschreibung": "Hebe das Becken über den Druck der Füße an. Halte das Becken gerade und senke es wieder ab.",
+      "workS": 30,
+      "restS": 0,
+      "istWarmup": false,
+      "uebung": "bw_glute_bridge"
+    }
+  ]
+}
