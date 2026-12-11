@@ -449,7 +449,9 @@ describe("planeImport Equipment-Bedarf und Rang", () => {
     const erster = plane(mitBedarf(), LEER);
     const b = mitBedarf();
     (b.roh.exercises[1] as Record<string, unknown>).bank = false;
-    const eng = nurVideos(plane(b, istAus(erster)));
+    const voll = plane(b, istAus(erster));
+    expect(voll.uebungen[1]?.art).toBe("geaendert");
+    const eng = nurVideos(voll);
     expect(eng.uebungen.every((p) => p.art === "unveraendert")).toBe(true);
   });
 });
