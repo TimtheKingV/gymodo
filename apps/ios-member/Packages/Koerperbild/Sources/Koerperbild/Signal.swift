@@ -31,6 +31,19 @@ public enum Signal: String, CaseIterable, Sendable {
     /// die Lage im Bild aendert sich kaum, aber Vision verliert den Fuss dieses Beins fuer 0,3-0,7 s. Je Seite 100,
     /// wenn der eigene Fuss unsicher und der andere sicher ist, sonst 0; nil ohne sichere Hueften oder ohne Fuesse.
     case fussLuecke = "fuss_luecke"
+    /// Rueckenlage (Bruecke): Hoehe des Beckens ueber der Linie Schulter-Fuss / (halbe Laenge Schulter-Fuss) x 100,
+    /// groesser = Becken hoeher. In Rueckenlage meldet Vision die Huefte meist nur mit 0,1-0,3 (bw_glute_bridge:
+    /// sicher in 0-19 % der Bilder), ihre Lage stimmt aber; deshalb gilt hier fuer das Becken die
+    /// `Skelett.beckenMindestSicherheit`. Huefte und Schulter nur von dieser Seite: Ein Wechsel zur anderen Huefte
+    /// springt (bw_side_plank_knee: 73 Scheinwiederholungen beim Halten). Der Fuss zur Not von der Gegenseite,
+    /// in der Bruecke stehen beide Fuesse nebeneinander (band_glute_bridge: naher Fuss nur in 53 % sicher).
+    /// Nicht "der tiefere Fuss": der wechselt, wenn beide am Boden stehen oder einer flackert
+    /// (bw_glute_bridge_single: 81 statt 14). Die einbeinige Bruecke mit angehobenem nahem Bein zaehlt deshalb nicht.
+    /// Pflicht fuer die Erkennung ist nur die Schulter.
+    case beckenHoehe = "becken_hoehe"
+    /// Winkel Schulter-Knie-Fuss in Grad (0...180), ohne Huefte: gestrecktes Bein in Rueckenlage (Dead Bug)
+    /// oeffnet ihn, angezogenes Knie schliesst ihn. Kein Gelenkwinkel, Schulter steht fuer die Huefte.
+    case schulterKnieFuss = "schulter_knie_fuss"
     /// Nur fuer den Haltezaehler.
     case haltungPlank = "haltung_plank"
     case haltungCrunch = "haltung_crunch"
@@ -60,6 +73,8 @@ public enum Signal: String, CaseIterable, Sendable {
         switch self {
         case .hueftHoehe, .fussHoehe, .fussZuSchulter: return [schulter, huefte, fuss]
         case .knieZuSchulter: return [schulter, huefte, knie]
+        case .beckenHoehe: return [schulter]
+        case .schulterKnieFuss: return [schulter, knie, fuss]
         case .handHoehe: return [schulter, huefte, hand, fuss]
         case .haendeSeitlich: return [.schulterL, .schulterR, .handL, .handR]
         case .kopfSeitlich: return [.nase, .schulterL, .schulterR]
@@ -80,6 +95,9 @@ extension Skelett {
     /// Wiederholung um etwa 0,19 Bildhoehen (y 0,63 -> 0,44), also um ~95; Ruhe schwankt um wenige Einheiten.
     /// Kein Bezug auf die Schulterbreite: die Schultern sind dort nur in ~45 % der Bilder sicher, die Nase in 63 %.
     static let kopfHoeheMassstab = 500.0
+    /// becken_hoehe: Mindestsicherheit fuer das Becken (Huefte oder Wurzel). Darunter springt der Punkt
+    /// (bw_glute_bridge: bei Sicherheit 0 liegt die Wurzel 1,3 Laengen neben der Linie).
+    static let beckenMindestSicherheit = 0.1
 
     /// Wert des Signals: Winkel bit-gleich zu `winkel`, Lagegroessen normiert (x 100).
     /// nil, wenn ein noetiger Punkt fehlt oder unsicher ist oder der Bezug zu klein.
@@ -111,6 +129,28 @@ extension Skelett {
                 let v = (fuss.y - huefte.y) / rumpf * 100
                 return s == .hueftHoehe ? v : -v
             }
+        case .beckenHoehe:
+            guard let schulter = sicher(l ? .schulterL : .schulterR),
+                  let fuss = sicher(l ? .fussL : .fussR) ?? sicher(l ? .fussR : .fussL),
+                  let becken = punkte[l ? .hueftL : .hueftR], becken.sicherheit >= Self.beckenMindestSicherheit
+            else { return nil }
+            let laenge = abstand(schulter, fuss)
+            guard laenge >= 2 * Self.mindestBezug else { return nil }
+            let dx = (fuss.x - schulter.x) * seitenverhaeltnis, dy = fuss.y - schulter.y
+            // Kreuzprodukt: Abstand von der Linie, Vorzeichen so, dass "oben im Bild" positiv ist,
+            // egal ob der Kopf links oder rechts liegt.
+            let kreuz = dx * (becken.y - schulter.y) - dy * (becken.x - schulter.x) * seitenverhaeltnis
+            let hoehe = (dx >= 0 ? -kreuz : kreuz) / laenge
+            return hoehe / (laenge / 2) * 100
+        case .schulterKnieFuss:
+            guard let schulter = sicher(l ? .schulterL : .schulterR),
+                  let knie = sicher(l ? .knieL : .knieR),
+                  let fuss = sicher(l ? .fussL : .fussR) else { return nil }
+            let a = atan2(schulter.y - knie.y, (schulter.x - knie.x) * seitenverhaeltnis)
+            let b = atan2(fuss.y - knie.y, (fuss.x - knie.x) * seitenverhaeltnis)
+            var w = abs(a - b) * 180 / .pi
+            if w > 180 { w = 360 - w }
+            return w
         case .haendeSeitlich:
             guard let breite = schulterbreite(), let schulterX = mitteX(.schulterL, .schulterR),
                   let handX = mitteX(.handL, .handR) else { return nil }
