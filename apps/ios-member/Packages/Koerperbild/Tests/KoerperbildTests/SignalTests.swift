@@ -274,4 +274,59 @@ final class SignalTests: XCTestCase {
         kicks += Array(repeating: (0.9, 0.9), count: 30)
         XCTAssertEqual(try zaehleFussLuecke(kicks), 6)
     }
+
+    /// Rueckenlage seitlich: Schulter links, Fuss rechts auf einer Linie, Becken 0,1 darueber.
+    private func bruecke(hueft: Double, sicherheit: Double = 0.15, f: Double = 1, gespiegelt: Bool = false) -> Skelett {
+        func x(_ v: Double) -> Double { gespiegelt ? 1 - v : v }
+        return Skelett(punkte: [
+            .schulterR: Punkt(x: x(0.2) * f, y: 0.8 * f, sicherheit: 1),
+            .fussR: Punkt(x: x(0.8) * f, y: 0.8 * f, sicherheit: 1),
+            .knieR: Punkt(x: x(0.6) * f, y: 0.5 * f, sicherheit: 1),
+            .hueftR: Punkt(x: x(0.5) * f, y: (0.8 - hueft) * f, sicherheit: sicherheit),
+        ], seitenverhaeltnis: 1)
+    }
+
+    func testBeckenHoeheUeberLinieSchulterFuss() {
+        // 0,1 ueber der Linie, halbe Laenge Schulter-Fuss 0,3: 33,3
+        XCTAssertEqual(bruecke(hueft: 0.1).wert(.beckenHoehe, seite: .rechts)!, 33.3, accuracy: 0.1)
+        XCTAssertEqual(bruecke(hueft: 0.1, f: 0.5).wert(.beckenHoehe, seite: .rechts)!, 33.3, accuracy: 0.1)
+        XCTAssertEqual(bruecke(hueft: 0.1, gespiegelt: true).wert(.beckenHoehe, seite: .rechts)!, 33.3, accuracy: 0.1)
+        XCTAssertEqual(bruecke(hueft: 0).wert(.beckenHoehe, seite: .rechts)!, 0, accuracy: 0.1)
+    }
+
+    func testBeckenHoeheNimmtUnsichereHuefteAberNichtGar() {
+        // Vision meldet die Huefte in Rueckenlage mit 0,1-0,3 (bw_glute_bridge): das reicht hier.
+        XCTAssertNotNil(bruecke(hueft: 0.1, sicherheit: 0.12).wert(.beckenHoehe, seite: .rechts))
+        XCTAssertNil(bruecke(hueft: 0.1, sicherheit: 0.05).wert(.beckenHoehe, seite: .rechts))
+        // Andere Signale bleiben bei der Mindestsicherheit 0,3.
+        XCTAssertNil(bruecke(hueft: 0.1, sicherheit: 0.15).wert(.huefte, seite: .rechts))
+    }
+
+    func testBeckenHoeheNurEigeneHuefteFussZurNotGegenseite() {
+        // Keine fremde Huefte und keine Wurzel: der Wechsel zwischen zwei Punkten springt (Seitstuetz).
+        var s = bruecke(hueft: 0.1, sicherheit: 0)
+        s.punkte[.wurzel] = Punkt(x: 0.5, y: 0.7, sicherheit: 0.9)
+        s.punkte[.hueftL] = Punkt(x: 0.5, y: 0.7, sicherheit: 0.9)
+        XCTAssertNil(s.wert(.beckenHoehe, seite: .rechts))
+        // Fuss der Gegenseite, wenn der eigene fehlt.
+        var f = bruecke(hueft: 0.1)
+        f.punkte[.fussL] = f.punkte[.fussR]
+        f.punkte[.fussR] = nil
+        XCTAssertEqual(f.wert(.beckenHoehe, seite: .rechts)!, 33.3, accuracy: 0.1)
+        // Ist der eigene Fuss sicher, gilt er, auch wenn der andere tiefer steht (kein Wechsel hin und her).
+        var e = bruecke(hueft: 0.1)
+        e.punkte[.fussL] = Punkt(x: 0.8, y: 0.9, sicherheit: 1)
+        XCTAssertEqual(e.wert(.beckenHoehe, seite: .rechts)!, 33.3, accuracy: 0.1)
+        // Pflicht ist nur die Schulter; die unsichere Huefte darf die Erkennung nicht kippen.
+        XCTAssertEqual(Signal.beckenHoehe.gelenke(.rechts), [.schulterR])
+    }
+
+    func testSchulterKnieFussWinkel() {
+        // Schulter (0,2|0,8), Knie (0,6|0,5), Fuss (0,8|0,8)
+        let s = bruecke(hueft: 0.1)
+        let erwartet = (atan2(0.3, -0.4) - atan2(0.3, 0.2)) * 180 / .pi
+        XCTAssertEqual(s.wert(.schulterKnieFuss, seite: .rechts)!, abs(erwartet), accuracy: 0.01)
+        XCTAssertEqual(Signal.schulterKnieFuss.gelenke(.rechts), [.schulterR, .knieR, .fussR])
+        XCTAssertFalse(Signal.schulterKnieFuss.istWinkel)
+    }
 }
