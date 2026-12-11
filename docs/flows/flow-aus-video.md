@@ -71,7 +71,8 @@ Auf Flow-Ebene (neben `key`, `titel`, `beschreibung`, `level`, `quelle`) kommen 
 | `art` | genau eines von `kraft`, `hiit`, `cardio`, `core`, `mobility` |
 | `fokus` | Liste mit 0 bis 2 von `brust`, `ruecken`, `schultern`, `arme`, `po`, `beine`, `bauch`; leer heißt Ganzkörper |
 
-Regel für `fokus`: die zwei Bereiche mit der meisten Arbeitszeit, aber nur, wenn sie zusammen mindestens die Hälfte der Arbeitszeit ausmachen. Bei Gleichstand entscheiden Titel und Beschreibung, sonst bleibt der Bereich weg. Maßstab sind die bestehenden Flows, siehe `docs/flows/flow-merkmale-2026-12.md`. `equipment`, `bereiche` und `dauer_min` trägt niemand von Hand ein; `flow:sql` leitet sie aus den Schritten ab (Abschnitt 7).
+Schwerpunkt: wird berechnet (`tools/flow-import/fokus.ts`, `berechneFokus`);
+Abweichungen nur über die Ausnahmeliste dort (`FOKUS_AUSNAHMEN`). Maßstab sind die bestehenden Flows, siehe `docs/flows/flow-merkmale-2026-12.md`. `equipment`, `bereiche` und `dauer_min` trägt niemand von Hand ein; `flow:sql` leitet sie aus den Schritten ab (Abschnitt 7).
 
 Die Datei prüft `pruefeFlowEntwurf` (`tools/flow-import/entwurf.ts`) hart: lieber ein klarer Fehler als ein kaputter Flow in der Datenbank.
 

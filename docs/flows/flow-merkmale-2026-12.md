@@ -1,61 +1,61 @@
 # Flow-Merkmale
 
-Stand 11.12.2026, von Tim abgenommen am 11.12.2026 (bis auf die als „von Claude festgelegt“ markierte Auslegung). Art und Schwerpunkt aller 59 Flows unter
-`tools/flow-import/flows/`; die Werte stehen als `art` und `fokus` in den Dateien.
-Regeln: **Art** – Tabata/HIIT/Intervall mit Sprüngen → `hiit`; Walk/Ausdauer ohne Kraftanteil → `cardio`;
-Mobility/Stretch → `mobility`; überwiegend Bauch/Rumpf → `core`; sonst `kraft`.
-**Schwerpunkt** – die zwei stärksten Werte, wenn sie zusammen mindestens die Hälfte der Arbeitszeit
-erreichen; sonst leer (Ganzkörper).
+Stand 11.12.2026. Art und Schwerpunkt aller 59 Flows unter `tools/flow-import/flows/`; die Werte stehen als
+`art` und `fokus` in den Dateien. Tim hat am 11.12.2026 fünf Punkte entschieden (unten). Die übrigen Zeilen sind
+Claudes Vorschlag; Tim hat ihnen nicht widersprochen.
 
-So ist gerechnet:
+Regeln aus dem Plan (Task 6): **Art** – Tabata/HIIT/Intervall mit Sprüngen → `hiit`; Walk/Ausdauer ohne
+Kraftanteil → `cardio`; Mobility/Stretch/Pilates → `mobility`; überwiegend Bauch/Rumpf → `core`; sonst `kraft`.
+Für die beiden Pilates-Flows gilt Tims Entscheidung 1 (core).
 
-- Arbeitszeit = `workS` der Schritte ohne Aufwärmen. Eine Übung zählt für einen Schwerpunkt, wenn einer
-  ihrer Hauptmuskeln dazu gehört (wie `FOKUS_MUSKELN` im Generator); zusätzlich zählt `deep_core` als bauch
-  und `abductors` (seitlicher Po) als po. Eine Übung kann so für zwei Werte zählen (Kniebeuge: beine und po).
-- Schwerpunkt (Tims Regel): die zwei stärksten Werte, wenn sie zusammen mindestens die Hälfte der Arbeitszeit
-  erreichen. Gleichstand und Ganzkörper: siehe „Auslegung“ unten.
-- Dauer, Equipment und Bereiche kommen aus `flowMerkmale` (`tools/flow-import/flow-sql.ts`), gerechnet mit
-  dem Katalog nach `docs/katalog-heim-freigabe-2026-12.md`. Übungen ohne Plan-Merkmale (Sprünge, Burpee,
-  Mountain Climber, Plank, Seitstütz, Cardio-Bewegungen im Stand) tragen nichts zu den Bereichen bei; die
-  Walk-/Schritt-Flows und `core-im-stand-ohne-gewicht` haben deshalb keine belasteten Bereiche.
+## So ist gerechnet
 
-## Entschieden am 11.12.2026
+**Schwerpunkt (Tims Regel):** die zwei Bereiche mit der meisten Arbeitszeit, wenn sie zusammen mindestens die
+Hälfte der Arbeitszeit ausmachen; sonst leer (Ganzkörper).
+
+**Umsetzung (von Claude festgelegt)**, Code in `tools/flow-import/fokus.ts` (`berechneFokus`), Tests in
+`tools/flow-import/fokus.test.ts`:
+
+- Arbeitszeit = `workS` der Schritte ohne Aufwärmen, die eine Übung haben.
+- Es zählen nur die **Hauptmuskeln** einer Übung (Nebenmuskeln nicht). Zuordnung Muskel → Bereich in
+  `FOKUS_MUSKEL_BEREICH`: wie `FOKUS_MUSKELN` im Generator, dazu `deep_core` → bauch und `abductors` → po.
+  Ein Schritt zählt für jeden Bereich, den einer seiner Hauptmuskeln trifft (Kniebeuge: po und beine).
+- „Zusammen“ ist die Arbeitszeit der Schritte, die mindestens einen der beiden Bereiche treffen; jeder Schritt
+  zählt einmal (nicht die Summe der beiden Anteile).
+- Gleichstand: Zwei gleiche erste Plätze werden beide genommen (Reihenfolge brust, ruecken, schultern, arme,
+  po, beine, bauch). Ist Platz 2 mit Platz 3 gleichauf, bleibt Platz 2 frei; teilen sich drei oder mehr Bereiche
+  Platz 1, bleibt alles frei. Die genommenen Bereiche müssen die Hälfte erreichen, sonst ist der Schwerpunkt leer.
+  Titel und Beschreibung liest die Rechnung nicht.
+- Abweichungen vom berechneten Wert gibt es nur über die Liste `FOKUS_AUSNAHMEN` in derselben Datei (unten);
+  ein Test prüft alle 59 Dateien dagegen.
+
+Dauer, Equipment und Bereiche kommen aus `flowMerkmale` (`tools/flow-import/flow-sql.ts`), gerechnet mit dem
+Katalog nach `docs/katalog-heim-freigabe-2026-12.md`. Übungen ohne Plan-Merkmale (Sprünge, Burpee, Mountain
+Climber, Plank, Seitstütz, Cardio-Bewegungen im Stand) tragen nichts zu den Bereichen bei.
+
+## Entschieden von Tim am 11.12.2026
 
 1. `pilates-inspirierte-stabilitaet` und `pilates-seitkette-und-beckenstabilitaet`: core statt mobility.
 2. `low-impact-intervalle`: cardio statt kraft.
 3. Einarmig abgestütztes Rudern und Kickback brauchen keine Bank; `kurzhantel-ruecken-und-bizeps` bleibt Kurzhantel ohne Bank.
 4. Kettlebell-Swing ohne Freigabe (betrifft nur den Katalog).
-5. Schwerpunkt: die zwei stärksten Werte zusammen mindestens die Hälfte.
+5. Schwerpunkt: die zwei stärksten Werte zusammen mindestens die Hälfte; Beispiel
+   `kurzhantel-brust-und-ruecken-ohne-bank` → brust, ruecken.
 
-Alle anderen Vorschläge gelten wie geschrieben.
+## Ausnahmen vom berechneten Schwerpunkt
 
-**Auslegung bei Gleichstand und Ganzkörper (von Claude festgelegt, nicht von Tim entschieden):**
+Von Claude festgelegt, außer der ersten Zeile (Tims Beispiel). Aus `FOKUS_AUSNAHMEN` erzeugt.
 
-- Werte mit 0 % zählen nicht.
-- Gleichstand um einen Platz: Titel oder Beschreibung entscheiden; geben sie keinen Hinweis, bleibt der Platz
-  frei. Ein klarer erster Platz steht dann allein, aber nur, wenn er selbst die Hälfte erreicht.
-  - Vom Titel entschieden: `kurzhantel-brust-und-ruecken-ohne-bank` → brust, ruecken (ruecken und schultern je
-    25 %, Titel nennt Rücken); `schulter-und-trizeps-am-boden` → arme, schultern (Titel nennt Schulter);
-    `stuetz-und-ruecken-im-wechsel` → bauch, ruecken (Titel nennt Rücken).
-  - Ohne Hinweis, nur erster Platz: `kurzhantel-oberkoerper` → schultern (50 %; brust und ruecken je 33 %,
-    Titel „Zug & Druck“ und Beschreibung „Brust, Rücken und Schultern“ nennen beide);
-    `bauch-beine-po-kompakt` → po (Titel nennt beine und bauch gleich); `core-im-stand-ohne-gewicht` → bauch;
-    `tabata-zwei-wechselpaare` → beine.
-  - Kein Gleichstand, sondern zwei gleich starke erste Werte: `erste-liegestuetze` (brust, bauch je 33 %) und
-    `pilates-inspirierte-stabilitaet` (po, bauch je 33 %, beine 17 %) bekommen beide.
-- Schon nach der Regel leer (keine Ausnahme nötig): `ganzkoerper-in-drei-kraftbloecken`,
-  `kurzhantel-ganzkoerper-a`, `kettlebell-kraft-und-kurze-swing-bloecke` (zwei stärkste unter der Hälfte),
-  `kettlebell-fundament`, `miniband-ganzkoerper-fuer-unterwegs`, `hiit-20-min`, `cardio-rhythmus-im-stand`
-  (Gleichstand ohne Hinweis, erster Platz unter der Hälfte), `indoor-walk-tempowechsel` (kein Wert).
-- Ausnahme Ganzkörper – Kriterium: Der Titel nennt Ganzkörper **und** der Hauptteil enthält Bein- und
-  Drückübungen. Dann bleibt der Schwerpunkt leer, obwohl die Regel po und beine ergäbe (beide erreichen die
-  Hälfte nur, weil Kniebeuge und Ausfallschritt den Po als Hauptmuskel tragen). Betroffen:
-  `bodyweight-ganzkoerper-a`, `bodyweight-ganzkoerper-b`, `kurzhantel-ganzkoerper-b`,
-  `kurzhantel-ganzkoerper-metcon-ohne-spruenge`.
-  `kettlebell-ganzkoerper-kraftpyramide-ohne-spruenge` heißt Ganzkörper, hat aber keine Drückübung
-  (Kreuzheben, Ausfallschritt, Rudern) und behält beine, po.
-- Ausnahme Walk/Schritt ohne Kraftanteil: `indoor-walking-einstieg` bleibt leer (Regel: po, beine über Step Touch,
-  Step Jack und Fersen zum Gesäß).
+| Flow | berechnet | gesetzt | Grund |
+|---|---|---|---|
+| `kurzhantel-brust-und-ruecken-ohne-bank` | brust | brust, ruecken | Tims Beispiel zur Regel: Platz 2 ist zwischen Rücken und Schultern gleichauf, der Titel nennt Rücken. |
+| `schulter-und-trizeps-am-boden` | arme | arme, schultern | Platz 2 ist zwischen Brust, Schultern und Bauch gleichauf, der Titel nennt Schulter. |
+| `stuetz-und-ruecken-im-wechsel` | bauch | bauch, ruecken | Platz 2 ist zwischen Brust und Rücken gleichauf, der Titel nennt Rücken. |
+| `bodyweight-ganzkoerper-a` | po, beine | – (leer) | Als Ganzkörper gebaut (Drücken, Rücken, Beine, Rumpf); Po erreicht die Hälfte nur, weil Kniebeuge und Ausfallschritt neben den Beinen auch den Po zählen. |
+| `bodyweight-ganzkoerper-b` | po, beine | – (leer) | Als Ganzkörper gebaut (Drücken, Rücken, Beine, Rumpf); Po erreicht die Hälfte nur, weil Kniebeuge und Ausfallschritt neben den Beinen auch den Po zählen. |
+| `kurzhantel-ganzkoerper-b` | po, beine | – (leer) | Als Ganzkörper gebaut (Drücken, Ziehen, Beine); Po und Beine erreichen die Hälfte über dieselben Bein-Übungen, die beide Bereiche zählen. |
+| `kurzhantel-ganzkoerper-metcon-ohne-spruenge` | beine, po | – (leer) | Als Ganzkörper gebaut (Drücken, Ziehen, Beine); Po und Beine erreichen die Hälfte über dieselben Bein-Übungen, die beide Bereiche zählen. |
+| `indoor-walking-einstieg` | po, beine | – (leer) | Schrittfolge ohne Kraftanteil; Po und Beine zählen nur über Step Touch, Step Jack und Fersen zum Gesäß. |
 
 ## Überblick
 
@@ -85,19 +85,19 @@ Sortiert nach Art, dann Titel. Dauer in Minuten, gerundet wie beim Import.
 | Flow-Key | Titel | Dauer (min) | Level | Art | Schwerpunkt | Equipment (abgeleitet) | belastete Bereiche (abgeleitet) |
 |---|---|---|---|---|---|---|---|
 | `bauch-beine-po-kompakt` | Bauch, Beine, Po kompakt | 14 | Einsteiger | kraft | po | ohne | Knie, Hüfte, unterer Rücken |
-| `beine-und-balance-im-stand` | Beine & Balance im Stand | 12 | Einsteiger | kraft | beine, po | ohne | Knie, Hüfte |
-| `beine-po-basis` | Beine & Po: Kraft ohne Sprünge | 19 | Mittel | kraft | beine, po | Kurzhantel | Knie, Hüfte, unterer Rücken |
+| `beine-und-balance-im-stand` | Beine & Balance im Stand | 12 | Einsteiger | kraft | po, beine | ohne | Knie, Hüfte |
+| `beine-po-basis` | Beine & Po: Kraft ohne Sprünge | 19 | Mittel | kraft | po, beine | Kurzhantel | Knie, Hüfte, unterer Rücken |
 | `beine-beuge-und-ausfallschritt` | Beine · Beuge & Ausfallschritt | 12 | Einsteiger | kraft | beine, po | ohne | Knie, Hüfte |
-| `beine-vorwaerts-und-seitwaerts` | Beine · Vorwärts & seitwärts | 12 | Mittel | kraft | beine, po | ohne | Knie, Hüfte, unterer Rücken |
+| `beine-vorwaerts-und-seitwaerts` | Beine · Vorwärts & seitwärts | 12 | Mittel | kraft | po, beine | ohne | Knie, Hüfte, unterer Rücken |
 | `bodyweight-ganzkoerper-a` | Bodyweight Ganzkörper A | 13 | Einsteiger | kraft | – (Ganzkörper) | ohne | Knie, Hüfte, unterer Rücken, Schulter, Ellenbogen/Handgelenk |
 | `bodyweight-ganzkoerper-b` | Bodyweight Ganzkörper B | 13 | Mittel | kraft | – (Ganzkörper) | ohne | Knie, Hüfte, unterer Rücken, Schulter, Ellenbogen/Handgelenk |
 | `einbein-power` | Einbein-Power | 13 | Mittel | kraft | po, beine | ohne | Knie, Hüfte, unterer Rücken |
 | `ganzkoerper-in-drei-kraftbloecken` | Ganzkörper in drei Kraftblöcken | 16 | Mittel | kraft | – (Ganzkörper) | ohne | Knie, Hüfte, unterer Rücken, Schulter, Ellenbogen/Handgelenk |
 | `ganzkoerper-halten-und-loesen` | Ganzkörper · Halten & Lösen | 8 | Mittel | kraft | beine, po | ohne | Knie, Hüfte |
 | `kettlebell-fundament` | Kettlebell Fundament | 17 | Einsteiger | kraft | – (Ganzkörper) | Kettlebell | Knie, Hüfte, unterer Rücken, Schulter |
-| `kettlebell-beine-und-balance` | Kettlebell · Beine & Balance | 12 | Mittel | kraft | beine, po | Kettlebell | Knie, Hüfte, unterer Rücken |
-| `kettlebell-clean-und-press-technik-minuten` | Kettlebell · Clean & Press · Technik-Minuten | 18 | Mittel | kraft | beine, po | Kettlebell | Knie, Hüfte, unterer Rücken, Schulter, Ellenbogen/Handgelenk |
-| `kettlebell-ganzkoerper-kraftpyramide-ohne-spruenge` | Kettlebell · Ganzkörper · Kraftpyramide ohne Sprünge | 13 | Mittel | kraft | beine, po | Kettlebell | Knie, Hüfte, unterer Rücken, Schulter |
+| `kettlebell-beine-und-balance` | Kettlebell · Beine & Balance | 12 | Mittel | kraft | po, beine | Kettlebell | Knie, Hüfte, unterer Rücken |
+| `kettlebell-clean-und-press-technik-minuten` | Kettlebell · Clean & Press · Technik-Minuten | 18 | Mittel | kraft | po, beine | Kettlebell | Knie, Hüfte, unterer Rücken, Schulter, Ellenbogen/Handgelenk |
+| `kettlebell-ganzkoerper-kraftpyramide-ohne-spruenge` | Kettlebell · Ganzkörper · Kraftpyramide ohne Sprünge | 13 | Mittel | kraft | po, beine | Kettlebell | Knie, Hüfte, unterer Rücken, Schulter |
 | `kettlebell-hintere-kette-ohne-kniebeugen-und-ausfallschritte` | Kettlebell · Hintere Kette ohne Kniebeugen & Ausfallschritte | 13 | Mittel | kraft | po, ruecken | Kettlebell | Knie, Hüfte, unterer Rücken, Schulter |
 | `kettlebell-kraft-und-kurze-swing-bloecke` | Kettlebell · Kraft & kurze Swing-Blöcke | 12 | Fortgeschritten | kraft | – (Ganzkörper) | Kettlebell | Knie, Hüfte, unterer Rücken, Schulter |
 | `kettlebell-ruecken-brust-und-core` | Kettlebell · Rücken, Brust & Core | 10 | Mittel | kraft | brust, ruecken | Kettlebell | unterer Rücken, Schulter, Ellenbogen/Handgelenk |
@@ -106,7 +106,7 @@ Sortiert nach Art, dann Titel. Dauer in Minuten, gerundet wie beim Import.
 | `kurzhantel-ganzkoerper-a` | Kurzhantel Ganzkörper A | 19 | Einsteiger | kraft | – (Ganzkörper) | Kurzhantel | Knie, Hüfte, unterer Rücken, Schulter, Ellenbogen/Handgelenk |
 | `kurzhantel-ganzkoerper-b` | Kurzhantel Ganzkörper B | 21 | Mittel | kraft | – (Ganzkörper) | Kurzhantel | Knie, Hüfte, unterer Rücken, Schulter, Ellenbogen/Handgelenk |
 | `kurzhantel-oberkoerper` | Kurzhantel Oberkörper: Zug & Druck | 15 | Mittel | kraft | schultern | Kurzhantel + Bank | unterer Rücken, Schulter |
-| `kurzhantel-beine-mit-stufe` | Kurzhantel · Beine mit Stufe | 12 | Mittel | kraft | beine, po | Kurzhantel | Knie, Hüfte, unterer Rücken |
+| `kurzhantel-beine-mit-stufe` | Kurzhantel · Beine mit Stufe | 12 | Mittel | kraft | po, beine | Kurzhantel | Knie, Hüfte, unterer Rücken |
 | `kurzhantel-beine-seite-und-waden` | Kurzhantel · Beine · Seite & Waden | 12 | Mittel | kraft | beine, po | Kurzhantel | Knie, Hüfte |
 | `kurzhantel-brust-und-ruecken-ohne-bank` | Kurzhantel · Brust & Rücken ohne Bank | 8 | Mittel | kraft | brust, ruecken | Kurzhantel | unterer Rücken, Schulter, Ellenbogen/Handgelenk |
 | `kurzhantel-brust-und-trizeps-bodennah` | Kurzhantel · Brust & Trizeps · Bodennah | 8 | Mittel | kraft | brust, arme | Kurzhantel | Schulter, Ellenbogen/Handgelenk |
@@ -141,7 +141,7 @@ Sortiert nach Art, dann Titel. Dauer in Minuten, gerundet wie beim Import.
 | `cardio-rhythmus-im-stand` | Cardio-Rhythmus im Stand | 13 | Mittel | cardio | – (Ganzkörper) | ohne | – |
 | `indoor-walk-tempowechsel` | Indoor-Walk · Tempowechsel | 10 | Einsteiger | cardio | – (Ganzkörper) | ohne | – |
 | `indoor-walking-einstieg` | Indoor-Walking Einstieg | 12 | Einsteiger | cardio | – (Ganzkörper) | ohne | – |
-| `low-impact-intervalle` | Low-Impact-Intervalle ohne Sprünge | 15 | Einsteiger | cardio | beine, po | ohne | Knie, Hüfte |
+| `low-impact-intervalle` | Low-Impact-Intervalle ohne Sprünge | 15 | Einsteiger | cardio | po, beine | ohne | Knie, Hüfte |
 | `mobilitaet-huefte-und-brustwirbelsaeule` | Mobilität · Hüfte & Brustwirbelsäule | 6 | Einsteiger | mobility | ruecken, po | ohne | Knie, Hüfte |
 
 ## Inhaltslücken
