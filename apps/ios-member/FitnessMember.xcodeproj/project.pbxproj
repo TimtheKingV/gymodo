@@ -194,6 +194,7 @@
 		5CC058FDF3D698829231E5DE /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D33AEE94B0EDB5593285596C /* RootView.swift */; };
 		5D08D45DC839793F623C1736 /* TrainingKopfzeile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E6D59DB0556927B37DAE993 /* TrainingKopfzeile.swift */; };
 		5DAAC04CF1F04CE8FC093632 /* TrainingAuswahlView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F1FAF157EB2A28C0B73123B /* TrainingAuswahlView.swift */; };
+		5E55C66B0A9E846A1A82CA43 /* FlowFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A47D25201F0623D413C5931 /* FlowFilter.swift */; };
 		5ECF4403DCDFA21CF0AAE4EE /* AblaufListeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 701FCF36D828E6D02DB26856 /* AblaufListeTests.swift */; };
 		5FA3BD7C92614F0620CD804A /* TrainingsplanAblaufStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B3619E6B202A8CC96FE44D4 /* TrainingsplanAblaufStore.swift */; };
 		5FE835AED246D3029BB15AD2 /* WochenAuswahl.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7872ABA3036231446409B96 /* WochenAuswahl.swift */; };
@@ -238,6 +239,7 @@
 		75C00BF98DC596033D74B748 /* MachinePhotosResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = B35373D3C51509959FCF6FB0 /* MachinePhotosResponse.swift */; };
 		75CDA49B4E229CB2B3D0D6B3 /* AufstellSchritt.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2D692CCA719AA5923FBF87F /* AufstellSchritt.swift */; };
 		762BAF4D2EA117D55549EDED /* JoinResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F9AF02FA591F55A7D09403B /* JoinResult.swift */; };
+		767583B8B04B0C5E5D27CBEA /* FlowFilterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8822AEE52706C0D8812FEB07 /* FlowFilterTests.swift */; };
 		76AA35DBF95AFA3373EABB1F /* TrackerSymbol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2649BC7BF1FBB612071FC3FA /* TrackerSymbol.swift */; };
 		781823B637261F5876D48B6A /* GeraeteKachelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96D6F218F01CA038480D1DD4 /* GeraeteKachelTests.swift */; };
 		786ABFEE50AB50846E9F46EF /* OnboardingSchritte.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C1F25DDB964E2DB96CC488C /* OnboardingSchritte.swift */; };
@@ -571,6 +573,7 @@
 		18930F8B3CFA13BC88E98278 /* HomePlanTagAbschnitt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomePlanTagAbschnitt.swift; sourceTree = "<group>"; };
 		1969ECB20DA7445E4167A9C0 /* TestnotizEintragTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestnotizEintragTests.swift; sourceTree = "<group>"; };
 		19832BC95D12C1DCBEFF10E9 /* SessionSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionSummary.swift; sourceTree = "<group>"; };
+		1A47D25201F0623D413C5931 /* FlowFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowFilter.swift; sourceTree = "<group>"; };
 		1AC1A105822BFDC2A755321E /* FortschrittsfensterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FortschrittsfensterTests.swift; sourceTree = "<group>"; };
 		1B227508179FE62A4DAA06A0 /* Chip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Chip.swift; sourceTree = "<group>"; };
 		1B800AB907E579F778EA2656 /* GeraetLoading.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeraetLoading.swift; sourceTree = "<group>"; };
@@ -800,6 +803,7 @@
 		87DEDAB723DC8FE55CB2FFA1 /* LokaleSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LokaleSession.swift; sourceTree = "<group>"; };
 		87E160BA1DBAB41DA0DEFE60 /* PlanReihenfolge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanReihenfolge.swift; sourceTree = "<group>"; };
 		87E8DFCD399030A03462AC1F /* PlanAbschlussBereich.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanAbschlussBereich.swift; sourceTree = "<group>"; };
+		8822AEE52706C0D8812FEB07 /* FlowFilterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowFilterTests.swift; sourceTree = "<group>"; };
 		8847760CBDAF89C45F6799D2 /* FlowFileStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowFileStore.swift; sourceTree = "<group>"; };
 		890AC5A850DA5BE826DDA087 /* MemberPasswortCodeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemberPasswortCodeView.swift; sourceTree = "<group>"; };
 		8952A80F6F1C1538F040D849 /* Trainingszusammenfassung.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Trainingszusammenfassung.swift; sourceTree = "<group>"; };
@@ -1435,6 +1439,7 @@
 				A63AF6186EBEDC102F2BE70B /* FlowAblaufTests.swift */,
 				B4D73B7E61D3B0E9FB227031 /* FlowAnzeigeTests.swift */,
 				9F374F25615C0D8FD096C646 /* FlowDTOTests.swift */,
+				8822AEE52706C0D8812FEB07 /* FlowFilterTests.swift */,
 				0BD95783FD93E47F2BD9CCC5 /* FlowKameraModellTests.swift */,
 				24F624033ED18681337E7905 /* FlowLaufTests.swift */,
 				59F396669857EAD25E590D6E /* FlowMitschnittTests.swift */,
@@ -1833,6 +1838,7 @@
 			children = (
 				CE98DAC2484C60ADE3FE6898 /* FlowAblauf.swift */,
 				8847760CBDAF89C45F6799D2 /* FlowFileStore.swift */,
+				1A47D25201F0623D413C5931 /* FlowFilter.swift */,
 				D62311B4F4D54D19856F3860 /* FlowKameraModell.swift */,
 				A5B5E4F11AD3B3F662794820 /* FlowLauf.swift */,
 				2833669502DC61047B1A2B37 /* FlowMitschnitt.swift */,
@@ -2071,6 +2077,7 @@
 				E16B7EE2C9149E8194ECF7CB /* FlowDetailView.swift in Sources */,
 				89BD1424BF173FCB56BDB108 /* FlowFernSchritt.swift in Sources */,
 				22A801F809791BD31ED3590A /* FlowFileStore.swift in Sources */,
+				5E55C66B0A9E846A1A82CA43 /* FlowFilter.swift in Sources */,
 				D85F17D4EDB3BEFBCC9E6376 /* FlowKameraModell.swift in Sources */,
 				AF3A2AC66DB41D7137DE9857 /* FlowKameraSchritt.swift in Sources */,
 				5B0212312ACCDB83CCDCDA0C /* FlowLauf.swift in Sources */,
@@ -2379,6 +2386,7 @@
 				05958860FF51909351B952C0 /* FlowAblaufTests.swift in Sources */,
 				1166ED35247CC429E99877D2 /* FlowAnzeigeTests.swift in Sources */,
 				E2DED68B8C38792C44082457 /* FlowDTOTests.swift in Sources */,
+				767583B8B04B0C5E5D27CBEA /* FlowFilterTests.swift in Sources */,
 				4201075E5C1C6840E0CBF424 /* FlowKameraModellTests.swift in Sources */,
 				03492F29A00C782EC4B7EE11 /* FlowLaufTests.swift in Sources */,
 				F09841A2E46066BD7C664F03 /* FlowMitschnittTests.swift in Sources */,

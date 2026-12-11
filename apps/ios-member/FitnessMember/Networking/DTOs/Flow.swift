@@ -27,6 +27,34 @@ struct Flow: Codable, Equatable, Identifiable, Sendable {
     let level: String?
     let schritte: [FlowSchritt]
     let dauerS: Int
+    /// "kraft" | "hiit" | "cardio" | "core" | "mobility" | nil. Als String, damit eine
+    /// unbekannte Art das Dekodieren nicht scheitern laesst.
+    var art: String? = nil
+    var fokus: [String] = []
+    var bereiche: [String] = []
+    /// "kurzhantel" | "kettlebell" | "miniband" | "bank"; leer = ohne Equipment.
+    var equipment: [String] = []
+}
+
+/// Eigene Dekodierung in der Erweiterung, damit die Memberwise-Init bleibt: eine API,
+/// die art/fokus/bereiche/equipment noch nicht sendet, soll die Liste nicht brechen.
+extension Flow {
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(
+            id: try c.decode(String.self, forKey: .id),
+            studioId: try c.decode(String.self, forKey: .studioId),
+            key: try c.decode(String.self, forKey: .key),
+            titel: try c.decode(String.self, forKey: .titel),
+            beschreibung: try c.decodeIfPresent(String.self, forKey: .beschreibung),
+            level: try c.decodeIfPresent(String.self, forKey: .level),
+            schritte: try c.decode([FlowSchritt].self, forKey: .schritte),
+            dauerS: try c.decode(Int.self, forKey: .dauerS),
+            art: try c.decodeIfPresent(String.self, forKey: .art),
+            fokus: try c.decodeIfPresent([String].self, forKey: .fokus) ?? [],
+            bereiche: try c.decodeIfPresent([String].self, forKey: .bereiche) ?? [],
+            equipment: try c.decodeIfPresent([String].self, forKey: .equipment) ?? [])
+    }
 }
 
 /// Deckt FlowRunEingabe aus flows.ts (PUT /me/flow-runs/{id}).

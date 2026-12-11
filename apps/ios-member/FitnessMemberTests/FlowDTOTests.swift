@@ -30,6 +30,27 @@ struct FlowDTOTests {
         #expect(flow.schritte[1].beschreibung == nil)
     }
 
+    @Test func dekodiertAltesJsonOhneNeueFelder() throws {
+        let flow = try JSONDecoder().decode(Antwort.self, from: Data(json.utf8)).flows[0]
+        #expect(flow.art == nil)
+        #expect(flow.fokus.isEmpty)
+        #expect(flow.bereiche.isEmpty)
+        #expect(flow.equipment.isEmpty)
+    }
+
+    @Test func dekodiertNeueFelderUndUnbekannteArt() throws {
+        let neu = json.replacingOccurrences(
+            of: #""dauerS":100,"#,
+            with: #""dauerS":100,"art":"zukunft","fokus":["ganzkoerper"],"bereiche":["beine"],"equipment":["kurzhantel","bank"],"#)
+        let flow = try JSONDecoder().decode(Antwort.self, from: Data(neu.utf8)).flows[0]
+        #expect(flow.art == "zukunft")
+        #expect(flow.fokus == ["ganzkoerper"])
+        #expect(flow.bereiche == ["beine"])
+        #expect(flow.equipment == ["kurzhantel", "bank"])
+        let mitNull = json.replacingOccurrences(of: #""dauerS":100,"#, with: #""dauerS":100,"art":null,"#)
+        #expect(try JSONDecoder().decode(Antwort.self, from: Data(mitNull.utf8)).flows[0].art == nil)
+    }
+
     @Test func exerciseIdFehltAlsNilUndWirdUebernommen() throws {
         let flow = try JSONDecoder().decode(Antwort.self, from: Data(json.utf8)).flows[0]
         #expect(flow.schritte.allSatisfy { $0.exerciseId == nil })

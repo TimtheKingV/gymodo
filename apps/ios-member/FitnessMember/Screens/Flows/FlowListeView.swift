@@ -16,10 +16,36 @@ enum FlowAnzeige {
         }
     }
 
-    /// "20 min · 12 Schritte · Einsteiger"
+    /// "Kraft", "HIIT", ...; nil bei fehlender oder unbekannter Art.
+    static func art(_ art: String?) -> String? {
+        switch art {
+        case "kraft": "Kraft"
+        case "hiit": "HIIT"
+        case "cardio": "Cardio"
+        case "core": "Core"
+        case "mobility": "Mobility"
+        default: nil
+        }
+    }
+
+    /// "ohne Equipment" oder "Kurzhantel + Bank".
+    static func equipment(_ equipment: [String]) -> String {
+        let namen = equipment.map { wert -> String in
+            switch wert {
+            case "kurzhantel": "Kurzhantel"
+            case "kettlebell": "Kettlebell"
+            case "miniband": "Miniband"
+            case "bank": "Bank"
+            default: wert.capitalized
+            }
+        }
+        return namen.isEmpty ? "ohne Equipment" : namen.joined(separator: " + ")
+    }
+
+    /// "HIIT · 20 min · ohne Equipment · Einsteiger"
     static func meta(_ flow: Flow) -> String {
-        let schritte = flow.schritte.count == 1 ? "1 Schritt" : "\(flow.schritte.count) Schritte"
-        return [minuten(flow.dauerS), schritte, level(flow.level)].compactMap { $0 }.joined(separator: " · ")
+        [art(flow.art), minuten(flow.dauerS), equipment(flow.equipment), level(flow.level)]
+            .compactMap { $0 }.joined(separator: " · ")
     }
 
     /// "m:ss"
@@ -41,10 +67,11 @@ enum FlowAnzeige {
 
 /// Welcher Text die Liste ersetzt, solange es keine Flows gibt.
 enum FlowListeInhalt: Equatable {
-    case flows, laedt, fehler, leer
+    case flows, laedt, fehler, leer, keinTreffer
 
-    static func von(flowsLeer: Bool, ladeZustand: FlowLadeZustand) -> FlowListeInhalt {
-        guard flowsLeer else { return .flows }
+    static func von(flowsLeer: Bool, ladeZustand: FlowLadeZustand,
+                    filterTrifftNichts: Bool = false) -> FlowListeInhalt {
+        guard flowsLeer else { return filterTrifftNichts ? .keinTreffer : .flows }
         switch ladeZustand {
         case .idle, .laedt: return .laedt
         case .fehler: return .fehler
@@ -57,11 +84,15 @@ enum FlowListeInhalt: Equatable {
 /// offene Runs) gehoert der App und kommt ueber die Umgebung.
 struct FlowListeView: View {
     @Environment(FlowStore.self) private var store
+    /// Gilt nur fuer die Sitzung der Liste.
+    @State private var filter = FlowFilter()
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: DesignSystem.Spacing.s12) {
-                switch FlowListeInhalt.von(flowsLeer: store.flows.isEmpty, ladeZustand: store.ladeZustand) {
+                if !store.flows.isEmpty { filterLeiste }
+                switch FlowListeInhalt.von(flowsLeer: store.flows.isEmpty, ladeZustand: store.ladeZustand,
+                                           filterTrifftNichts: gefiltert.isEmpty) {
                 case .laedt:
                     HStack(spacing: DesignSystem.Spacing.s8) {
                         ProgressView().tint(DesignSystem.Color.accent)
@@ -77,8 +108,19 @@ struct FlowListeView: View {
                     Text("Noch keine Flows verfügbar.")
                         .font(DesignSystem.Typography.fliesstext)
                         .foregroundStyle(DesignSystem.Color.textMuted)
+                case .keinTreffer:
+                    Text("Kein Flow passt zu deinem Filter.")
+                        .font(DesignSystem.Typography.fliesstext)
+                        .foregroundStyle(DesignSystem.Color.textMuted)
+                    Button {
+                        filter = FlowFilter()
+                    } label: {
+                        Chip(text: "Filter zurücksetzen", isActive: true, innenabstand: DesignSystem.Spacing.s16)
+                            .fixedSize(horizontal: true, vertical: false)
+                    }
+                    .buttonStyle(PressButtonStyle())
                 case .flows:
-                    ForEach(store.flows) { flow in
+                    ForEach(gefiltert) { flow in
                         NavigationLink {
                             FlowDetailView(flow: flow, store: store)
                         } label: {
@@ -98,6 +140,35 @@ struct FlowListeView: View {
             // Alte Runs sendet schon die App (Start, Aktivwerden, Netz); hier
             // genuegt der Katalog.
             await store.laden()
+        }
+    }
+
+    private var gefiltert: [Flow] { filter.filtern(store.flows) }
+
+    /// Drei waagerecht wischbare Reihen, je Einfachauswahl mit "Alle" zuerst.
+    private var filterLeiste: some View {
+        VStack(alignment: .leading, spacing: DesignSystem.Spacing.s8) {
+            chipReihe(FlowFilter.artOptionen, titel: { $0.map { FlowAnzeige.art($0) ?? $0 } ?? "Alle" }, gewaehlt: filter.art) { filter.art = $0 }
+            chipReihe(EquipmentWahl.allCases, titel: \.titel, gewaehlt: filter.equipment) { filter.equipment = $0 }
+            chipReihe(DauerWahl.allCases, titel: \.titel, gewaehlt: filter.dauer) { filter.dauer = $0 }
+        }
+    }
+
+    private func chipReihe<W: Hashable>(
+        _ optionen: [W], titel: @escaping (W) -> String, gewaehlt: W, setzen: @escaping (W) -> Void
+    ) -> some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: DesignSystem.Spacing.s8) {
+                ForEach(optionen, id: \.self) { option in
+                    let aktiv = option == gewaehlt
+                    Button { setzen(option) } label: {
+                        Chip(text: titel(option), isActive: aktiv, innenabstand: DesignSystem.Spacing.s16)
+                            .fixedSize(horizontal: true, vertical: false)
+                    }
+                    .buttonStyle(PressButtonStyle())
+                    .accessibilityAddTraits(aktiv ? .isSelected : [])
+                }
+            }
         }
     }
 
