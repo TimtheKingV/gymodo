@@ -32,9 +32,9 @@ async function neuesStudio(name: string): Promise<string> {
   return data!.id;
 }
 
-async function neuerFlow(studioId: string, key: string): Promise<string> {
+async function neuerFlow(studioId: string, key: string, merkmale: Record<string, unknown> = {}): Promise<string> {
   const admin = serviceClient();
-  const { data, error } = await admin.from("flows").insert({ studio_id: studioId, key, titel: `Flow ${key}` }).select("id").single();
+  const { data, error } = await admin.from("flows").insert({ studio_id: studioId, key, titel: `Flow ${key}`, ...merkmale }).select("id").single();
   if (error) throw error;
   const { error: e2 } = await admin.from("flow_steps").insert([
     { flow_id: data!.id, position: 2, name: "Kniebeuge", work_s: 40, rest_s: 20, is_warmup: false },
@@ -95,6 +95,22 @@ describe("/me/flows", () => {
     expect(flows.map((f) => f.id)).not.toContain(flowA);
     expect(flows.map((f) => f.id)).not.toContain(flowB);
     expect(flows.every((f) => f.studioId === KATALOG_STUDIO)).toBe(true);
+  });
+});
+
+describe("/me/flows Merkmale", () => {
+  it("liefert art, fokus, bereiche und equipment; ohne Merkmale art null und leere Listen", async () => {
+    const mit = await neuerFlow(studioA, `api-merk-${crypto.randomUUID().slice(0, 8)}`, {
+      art: "hiit",
+      fokus: ["beine", "po"],
+      bereiche: ["knie"],
+      equipment: ["kurzhantel", "bank"],
+    });
+    const { flows } = (await (await GET(get(tokenA))).json()) as {
+      flows: { id: string; art: string | null; fokus: string[]; bereiche: string[]; equipment: string[] }[];
+    };
+    expect(flows.find((f) => f.id === mit)).toMatchObject({ art: "hiit", fokus: ["beine", "po"], bereiche: ["knie"], equipment: ["kurzhantel", "bank"] });
+    expect(flows.find((f) => f.id === flowA)).toMatchObject({ art: null, fokus: [], bereiche: [], equipment: [] });
   });
 });
 

@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { DomainError } from "./errors.js";
+import type { Bereich, Equipment, FlowArt, FokusBereich } from "./trainingsplan-typen.js";
 
 export type FlowSchritt = {
   position: number;
@@ -19,6 +20,10 @@ export type Flow = {
   titel: string;
   beschreibung: string | null;
   level: "einsteiger" | "mittel" | "fortgeschritten" | null;
+  art: FlowArt | null;
+  fokus: FokusBereich[];
+  bereiche: Bereich[];
+  equipment: Equipment[];
   schritte: FlowSchritt[];
   dauerS: number;
 };
@@ -139,6 +144,10 @@ type FlowZeile = {
   titel: string;
   beschreibung: string | null;
   level: Flow["level"];
+  art: FlowArt | null;
+  fokus: FokusBereich[];
+  bereiche: Bereich[];
+  equipment: Equipment[];
   flow_steps: SchrittZeile[] | null;
 };
 
@@ -146,7 +155,7 @@ type FlowZeile = {
 export async function listFlows(client: SupabaseClient): Promise<Flow[]> {
   const { data, error } = await client
     .from("flows")
-    .select("id, studio_id, key, titel, beschreibung, level, flow_steps(position, name, beschreibung, work_s, rest_s, is_warmup, exercise_id)")
+    .select("id, studio_id, key, titel, beschreibung, level, art, fokus, bereiche, equipment, flow_steps(position, name, beschreibung, work_s, rest_s, is_warmup, exercise_id)")
     .order("titel", { ascending: true });
   if (error) throw new DomainError("internal", "Flows konnten nicht geladen werden.");
   return ((data ?? []) as unknown as FlowZeile[]).map((f) => {
@@ -168,6 +177,10 @@ export async function listFlows(client: SupabaseClient): Promise<Flow[]> {
       titel: f.titel,
       beschreibung: f.beschreibung,
       level: f.level,
+      art: f.art,
+      fokus: f.fokus,
+      bereiche: f.bereiche,
+      equipment: f.equipment,
       schritte,
       dauerS: flowDauerS(schritte),
     };
