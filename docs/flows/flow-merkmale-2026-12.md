@@ -92,6 +92,8 @@ Von Claude festgelegt; die erste Zeile ist einer der vier Oberkörper-Flows aus 
 
 Die Ganzkörper- und Walk-Ausnahmen gelten nur für die aufgeführten Flows. `kettlebell-ganzkoerper-kraftpyramide-ohne-spruenge`, `ganzkoerper-halten-und-loesen`, `hiit-ohne-wiederholungen` und `low-impact-intervalle` behalten den berechneten Wert, obwohl ähnliche Gründe gelten könnten: offen für Tims Durchsicht.
 
+Ebenfalls offen: `kurzhantel-oberkoerper` gehört zu den vier Oberkörper-Flows aus Punkt 5, hat aber weiter nur `schultern`. Brust und Rücken liegen auf Platz 2 gleichauf, und Titel und Beschreibung nennen beide; nach der Gleichstandsregel bleibt der Platz deshalb frei.
+
 ## Überblick
 
 | Art | Flows | davon ohne Equipment |
