@@ -275,7 +275,9 @@ export type { CardioWert, CardioWerte } from "./cardio.js";
 export {
   BAUSTEINE,
   BEREICHE,
+  EQUIPMENT,
   ERFAHRUNG,
+  FLOW_ARTEN,
   FOKUS_BEREICHE,
   MINUTEN,
   PFLICHT_BAUSTEINE,
@@ -284,12 +286,15 @@ export {
 export type {
   Baustein,
   Bereich,
+  Equipment,
   Erfahrung,
+  FlowArt,
   FokusBereich,
   Minuten,
   PlanFeld,
   PlanTyp,
 } from "./trainingsplan-typen.js";
+export { equipmentBedarf, istVerfuegbar } from "./equipment-bedarf.js";
 export { requireUserId } from "./auth.js";
 export {
   deleteTrainingLimits,

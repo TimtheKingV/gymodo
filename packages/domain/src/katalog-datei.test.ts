@@ -284,7 +284,7 @@ describe("pruefeKatalog plan", () => {
     (roh.exercises[0] as Record<string, unknown>).plan = plan;
     const pruefung = pruefeKatalog(roh);
     expect(pruefung.ok).toBe(true);
-    if (pruefung.ok) expect(pruefung.wert.exercises[0]?.plan).toEqual({ ...plan, vorschlag: true });
+    if (pruefung.ok) expect(pruefung.wert.exercises[0]?.plan).toEqual({ ...plan, vorschlag: true, rang: 100 });
   });
 
   it("setzt bereiche auf leer, wenn sie fehlen", () => {
@@ -322,6 +322,35 @@ describe("pruefeKatalog plan", () => {
   it("lehnt unbekannte Felder in plan ab", () => {
     const fehler = fehlerVon((roh) => ((roh.exercises[0] as Record<string, unknown>).plan = { ...plan, level: 2 }));
     expect(fehler).toEqual(['exercises[0] "brustpresse_neutral" plan: unbekanntes Feld "level"']);
+  });
+
+  it("plan.rang: Standard 100, ganze Zahl 1 bis 999", () => {
+    const mit = (rang?: number) => {
+      const roh = beispielKatalog().roh;
+      (roh.exercises[0] as Record<string, unknown>).plan = rang === undefined ? plan : { ...plan, rang };
+      return pruefeKatalog(roh);
+    };
+    const ohne = mit();
+    expect(ohne.ok && ohne.wert.exercises[0]?.plan?.rang).toBe(100);
+    const eins = mit(1);
+    expect(eins.ok && eins.wert.exercises[0]?.plan?.rang).toBe(1);
+    expect(mit(999).ok).toBe(true);
+    expect(mit(0).ok).toBe(false);
+    expect(mit(1000).ok).toBe(false);
+    expect(mit(1.5).ok).toBe(false);
+  });
+
+  it("bank: Standard false, true bleibt true, kein Boolean: Fehler", () => {
+    const mit = (bank?: unknown) => {
+      const roh = beispielKatalog().roh;
+      if (bank !== undefined) (roh.exercises[0] as Record<string, unknown>).bank = bank;
+      return pruefeKatalog(roh);
+    };
+    const ohne = mit();
+    expect(ohne.ok && ohne.wert.exercises[0]?.bank).toBe(false);
+    const wahr = mit(true);
+    expect(wahr.ok && wahr.wert.exercises[0]?.bank).toBe(true);
+    expect(mit("ja").ok).toBe(false);
   });
 
   it("laesst eine Uebung ohne plan gueltig", () => {
