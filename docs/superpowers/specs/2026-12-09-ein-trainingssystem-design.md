@@ -87,9 +87,12 @@ Werte: `studio`, `kurzhantel`, `kettlebell`, `miniband`, `bank`. Eigengewicht is
 ### 6.2 Rangfolge
 `exercises.plan_rang int` (klein = bevorzugt), gepflegt im Katalog. Ersetzt die Sortierung nach UUID. Gleichstand: nach `catalog_key`.
 
+**Nachtrag 11.12.2026:** Der Rang allein darf in Etappe 2 nicht entscheiden. Zuerst nach Passung zum Equipment-Profil sortieren (Studio-Profil: Studio-Übungen zuerst; Heim-Profil: eigenes Gerät vor Körpergewicht), dann nach Rang, dann nach `catalog_key`. Sonst stünden Heim-Ränge 10–30 vor Studio-Rang 100 und änderten bestehende Studio-Pläne.
+
 ### 6.3 Flow-Merkmale
 - `flows.art`: `kraft` | `hiit` | `cardio` | `core` | `mobility`.
 - `flows.fokus text[]`: Schwerpunkt, höchstens zwei Werte aus brust, ruecken, schultern, arme, po, beine, bauch (wie der Schwerpunkt im Profil); leer = Ganzkörper. Von Hand in der Flow-Datei gepflegt.
+  **Nachtrag 11.12.2026:** `fokus` wird berechnet (`tools/flow-import/fokus.ts`) und nur über eine Ausnahmenliste überschrieben, nicht von Hand gepflegt. `bereiche` als reine Vereinigung wird schnell zu „alle fünf“, und Übungen ohne Plan-Daten tragen nichts bei (Cardio-Flows haben keine belasteten Bereiche). Etappe 3 braucht deshalb eine Schwelle nach Anteil der Arbeitszeit und Plan-Daten für Sprung- und Cardio-Übungen, bevor der Beschwerden-Filter sich darauf verlässt.
 - `flows.bereiche text[]`: belastete Bereiche für die Beschwerden-Prüfung, gleiche Werte wie `exercises.plan_bereiche`; beim Import aus den Übungen der Schritte abgeleitet.
 - `flows.equipment text[]`: Vereinigung des Bedarfs aller Schritte, beim Import berechnet.
 - `flows.dauer_min int`: beim Import mit der Logik aus `flows.ts:77` berechnet.

@@ -40,7 +40,11 @@ export type KatalogAuszug = ReadonlyMap<string, { bedarf: readonly Equipment[]; 
 export function katalogAuszug(k: KatalogDatei): KatalogAuszug {
   const bedarf = equipmentBedarf(k);
   return new Map(
-    k.exercises.map((u) => [u.key, { bedarf: bedarf.get(u.key) ?? [], bereiche: u.plan ? [...u.plan.bereiche] : null }]),
+    k.exercises.map((u) => {
+      const b = bedarf.get(u.key);
+      if (b === undefined) throw new Error(`Kein Equipment-Bedarf fuer ${u.key}`);
+      return [u.key, { bedarf: b, bereiche: u.plan ? [...u.plan.bereiche] : null }];
+    }),
   );
 }
 

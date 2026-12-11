@@ -195,6 +195,13 @@ function vergleiche<Z extends Record<string, unknown>>(
   return { schluessel, art: anders.length > 0 ? "geaendert" : "unveraendert", felder: anders, id: ist.id, zeile };
 }
 
+/** Bedarf einer Uebung; fehlt er, ist der Katalog inkonsistent (equipmentBedarf deckt jede Uebung ab). */
+function bedarfVon<T>(bedarf: ReadonlyMap<string, T>, key: string): T {
+  const b = bedarf.get(key);
+  if (b === undefined) throw new Error(`Kein Equipment-Bedarf fuer ${key}`);
+  return b;
+}
+
 export function planeImport(k: KatalogDatei, medien: Medien, ist: IstStand): ImportPlan {
   const gemeldet: ImportPlan["gemeldet"] = {
     geraetetypen: [], uebungen: [], einstellungen: [], verknuepfungen: [], videos: [], ersetzteMedien: [], ohneSchluessel: [],
@@ -286,7 +293,7 @@ export function planeImport(k: KatalogDatei, medien: Medien, ist: IstStand): Imp
         plan_typ: u.plan?.typ ?? null,
         plan_bereiche: u.plan?.bereiche ?? [],
         plan_vorschlag: u.plan?.vorschlag ?? true,
-        equipment_bedarf: bedarf.get(u.key) ?? ["studio"],
+        equipment_bedarf: bedarfVon(bedarf, u.key),
         plan_rang: u.plan?.rang ?? 100,
         geraet_label: etikett.get(u.key) ?? null,
         ...kameraSpalten(u.kamera, u.tempo),

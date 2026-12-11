@@ -53,6 +53,10 @@ describe("equipmentBedarf", () => {
     expect(b.get("geraet_x")).toEqual(["studio"]);
     expect(b.get("langhantel_x")).toEqual(["studio"]);
   });
+  it("ordnet gummiband dem miniband zu", () => {
+    const k = katalogMit({ gummiband: { uebungen: ["gb_x"] } });
+    expect(equipmentBedarf(k).get("gb_x")).toEqual(["miniband"]);
+  });
   it("haengt bank an, wenn die Uebung bank: true traegt", () => {
     expect(b.get("db_bank_x")).toEqual(["kurzhantel", "bank"]);
   });

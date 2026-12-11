@@ -302,6 +302,8 @@ describe("alle Flows unter flows/", () => {
     expect(flow("pilates-inspirierte-stabilitaet").art).toBe("core");
     expect(flow("pilates-seitkette-und-beckenstabilitaet").art).toBe("core");
     expect(flow("low-impact-intervalle").art).toBe("cardio");
+    // Einer der vier Oberkoerper-Flows, fuer die Tim die Zwei-Werte-Lesart uebernommen hat; dass es ruecken
+    // (nicht schultern) ist, entscheidet der Titel (Gleichstandsentscheid von Claude, nicht von Tim).
     expect(flow("kurzhantel-brust-und-ruecken-ohne-bank").fokus).toEqual(["brust", "ruecken"]);
     const k = JSON.parse(readFileSync(join(__dirname, "..", "..", "catalog", "gymtavo.json"), "utf8")) as {
       exercises: { key: string; bank?: boolean; plan?: { vorschlag?: boolean } }[];

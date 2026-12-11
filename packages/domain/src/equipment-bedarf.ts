@@ -5,7 +5,7 @@ import { EQUIPMENT, type Equipment } from "./trainingsplan-typen.js";
  * Welches Equipment eine Katalog-Uebung braucht (Spec Ein Trainingssystem).
  *
  * Abgeleitet aus dem Schluessel der Geraetetypen, an denen die Uebung haengt:
- * bodyweight -> nichts, dumbbell/kettlebell/miniband -> das jeweilige Heim-
+ * bodyweight -> nichts, dumbbell/kettlebell/miniband (auch gummiband -> miniband) -> das jeweilige Heim-
  * Geraet, alles andere -> studio. Abgeloeste Typen zaehlen nicht; eine
  * Uebung ohne aktiven Typ gilt als Studio-Uebung.
  */
@@ -14,6 +14,7 @@ const HEIM: Readonly<Record<string, Equipment>> = {
   dumbbell: "kurzhantel",
   kettlebell: "kettlebell",
   miniband: "miniband",
+  gummiband: "miniband",
 };
 
 /** Bedarf eines einzelnen Typs: null = Koerpergewicht, sonst das Geraet. */

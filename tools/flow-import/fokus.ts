@@ -97,7 +97,7 @@ export function berechneFokus(e: { schritte: readonly FlowSchritt[] }, muskeln: 
 export const FOKUS_AUSNAHMEN: Readonly<Record<string, { fokus: FokusBereich[]; grund: string }>> = {
   "kurzhantel-brust-und-ruecken-ohne-bank": {
     fokus: ["brust", "ruecken"],
-    grund: "Tims Beispiel zur Regel: Platz 2 ist zwischen Rücken und Schultern gleichauf, der Titel nennt Rücken.",
+    grund: "Einer der vier Oberkörper-Flows, bei denen Tim die Lesart mit zwei Werten übernommen hat (Punkt 5); Platz 2 ist zwischen Rücken und Schultern gleichauf, der Titel nennt Rücken (Gleichstandsentscheid von Claude).",
   },
   "schulter-und-trizeps-am-boden": {
     fokus: ["arme", "schultern"],

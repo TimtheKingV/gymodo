@@ -47,4 +47,34 @@ describe("merkmaleZuSql", () => {
     expect(sql).toContain(`<> ${erwartet} then`);
     expect(sql).toContain("raise exception");
   });
+
+  describe("Plan-Spalten je Uebung", () => {
+    const basis = k.exercises.find((u) => u.plan === undefined) ?? k.exercises[0]!;
+    const planBasis = k.exercises.find((u) => u.plan !== undefined)!.plan!;
+    function updateFuer(u: (typeof k.exercises)[number]): string {
+      const text = merkmaleZuSql({ ...k, exercises: [u] });
+      return text.split("\n").find((z) => z.startsWith("update public.exercises"))!;
+    }
+
+    it("setzt ohne Plan baustein/typ null, bereiche '{}', vorschlag true, rang 100", () => {
+      const z = updateFuer({ ...basis, plan: undefined });
+      expect(z).toContain("plan_rang = 100");
+      expect(z).toContain("plan_baustein = null");
+      expect(z).toContain("plan_typ = null");
+      expect(z).toContain("plan_bereiche = '{}'");
+      expect(z).toContain("plan_vorschlag = true");
+    });
+
+    it("schreibt plan_vorschlag = false, wenn der Plan vorschlag: false traegt", () => {
+      expect(updateFuer({ ...basis, plan: { ...planBasis, vorschlag: false } })).toContain("plan_vorschlag = false");
+    });
+
+    it("schreibt plan_vorschlag = true und die Plan-Werte, wenn der Plan keinen vorschlag nennt", () => {
+      const { vorschlag: _weg, ...ohneVorschlag } = planBasis;
+      const z = updateFuer({ ...basis, plan: ohneVorschlag as typeof planBasis });
+      expect(z).toContain("plan_vorschlag = true");
+      expect(z).toContain(`plan_baustein = '${planBasis.baustein}'`);
+      expect(z).toContain(`plan_rang = ${planBasis.rang}`);
+    });
+  });
 });

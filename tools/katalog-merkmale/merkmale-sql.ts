@@ -5,8 +5,10 @@ import { equipmentBedarf } from "@fitretro/domain";
 import { GYMTAVO_STUDIO_ID, pruefeKatalog, type KatalogDatei } from "@fitretro/domain/katalog-import";
 
 /**
- * Erzeugt aus dem Katalog das SQL fuer die Uebungsmerkmale (Equipment-Bedarf und
- * Plan-Spalten) in einer Transaktion. Der volle Katalogimport darf nicht gegen
+ * Erzeugt aus dem Katalog das SQL fuer die Uebungsmerkmale in einer Transaktion:
+ * je Katalog-Uebung ein Update von equipment_bedarf, plan_rang, plan_baustein,
+ * plan_typ, plan_bereiche und plan_vorschlag (ueberschreibt die Datenbank mit
+ * der Datei). Der volle Katalogimport darf nicht gegen
  * Produktion laufen (er wuerde Produktfotos entfernen); dieses Werkzeug ist der
  * Prod-Weg. Es verbindet sich nie mit einer Datenbank: das SQL geht auf stdout
  * und wird von Hand eingespielt.
@@ -29,7 +31,8 @@ export function merkmaleZuSql(k: KatalogDatei): string {
   const zeilen = ["begin;", ""];
   let nichtStudio = 0;
   for (const u of k.exercises) {
-    const b = bedarf.get(u.key) ?? [];
+    const b = bedarf.get(u.key);
+    if (b === undefined) throw new Error(`Kein Equipment-Bedarf fuer ${u.key}`);
     if (!(b.length === 1 && b[0] === "studio")) nichtStudio++;
     // Dieselben Vorgaben wie planeImport in katalog-plan.ts.
     zeilen.push(
@@ -40,14 +43,16 @@ export function merkmaleZuSql(k: KatalogDatei): string {
           `plan_baustein = ${u.plan?.baustein != null ? lit(u.plan.baustein) : "null"}`,
           `plan_typ = ${u.plan?.typ != null ? lit(u.plan.typ) : "null"}`,
           `plan_bereiche = ${arrayLit(u.plan?.bereiche ?? [])}`,
-          `plan_vorschlag = ${u.plan?.vorschlag ?? true ? "true" : "false"}`,
+          `plan_vorschlag = ${(u.plan?.vorschlag ?? true) ? "true" : "false"}`,
         ].join(", ") +
         ` where studio_id = ${studio} and catalog_key = ${lit(u.key)};`,
     );
   }
   zeilen.push(
     "",
-    "-- Sicherung: stimmt die Zahl der Nicht-Studio-Uebungen nicht, wurde ein Schluessel nicht gefunden.",
+    "-- Sicherung: vergleicht nur die Zahl der Uebungen mit Bedarf ausser studio mit dem Katalog. Sie erkennt",
+    "-- einen fehlenden Schluessel nur, wenn dessen Uebung im Katalog einen Bedarf ausser studio hat; fehlende",
+    "-- Studio-Uebungen und abweichende plan_*-Werte erkennt sie nicht.",
     "do $$",
     "begin",
     `  if (select count(*) from public.exercises where studio_id = ${studio} and equipment_bedarf <> '{studio}') <> ${nichtStudio} then`,

@@ -2,7 +2,38 @@
 
 Stand 11.12.2026. Art und Schwerpunkt aller 59 Flows unter `tools/flow-import/flows/`; die Werte stehen als
 `art` und `fokus` in den Dateien. Tim hat am 11.12.2026 fünf Punkte entschieden (unten). Die übrigen Zeilen sind
-Claudes Vorschlag; Tim hat ihnen nicht widersprochen.
+Claudes Vorschlag. Die Spalte Schwerpunkt wird von `tools/flow-import/fokus.ts` nach Punkt 5 berechnet und weicht
+in 25 Flows von der Tabelle ab, die Tim am 11.12. gesehen hat (17 inhaltlich, 8 nur in der Reihenfolge); diese
+Fassung der Tabelle hat Tim noch nicht gesehen.
+
+### Seit Tims Durchsicht geändert (Schwerpunkt)
+
+Verglichen mit der Tabelle im Vorschlag (Commit `45a990be`). Inhaltlich geändert (17), alt → neu:
+
+| Flow | alt | neu |
+|---|---|---|
+| `ganzkoerper-halten-und-loesen` | beine | beine, po |
+| `kettlebell-hintere-kette-ohne-kniebeugen-und-ausfallschritte` | po | po, ruecken |
+| `kettlebell-ruecken-brust-und-core` | Ganzkörper | brust, ruecken |
+| `kettlebell-schulter-und-arme-im-stand` | schultern | schultern, arme |
+| `kurzhantel-brust-und-ruecken-ohne-bank` | brust | brust, ruecken |
+| `kurzhantel-po-und-hintere-kette-ohne-bank` | po | po, beine |
+| `kurzhantel-ruecken-und-bizeps` | Ganzkörper | ruecken, arme |
+| `liegestuetz-griffwechsel-kompakt` | brust | brust, arme |
+| `miniband-po-und-seitliche-huefte` | po | po, beine |
+| `ruecken-und-schulterblaetter` | ruecken | ruecken, schultern |
+| `schulter-und-trizeps-am-boden` | arme | arme, schultern |
+| `stuetz-und-ruecken-im-wechsel` | bauch | bauch, ruecken |
+| `core-kontrolle` | bauch | bauch, po |
+| `erste-liegestuetze` | Ganzkörper | brust, bauch |
+| `pilates-seitkette-und-beckenstabilitaet` | po | po, bauch |
+| `pilates-inspirierte-stabilitaet` | Ganzkörper | po, bauch |
+| `hiit-ohne-wiederholungen` | Ganzkörper | po, beine |
+
+Nur die Reihenfolge der gleichen Bereiche hat sich geändert (beine, po → po, beine) bei 8 Flows:
+`beine-und-balance-im-stand`, `beine-po-basis`, `beine-vorwaerts-und-seitwaerts`, `kettlebell-beine-und-balance`,
+`kettlebell-clean-und-press-technik-minuten`, `kettlebell-ganzkoerper-kraftpyramide-ohne-spruenge`,
+`kurzhantel-beine-mit-stufe`, `low-impact-intervalle`.
 
 Regeln aus dem Plan (Task 6): **Art** – Tabata/HIIT/Intervall mit Sprüngen → `hiit`; Walk/Ausdauer ohne
 Kraftanteil → `cardio`; Mobility/Stretch/Pilates → `mobility`; überwiegend Bauch/Rumpf → `core`; sonst `kraft`.
@@ -39,16 +70,18 @@ Climber, Plank, Seitstütz, Cardio-Bewegungen im Stand) tragen nichts zu den Ber
 2. `low-impact-intervalle`: cardio statt kraft.
 3. Einarmig abgestütztes Rudern und Kickback brauchen keine Bank; `kurzhantel-ruecken-und-bizeps` bleibt Kurzhantel ohne Bank.
 4. Kettlebell-Swing ohne Freigabe (betrifft nur den Katalog).
-5. Schwerpunkt: die zwei stärksten Werte zusammen mindestens die Hälfte; Beispiel
-   `kurzhantel-brust-und-ruecken-ohne-bank` → brust, ruecken.
+5. Schwerpunkt: die zwei stärksten Werte zusammen mindestens die Hälfte. Tim hat das mit der Bemerkung angenommen,
+   dass die vier Oberkörper-Flows aus Punkt 11 des Vorschlags (`kettlebell-ruecken-brust-und-core`,
+   `kurzhantel-ruecken-und-bizeps`, `kurzhantel-oberkoerper`, `kurzhantel-brust-und-ruecken-ohne-bank`) damit zwei
+   Werte wie „Brust, Rücken“ bekommen.
 
 ## Ausnahmen vom berechneten Schwerpunkt
 
-Von Claude festgelegt, außer der ersten Zeile (Tims Beispiel). Aus `FOKUS_AUSNAHMEN` erzeugt.
+Von Claude festgelegt; die erste Zeile ist einer der vier Oberkörper-Flows aus Tims Bemerkung zu Punkt 5, der Gleichstand um Platz 2 ist Claudes Entscheid. Stand von `FOKUS_AUSNAHMEN` (von Hand übertragen; ein Test prüft Flow und Grund gegen diese Tabelle).
 
 | Flow | berechnet | gesetzt | Grund |
 |---|---|---|---|
-| `kurzhantel-brust-und-ruecken-ohne-bank` | brust | brust, ruecken | Tims Beispiel zur Regel: Platz 2 ist zwischen Rücken und Schultern gleichauf, der Titel nennt Rücken. |
+| `kurzhantel-brust-und-ruecken-ohne-bank` | brust | brust, ruecken | Einer der vier Oberkörper-Flows, bei denen Tim die Lesart mit zwei Werten übernommen hat (Punkt 5); Platz 2 ist zwischen Rücken und Schultern gleichauf, der Titel nennt Rücken (Gleichstandsentscheid von Claude). |
 | `schulter-und-trizeps-am-boden` | arme | arme, schultern | Platz 2 ist zwischen Brust, Schultern und Bauch gleichauf, der Titel nennt Schulter. |
 | `stuetz-und-ruecken-im-wechsel` | bauch | bauch, ruecken | Platz 2 ist zwischen Brust und Rücken gleichauf, der Titel nennt Rücken. |
 | `bodyweight-ganzkoerper-a` | po, beine | – (leer) | Als Ganzkörper gebaut (Drücken, Rücken, Beine, Rumpf); Po erreicht die Hälfte nur, weil Kniebeuge und Ausfallschritt neben den Beinen auch den Po zählen. |
@@ -56,6 +89,8 @@ Von Claude festgelegt, außer der ersten Zeile (Tims Beispiel). Aus `FOKUS_AUSNA
 | `kurzhantel-ganzkoerper-b` | po, beine | – (leer) | Als Ganzkörper gebaut (Drücken, Ziehen, Beine); Po und Beine erreichen die Hälfte über dieselben Bein-Übungen, die beide Bereiche zählen. |
 | `kurzhantel-ganzkoerper-metcon-ohne-spruenge` | beine, po | – (leer) | Als Ganzkörper gebaut (Drücken, Ziehen, Beine); Po und Beine erreichen die Hälfte über dieselben Bein-Übungen, die beide Bereiche zählen. |
 | `indoor-walking-einstieg` | po, beine | – (leer) | Schrittfolge ohne Kraftanteil; Po und Beine zählen nur über Step Touch, Step Jack und Fersen zum Gesäß. |
+
+Die Ganzkörper- und Walk-Ausnahmen gelten nur für die aufgeführten Flows. `kettlebell-ganzkoerper-kraftpyramide-ohne-spruenge`, `ganzkoerper-halten-und-loesen`, `hiit-ohne-wiederholungen` und `low-impact-intervalle` behalten den berechneten Wert, obwohl ähnliche Gründe gelten könnten: offen für Tims Durchsicht.
 
 ## Überblick
 

@@ -408,7 +408,15 @@ pnpm --silent flow:sql tools/flow-import/flows/<flow>.json --studio 00000000-000
 - weigert sich, solange ein Schritt `unsicher: true` hat.
 - schreibt `art` und `fokus` aus der Datei und leitet `equipment`, `bereiche` und `dauer_min` aus den Schritten und dem Katalog ab. Braucht ein Schritt eine Übung, die Studio-Geräte verlangt, bricht es ab („Studio-Uebung in einem Flow …“): Flows laufen ohne Studio. Übungen ohne Plan-Merkmale im Katalog nennt es als Hinweis auf stderr; sie tragen nichts zu `bereiche` bei.
 
-`pnpm catalog:merkmale-sql` (`tools/katalog-merkmale`) gibt das SQL aus, das Equipment-Bedarf und Plan-Rang der Katalogübungen in die Datenbank schreibt; es wird wie das Flow-SQL von Hand eingespielt. Es gibt es, weil der volle Katalogimport nicht gegen Prod laufen darf (er würde Produktfotos entfernen).
+`pnpm catalog:merkmale-sql` (`tools/katalog-merkmale`) gibt das SQL aus, das für alle Katalogübungen aus `catalog/gymtavo.json` in einer Transaktion je ein Update schreibt: `equipment_bedarf`, `plan_rang` sowie `plan_baustein`, `plan_typ`, `plan_bereiche` und `plan_vorschlag`. Es überschreibt damit die Plan-Spalten in der Datenbank mit den Werten der Datei (ohne Plan im Katalog: baustein/typ null, bereiche leer, vorschlag true, rang 100). Es wird wie das Flow-SQL von Hand eingespielt. Es gibt es, weil der volle Katalogimport nicht gegen Prod laufen darf (er würde Produktfotos entfernen).
+
+Die Sicherung am Ende des SQL prüft nur, ob die Zahl der Übungen mit Bedarf ungleich `{studio}` im Studio dem Katalog entspricht. Sie erkennt einen fehlenden Schlüssel also nur bei Übungen mit Heim-Bedarf oder Körpergewicht, nicht bei Studio-Übungen, und sie prüft die `plan_*`-Werte gar nicht.
+
+**Vor dem Einspielen auf Prod prüfen:**
+
+1. Alle Katalogschlüssel der Datei gibt es in der Datenbank (ein `update` ohne Treffer bleibt sonst stumm).
+2. Die `plan_*`-Werte in der Datenbank entsprechen der Datei; sonst setzt das SQL von Hand gemachte Änderungen still zurück und der Plan-Generator verhält sich anders.
+3. Die Flow-Schlüssel liegen unter der Studio-ID, die mit `--studio` übergeben wird.
 
 Tests dazu: `pnpm vitest run tools/flow-import` (34 Tests am 27.11.). Ein Test prüft außerdem, dass alle Schlüssel der Flow-Datei im Katalog stehen und dass `flow-zuordnung.json` nur Übungen des Flows nennt.
 

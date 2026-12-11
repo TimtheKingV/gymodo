@@ -108,7 +108,23 @@ describe("fokus aller Flows unter flows/", () => {
     }
   });
 
-  it("gibt kurzhantel-brust-und-ruecken-ohne-bank brust, ruecken (Tims Beispiel)", () => {
+  it("stimmt mit der Ausnahmen-Tabelle in docs/flows/flow-merkmale-2026-12.md ueberein", () => {
+    const doc = readFileSync(join(__dirname, "..", "..", "docs", "flows", "flow-merkmale-2026-12.md"), "utf8");
+    const abschnitt = doc.slice(doc.indexOf("## Ausnahmen vom berechneten Schwerpunkt"), doc.indexOf("## Überblick"));
+    const zeilen = abschnitt.split("\n").filter((z) => /^\| `[a-z0-9-]+` \|/.test(z));
+    const eintraege = Object.entries(FOKUS_AUSNAHMEN);
+    expect(zeilen).toHaveLength(eintraege.length);
+    for (const [key, a] of eintraege) {
+      const zeile = zeilen.find((z) => z.startsWith(`| \`${key}\` |`));
+      expect(zeile, key).toBeDefined();
+      expect(zeile, key).toContain(`| ${a.grund} |`);
+      expect(zeile, key).toContain(`| ${a.fokus.length === 0 ? "– (leer)" : a.fokus.join(", ")} |`);
+    }
+  });
+
+  // Einer der vier Oberkoerper-Flows aus Punkt 11 des Vorschlags, fuer die Tim die Zwei-Werte-Lesart
+  // uebernommen hat; Platz 2 (ruecken vs. schultern) entscheidet der Titel (Gleichstandsentscheid von Claude).
+  it("gibt kurzhantel-brust-und-ruecken-ohne-bank brust, ruecken", () => {
     expect(flows.find((e) => e.key === "kurzhantel-brust-und-ruecken-ohne-bank")!.fokus).toEqual(["brust", "ruecken"]);
   });
 });
