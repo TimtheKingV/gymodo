@@ -296,6 +296,23 @@ describe("alle Flows unter flows/", () => {
     expect(new Set(arten)).toEqual(new Set(FLOW_ARTEN));
   });
 
+  // Entscheidungen von Tim (11.12.2026); ein stiller Rueckfall soll hier auffallen.
+  it("haelt Tims Entscheidungen vom 11.12.2026 fest", () => {
+    const flow = (key: string) => lade(`${key}.json`) as { art: string; fokus: string[] };
+    expect(flow("pilates-inspirierte-stabilitaet").art).toBe("core");
+    expect(flow("pilates-seitkette-und-beckenstabilitaet").art).toBe("core");
+    expect(flow("low-impact-intervalle").art).toBe("cardio");
+    expect(flow("kurzhantel-brust-und-ruecken-ohne-bank").fokus).toEqual(["brust", "ruecken"]);
+    const k = JSON.parse(readFileSync(join(__dirname, "..", "..", "catalog", "gymtavo.json"), "utf8")) as {
+      exercises: { key: string; bank?: boolean; plan?: { vorschlag?: boolean } }[];
+    };
+    const u = (key: string) => k.exercises.find((x) => x.key === key)!;
+    for (const key of ["db_row_supported", "db_kickback_supported", "kb_row_supported"]) {
+      expect(u(key).bank ?? false, key).toBe(false);
+    }
+    expect(u("kb_swing").plan?.vorschlag).toBe(false);
+  });
+
   it("kein Flow braucht studio, jeder laesst sich in SQL umsetzen", () => {
     const katalog = echterAuszug();
     const mitStudio: string[] = [];
