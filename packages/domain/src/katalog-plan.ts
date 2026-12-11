@@ -1,4 +1,5 @@
 import type { KatalogDatei } from "./katalog-datei.js";
+import { equipmentBedarf } from "./equipment-bedarf.js";
 import { kameraSpalten } from "./kamera.js";
 import { fotoPraefix, videoPraefix, type Medien, type Medium } from "./katalog-medien.js";
 import { PHOTO_BUCKET, VIDEO_BUCKET } from "./media.js";
@@ -56,6 +57,10 @@ export type UebungZeile = {
   plan_bereiche: string[];
   /** false: nur frei waehlbar, kein Generator-Vorschlag. */
   plan_vorschlag: boolean;
+  /** Benoetigtes Equipment (Migration 0082), abgeleitet aus den Geraetetypen der Uebung. */
+  equipment_bedarf: string[];
+  /** Rang im Plan (1-999, Standard 100). */
+  plan_rang: number;
   /** Etikett des ersten nicht abgeloesten Geraetetyps der Uebung; null nur ohne solchen Typ. */
   geraet_label: string | null;
   /** Kameraprofil und Tempo (Migration 0077); alle null ohne kamera in der Datei. */
@@ -151,7 +156,7 @@ const GERAETETYP_FELDER = [
 const EINSTELLUNG_FELDER = [
   "label", "kind", "min_value", "max_value", "step_value", "unit", "allowed_values", "sort_order",
 ] as const;
-const UEBUNG_FELDER = ["name", "description", "volume_kind", "target_min", "target_max", "plan_baustein", "plan_typ", "plan_bereiche", "plan_vorschlag", "geraet_label", "kamera_profil", "kamera_signal", "kamera_seite", "tempo_senken_s", "tempo_halten_s", "tempo_heben_s", "tempo_beginnt_mit", "muscles"] as const;
+const UEBUNG_FELDER = ["name", "description", "volume_kind", "target_min", "target_max", "plan_baustein", "plan_typ", "plan_bereiche", "plan_vorschlag", "equipment_bedarf", "plan_rang", "geraet_label", "kamera_profil", "kamera_signal", "kamera_seite", "tempo_senken_s", "tempo_halten_s", "tempo_heben_s", "tempo_beginnt_mit", "muscles"] as const;
 const PRODUKT_FELDER = [
   "manufacturer", "series", "name", "model_code", "product_url", "note", "photo_path", "photo_rights",
   "load_unit", "load_step", "load_min", "load_max", "secondary_unit", "secondary_step", "secondary_min", "secondary_max",
@@ -266,6 +271,7 @@ export function planeImport(k: KatalogDatei, medien: Medien, ist: IstStand): Imp
     if (g.retired) continue;
     for (const u of g.exercises) if (!etikett.has(u)) etikett.set(u, g.label ?? g.name);
   }
+  const bedarf = equipmentBedarf(k);
   const uebungen = k.exercises.map((u) =>
     vergleiche(
       u.key,
@@ -280,6 +286,8 @@ export function planeImport(k: KatalogDatei, medien: Medien, ist: IstStand): Imp
         plan_typ: u.plan?.typ ?? null,
         plan_bereiche: u.plan?.bereiche ?? [],
         plan_vorschlag: u.plan?.vorschlag ?? true,
+        equipment_bedarf: bedarf.get(u.key) ?? ["studio"],
+        plan_rang: u.plan?.rang ?? 100,
         geraet_label: etikett.get(u.key) ?? null,
         ...kameraSpalten(u.kamera, u.tempo),
         muscles: u.muscles.map((m) => ({ key: m.muscle, name: muskelName.get(m.muscle) ?? m.muscle, role: m.role })),

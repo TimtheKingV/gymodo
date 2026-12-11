@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { GYMTAVO_STUDIO_ID, pruefeKatalog } from "./katalog-datei.js";
 import { pruefeMedien } from "./katalog-medien.js";
-import { berichtText, planeImport, type ImportPlan, type IstStand } from "./katalog-plan.js";
+import { berichtText, nurVideos, planeImport, type ImportPlan, type IstStand } from "./katalog-plan.js";
 import { beispielKatalog, mitProdukten, mp4Bytes, pngBytes } from "./katalog-testdaten.js";
 
 const LEER: IstStand = {
@@ -418,5 +418,38 @@ describe("planeImport Kamera und Tempo", () => {
     const ist = istAus(plane(b, LEER));
     Object.assign(ist.uebungen[0]!, { tempo_senken_s: "2.5", tempo_halten_s: "0.0", tempo_heben_s: "1.5" });
     expect(plane(b, ist).uebungen[0]).toMatchObject({ art: "unveraendert", felder: [] });
+  });
+});
+
+describe("planeImport Equipment-Bedarf und Rang", () => {
+  const mitBedarf = () => {
+    const b = beispielKatalog();
+    (b.roh.equipment[1] as Record<string, unknown>).key = "dumbbell";
+    (b.roh.exercises[1] as Record<string, unknown>).bank = true;
+    (b.roh.exercises[1] as Record<string, unknown>).plan = { baustein: "druecken", typ: "isolation", bereiche: ["ellenbogen_handgelenk"], rang: 20 };
+    return b;
+  };
+
+  it("schreibt equipment_bedarf und plan_rang in die Zeile", () => {
+    const plan = plane(mitBedarf(), LEER);
+    expect(plan.uebungen[1]?.zeile).toMatchObject({ equipment_bedarf: ["kurzhantel", "bank"], plan_rang: 20 });
+    expect(plan.uebungen[0]?.zeile).toMatchObject({ equipment_bedarf: ["studio"], plan_rang: 100 });
+  });
+
+  it("nur der Rang aendert sich: Posten geaendert mit felder [plan_rang]", () => {
+    const erster = plane(mitBedarf(), LEER);
+    const b = mitBedarf();
+    (b.roh.exercises[1] as Record<string, unknown>).plan = { baustein: "druecken", typ: "isolation", bereiche: ["ellenbogen_handgelenk"], rang: 30 };
+    const zweiter = plane(b, istAus(erster));
+    expect(zweiter.uebungen[1]?.art).toBe("geaendert");
+    expect(zweiter.uebungen[1]?.felder).toEqual(["plan_rang"]);
+  });
+
+  it("nurVideos laesst Uebungen unveraendert", () => {
+    const erster = plane(mitBedarf(), LEER);
+    const b = mitBedarf();
+    (b.roh.exercises[1] as Record<string, unknown>).bank = false;
+    const eng = nurVideos(plane(b, istAus(erster)));
+    expect(eng.uebungen.every((p) => p.art === "unveraendert")).toBe(true);
   });
 });
