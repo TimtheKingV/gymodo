@@ -44,3 +44,11 @@ export const NUR_MEHRGELENK_PFLICHT: readonly Baustein[] = ["druecken", "ziehen"
 
 /** Planfeld einer Katalog-Uebung; vorhanden heisst: fuer Plaene freigegeben. */
 export type PlanFeld = { baustein: Baustein; typ: PlanTyp; bereiche: Bereich[] };
+
+/** Equipment, das ein Mitglied hat; "studio" = komplette Studioausstattung. */
+export const EQUIPMENT = ["studio", "kurzhantel", "kettlebell", "miniband", "bank"] as const;
+export type Equipment = (typeof EQUIPMENT)[number];
+
+/** Arten eines Follow-along-Flows. */
+export const FLOW_ARTEN = ["kraft", "hiit", "cardio", "core", "mobility"] as const;
+export type FlowArt = (typeof FLOW_ARTEN)[number];

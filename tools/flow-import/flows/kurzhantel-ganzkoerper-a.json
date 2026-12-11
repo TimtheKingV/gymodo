@@ -3,6 +3,8 @@
   "titel": "Kurzhantel Ganzkörper A",
   "beschreibung": "Zwei ruhige Runden für Beine, Rücken, Schultern, Brust und Rumpf. Für die Schulterübung dürfen die Gewichte leichter sein.",
   "level": "einsteiger",
+  "art": "kraft",
+  "fokus": [],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=l9_SoClAO5g",
     "kanal": "Caroline Girvan"

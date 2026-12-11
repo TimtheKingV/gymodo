@@ -3,6 +3,11 @@
   "titel": "Einbein-Power",
   "beschreibung": "Beide Beine erhalten dieselbe Zeit. Auf die Balanceübungen im Stand folgen die Brücken am Boden. Matte optional.",
   "level": "mittel",
+  "art": "kraft",
+  "fokus": [
+    "po",
+    "beine"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=Hp39axsuFs8",
     "kanal": "Fitness Blender"

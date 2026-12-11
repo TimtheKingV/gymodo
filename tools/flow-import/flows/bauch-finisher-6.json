@@ -3,6 +3,10 @@
   "titel": "Bauch-Finisher 6",
   "beschreibung": "Der kurze Abschluss wechselt zwischen Rückenlage und Sitz. Nach den dynamischen Crunches folgt ein Halteintervall. Matte optional.",
   "level": "mittel",
+  "art": "core",
+  "fokus": [
+    "bauch"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=2ffdTD6la3A",
     "kanal": "Dan the HIIT Man"

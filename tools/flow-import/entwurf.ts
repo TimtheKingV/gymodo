@@ -1,3 +1,5 @@
+import { FLOW_ARTEN, FOKUS_BEREICHE, type FlowArt, type FokusBereich } from "@fitretro/domain";
+
 /**
  * Entwurf eines Follow-along-Flows, wie ihn das Importwerkzeug aus einem
  * Transkript erzeugt, bevor daraus Seed-SQL wird. pruefeFlowEntwurf ist die
@@ -22,6 +24,10 @@ export type FlowEntwurf = {
   titel: string;
   beschreibung: string | null;
   level: FlowLevel | null;
+  /** Art des Flows (Pflicht, von Hand gepflegt). */
+  art: FlowArt;
+  /** Schwerpunkt: 0-2 Bereiche ohne Doppelte; leer = Ganzkoerper. */
+  fokus: FokusBereich[];
   quelle: { url: string; kanal: string };
   schritte: FlowSchritt[];
 };
@@ -51,6 +57,17 @@ export function pruefeFlowEntwurf(e: unknown): FlowEntwurf {
   textOderNull(e.beschreibung, "Beschreibung");
   if (e.level !== null && !(typeof e.level === "string" && LEVELS.includes(e.level))) {
     throw new Error("level muss einsteiger, mittel, fortgeschritten oder null sein.");
+  }
+  if (!(typeof e.art === "string" && (FLOW_ARTEN as readonly string[]).includes(e.art))) {
+    throw new Error(`art muss eines von ${FLOW_ARTEN.join(", ")} sein.`);
+  }
+  if (
+    !Array.isArray(e.fokus) ||
+    e.fokus.length > 2 ||
+    !e.fokus.every((f) => typeof f === "string" && (FOKUS_BEREICHE as readonly string[]).includes(f)) ||
+    new Set(e.fokus).size !== e.fokus.length
+  ) {
+    throw new Error(`fokus muss eine Liste mit hoechstens zwei verschiedenen Eintraegen aus ${FOKUS_BEREICHE.join(", ")} sein (leer = Ganzkoerper).`);
   }
   if (!istObjekt(e.quelle) || !text(e.quelle.url) || !text(e.quelle.kanal)) {
     throw new Error("quelle braucht url und kanal.");

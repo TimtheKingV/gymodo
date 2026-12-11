@@ -3,6 +3,11 @@
   "titel": "Kettlebell · Clean & Press · Technik-Minuten",
   "beschreibung": "Clean und Schulterdrücken sind getrennte Übungen mit einem Intervall je Seite. Der Flow setzt die Grundtechnik des Cleans voraus. 1 Kettlebell, freie Standfläche.",
   "level": "mittel",
+  "art": "kraft",
+  "fokus": [
+    "po",
+    "beine"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=dC4lMOH36CY",
     "kanal": "Lebe Stark"

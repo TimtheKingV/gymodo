@@ -332,6 +332,35 @@ describe("Katalogimport Planfelder", () => {
   });
 });
 
+describe("Katalogimport Equipment-Bedarf und Rang", () => {
+  it("schreibt equipment_bedarf und plan_rang; zweiter Lauf aendert nichts", async () => {
+    const p = neuerPraefix();
+    const beispiel = beispielKatalog(p);
+    (beispiel.roh.exercises[0] as Record<string, unknown>).bank = true;
+    (beispiel.roh.exercises[0] as Record<string, unknown>).plan = { baustein: "druecken", typ: "mehrgelenk", bereiche: ["schulter"], rang: 20 };
+    await importiere(beispiel);
+
+    const { data, error } = await admin.from("exercises").select("equipment_bedarf, plan_rang").eq("studio_id", GYMTAVO_STUDIO_ID).eq("catalog_key", `${p}brustpresse_neutral`).single();
+    expect(error).toBeNull();
+    expect(data).toEqual({ equipment_bedarf: ["studio"], plan_rang: 20 });
+
+    // ["studio"] ist auch der Spaltenstandard. Damit der Schreibweg des Imports
+    // wirklich geprueft wird, die Zeile erst auf ein Nicht-Standard-Array setzen
+    // (ein Heim-Geraeteschluessel wie dumbbell gehoert der echten Studio-Zeile).
+    const abweichend = await admin.from("exercises").update({ equipment_bedarf: ["kurzhantel", "bank"], plan_rang: 77 }).eq("studio_id", GYMTAVO_STUDIO_ID).eq("catalog_key", `${p}brustpresse_neutral`);
+    expect(abweichend.error).toBeNull();
+    const korrigiert = await importiere(beispiel);
+    const posten = eigene(korrigiert.plan.uebungen, p).find((x) => x.schluessel === `${p}brustpresse_neutral`);
+    expect(posten?.art).toBe("geaendert");
+    expect(posten?.felder).toEqual(["equipment_bedarf", "plan_rang"]);
+    const { data: danach } = await admin.from("exercises").select("equipment_bedarf, plan_rang").eq("studio_id", GYMTAVO_STUDIO_ID).eq("catalog_key", `${p}brustpresse_neutral`).single();
+    expect(danach).toEqual({ equipment_bedarf: ["studio"], plan_rang: 20 });
+
+    const zweiter = await importiere(beispiel);
+    expect(eigene(zweiter.plan.uebungen, p).every((x) => x.art === "unveraendert")).toBe(true);
+  });
+});
+
 describe("Katalogimport Kamera und Tempo", () => {
   it("schreibt Kameraprofil und Tempo; zweiter Lauf aendert nichts", async () => {
     const p = neuerPraefix();

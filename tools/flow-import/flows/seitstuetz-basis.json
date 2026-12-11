@@ -3,6 +3,10 @@
   "titel": "Seitstütz-Basis",
   "beschreibung": "Der kniende Seitstütz eröffnet jede Runde. Beide Seiten erhalten jeweils 30 Sekunden. Matte optional.",
   "level": "einsteiger",
+  "art": "core",
+  "fokus": [
+    "bauch"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=88TTPDwzTgg",
     "kanal": "TIFF x DAN"

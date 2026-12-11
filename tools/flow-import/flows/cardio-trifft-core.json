@@ -3,6 +3,11 @@
   "titel": "Cardio trifft Core",
   "beschreibung": "Die Sprünge und die Rumpfübungen bilden eigene Blöcke. Die längere Pause dazwischen erleichtert den Wechsel auf die Matte. Platz für Sprünge.",
   "level": "mittel",
+  "art": "hiit",
+  "fokus": [
+    "beine",
+    "bauch"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=grFXNFdIZLI",
     "kanal": "Heather Robertson"

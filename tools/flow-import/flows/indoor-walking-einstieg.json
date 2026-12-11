@@ -3,6 +3,8 @@
   "titel": "Indoor-Walking Einstieg",
   "beschreibung": "Sechs Schrittvarianten auf kleinem Raum. Das Gehtempo lässt sich frei wählen. Komplett im Stand.",
   "level": "einsteiger",
+  "art": "cardio",
+  "fokus": [],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=6X9fCbH3Q-8",
     "kanal": "BodyFit By Amy"

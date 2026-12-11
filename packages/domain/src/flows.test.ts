@@ -201,4 +201,33 @@ describe("listFlows", () => {
     expect(auswahl).toContain("exercise_id");
     expect(flow!.schritte.map((s) => s.exerciseId)).toEqual(["u1", null]);
   });
+
+  const clientMit = (zeilen: unknown[]): SupabaseClient =>
+    ({ from: () => ({ select: () => ({ order: async () => ({ data: zeilen, error: null }) }) }) }) as unknown as SupabaseClient;
+  const basisZeile = { id: "f1", studio_id: "s1", key: "k", titel: "T", beschreibung: null, level: null, flow_steps: [] };
+
+  it("bildet art, fokus, bereiche und equipment ab und fragt die Spalten ab", async () => {
+    let auswahl = "";
+    const client = {
+      from: () => ({
+        select: (spalten: string) => {
+          auswahl = spalten;
+          return {
+            order: async () => ({
+              data: [{ ...basisZeile, art: "hiit", fokus: ["beine", "po"], bereiche: ["knie"], equipment: ["kurzhantel", "bank"] }],
+              error: null,
+            }),
+          };
+        },
+      }),
+    } as unknown as SupabaseClient;
+    const [flow] = await listFlows(client);
+    for (const spalte of ["art", "fokus", "bereiche", "equipment"]) expect(auswahl).toContain(spalte);
+    expect(flow).toMatchObject({ art: "hiit", fokus: ["beine", "po"], bereiche: ["knie"], equipment: ["kurzhantel", "bank"] });
+  });
+
+  it("laesst art = null und leere Listen unveraendert durch", async () => {
+    const [flow] = await listFlows(clientMit([{ ...basisZeile, art: null, fokus: [], bereiche: [], equipment: [] }]));
+    expect(flow).toMatchObject({ art: null, fokus: [], bereiche: [], equipment: [] });
+  });
 });

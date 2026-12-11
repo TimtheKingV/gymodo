@@ -3,6 +3,11 @@
   "titel": "Stütz & Rücken im Wechsel",
   "beschreibung": "Handlauf, Schultertippen und Liegestütz bilden einzelne Schritte. Der Latzug in Bauchlage beendet die Runde. Matte optional.",
   "level": "mittel",
+  "art": "kraft",
+  "fokus": [
+    "bauch",
+    "ruecken"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=HRvFxrFGqA4",
     "kanal": "Fitness Blender"

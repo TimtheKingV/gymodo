@@ -3,6 +3,10 @@
   "titel": "Dynamischer Core",
   "beschreibung": "Beinheben, Einrollen des Beckens und Rotation sind getrennte Übungen. Der Unterarmstütz schließt jede Runde ab. Matte optional.",
   "level": "mittel",
+  "art": "core",
+  "fokus": [
+    "bauch"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=2ffdTD6la3A",
     "kanal": "Dan the HIIT Man"

@@ -64,6 +64,16 @@ Aus dem Transkript schreibt Claude den Entwurf als Flow-Datei, `tools/flow-impor
 | `unsicher` | optional; `true`, wenn der Name aus dem Transkript nicht sicher ist |
 | `uebung` | Katalogschlüssel der Übung (Abschnitt 7) |
 
+Auf Flow-Ebene (neben `key`, `titel`, `beschreibung`, `level`, `quelle`) kommen zwei Pflichtfelder dazu:
+
+| Feld | Bedeutung |
+|---|---|
+| `art` | genau eines von `kraft`, `hiit`, `cardio`, `core`, `mobility` |
+| `fokus` | Liste mit 0 bis 2 von `brust`, `ruecken`, `schultern`, `arme`, `po`, `beine`, `bauch`; leer heißt Ganzkörper |
+
+Schwerpunkt: wird berechnet (`tools/flow-import/fokus.ts`, `berechneFokus`);
+Abweichungen nur über die Ausnahmeliste dort (`FOKUS_AUSNAHMEN`). Maßstab sind die bestehenden Flows, siehe `docs/flows/flow-merkmale-2026-12.md`. `equipment`, `bereiche` und `dauer_min` trägt niemand von Hand ein; `flow:sql` leitet sie aus den Schritten ab (Abschnitt 7).
+
 Die Datei prüft `pruefeFlowEntwurf` (`tools/flow-import/entwurf.ts`) hart: lieber ein klarer Fehler als ein kaputter Flow in der Datenbank.
 
 **Unsichere Schritte:** Automatische Untertitel zerlegen Übungsnamen. Zweifelhafte Schritte bekommen `unsicher: true`. `flow:sql` weigert sich, SQL für einen Flow zu erzeugen, in dem noch ein Schritt `unsicher` ist. Geklärt werden sie über das Intervall-Overlay im Video („Round 7“) oder über Einzelbilder aus dem Video (mit `ffmpeg`); am Ende bestätigt Tim den Namen, dann wird das Flag entfernt. Beim HIIT-Flow waren es Squat-Pulse und der Weitsprung mit Bodenberührung. Die Befehle für die Einzelbilder liegen nicht im Repo; sie wurden beim ersten Flow von Hand abgesetzt und sind hier nicht belegt.
@@ -396,6 +406,17 @@ pnpm --silent flow:sql tools/flow-import/flows/<flow>.json --studio 00000000-000
 - schreibt eine Sicherung hinter die Inserts (`raise exception`), die das Ganze zurückrollt, wenn nicht alle Schritte mit `uebung` auch eine `exercise_id` bekommen haben;
 - ist idempotent: Der Flow wird mit `on conflict (studio_id, key) do update` angelegt, seine Schritte werden gelöscht und neu geschrieben, alles in einer Transaktion. Mitglieder-Läufe (`flow_runs`) bleiben dabei bestehen;
 - weigert sich, solange ein Schritt `unsicher: true` hat.
+- schreibt `art` und `fokus` aus der Datei und leitet `equipment`, `bereiche` und `dauer_min` aus den Schritten und dem Katalog ab. Braucht ein Schritt eine Übung, die Studio-Geräte verlangt, bricht es ab („Studio-Uebung in einem Flow …“): Flows laufen ohne Studio. Übungen ohne Plan-Merkmale im Katalog nennt es als Hinweis auf stderr; sie tragen nichts zu `bereiche` bei.
+
+`pnpm catalog:merkmale-sql` (`tools/katalog-merkmale`) gibt das SQL aus, das für alle Katalogübungen aus `catalog/gymtavo.json` in einer Transaktion je ein Update schreibt: `equipment_bedarf`, `plan_rang` sowie `plan_baustein`, `plan_typ`, `plan_bereiche` und `plan_vorschlag`. Es überschreibt damit die Plan-Spalten in der Datenbank mit den Werten der Datei (ohne Plan im Katalog: baustein/typ null, bereiche leer, vorschlag true, rang 100). Es wird wie das Flow-SQL von Hand eingespielt. Es gibt es, weil der volle Katalogimport nicht gegen Prod laufen darf (er würde Produktfotos entfernen).
+
+Die Sicherung am Ende des SQL prüft nur, ob die Zahl der Übungen mit Bedarf ungleich `{studio}` im Studio dem Katalog entspricht. Sie erkennt einen fehlenden Schlüssel also nur bei Übungen mit Heim-Bedarf oder Körpergewicht, nicht bei Studio-Übungen, und sie prüft die `plan_*`-Werte gar nicht.
+
+**Vor dem Einspielen auf Prod prüfen:**
+
+1. Alle Katalogschlüssel der Datei gibt es in der Datenbank (ein `update` ohne Treffer bleibt sonst stumm).
+2. Die `plan_*`-Werte in der Datenbank entsprechen der Datei; sonst setzt das SQL von Hand gemachte Änderungen still zurück und der Plan-Generator verhält sich anders.
+3. Die Flow-Schlüssel liegen unter der Studio-ID, die mit `--studio` übergeben wird.
 
 Tests dazu: `pnpm vitest run tools/flow-import` (34 Tests am 27.11.). Ein Test prüft außerdem, dass alle Schlüssel der Flow-Datei im Katalog stehen und dass `flow-zuordnung.json` nur Übungen des Flows nennt.
 

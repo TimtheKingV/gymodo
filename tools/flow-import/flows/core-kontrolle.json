@@ -3,6 +3,11 @@
   "titel": "Core: Kontrolle statt Tempo",
   "beschreibung": "Zwei kompakte Mattenrunden. Halte die Bewegungen kontrolliert und nutze die Pausen für die Positionswechsel.",
   "level": "einsteiger",
+  "art": "core",
+  "fokus": [
+    "bauch",
+    "po"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=31O70ckvY3c",
     "kanal": "Heather Robertson"

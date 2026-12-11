@@ -3,6 +3,11 @@
   "titel": "Mobilität · Hüfte & Brustwirbelsäule",
   "beschreibung": "Nach der Kindhaltung und den Rotationen folgt der Hüftsitz auf beiden Seiten. Erst für die letzte Übung geht es in den Stand. Matte optional.",
   "level": "einsteiger",
+  "art": "mobility",
+  "fokus": [
+    "ruecken",
+    "po"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=lPKRiU9u_Hc",
     "kanal": "Tom Merrick"

@@ -3,6 +3,10 @@
   "titel": "Core im Stand ohne Gewicht",
   "beschreibung": "Das diagonale Knieheben erfolgt pro Seite. Dazwischen steht die Kniebeuge, zum Schluss folgt Marschieren. Komplett im Stand.",
   "level": "mittel",
+  "art": "core",
+  "fokus": [
+    "bauch"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=KBlNwpGhsis",
     "kanal": "Nourish Move Love"

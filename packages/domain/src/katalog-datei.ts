@@ -135,6 +135,8 @@ const uebungSchema = z
     muscles: z.array(z.object({ muscle: schluessel, role: z.enum(["primary", "secondary"]) }).strict()),
     review: z.enum(["draft", "reviewed"]),
     sources: z.array(schluessel),
+    // true = die Uebung braucht zusaetzlich eine Bank (nur bei Heim-Equipment relevant).
+    bank: z.boolean().default(false),
     // Vorhanden = fuer Trainingsplaene freigegeben (Spec Trainingsplan, Abschnitt 2).
     plan: z
       .object({
@@ -143,6 +145,8 @@ const uebungSchema = z
         bereiche: z.array(z.enum(BEREICHE)).default([]),
         // false = frei waehlbar und tauschbar, der Generator schlaegt die Uebung nie vor.
         vorschlag: z.boolean().default(true),
+        // Rang innerhalb des Bausteins; kleiner = frueher vorgeschlagen.
+        rang: z.number().int("muss eine ganze Zahl sein").min(1, "muss mindestens 1 sein").max(999, "darf hoechstens 999 sein").default(100),
       })
       .strict()
       .optional(),

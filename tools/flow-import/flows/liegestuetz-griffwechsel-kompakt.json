@@ -3,6 +3,11 @@
   "titel": "Liegestütz · Griffwechsel kompakt",
   "beschreibung": "Jede Runde beginnt mit normalen und engen Liegestützen. Zum Schluss folgt die Variante auf den Knien. Matte optional.",
   "level": "fortgeschritten",
+  "art": "kraft",
+  "fokus": [
+    "brust",
+    "arme"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=tWjBnQX3if0",
     "kanal": "Caroline Girvan"

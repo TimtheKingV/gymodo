@@ -3,6 +3,11 @@
   "titel": "HIIT ohne Wiederholungen",
   "beschreibung": "Jede Übung im Hauptteil kommt einmal vor. Nach dem Wechsel auf die Matte bleibt der Rest der Einheit am Boden. Platz für Sprünge.",
   "level": "mittel",
+  "art": "hiit",
+  "fokus": [
+    "po",
+    "beine"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=ZH-Fi8H0-Kg",
     "kanal": "Heather Robertson"

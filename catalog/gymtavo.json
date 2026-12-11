@@ -5104,12 +5104,14 @@
           "role": "secondary"
         }
       ],
+      "bank": true,
       "plan": {
         "baustein": "druecken",
         "typ": "mehrgelenk",
         "bereiche": [
           "schulter"
-        ]
+        ],
+        "rang": 10
       },
       "review": "draft",
       "sources": [
@@ -5142,12 +5144,14 @@
           "role": "secondary"
         }
       ],
+      "bank": true,
       "plan": {
         "baustein": "druecken",
         "typ": "mehrgelenk",
         "bereiche": [
           "schulter"
-        ]
+        ],
+        "rang": 20
       },
       "review": "draft",
       "sources": [
@@ -5176,12 +5180,14 @@
           "role": "secondary"
         }
       ],
+      "bank": true,
       "plan": {
         "baustein": "druecken",
         "typ": "isolation",
         "bereiche": [
           "schulter"
-        ]
+        ],
+        "rang": 20
       },
       "review": "draft",
       "sources": [
@@ -5223,7 +5229,8 @@
         "typ": "mehrgelenk",
         "bereiche": [
           "schulter"
-        ]
+        ],
+        "rang": 10
       },
       "review": "draft",
       "sources": [
@@ -5260,12 +5267,14 @@
           "role": "secondary"
         }
       ],
+      "bank": true,
       "plan": {
         "baustein": "ziehen",
         "typ": "mehrgelenk",
         "bereiche": [
           "schulter"
-        ]
+        ],
+        "rang": 20
       },
       "review": "draft",
       "sources": [
@@ -5302,12 +5311,14 @@
           "role": "secondary"
         }
       ],
+      "bank": true,
       "plan": {
         "baustein": "druecken",
         "typ": "mehrgelenk",
         "bereiche": [
           "schulter"
-        ]
+        ],
+        "rang": 20
       },
       "review": "draft",
       "sources": [
@@ -5342,7 +5353,8 @@
         "typ": "isolation",
         "bereiche": [
           "schulter"
-        ]
+        ],
+        "rang": 10
       },
       "review": "draft",
       "sources": [
@@ -5376,7 +5388,8 @@
         "typ": "isolation",
         "bereiche": [
           "schulter"
-        ]
+        ],
+        "rang": 20
       },
       "review": "draft",
       "sources": [
@@ -5411,7 +5424,8 @@
         "bereiche": [
           "schulter",
           "unterer_ruecken"
-        ]
+        ],
+        "rang": 20
       },
       "review": "draft",
       "sources": [
@@ -5445,7 +5459,8 @@
         "typ": "isolation",
         "bereiche": [
           "ellenbogen_handgelenk"
-        ]
+        ],
+        "rang": 10
       },
       "review": "draft",
       "sources": [
@@ -5479,7 +5494,8 @@
         "typ": "isolation",
         "bereiche": [
           "ellenbogen_handgelenk"
-        ]
+        ],
+        "rang": 20
       },
       "review": "draft",
       "sources": [
@@ -5508,13 +5524,15 @@
           "role": "secondary"
         }
       ],
+      "bank": true,
       "plan": {
         "baustein": "arme",
         "typ": "isolation",
         "bereiche": [
           "ellenbogen_handgelenk",
           "schulter"
-        ]
+        ],
+        "rang": 30
       },
       "review": "draft",
       "sources": [
@@ -5545,7 +5563,8 @@
         "bereiche": [
           "ellenbogen_handgelenk",
           "schulter"
-        ]
+        ],
+        "rang": 20
       },
       "review": "draft",
       "sources": [
@@ -5570,12 +5589,14 @@
           "role": "primary"
         }
       ],
+      "bank": true,
       "plan": {
         "baustein": "arme",
         "typ": "isolation",
         "bereiche": [
           "ellenbogen_handgelenk"
-        ]
+        ],
+        "rang": 20
       },
       "review": "draft",
       "sources": [
@@ -5605,7 +5626,8 @@
         "typ": "isolation",
         "bereiche": [
           "ellenbogen_handgelenk"
-        ]
+        ],
+        "rang": 20
       },
       "review": "draft",
       "sources": [
@@ -5645,7 +5667,8 @@
           "knie",
           "huefte"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 10
       },
       "review": "draft",
       "sources": [
@@ -5681,7 +5704,8 @@
           "huefte",
           "unterer_ruecken"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 10
       },
       "review": "draft",
       "sources": [
@@ -5721,7 +5745,8 @@
           "knie",
           "huefte"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 20
       },
       "review": "draft",
       "sources": [
@@ -5761,7 +5786,8 @@
           "knie",
           "huefte"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 30
       },
       "review": "draft",
       "sources": [
@@ -5789,7 +5815,8 @@
       "plan": {
         "baustein": "beine_ergaenzung",
         "typ": "isolation",
-        "bereiche": []
+        "bereiche": [],
+        "rang": 10
       },
       "review": "draft",
       "sources": [
@@ -6554,7 +6581,8 @@
         "typ": "mehrgelenk",
         "bereiche": [
           "schulter"
-        ]
+        ],
+        "rang": 30
       },
       "review": "draft",
       "sources": [
@@ -6587,12 +6615,14 @@
           "role": "secondary"
         }
       ],
+      "bank": true,
       "plan": {
         "baustein": "druecken",
         "typ": "mehrgelenk",
         "bereiche": [
           "schulter"
-        ]
+        ],
+        "rang": 20
       },
       "review": "draft",
       "sources": [
@@ -6621,12 +6651,14 @@
           "role": "secondary"
         }
       ],
+      "bank": true,
       "plan": {
         "baustein": "druecken",
         "typ": "isolation",
         "bereiche": [
           "schulter"
-        ]
+        ],
+        "rang": 30
       },
       "review": "draft",
       "sources": [
@@ -6659,12 +6691,14 @@
           "role": "secondary"
         }
       ],
+      "bank": true,
       "plan": {
         "baustein": "ziehen",
         "typ": "isolation",
         "bereiche": [
           "schulter"
-        ]
+        ],
+        "rang": 30
       },
       "review": "draft",
       "sources": [
@@ -6699,7 +6733,8 @@
         "bereiche": [
           "schulter",
           "ellenbogen_handgelenk"
-        ]
+        ],
+        "rang": 30
       },
       "review": "draft",
       "sources": [
@@ -6742,7 +6777,8 @@
         "bereiche": [
           "schulter",
           "unterer_ruecken"
-        ]
+        ],
+        "rang": 20
       },
       "review": "draft",
       "sources": [
@@ -6785,7 +6821,8 @@
         "bereiche": [
           "schulter",
           "unterer_ruecken"
-        ]
+        ],
+        "rang": 20
       },
       "review": "draft",
       "sources": [
@@ -6821,7 +6858,8 @@
         "typ": "isolation",
         "bereiche": [
           "schulter"
-        ]
+        ],
+        "rang": 20
       },
       "review": "draft",
       "sources": [
@@ -6855,7 +6893,8 @@
         "typ": "isolation",
         "bereiche": [
           "ellenbogen_handgelenk"
-        ]
+        ],
+        "rang": 20
       },
       "review": "draft",
       "sources": [
@@ -6884,12 +6923,14 @@
           "role": "secondary"
         }
       ],
+      "bank": true,
       "plan": {
         "baustein": "arme",
         "typ": "isolation",
         "bereiche": [
           "ellenbogen_handgelenk"
-        ]
+        ],
+        "rang": 30
       },
       "review": "draft",
       "sources": [
@@ -6918,12 +6959,14 @@
           "role": "secondary"
         }
       ],
+      "bank": true,
       "plan": {
         "baustein": "arme",
         "typ": "isolation",
         "bereiche": [
           "ellenbogen_handgelenk"
-        ]
+        ],
+        "rang": 30
       },
       "review": "draft",
       "sources": [
@@ -6957,7 +7000,8 @@
         "typ": "isolation",
         "bereiche": [
           "ellenbogen_handgelenk"
-        ]
+        ],
+        "rang": 20
       },
       "review": "draft",
       "sources": [
@@ -6991,7 +7035,8 @@
         "typ": "isolation",
         "bereiche": [
           "ellenbogen_handgelenk"
-        ]
+        ],
+        "rang": 30
       },
       "review": "draft",
       "sources": [
@@ -7025,7 +7070,8 @@
         "typ": "isolation",
         "bereiche": [
           "ellenbogen_handgelenk"
-        ]
+        ],
+        "rang": 30
       },
       "review": "draft",
       "sources": [
@@ -7065,7 +7111,8 @@
           "knie",
           "huefte"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 20
       },
       "review": "draft",
       "sources": [
@@ -7105,7 +7152,8 @@
           "knie",
           "huefte"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 20
       },
       "review": "draft",
       "sources": [
@@ -7145,7 +7193,8 @@
           "knie",
           "huefte"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 20
       },
       "review": "draft",
       "sources": [
@@ -7173,7 +7222,8 @@
       "plan": {
         "baustein": "beine_ergaenzung",
         "typ": "isolation",
-        "bereiche": []
+        "bereiche": [],
+        "rang": 20
       },
       "review": "draft",
       "sources": [
@@ -7246,7 +7296,8 @@
         "typ": "isolation",
         "bereiche": [
           "unterer_ruecken"
-        ]
+        ],
+        "rang": 20
       },
       "review": "draft",
       "sources": [
@@ -8755,7 +8806,8 @@
         "bereiche": [
           "unterer_ruecken"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 30
       },
       "review": "draft",
       "sources": []
@@ -8935,7 +8987,8 @@
           "huefte",
           "unterer_ruecken"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 30
       },
       "review": "draft",
       "sources": []
@@ -8982,7 +9035,8 @@
           "unterer_ruecken",
           "knie"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 20
       },
       "review": "draft",
       "sources": []
@@ -9020,7 +9074,8 @@
           "knie",
           "huefte"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 30
       },
       "review": "draft",
       "sources": []
@@ -9062,7 +9117,8 @@
           "knie",
           "huefte"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 20
       },
       "review": "draft",
       "sources": []
@@ -9100,7 +9156,8 @@
           "knie",
           "huefte"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 20
       },
       "review": "draft",
       "sources": []
@@ -9165,7 +9222,8 @@
         "baustein": "beine_ergaenzung",
         "typ": "isolation",
         "bereiche": [],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 30
       },
       "review": "draft",
       "sources": []
@@ -9303,13 +9361,15 @@
           "role": "secondary"
         }
       ],
+      "bank": true,
       "plan": {
         "baustein": "druecken",
         "typ": "mehrgelenk",
         "bereiche": [
           "schulter"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 30
       },
       "review": "draft",
       "sources": []
@@ -9450,13 +9510,15 @@
           "role": "secondary"
         }
       ],
+      "bank": true,
       "plan": {
         "baustein": "schulter",
         "typ": "isolation",
         "bereiche": [
           "schulter"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 20
       },
       "review": "draft",
       "sources": []
@@ -9489,7 +9551,8 @@
         "bereiche": [
           "schulter"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 30
       },
       "review": "draft",
       "sources": []
@@ -9518,7 +9581,8 @@
         "bereiche": [
           "ellenbogen_handgelenk"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 30
       },
       "review": "draft",
       "sources": []
@@ -9547,7 +9611,8 @@
         "bereiche": [
           "ellenbogen_handgelenk"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 30
       },
       "review": "draft",
       "sources": []
@@ -9672,7 +9737,8 @@
         "bereiche": [
           "unterer_ruecken"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 20
       },
       "review": "draft",
       "sources": []
@@ -9706,7 +9772,8 @@
           "unterer_ruecken",
           "huefte"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 30
       },
       "review": "draft",
       "sources": []
@@ -9743,7 +9810,8 @@
         "bereiche": [
           "unterer_ruecken"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 10
       },
       "review": "draft",
       "sources": []
@@ -9780,7 +9848,8 @@
         "bereiche": [
           "unterer_ruecken"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 20
       },
       "review": "draft",
       "sources": []
@@ -9813,7 +9882,8 @@
         "bereiche": [
           "unterer_ruecken"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 20
       },
       "review": "draft",
       "sources": []
@@ -9917,7 +9987,8 @@
           "schulter",
           "ellenbogen_handgelenk"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 20
       },
       "review": "draft",
       "sources": []
@@ -9959,7 +10030,8 @@
           "schulter",
           "ellenbogen_handgelenk"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 20
       },
       "review": "draft",
       "sources": []
@@ -10001,7 +10073,8 @@
           "schulter",
           "ellenbogen_handgelenk"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 10
       },
       "review": "draft",
       "sources": []
@@ -10039,7 +10112,8 @@
           "knie",
           "huefte"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 10
       },
       "review": "draft",
       "sources": []
@@ -10077,7 +10151,8 @@
           "knie",
           "huefte"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 20
       },
       "review": "draft",
       "sources": []
@@ -10115,7 +10190,8 @@
           "huefte",
           "unterer_ruecken"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 10
       },
       "review": "draft",
       "sources": []
@@ -10153,7 +10229,8 @@
           "huefte",
           "unterer_ruecken"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 20
       },
       "review": "draft",
       "sources": []
@@ -10204,7 +10281,8 @@
         "bereiche": [
           "huefte"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 20
       },
       "review": "draft",
       "sources": []
@@ -10280,7 +10358,8 @@
           "schulter",
           "ellenbogen_handgelenk"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 30
       },
       "review": "draft",
       "sources": []
@@ -10344,7 +10423,8 @@
           "unterer_ruecken",
           "schulter"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 20
       },
       "review": "draft",
       "sources": []
@@ -10381,7 +10461,8 @@
         "bereiche": [
           "unterer_ruecken"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 20
       },
       "review": "draft",
       "sources": []
@@ -10418,7 +10499,8 @@
         "bereiche": [
           "unterer_ruecken"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 20
       },
       "review": "draft",
       "sources": []
@@ -10455,7 +10537,8 @@
         "bereiche": [
           "unterer_ruecken"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 20
       },
       "review": "draft",
       "sources": []
@@ -10493,7 +10576,8 @@
           "unterer_ruecken",
           "huefte"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 30
       },
       "review": "draft",
       "sources": []
@@ -10535,7 +10619,8 @@
           "schulter",
           "ellenbogen_handgelenk"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 20
       },
       "review": "draft",
       "sources": []
@@ -10574,7 +10659,8 @@
           "schulter",
           "ellenbogen_handgelenk"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 30
       },
       "review": "draft",
       "sources": []
@@ -10616,7 +10702,8 @@
           "schulter",
           "ellenbogen_handgelenk"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 30
       },
       "review": "draft",
       "sources": []
@@ -10651,7 +10738,8 @@
           "schulter",
           "ellenbogen_handgelenk"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 30
       },
       "review": "draft",
       "sources": []
@@ -10693,7 +10781,8 @@
           "schulter",
           "unterer_ruecken"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 20
       },
       "review": "draft",
       "sources": []
@@ -10735,7 +10824,8 @@
           "schulter",
           "unterer_ruecken"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 10
       },
       "review": "draft",
       "sources": []
@@ -10770,7 +10860,8 @@
           "knie",
           "huefte"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 20
       },
       "review": "draft",
       "sources": []
@@ -10809,7 +10900,8 @@
           "knie",
           "huefte"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 30
       },
       "review": "draft",
       "sources": []
@@ -10847,7 +10939,8 @@
           "knie",
           "huefte"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 20
       },
       "review": "draft",
       "sources": []
@@ -10889,7 +10982,8 @@
           "knie",
           "huefte"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 20
       },
       "review": "draft",
       "sources": []
@@ -10924,7 +11018,8 @@
           "knie",
           "huefte"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 30
       },
       "review": "draft",
       "sources": []
@@ -10959,7 +11054,8 @@
           "knie",
           "huefte"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 20
       },
       "review": "draft",
       "sources": []
@@ -10994,7 +11090,8 @@
           "huefte",
           "unterer_ruecken"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 20
       },
       "review": "draft",
       "sources": []
@@ -11032,7 +11129,8 @@
           "huefte",
           "unterer_ruecken"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 20
       },
       "review": "draft",
       "sources": []
@@ -11074,7 +11172,8 @@
           "huefte",
           "unterer_ruecken"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 30
       },
       "review": "draft",
       "sources": []
@@ -11101,7 +11200,8 @@
         "baustein": "beine_ergaenzung",
         "typ": "isolation",
         "bereiche": [],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 10
       },
       "review": "draft",
       "sources": []
@@ -11125,7 +11225,8 @@
         "baustein": "beine_ergaenzung",
         "typ": "isolation",
         "bereiche": [],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 30
       },
       "review": "draft",
       "sources": []
@@ -11154,7 +11255,8 @@
         "bereiche": [
           "huefte"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 20
       },
       "review": "draft",
       "sources": []
@@ -11187,7 +11289,8 @@
         "bereiche": [
           "huefte"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 20
       },
       "review": "draft",
       "sources": []
@@ -11228,7 +11331,8 @@
         "bereiche": [
           "schulter"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 10
       },
       "review": "draft",
       "sources": []
@@ -11265,7 +11369,8 @@
         "bereiche": [
           "schulter"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 20
       },
       "review": "draft",
       "sources": []
@@ -11300,7 +11405,8 @@
           "schulter",
           "ellenbogen_handgelenk"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 20
       },
       "review": "draft",
       "sources": []
@@ -11324,7 +11430,8 @@
         "baustein": "beine_ergaenzung",
         "typ": "isolation",
         "bereiche": [],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 30
       },
       "review": "draft",
       "sources": []
@@ -11553,6 +11660,16 @@
           "role": "secondary"
         }
       ],
+      "plan": {
+        "baustein": "rumpf",
+        "typ": "isolation",
+        "bereiche": [
+          "unterer_ruecken",
+          "huefte"
+        ],
+        "vorschlag": false,
+        "rang": 30
+      },
       "review": "draft",
       "sources": []
     },
@@ -11825,7 +11942,8 @@
           "unterer_ruecken",
           "schulter"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 20
       },
       "review": "draft",
       "sources": []
@@ -11869,7 +11987,8 @@
           "unterer_ruecken",
           "schulter"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 30
       },
       "review": "draft",
       "sources": []
@@ -11916,7 +12035,8 @@
           "unterer_ruecken",
           "knie"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 10
       },
       "review": "draft",
       "sources": []
@@ -11962,7 +12082,8 @@
           "huefte",
           "unterer_ruecken"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 30
       },
       "review": "draft",
       "sources": []
@@ -12014,7 +12135,8 @@
           "schulter",
           "ellenbogen_handgelenk"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 30
       },
       "review": "draft",
       "sources": []
@@ -12067,7 +12189,8 @@
           "schulter",
           "ellenbogen_handgelenk"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 30
       },
       "review": "draft",
       "sources": []
@@ -12109,7 +12232,8 @@
           "knie",
           "huefte"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 10
       },
       "review": "draft",
       "sources": []
@@ -12154,7 +12278,8 @@
           "unterer_ruecken",
           "ellenbogen_handgelenk"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 30
       },
       "review": "draft",
       "sources": []
@@ -12200,7 +12325,8 @@
           "knie",
           "huefte"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 20
       },
       "review": "draft",
       "sources": []
@@ -12249,7 +12375,8 @@
           "unterer_ruecken",
           "schulter"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 30
       },
       "review": "draft",
       "sources": []
@@ -12290,7 +12417,8 @@
         "bereiche": [
           "schulter"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 10
       },
       "review": "draft",
       "sources": []
@@ -12333,7 +12461,8 @@
           "schulter",
           "unterer_ruecken"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 30
       },
       "review": "draft",
       "sources": []
@@ -12380,7 +12509,8 @@
           "schulter",
           "unterer_ruecken"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 30
       },
       "review": "draft",
       "sources": []
@@ -12426,7 +12556,8 @@
           "schulter",
           "unterer_ruecken"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 20
       },
       "review": "draft",
       "sources": []
@@ -12477,7 +12608,8 @@
           "unterer_ruecken",
           "knie"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 30
       },
       "review": "draft",
       "sources": []
@@ -12512,7 +12644,8 @@
           "schulter",
           "ellenbogen_handgelenk"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 30
       },
       "review": "draft",
       "sources": []
@@ -12561,7 +12694,8 @@
         "bereiche": [
           "schulter"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 20
       },
       "review": "draft",
       "sources": []
@@ -12617,7 +12751,8 @@
           "unterer_ruecken",
           "knie"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 30
       },
       "review": "draft",
       "sources": []
@@ -12668,7 +12803,8 @@
           "unterer_ruecken",
           "huefte"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 30
       },
       "review": "draft",
       "sources": []
@@ -12705,7 +12841,8 @@
         "bereiche": [
           "unterer_ruecken"
         ],
-        "vorschlag": false
+        "vorschlag": false,
+        "rang": 30
       },
       "review": "draft",
       "sources": []
@@ -12845,6 +12982,15 @@
           "role": "secondary"
         }
       ],
+      "plan": {
+        "baustein": "beine_ergaenzung",
+        "typ": "isolation",
+        "bereiche": [
+          "huefte"
+        ],
+        "vorschlag": false,
+        "rang": 10
+      },
       "review": "draft",
       "sources": []
     },
@@ -12874,6 +13020,15 @@
           "role": "secondary"
         }
       ],
+      "plan": {
+        "baustein": "beine_ergaenzung",
+        "typ": "isolation",
+        "bereiche": [
+          "huefte"
+        ],
+        "vorschlag": false,
+        "rang": 20
+      },
       "review": "draft",
       "sources": []
     },
@@ -12903,6 +13058,16 @@
           "role": "secondary"
         }
       ],
+      "plan": {
+        "baustein": "beine_huefte",
+        "typ": "mehrgelenk",
+        "bereiche": [
+          "huefte",
+          "unterer_ruecken"
+        ],
+        "vorschlag": false,
+        "rang": 10
+      },
       "review": "draft",
       "sources": []
     },
@@ -12932,6 +13097,16 @@
           "role": "secondary"
         }
       ],
+      "plan": {
+        "baustein": "beine_knie",
+        "typ": "mehrgelenk",
+        "bereiche": [
+          "knie",
+          "huefte"
+        ],
+        "vorschlag": false,
+        "rang": 10
+      },
       "review": "draft",
       "sources": []
     },
@@ -12961,6 +13136,15 @@
           "role": "secondary"
         }
       ],
+      "plan": {
+        "baustein": "schulter",
+        "typ": "isolation",
+        "bereiche": [
+          "schulter"
+        ],
+        "vorschlag": false,
+        "rang": 10
+      },
       "review": "draft",
       "sources": []
     },
@@ -12990,6 +13174,16 @@
           "role": "secondary"
         }
       ],
+      "plan": {
+        "baustein": "beine_ergaenzung",
+        "typ": "isolation",
+        "bereiche": [
+          "knie",
+          "huefte"
+        ],
+        "vorschlag": false,
+        "rang": 20
+      },
       "review": "draft",
       "sources": []
     },
@@ -13135,6 +13329,15 @@
           "role": "secondary"
         }
       ],
+      "plan": {
+        "baustein": "beine_ergaenzung",
+        "typ": "isolation",
+        "bereiche": [
+          "huefte"
+        ],
+        "vorschlag": false,
+        "rang": 20
+      },
       "review": "draft",
       "sources": []
     },
@@ -13189,6 +13392,15 @@
           "role": "secondary"
         }
       ],
+      "plan": {
+        "baustein": "rumpf",
+        "typ": "isolation",
+        "bereiche": [
+          "unterer_ruecken"
+        ],
+        "vorschlag": false,
+        "rang": 20
+      },
       "review": "draft",
       "sources": []
     },
@@ -13471,6 +13683,16 @@
           "role": "secondary"
         }
       ],
+      "plan": {
+        "baustein": "beine_huefte",
+        "typ": "mehrgelenk",
+        "bereiche": [
+          "huefte",
+          "unterer_ruecken"
+        ],
+        "vorschlag": false,
+        "rang": 20
+      },
       "review": "draft",
       "sources": []
     },
@@ -13496,6 +13718,15 @@
           "role": "secondary"
         }
       ],
+      "plan": {
+        "baustein": "rumpf",
+        "typ": "isolation",
+        "bereiche": [
+          "unterer_ruecken"
+        ],
+        "vorschlag": false,
+        "rang": 20
+      },
       "review": "draft",
       "sources": []
     },
@@ -13521,6 +13752,15 @@
           "role": "secondary"
         }
       ],
+      "plan": {
+        "baustein": "druecken",
+        "typ": "isolation",
+        "bereiche": [
+          "schulter"
+        ],
+        "vorschlag": false,
+        "rang": 20
+      },
       "review": "draft",
       "sources": []
     },
@@ -13550,6 +13790,15 @@
           "role": "secondary"
         }
       ],
+      "plan": {
+        "baustein": "druecken",
+        "typ": "mehrgelenk",
+        "bereiche": [
+          "schulter"
+        ],
+        "vorschlag": false,
+        "rang": 10
+      },
       "review": "draft",
       "sources": []
     },
@@ -13579,6 +13828,16 @@
           "role": "secondary"
         }
       ],
+      "plan": {
+        "baustein": "rumpf",
+        "typ": "isolation",
+        "bereiche": [
+          "unterer_ruecken",
+          "schulter"
+        ],
+        "vorschlag": false,
+        "rang": 30
+      },
       "review": "draft",
       "sources": []
     },
@@ -13637,6 +13896,15 @@
           "role": "secondary"
         }
       ],
+      "plan": {
+        "baustein": "arme",
+        "typ": "isolation",
+        "bereiche": [
+          "ellenbogen_handgelenk"
+        ],
+        "vorschlag": false,
+        "rang": 20
+      },
       "review": "draft",
       "sources": []
     },
@@ -13662,6 +13930,15 @@
           "role": "secondary"
         }
       ],
+      "plan": {
+        "baustein": "arme",
+        "typ": "isolation",
+        "bereiche": [
+          "ellenbogen_handgelenk"
+        ],
+        "vorschlag": false,
+        "rang": 20
+      },
       "review": "draft",
       "sources": []
     },
@@ -13687,6 +13964,16 @@
           "role": "secondary"
         }
       ],
+      "plan": {
+        "baustein": "arme",
+        "typ": "isolation",
+        "bereiche": [
+          "ellenbogen_handgelenk",
+          "schulter"
+        ],
+        "vorschlag": false,
+        "rang": 20
+      },
       "review": "draft",
       "sources": []
     },
@@ -13720,6 +14007,16 @@
           "role": "secondary"
         }
       ],
+      "plan": {
+        "baustein": "druecken",
+        "typ": "mehrgelenk",
+        "bereiche": [
+          "schulter",
+          "ellenbogen_handgelenk"
+        ],
+        "vorschlag": false,
+        "rang": 10
+      },
       "review": "draft",
       "sources": []
     },
@@ -13757,6 +14054,16 @@
           "role": "secondary"
         }
       ],
+      "plan": {
+        "baustein": "ziehen",
+        "typ": "mehrgelenk",
+        "bereiche": [
+          "schulter",
+          "unterer_ruecken"
+        ],
+        "vorschlag": false,
+        "rang": 20
+      },
       "review": "draft",
       "sources": []
     }

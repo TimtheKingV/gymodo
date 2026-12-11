@@ -3,6 +3,10 @@
   "titel": "Core · Fersentippen & Beckenkippe",
   "beschreibung": "Der Reverse Crunch kommt zweimal pro Runde vor, jeweils nach einer anderen Übung in Rückenlage. Matte optional.",
   "level": "mittel",
+  "art": "core",
+  "fokus": [
+    "bauch"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=hPi79mq_1rE",
     "kanal": "Caroline Girvan"

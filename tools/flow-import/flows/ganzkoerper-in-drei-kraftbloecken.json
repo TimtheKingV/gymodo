@@ -3,6 +3,8 @@
   "titel": "Ganzkörper in drei Kraftblöcken",
   "beschreibung": "Jeder Körperbereich hat einen eigenen Block. Nach dem Beintraining bleibt der Ablauf am Boden. Matte optional.",
   "level": "mittel",
+  "art": "kraft",
+  "fokus": [],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=VgbOCmWT34Q",
     "kanal": "Caroline Girvan"

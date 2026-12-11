@@ -3,6 +3,11 @@
   "titel": "Kurzhantel · Po & hintere Kette ohne Bank",
   "beschreibung": "Auf zwei Übungen im Stand folgen die beidbeinige Brücke mit Hantel und die einbeinigen Varianten ohne Zusatzgewicht. 2 Kurzhanteln, Matte.",
   "level": "mittel",
+  "art": "kraft",
+  "fokus": [
+    "po",
+    "beine"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=PLSVz456neY",
     "kanal": "Caroline Girvan"

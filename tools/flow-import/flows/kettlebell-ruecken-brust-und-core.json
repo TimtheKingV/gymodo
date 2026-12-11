@@ -3,6 +3,11 @@
   "titel": "Kettlebell · Rücken, Brust & Core",
   "beschreibung": "Nach dem Rudern geht es einmal pro Runde auf die Matte. Floor Press und Reverse Crunch laufen als getrennte Übungen. 1 Kettlebell, Matte.",
   "level": "mittel",
+  "art": "kraft",
+  "fokus": [
+    "brust",
+    "ruecken"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=ISdKVLp9C84",
     "kanal": "Heather Robertson"

@@ -3,6 +3,11 @@
   "titel": "Kurzhantel · Brust & Trizeps · Bodennah",
   "beschreibung": "Jede Übung kommt zweimal direkt hintereinander. Nach den Hantelübungen am Boden folgen enge Liegestütze. 2 Kurzhanteln, Matte.",
   "level": "mittel",
+  "art": "kraft",
+  "fokus": [
+    "brust",
+    "arme"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=Hww8Y6GxVbw",
     "kanal": "Caroline Girvan"

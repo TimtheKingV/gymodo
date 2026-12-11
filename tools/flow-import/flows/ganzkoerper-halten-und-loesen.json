@@ -3,6 +3,11 @@
   "titel": "Ganzkörper · Halten & Lösen",
   "beschreibung": "Bewegung und Haltezeit sind getrennte Intervalle. Die Zeiten unterscheiden sich je Übung. Matte optional.",
   "level": "mittel",
+  "art": "kraft",
+  "fokus": [
+    "beine",
+    "po"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=I8AVTLgfM_s",
     "kanal": "Heather Robertson"

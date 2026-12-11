@@ -3,6 +3,11 @@
   "titel": "Schulter & Trizeps am Boden",
   "beschreibung": "Pike Push-ups und enge Liegestütze belasten Schulter und Trizeps aus zwei Winkeln. B10 ist die leichtere Vorstufe. Matte optional.",
   "level": "fortgeschritten",
+  "art": "kraft",
+  "fokus": [
+    "arme",
+    "schultern"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=WomhbEXCYfQ",
     "kanal": "Caroline Girvan"

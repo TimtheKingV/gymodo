@@ -3,6 +3,11 @@
   "titel": "Pilates-inspirierte Stabilität",
   "beschreibung": "Die Position bestimmt den Block. Auf die Rückenlage folgen beide Seiten, dann Vierfüßlerstand und Stütz. Matte optional.",
   "level": "einsteiger",
+  "art": "core",
+  "fokus": [
+    "po",
+    "bauch"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=ZyynP771rmE",
     "kanal": "Heather Robertson"

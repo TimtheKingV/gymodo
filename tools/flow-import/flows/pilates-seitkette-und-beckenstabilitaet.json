@@ -3,6 +3,11 @@
   "titel": "Pilates · Seitkette & Beckenstabilität",
   "beschreibung": "Clamshell und kniender Seitstütz bleiben je Seite zusammen. Anschließend geht es über die Bauchlage in die Rückenlage. Matte optional.",
   "level": "mittel",
+  "art": "core",
+  "fokus": [
+    "po",
+    "bauch"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=iDZSJf46N6w",
     "kanal": "Heather Robertson"

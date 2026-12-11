@@ -3,6 +3,11 @@
   "titel": "Beine · Vorwärts & seitwärts",
   "beschreibung": "Vorwärts und seitwärts bekommt jedes Bein ein eigenes Intervall. Die Runde endet mit der Glute Bridge. Matte optional.",
   "level": "mittel",
+  "art": "kraft",
+  "fokus": [
+    "po",
+    "beine"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=LPNPTTjdIhQ",
     "kanal": "Nourish Move Love"

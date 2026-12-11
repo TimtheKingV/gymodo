@@ -3,6 +3,10 @@
   "titel": "Bauch, Beine, Po kompakt",
   "beschreibung": "Nach den Beinübungen im Stand folgen Gesäß und Bauch in Rückenlage. Matte optional.",
   "level": "einsteiger",
+  "art": "kraft",
+  "fokus": [
+    "po"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=OK50qTaTVEM",
     "kanal": "Ergotopia"

@@ -3,6 +3,11 @@
   "titel": "Erste Liegestütze",
   "beschreibung": "Kurze Druckphasen auf den Knien wechseln mit Unterarmstütz und Rückenstrecken. Matte optional.",
   "level": "einsteiger",
+  "art": "core",
+  "fokus": [
+    "brust",
+    "bauch"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=G7mVK46Uv54",
     "kanal": "Lucie Calisthenics"

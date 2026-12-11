@@ -3,6 +3,8 @@
   "titel": "Cardio-Rhythmus im Stand",
   "beschreibung": "Drei Blöcke im Stand setzen nacheinander den Schwerpunkt auf Fußarbeit, Arme und Knie. Komplett im Stand.",
   "level": "mittel",
+  "art": "cardio",
+  "fokus": [],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=Uci74Cq5Q9A",
     "kanal": "MadFit"

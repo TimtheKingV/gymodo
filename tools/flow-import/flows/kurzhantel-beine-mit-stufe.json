@@ -3,6 +3,11 @@
   "titel": "Kurzhantel · Beine mit Stufe",
   "beschreibung": "Bei Step-ups zählt das Führungsbein, beim Ausfallschritt das Arbeitsbein. Beide Seiten bekommen eigene Intervalle. 2 Kurzhanteln und niedrige, rutschfeste Trainingsstufe.",
   "level": "mittel",
+  "art": "kraft",
+  "fokus": [
+    "po",
+    "beine"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=UY6vVRtl1Yk",
     "kanal": "Caroline Girvan"

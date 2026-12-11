@@ -3,6 +3,8 @@
   "titel": "HIIT 20 Minuten",
   "beschreibung": null,
   "level": "mittel",
+  "art": "hiit",
+  "fokus": [],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=dS4uUM5UfOA",
     "kanal": "Sascha Huber"
