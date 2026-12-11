@@ -13,13 +13,16 @@ enum EquipmentWahl: CaseIterable, Equatable, Hashable {
         }
     }
 
-    func passt(_ equipment: [String]) -> Bool {
+    /// "Ohne" gilt nur fuer eingeordnete Flows: leeres Equipment bei `art == nil`
+    /// heisst "unbekannt", nicht "ohne Equipment".
+    func passt(_ flow: Flow) -> Bool {
+        let equipment = flow.equipment
         switch self {
-        case .alle: true
-        case .ohne: equipment.isEmpty
-        case .kurzhantel: equipment.contains("kurzhantel")
-        case .kettlebell: equipment.contains("kettlebell")
-        case .miniband: equipment.contains("miniband")
+        case .alle: return true
+        case .ohne: return flow.art != nil && equipment.isEmpty
+        case .kurzhantel: return equipment.contains("kurzhantel")
+        case .kettlebell: return equipment.contains("kettlebell")
+        case .miniband: return equipment.contains("miniband")
         }
     }
 }
@@ -38,7 +41,7 @@ enum DauerWahl: CaseIterable, Equatable, Hashable {
 
     /// Minuten wie `FlowAnzeige.minuten` gerundet, mindestens eine.
     func passt(dauerS: Int) -> Bool {
-        let min = max(1, Int((Double(dauerS) / 60).rounded()))
+        let min = FlowAnzeige.gerundeteMinuten(dauerS)
         switch self {
         case .alle: return true
         case .bis10: return min <= 10
@@ -58,11 +61,14 @@ struct FlowFilter: Equatable {
     /// "Alle" zuerst (nil), dann die Arten wie in `FlowAnzeige.art`.
     static let artOptionen: [String?] = [nil, "kraft", "hiit", "cardio", "core", "mobility"]
 
+    /// Die Leiste erscheint erst, wenn mindestens ein Flow eingeordnet ist.
+    static func zeigtLeiste(fuer flows: [Flow]) -> Bool { flows.contains { $0.art != nil } }
+
     var istAktiv: Bool { self != FlowFilter() }
 
     func passt(_ flow: Flow) -> Bool {
         if let art, flow.art != art { return false }
-        return equipment.passt(flow.equipment) && dauer.passt(dauerS: flow.dauerS)
+        return equipment.passt(flow) && dauer.passt(dauerS: flow.dauerS)
     }
 
     func filtern(_ flows: [Flow]) -> [Flow] { flows.filter(passt) }

@@ -29,7 +29,7 @@ struct FlowFilterTests {
     @Test func ohneEquipmentHeisstLeereListe() {
         var filter = FlowFilter()
         filter.equipment = .ohne
-        #expect(filter.passt(flow(equipment: [])))
+        #expect(filter.passt(flow(art: "kraft", equipment: [])))
         #expect(!filter.passt(flow(equipment: ["miniband"])))
     }
 
@@ -76,10 +76,39 @@ struct FlowFilterTests {
 
     @Test func metaZeile() {
         #expect(FlowAnzeige.meta(flow(art: "hiit")) == "HIIT · 20 min · ohne Equipment · Einsteiger")
-        #expect(FlowAnzeige.meta(flow(art: nil, equipment: ["kurzhantel", "bank"], level: nil))
-            == "20 min · Kurzhantel + Bank")
+        #expect(FlowAnzeige.meta(flow(art: "hiit", equipment: ["kurzhantel"])) == "HIIT · 20 min · Kurzhantel · Einsteiger")
+        #expect(FlowAnzeige.equipment(["kurzhantel", "bank"]) == "Kurzhantel + Bank")
         #expect(FlowAnzeige.art("kraft") == "Kraft")
         #expect(FlowAnzeige.art("mobility") == "Mobility")
         #expect(FlowAnzeige.art("unbekannt") == nil)
+    }
+
+    // Merkmale unbekannt: art == nil (alte API oder noch nicht eingeordnet).
+    @Test func metaOhneMerkmaleZeigtWederArtNochEquipment() {
+        #expect(FlowAnzeige.meta(flow(art: nil)) == "20 min · Einsteiger")
+        #expect(FlowAnzeige.meta(flow(art: nil, level: nil)) == "20 min")
+    }
+
+    @Test func ohneEquipmentTrifftKeinenFlowOhneArt() {
+        var filter = FlowFilter()
+        filter.equipment = .ohne
+        #expect(!filter.passt(flow(art: nil, equipment: [])))
+        #expect(filter.passt(flow(art: "kraft", equipment: [])))
+        filter.equipment = .alle
+        #expect(filter.passt(flow(art: nil, equipment: [])))
+        filter.equipment = .kurzhantel
+        #expect(filter.passt(flow(art: nil, equipment: ["kurzhantel"])))
+    }
+
+    @Test func filterLeisteNurWennEinFlowEineArtHat() {
+        #expect(!FlowFilter.zeigtLeiste(fuer: []))
+        #expect(!FlowFilter.zeigtLeiste(fuer: [flow(art: nil), flow(art: nil)]))
+        #expect(FlowFilter.zeigtLeiste(fuer: [flow(art: nil), flow(art: "core")]))
+    }
+
+    @Test func minutenRundungTeilenAnzeigeUndFilter() {
+        #expect(FlowAnzeige.gerundeteMinuten(630) == 11)
+        #expect(FlowAnzeige.gerundeteMinuten(10) == 1)
+        #expect(FlowAnzeige.minuten(630) == "11 min")
     }
 }

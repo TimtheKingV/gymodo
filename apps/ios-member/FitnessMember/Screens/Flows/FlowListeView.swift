@@ -4,7 +4,12 @@ import SwiftUI
 enum FlowAnzeige {
     /// "20 min"; mindestens eine Minute.
     static func minuten(_ dauerS: Int) -> String {
-        "\(max(1, Int((Double(dauerS) / 60).rounded()))) min"
+        "\(gerundeteMinuten(dauerS)) min"
+    }
+
+    /// Auf ganze Minuten gerundet, mindestens eine; Anzeige und Dauerfilter teilen sie.
+    static func gerundeteMinuten(_ dauerS: Int) -> Int {
+        max(1, Int((Double(dauerS) / 60).rounded()))
     }
 
     static func level(_ level: String?) -> String? {
@@ -42,9 +47,13 @@ enum FlowAnzeige {
         return namen.isEmpty ? "ohne Equipment" : namen.joined(separator: " + ")
     }
 
-    /// "HIIT · 20 min · ohne Equipment · Einsteiger"
+    /// "HIIT · 20 min · ohne Equipment · Einsteiger". Ohne Art sind die Merkmale
+    /// unbekannt (alte API, noch nicht eingeordnet): dann weder Art noch Equipment,
+    /// sonst stuende dort faelschlich "ohne Equipment".
     static func meta(_ flow: Flow) -> String {
-        [art(flow.art), minuten(flow.dauerS), equipment(flow.equipment), level(flow.level)]
+        let bekannt = flow.art != nil
+        return [bekannt ? art(flow.art) : nil, minuten(flow.dauerS),
+                bekannt ? equipment(flow.equipment) : nil, level(flow.level)]
             .compactMap { $0 }.joined(separator: " · ")
     }
 
@@ -85,12 +94,17 @@ enum FlowListeInhalt: Equatable {
 struct FlowListeView: View {
     @Environment(FlowStore.self) private var store
     /// Gilt nur fuer die Sitzung der Liste.
-    @State private var filter = FlowFilter()
+    @State private var gewaehlt = FlowFilter()
+
+    /// Ohne eingeordnete Flows gibt es keine Leiste und damit keinen Filter.
+    private var filter: FlowFilter {
+        FlowFilter.zeigtLeiste(fuer: store.flows) ? gewaehlt : FlowFilter()
+    }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: DesignSystem.Spacing.s12) {
-                if !store.flows.isEmpty { filterLeiste }
+                if FlowFilter.zeigtLeiste(fuer: store.flows) { filterLeiste }
                 switch FlowListeInhalt.von(flowsLeer: store.flows.isEmpty, ladeZustand: store.ladeZustand,
                                            filterTrifftNichts: gefiltert.isEmpty) {
                 case .laedt:
@@ -113,7 +127,7 @@ struct FlowListeView: View {
                         .font(DesignSystem.Typography.fliesstext)
                         .foregroundStyle(DesignSystem.Color.textMuted)
                     Button {
-                        filter = FlowFilter()
+                        gewaehlt = FlowFilter()
                     } label: {
                         Chip(text: "Filter zurücksetzen", isActive: true, innenabstand: DesignSystem.Spacing.s16)
                             .fixedSize(horizontal: true, vertical: false)
@@ -148,9 +162,9 @@ struct FlowListeView: View {
     /// Drei waagerecht wischbare Reihen, je Einfachauswahl mit "Alle" zuerst.
     private var filterLeiste: some View {
         VStack(alignment: .leading, spacing: DesignSystem.Spacing.s8) {
-            chipReihe(FlowFilter.artOptionen, titel: { $0.map { FlowAnzeige.art($0) ?? $0 } ?? "Alle" }, gewaehlt: filter.art) { filter.art = $0 }
-            chipReihe(EquipmentWahl.allCases, titel: \.titel, gewaehlt: filter.equipment) { filter.equipment = $0 }
-            chipReihe(DauerWahl.allCases, titel: \.titel, gewaehlt: filter.dauer) { filter.dauer = $0 }
+            chipReihe(FlowFilter.artOptionen, titel: { $0.map { FlowAnzeige.art($0) ?? $0 } ?? "Alle" }, gewaehlt: gewaehlt.art) { gewaehlt.art = $0 }
+            chipReihe(EquipmentWahl.allCases, titel: \.titel, gewaehlt: gewaehlt.equipment) { gewaehlt.equipment = $0 }
+            chipReihe(DauerWahl.allCases, titel: \.titel, gewaehlt: gewaehlt.dauer) { gewaehlt.dauer = $0 }
         }
     }
 
