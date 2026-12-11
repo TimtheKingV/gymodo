@@ -12,11 +12,8 @@ So ist gerechnet:
 - Arbeitszeit = `workS` der Schritte ohne Aufwärmen. Eine Übung zählt für einen Schwerpunkt, wenn einer
   ihrer Hauptmuskeln dazu gehört (wie `FOKUS_MUSKELN` im Generator); zusätzlich zählt `deep_core` als bauch
   und `abductors` (seitlicher Po) als po. Eine Übung kann so für zwei Werte zählen (Kniebeuge: beine und po).
-- Schwerpunkt sind die zwei stärksten Werte, wenn sie zusammen mindestens die Hälfte der Arbeitszeit
-  erreichen (Werte mit 0 % zählen nicht).
-- Gleichstand um einen Platz: Titel oder Beschreibung des Flows entscheiden; geben sie keinen Hinweis, bleibt
-  der Platz frei. Dann steht ein klarer erster Platz allein, wenn er selbst die Hälfte erreicht.
-- Ausnahme Ganzkörper und Walk/Schritt: siehe „Auslegung“ unten.
+- Schwerpunkt (Tims Regel): die zwei stärksten Werte, wenn sie zusammen mindestens die Hälfte der Arbeitszeit
+  erreichen. Gleichstand und Ganzkörper: siehe „Auslegung“ unten.
 - Dauer, Equipment und Bereiche kommen aus `flowMerkmale` (`tools/flow-import/flow-sql.ts`), gerechnet mit
   dem Katalog nach `docs/katalog-heim-freigabe-2026-12.md`. Übungen ohne Plan-Merkmale (Sprünge, Burpee,
   Mountain Climber, Plank, Seitstütz, Cardio-Bewegungen im Stand) tragen nichts zu den Bereichen bei; die
@@ -34,23 +31,34 @@ Alle anderen Vorschläge gelten wie geschrieben.
 
 **Auslegung bei Gleichstand und Ganzkörper (von Claude festgelegt, nicht von Tim entschieden):**
 
-- Gleichstand: Titel oder Beschreibung entscheiden, sonst bleibt der Platz frei.
-  `kurzhantel-brust-und-ruecken-ohne-bank` → brust, ruecken (Titel nennt Rücken; ruecken und schultern je 25 %).
-  `schulter-und-trizeps-am-boden` → arme, schultern (Titel nennt Schulter). `stuetz-und-ruecken-im-wechsel` →
-  bauch, ruecken (Titel nennt Rücken). `kurzhantel-oberkoerper` → nur schultern (50 %): brust und ruecken je 33 %,
-  Titel „Zug & Druck“ und Beschreibung „Brust, Rücken und Schultern“ nennen beide, Platz 2 bleibt frei.
-  Ebenso ohne Hinweis und daher nur mit erstem Platz: `bauch-beine-po-kompakt` (po; Titel nennt beine und bauch
-  gleich), `core-im-stand-ohne-gewicht` (bauch), `tabata-zwei-wechselpaare` (beine); ganz leer
-  `kettlebell-fundament` (vier Werte gleichauf).
-- Kein Gleichstand, sondern zwei gleich starke erste Werte: `erste-liegestuetze` (brust, bauch je 33 %) und
-  `pilates-inspirierte-stabilitaet` (po, bauch je 33 %, beine 17 %) bekommen beide.
-- Ganzkörper: Flows, die als Ganzkörper gebaut sind, bleiben leer, auch wenn po und beine über Kniebeuge und
-  Ausfallschritt die Hälfte erreichen: `bodyweight-ganzkoerper-a`, `bodyweight-ganzkoerper-b`,
-  `kurzhantel-ganzkoerper-b`, `kurzhantel-ganzkoerper-metcon-ohne-spruenge`, `miniband-ganzkoerper-fuer-unterwegs`,
-  `hiit-20-min`, `hiit-ohne-wiederholungen`. `ganzkoerper-halten-und-loesen` bekommt nur beine (67 %; po nur über
-  Kniebeuge und Ausfallschritt).
-- Walk/Schritt ohne Kraftanteil bleiben leer: `indoor-walking-einstieg`, `cardio-rhythmus-im-stand`
-  (`indoor-walk-tempowechsel` hat ohnehin keinen Wert).
+- Werte mit 0 % zählen nicht.
+- Gleichstand um einen Platz: Titel oder Beschreibung entscheiden; geben sie keinen Hinweis, bleibt der Platz
+  frei. Ein klarer erster Platz steht dann allein, aber nur, wenn er selbst die Hälfte erreicht.
+  - Vom Titel entschieden: `kurzhantel-brust-und-ruecken-ohne-bank` → brust, ruecken (ruecken und schultern je
+    25 %, Titel nennt Rücken); `schulter-und-trizeps-am-boden` → arme, schultern (Titel nennt Schulter);
+    `stuetz-und-ruecken-im-wechsel` → bauch, ruecken (Titel nennt Rücken).
+  - Ohne Hinweis, nur erster Platz: `kurzhantel-oberkoerper` → schultern (50 %; brust und ruecken je 33 %,
+    Titel „Zug & Druck“ und Beschreibung „Brust, Rücken und Schultern“ nennen beide);
+    `bauch-beine-po-kompakt` → po (Titel nennt beine und bauch gleich); `core-im-stand-ohne-gewicht` → bauch;
+    `tabata-zwei-wechselpaare` → beine.
+  - Kein Gleichstand, sondern zwei gleich starke erste Werte: `erste-liegestuetze` (brust, bauch je 33 %) und
+    `pilates-inspirierte-stabilitaet` (po, bauch je 33 %, beine 17 %) bekommen beide.
+- Schon nach der Regel leer (keine Ausnahme nötig): `ganzkoerper-in-drei-kraftbloecken`,
+  `kurzhantel-ganzkoerper-a`, `kettlebell-kraft-und-kurze-swing-bloecke` (zwei stärkste unter der Hälfte),
+  `kettlebell-fundament`, `miniband-ganzkoerper-fuer-unterwegs`, `hiit-20-min`, `cardio-rhythmus-im-stand`
+  (Gleichstand ohne Hinweis, erster Platz unter der Hälfte), `indoor-walk-tempowechsel` (kein Wert).
+- Ausnahme Ganzkörper – Kriterium: Der Titel nennt Ganzkörper **und** der Hauptteil enthält Bein- und
+  Drückübungen. Dann bleibt der Schwerpunkt leer, obwohl die Regel po und beine ergäbe (beide erreichen die
+  Hälfte nur, weil Kniebeuge und Ausfallschritt den Po als Hauptmuskel tragen). Betroffen:
+  `bodyweight-ganzkoerper-a`, `bodyweight-ganzkoerper-b`, `kurzhantel-ganzkoerper-b`,
+  `kurzhantel-ganzkoerper-metcon-ohne-spruenge`.
+  `kettlebell-ganzkoerper-kraftpyramide-ohne-spruenge` heißt Ganzkörper, hat aber keine Drückübung
+  (Kreuzheben, Ausfallschritt, Rudern) und behält beine, po.
+- Nicht vom Kriterium gedeckt, derzeit so in den Daten (offen, in dieser Runde nicht geändert):
+  `hiit-ohne-wiederholungen` ist leer, obwohl der Titel nicht Ganzkörper nennt (Regel: po, beine);
+  `ganzkoerper-halten-und-loesen` hat nur beine, obwohl es keine Drückübung hat (Regel: beine, po).
+- Ausnahme Walk/Schritt ohne Kraftanteil: `indoor-walking-einstieg` bleibt leer (Regel: po, beine über Step Touch,
+  Step Jack und Fersen zum Gesäß).
 
 ## Überblick
 
