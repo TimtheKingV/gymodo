@@ -9825,7 +9825,10 @@
       "volume_kind": "seconds",
       "target_min": 20,
       "target_max": 40,
-      "video": null,
+      "video": {
+        "file": "media/videos/bw_hollow_hold.mp4",
+        "duration_s": 4
+      },
       "grip": "none",
       "muscles": [
         {
@@ -10213,7 +10216,10 @@
       "volume_kind": "seconds",
       "target_min": 20,
       "target_max": 45,
-      "video": null,
+      "video": {
+        "file": "media/videos/bw_plank_knee.mp4",
+        "duration_s": 4
+      },
       "grip": "none",
       "muscles": [
         {
@@ -10239,7 +10245,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/bw_plank_shoulder_tap.mp4",
+        "duration_s": 3
+      },
       "grip": "none",
       "muscles": [
         {
@@ -10283,7 +10292,10 @@
       "volume_kind": "seconds",
       "target_min": 20,
       "target_max": 40,
-      "video": null,
+      "video": {
+        "file": "media/videos/bw_side_plank_knee.mp4",
+        "duration_s": 4
+      },
       "grip": "none",
       "muscles": [
         {
@@ -10381,7 +10393,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/bw_bicycle_crunch.mp4",
+        "duration_s": 4
+      },
       "grip": "none",
       "muscles": [
         {
@@ -10415,7 +10430,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/bw_reverse_crunch.mp4",
+        "duration_s": 5
+      },
       "grip": "none",
       "muscles": [
         {
@@ -10487,7 +10505,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/bw_pushup_close.mp4",
+        "duration_s": 4
+      },
       "grip": "pronated",
       "muscles": [
         {
@@ -10565,7 +10586,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/bw_pike_pushup.mp4",
+        "duration_s": 5
+      },
       "grip": "pronated",
       "muscles": [
         {
@@ -10639,7 +10663,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/bw_prone_lat_pull.mp4",
+        "duration_s": 5
+      },
       "grip": "none",
       "muscles": [
         {
@@ -10678,7 +10705,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/bw_prone_row.mp4",
+        "duration_s": 3
+      },
       "grip": "none",
       "muscles": [
         {
@@ -10791,7 +10821,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/bw_forward_lunge.mp4",
+        "duration_s": 4
+      },
       "grip": "none",
       "muscles": [
         {
@@ -10826,7 +10859,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/bw_lateral_lunge.mp4",
+        "duration_s": 3
+      },
       "grip": "none",
       "muscles": [
         {
@@ -10970,7 +11006,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/bw_glute_bridge_long.mp4",
+        "duration_s": 4
+      },
       "grip": "none",
       "muscles": [
         {
@@ -11005,7 +11044,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/bw_single_leg_rdl.mp4",
+        "duration_s": 5
+      },
       "grip": "none",
       "muscles": [
         {
@@ -11044,7 +11086,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/bw_calf_raise.mp4",
+        "duration_s": 4
+      },
       "grip": "none",
       "muscles": [
         {
@@ -11092,7 +11137,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/bw_side_adduction.mp4",
+        "duration_s": 3
+      },
       "grip": "none",
       "muscles": [
         {
@@ -11118,7 +11166,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/bw_clamshell.mp4",
+        "duration_s": 5
+      },
       "grip": "none",
       "muscles": [
         {
@@ -11148,7 +11199,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/bw_y_raise_prone.mp4",
+        "duration_s": 3
+      },
       "grip": "neutral",
       "muscles": [
         {
@@ -11186,7 +11240,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/bw_reverse_fly_prone.mp4",
+        "duration_s": 3
+      },
       "grip": "pronated",
       "muscles": [
         {
@@ -11733,7 +11790,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/kb_swing.mp4",
+        "duration_s": 2
+      },
       "grip": "pronated",
       "muscles": [
         {
@@ -11821,7 +11881,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/kb_deadlift.mp4",
+        "duration_s": 4
+      },
       "grip": "pronated",
       "muscles": [
         {
@@ -11865,7 +11928,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/kb_single_leg_rdl.mp4",
+        "duration_s": 4
+      },
       "grip": "neutral",
       "muscles": [
         {
@@ -11908,7 +11974,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/kb_clean.mp4",
+        "duration_s": 3
+      },
       "grip": "rotating",
       "muscles": [
         {
@@ -12010,7 +12079,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/kb_goblet_squat.mp4",
+        "duration_s": 5
+      },
       "grip": "neutral",
       "muscles": [
         {
@@ -12094,7 +12166,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/kb_reverse_lunge.mp4",
+        "duration_s": 5
+      },
       "grip": "neutral",
       "muscles": [
         {
@@ -12186,7 +12261,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/kb_row_supported.mp4",
+        "duration_s": 5
+      },
       "grip": "neutral",
       "muscles": [
         {
@@ -12314,7 +12392,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/kb_press_single.mp4",
+        "duration_s": 5
+      },
       "grip": "neutral",
       "muscles": [
         {
@@ -12357,7 +12438,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/kb_push_press.mp4",
+        "duration_s": 5
+      },
       "grip": "neutral",
       "muscles": [
         {
@@ -12440,7 +12524,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/kb_halo.mp4",
+        "duration_s": 4
+      },
       "grip": "neutral",
       "muscles": [
         {
@@ -12542,7 +12629,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/kb_windmill.mp4",
+        "duration_s": 4
+      },
       "grip": "neutral",
       "muscles": [
         {
@@ -12590,7 +12680,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/kb_russian_twist.mp4",
+        "duration_s": 3
+      },
       "grip": "neutral",
       "muscles": [
         {
@@ -12658,7 +12751,10 @@
       "volume_kind": "seconds",
       "target_min": 30,
       "target_max": 30,
-      "video": null,
+      "video": {
+        "file": "media/videos/kb_suitcase_carry.mp4",
+        "duration_s": 4
+      },
       "grip": "neutral",
       "muscles": [
         {
@@ -12734,7 +12830,10 @@
       "volume_kind": "reps",
       "target_min": 10,
       "target_max": 15,
-      "video": null,
+      "video": {
+        "file": "media/videos/band_supine_hip_abduction.mp4",
+        "duration_s": 5
+      },
       "grip": "none",
       "muscles": [
         {
@@ -12756,7 +12855,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/band_fire_hydrant.mp4",
+        "duration_s": 5
+      },
       "grip": "none",
       "muscles": [
         {
@@ -12782,7 +12884,10 @@
       "volume_kind": "reps",
       "target_min": 10,
       "target_max": 15,
-      "video": null,
+      "video": {
+        "file": "media/videos/band_glute_bridge.mp4",
+        "duration_s": 3
+      },
       "grip": "none",
       "muscles": [
         {
@@ -12808,7 +12913,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/band_squat.mp4",
+        "duration_s": 5
+      },
       "grip": "none",
       "muscles": [
         {
@@ -12834,7 +12942,10 @@
       "volume_kind": "reps",
       "target_min": 10,
       "target_max": 15,
-      "video": null,
+      "video": {
+        "file": "media/videos/band_pull_apart.mp4",
+        "duration_s": 5
+      },
       "grip": "none",
       "muscles": [
         {
@@ -12860,7 +12971,10 @@
       "volume_kind": "seconds",
       "target_min": 20,
       "target_max": 40,
-      "video": null,
+      "video": {
+        "file": "media/videos/band_lateral_walk.mp4",
+        "duration_s": 3
+      },
       "grip": "none",
       "muscles": [
         {
@@ -12886,7 +13000,10 @@
       "volume_kind": "seconds",
       "target_min": 20,
       "target_max": 50,
-      "video": null,
+      "video": {
+        "file": "media/videos/bw_hip_90_90_hold.mp4",
+        "duration_s": 4
+      },
       "grip": "none",
       "muscles": [
         {
@@ -12912,7 +13029,10 @@
       "volume_kind": "reps",
       "target_min": 5,
       "target_max": 8,
-      "video": null,
+      "video": {
+        "file": "media/videos/bw_thread_the_needle.mp4",
+        "duration_s": 4
+      },
       "grip": "none",
       "muscles": [
         {
@@ -12938,7 +13058,10 @@
       "volume_kind": "seconds",
       "target_min": 20,
       "target_max": 40,
-      "video": null,
+      "video": {
+        "file": "media/videos/bw_glute_bridge_march.mp4",
+        "duration_s": 4
+      },
       "grip": "none",
       "muscles": [
         {
@@ -12964,7 +13087,10 @@
       "volume_kind": "seconds",
       "target_min": 20,
       "target_max": 40,
-      "video": null,
+      "video": {
+        "file": "media/videos/bw_standing_cross_knee.mp4",
+        "duration_s": 4
+      },
       "grip": "none",
       "muscles": [
         {
@@ -12990,7 +13116,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/bw_donkey_kick.mp4",
+        "duration_s": 3
+      },
       "grip": "none",
       "muscles": [
         {
@@ -13016,7 +13145,10 @@
       "volume_kind": "seconds",
       "target_min": 20,
       "target_max": 40,
-      "video": null,
+      "video": {
+        "file": "media/videos/bw_butt_kicks.mp4",
+        "duration_s": 4
+      },
       "grip": "none",
       "muscles": [
         {
@@ -13038,7 +13170,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/bw_supine_heel_tap.mp4",
+        "duration_s": 4
+      },
       "grip": "none",
       "muscles": [
         {
@@ -13064,7 +13199,10 @@
       "volume_kind": "seconds",
       "target_min": 20,
       "target_max": 40,
-      "video": null,
+      "video": {
+        "file": "media/videos/bw_straight_punch.mp4",
+        "duration_s": 4
+      },
       "grip": "none",
       "muscles": [
         {
@@ -13094,7 +13232,10 @@
       "volume_kind": "reps",
       "target_min": 5,
       "target_max": 8,
-      "video": null,
+      "video": {
+        "file": "media/videos/bw_inchworm.mp4",
+        "duration_s": 4
+      },
       "grip": "none",
       "muscles": [
         {
@@ -13120,7 +13261,10 @@
       "volume_kind": "seconds",
       "target_min": 20,
       "target_max": 50,
-      "video": null,
+      "video": {
+        "file": "media/videos/bw_child_pose.mp4",
+        "duration_s": 4
+      },
       "grip": "none",
       "muscles": [
         {
@@ -13146,7 +13290,10 @@
       "volume_kind": "seconds",
       "target_min": 15,
       "target_max": 30,
-      "video": null,
+      "video": {
+        "file": "media/videos/bw_squat_hold.mp4",
+        "duration_s": 23
+      },
       "grip": "none",
       "muscles": [
         {
@@ -13172,7 +13319,10 @@
       "volume_kind": "seconds",
       "target_min": 20,
       "target_max": 40,
-      "video": null,
+      "video": {
+        "file": "media/videos/bw_standing_knee_raise.mp4",
+        "duration_s": 4
+      },
       "grip": "none",
       "muscles": [
         {
@@ -13194,7 +13344,10 @@
       "volume_kind": "seconds",
       "target_min": 30,
       "target_max": 60,
-      "video": null,
+      "video": {
+        "file": "media/videos/bw_march_in_place.mp4",
+        "duration_s": 4
+      },
       "grip": "none",
       "muscles": [
         {
@@ -13220,7 +13373,10 @@
       "volume_kind": "seconds",
       "target_min": 20,
       "target_max": 40,
-      "video": null,
+      "video": {
+        "file": "media/videos/bw_step_jack.mp4",
+        "duration_s": 4
+      },
       "grip": "none",
       "muscles": [
         {
@@ -13246,7 +13402,10 @@
       "volume_kind": "seconds",
       "target_min": 20,
       "target_max": 40,
-      "video": null,
+      "video": {
+        "file": "media/videos/bw_step_touch.mp4",
+        "duration_s": 4
+      },
       "grip": "none",
       "muscles": [
         {
@@ -13272,7 +13431,10 @@
       "volume_kind": "seconds",
       "target_min": 20,
       "target_max": 40,
-      "video": null,
+      "video": {
+        "file": "media/videos/bw_toe_tap_forward.mp4",
+        "duration_s": 4
+      },
       "grip": "none",
       "muscles": [
         {
@@ -13294,7 +13456,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/db_glute_bridge.mp4",
+        "duration_s": 3
+      },
       "grip": "neutral",
       "muscles": [
         {
@@ -13316,7 +13481,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/db_crunch_chest_loaded.mp4",
+        "duration_s": 3
+      },
       "grip": "neutral",
       "muscles": [
         {
@@ -13338,7 +13506,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/db_floor_fly.mp4",
+        "duration_s": 5
+      },
       "grip": "neutral",
       "muscles": [
         {
@@ -13360,7 +13531,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/db_floor_press.mp4",
+        "duration_s": 3
+      },
       "grip": "neutral",
       "muscles": [
         {
@@ -13386,7 +13560,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/db_wood_chop_high_low.mp4",
+        "duration_s": 4
+      },
       "grip": "neutral",
       "muscles": [
         {
@@ -13412,7 +13589,10 @@
       "volume_kind": "seconds",
       "target_min": 20,
       "target_max": 40,
-      "video": null,
+      "video": {
+        "file": "media/videos/db_front_hold_march.mp4",
+        "duration_s": 4
+      },
       "grip": "neutral",
       "muscles": [
         {
@@ -13442,7 +13622,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/db_triceps_extension_floor.mp4",
+        "duration_s": 5
+      },
       "grip": "neutral",
       "muscles": [
         {
@@ -13464,7 +13647,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/kb_goblet_curl.mp4",
+        "duration_s": 4
+      },
       "grip": "neutral",
       "muscles": [
         {
@@ -13486,7 +13672,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/kb_triceps_extension_overhead.mp4",
+        "duration_s": 5
+      },
       "grip": "neutral",
       "muscles": [
         {
@@ -13508,7 +13697,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/kb_floor_press_single.mp4",
+        "duration_s": 3
+      },
       "grip": "neutral",
       "muscles": [
         {
@@ -13538,7 +13730,10 @@
       "volume_kind": "reps",
       "target_min": 8,
       "target_max": 12,
-      "video": null,
+      "video": {
+        "file": "media/videos/kb_row_bent_single.mp4",
+        "duration_s": 5
+      },
       "grip": "neutral",
       "muscles": [
         {
