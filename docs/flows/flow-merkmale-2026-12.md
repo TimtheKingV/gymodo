@@ -54,9 +54,6 @@ Alle anderen Vorschläge gelten wie geschrieben.
   `kurzhantel-ganzkoerper-metcon-ohne-spruenge`.
   `kettlebell-ganzkoerper-kraftpyramide-ohne-spruenge` heißt Ganzkörper, hat aber keine Drückübung
   (Kreuzheben, Ausfallschritt, Rudern) und behält beine, po.
-- Nicht vom Kriterium gedeckt, derzeit so in den Daten (offen, in dieser Runde nicht geändert):
-  `hiit-ohne-wiederholungen` ist leer, obwohl der Titel nicht Ganzkörper nennt (Regel: po, beine);
-  `ganzkoerper-halten-und-loesen` hat nur beine, obwohl es keine Drückübung hat (Regel: beine, po).
 - Ausnahme Walk/Schritt ohne Kraftanteil: `indoor-walking-einstieg` bleibt leer (Regel: po, beine über Step Touch,
   Step Jack und Fersen zum Gesäß).
 
@@ -96,7 +93,7 @@ Sortiert nach Art, dann Titel. Dauer in Minuten, gerundet wie beim Import.
 | `bodyweight-ganzkoerper-b` | Bodyweight Ganzkörper B | 13 | Mittel | kraft | – (Ganzkörper) | ohne | Knie, Hüfte, unterer Rücken, Schulter, Ellenbogen/Handgelenk |
 | `einbein-power` | Einbein-Power | 13 | Mittel | kraft | po, beine | ohne | Knie, Hüfte, unterer Rücken |
 | `ganzkoerper-in-drei-kraftbloecken` | Ganzkörper in drei Kraftblöcken | 16 | Mittel | kraft | – (Ganzkörper) | ohne | Knie, Hüfte, unterer Rücken, Schulter, Ellenbogen/Handgelenk |
-| `ganzkoerper-halten-und-loesen` | Ganzkörper · Halten & Lösen | 8 | Mittel | kraft | beine | ohne | Knie, Hüfte |
+| `ganzkoerper-halten-und-loesen` | Ganzkörper · Halten & Lösen | 8 | Mittel | kraft | beine, po | ohne | Knie, Hüfte |
 | `kettlebell-fundament` | Kettlebell Fundament | 17 | Einsteiger | kraft | – (Ganzkörper) | Kettlebell | Knie, Hüfte, unterer Rücken, Schulter |
 | `kettlebell-beine-und-balance` | Kettlebell · Beine & Balance | 12 | Mittel | kraft | beine, po | Kettlebell | Knie, Hüfte, unterer Rücken |
 | `kettlebell-clean-und-press-technik-minuten` | Kettlebell · Clean & Press · Technik-Minuten | 18 | Mittel | kraft | beine, po | Kettlebell | Knie, Hüfte, unterer Rücken, Schulter, Ellenbogen/Handgelenk |
@@ -139,7 +136,7 @@ Sortiert nach Art, dann Titel. Dauer in Minuten, gerundet wie beim Import.
 | `cardio-trifft-core` | Cardio trifft Core | 13 | Mittel | hiit | beine, bauch | ohne | Knie, Hüfte, unterer Rücken |
 | `cardio-sprints-10` | Cardio-Sprints 10 | 11 | Mittel | hiit | beine, po | ohne | Knie, Hüfte |
 | `hiit-20-min` | HIIT 20 Minuten | 20 | Mittel | hiit | – (Ganzkörper) | ohne | Knie, Hüfte, unterer Rücken, Schulter, Ellenbogen/Handgelenk |
-| `hiit-ohne-wiederholungen` | HIIT ohne Wiederholungen | 13 | Mittel | hiit | – (Ganzkörper) | ohne | Knie, Hüfte, unterer Rücken, Schulter, Ellenbogen/Handgelenk |
+| `hiit-ohne-wiederholungen` | HIIT ohne Wiederholungen | 13 | Mittel | hiit | po, beine | ohne | Knie, Hüfte, unterer Rücken, Schulter, Ellenbogen/Handgelenk |
 | `tabata-zwei-wechselpaare` | Tabata · Zwei Wechselpaare | 8 | Fortgeschritten | hiit | beine | ohne | Schulter, Ellenbogen/Handgelenk |
 | `cardio-rhythmus-im-stand` | Cardio-Rhythmus im Stand | 13 | Mittel | cardio | – (Ganzkörper) | ohne | – |
 | `indoor-walk-tempowechsel` | Indoor-Walk · Tempowechsel | 10 | Einsteiger | cardio | – (Ganzkörper) | ohne | – |
