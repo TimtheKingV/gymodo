@@ -3,6 +3,10 @@
   "titel": "Kettlebell · Schulter & Arme im Stand",
   "beschreibung": "Beim Halo wechselt die Drehrichtung, bei der Push Press die Seite. Curls und Trizepsstrecken schließen die Runde ab. 1 leichte Kettlebell, freie Standfläche.",
   "level": "mittel",
+  "art": "kraft",
+  "fokus": [
+    "schultern"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=Ku7aCLEMm5Y",
     "kanal": "Workout With Roxanne"

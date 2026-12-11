@@ -3,6 +3,8 @@
   "titel": "Kettlebell Fundament",
   "beschreibung": "Grundmuster mit einer Kettlebell, ohne Swing, Clean oder Snatch. Beim Rudern und Drücken ist jede Seite ein eigener Schritt.",
   "level": "einsteiger",
+  "art": "kraft",
+  "fokus": [],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=ptdB52ggDvo",
     "kanal": "Samuel Jordan"

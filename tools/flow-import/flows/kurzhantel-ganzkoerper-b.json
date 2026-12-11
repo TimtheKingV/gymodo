@@ -3,6 +3,8 @@
   "titel": "Kurzhantel Ganzkörper B",
   "beschreibung": "Aufbau zu Ganzkörper A. Vertraute Kraftübungen bleiben zum Vergleichen erhalten, neue Varianten ergänzen die Runde.",
   "level": "mittel",
+  "art": "kraft",
+  "fokus": [],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=icoe6C2E-aY",
     "kanal": "Caroline Girvan"

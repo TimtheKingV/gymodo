@@ -3,6 +3,10 @@
   "titel": "Kurzhantel Oberkörper: Zug & Druck",
   "beschreibung": "Zwei Runden für Brust, Rücken und Schultern. Plane beim Bankwechsel genug Zeit ein.",
   "level": "mittel",
+  "art": "kraft",
+  "fokus": [
+    "schultern"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=JZPzynsdYCE",
     "kanal": "Caroline Girvan"

@@ -3,6 +3,8 @@
   "titel": "Bodyweight Ganzkörper B",
   "beschreibung": "Bei gleicher Laufzeit wie B07 ersetzen volle Liegestütze und Unterarmstütz die leichteren Varianten. Matte optional.",
   "level": "mittel",
+  "art": "kraft",
+  "fokus": [],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=t1uZG3OhH4c",
     "kanal": "Heather Robertson"

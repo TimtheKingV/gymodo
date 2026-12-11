@@ -1,31 +1,49 @@
-# Flow-Merkmale – Vorschlag zur Abnahme
+# Flow-Merkmale
 
-Stand 11.12.2026. Vorschlag von Claude für Art und Schwerpunkt aller 59 Flows unter
-`tools/flow-import/flows/`; nach Tims Ja wandern die Werte als `art` und `fokus` in die Dateien.
+Stand 11.12.2026, von Tim abgenommen am 11.12.2026. Art und Schwerpunkt aller 59 Flows unter
+`tools/flow-import/flows/`; die Werte stehen als `art` und `fokus` in den Dateien.
 Regeln: **Art** – Tabata/HIIT/Intervall mit Sprüngen → `hiit`; Walk/Ausdauer ohne Kraftanteil → `cardio`;
-Mobility/Stretch/Pilates → `mobility`; überwiegend Bauch/Rumpf → `core`; sonst `kraft`.
-**Schwerpunkt** – höchstens zwei Werte, nur wenn mindestens die Hälfte der Arbeitszeit darauf entfällt; sonst leer (Ganzkörper).
-Rückmeldung bitte als „Zeile nennen, neuer Wert“, z. B. „`low-impact-intervalle`, Art cardio“.
+Mobility/Stretch → `mobility`; überwiegend Bauch/Rumpf → `core`; sonst `kraft`.
+**Schwerpunkt** – höchstens zwei Werte; die zwei stärksten Werte müssen zusammen mindestens die Hälfte der
+Arbeitszeit erreichen; sonst leer (Ganzkörper).
 
 So ist gerechnet:
 
 - Arbeitszeit = `workS` der Schritte ohne Aufwärmen. Eine Übung zählt für einen Schwerpunkt, wenn einer
   ihrer Hauptmuskeln dazu gehört (wie `FOKUS_MUSKELN` im Generator); zusätzlich zählt `deep_core` als bauch
   und `abductors` (seitlicher Po) als po. Eine Übung kann so für zwei Werte zählen (Kniebeuge: beine und po).
+- Erreicht ein Wert allein die Hälfte, steht er allein (zwei Werte nur, wenn beide die Hälfte erreichen).
+  Sonst gelten die zwei stärksten, wenn sie zusammen die Hälfte erreichen und Platz 2 eindeutig ist.
+- Leer bleiben Flows, die als Ganzkörper gebaut sind (Ganzkörper-Flows, `hiit-20-min`,
+  `hiit-ohne-wiederholungen`), auch wenn po und beine über Kniebeuge und Ausfallschritt die Hälfte erreichen,
+  und Walk-/Schritt-Flows ohne Kraftanteil.
 - Dauer, Equipment und Bereiche kommen aus `flowMerkmale` (`tools/flow-import/flow-sql.ts`), gerechnet mit
-  dem Katalog **nach** dem Vorschlag in `docs/katalog-heim-freigabe-2026-12.md` (Bank-Kennzeichen und neue
-  Plan-Merkmale). Übungen ohne Plan-Merkmale tragen nichts zu den Bereichen bei.
-- `hiit-20-min` hat Art und Schwerpunkt schon (`hiit`, leer); bleibt so.
+  dem Katalog nach `docs/katalog-heim-freigabe-2026-12.md`. Übungen ohne Plan-Merkmale (Sprünge, Burpee,
+  Mountain Climber, Plank, Seitstütz, Cardio-Bewegungen im Stand) tragen nichts zu den Bereichen bei; die
+  Walk-/Schritt-Flows und `core-im-stand-ohne-gewicht` haben deshalb keine belasteten Bereiche.
+
+## Entschieden am 11.12.2026
+
+1. `pilates-inspirierte-stabilitaet` und `pilates-seitkette-und-beckenstabilitaet`: core statt mobility.
+2. `low-impact-intervalle`: cardio statt kraft.
+3. Einarmig abgestütztes Rudern und Kickback brauchen keine Bank; `kurzhantel-ruecken-und-bizeps` bleibt Kurzhantel ohne Bank.
+4. Kettlebell-Swing ohne Freigabe (betrifft nur den Katalog).
+5. Schwerpunkt: die zwei stärksten Werte zusammen mindestens die Hälfte. Neu zwei Werte haben
+   `kettlebell-ruecken-brust-und-core` (brust, ruecken), `kurzhantel-ruecken-und-bizeps` (ruecken, arme),
+   `erste-liegestuetze` (brust, bauch) und `pilates-inspirierte-stabilitaet` (po, bauch).
+   `kurzhantel-oberkoerper` (schultern 50 %) und `kurzhantel-brust-und-ruecken-ohne-bank` (brust 50 %) behalten
+   einen Wert, weil er allein die Hälfte erreicht und Platz 2 gleichauf ist.
+   Alle anderen Vorschläge gelten wie geschrieben.
 
 ## Überblick
 
 | Art | Flows | davon ohne Equipment |
 |---|---|---|
-| kraft | 38 | 15 |
-| core | 10 | 7 |
+| kraft | 37 | 14 |
+| core | 12 | 9 |
 | hiit | 5 | 5 |
-| cardio | 3 | 3 |
-| mobility | 3 | 3 |
+| cardio | 4 | 4 |
+| mobility | 1 | 1 |
 | **gesamt** | **59** | **33** |
 
 | Equipment (abgeleitet) | Flows |
@@ -37,30 +55,6 @@ So ist gerechnet:
 | Miniband | 2 |
 
 Kein Flow braucht `studio`.
-
-## Bitte ansehen
-
-**Art**
-
-1. `cardio-trifft-core` – hiit. Hälfte Sprünge, Hälfte Rumpf am Boden; die Sprünge entscheiden nach der Regel. Alternative core.
-2. `low-impact-intervalle` – kraft. Intervall-Charakter, aber ohne Sprünge und mit 40 % Kniebeuge/Ausfallschritt; weder hiit noch cardio nach der Regel. Alternative cardio, dann zählt er für das Cardio-Ziel. Es ist der einzige Intervall-Flow für Einsteiger.
-3. `kurzhantel-ganzkoerper-metcon-ohne-spruenge` – kraft. „MetCon“ mit 30-s-Intervallen, aber ohne Sprünge. Alternative hiit.
-4. `erste-liegestuetze` – core. Zwei Drittel der Zeit sind Unterarmstütz und Rückenstrecken, der Titel nennt Liegestütze. Alternative kraft (zählt in der Woche gleich).
-5. `stuetz-und-ruecken-im-wechsel` – kraft. Rumpf genau 50 % (Handlauf, Schultertippen), also nicht „überwiegend“. Alternative core.
-6. `core-im-stand-ohne-gewicht` – core. Diagonales Knieheben und Marschieren im Stand liegen nah an cardio; der Titel und der Rumpfanteil (50 %) sprechen für core.
-7. `pilates-inspirierte-stabilitaet`, `pilates-seitkette-und-beckenstabilitaet` – mobility nach der Pilates-Regel. Inhaltlich sind es Kraftübungen für Rumpf und Hüfte (Dead Bug, Clamshell, Seitstütz); als mobility zählen sie nur als Bonus, nicht für das Kraft-Ziel. Alternative core.
-
-**Schwerpunkt**
-
-8. `bodyweight-ganzkoerper-a`, `bodyweight-ganzkoerper-b`, `kurzhantel-ganzkoerper-b`, `kurzhantel-ganzkoerper-metcon-ohne-spruenge` – leer statt po (bzw. beine, po). po erreicht genau 50 % nur, weil Kniebeuge und Ausfallschritt den Po als Hauptmuskel tragen; die Flows heißen Ganzkörper und decken Druck, Zug und Rumpf mit ab.
-9. `ganzkoerper-halten-und-loesen` – beine statt beine, po; gleicher Grund (po 52 % nur über Kniebeuge und Ausfallschritt). Die Beine haben 67 %.
-10. `bauch-beine-po-kompakt` – po. Der Titel nennt drei Bereiche; nur po erreicht die Hälfte (71 %), beine und bauch je 29 %.
-11. Oberkörper-Flows ohne Wert über 50 %: `kettlebell-ruecken-brust-und-core` (brust 40, ruecken 40) und `kurzhantel-ruecken-und-bizeps` (ruecken 40, arme 40) bleiben leer; `kurzhantel-oberkoerper` bekommt nur schultern (50), `kurzhantel-brust-und-ruecken-ohne-bank` nur brust (50). Liest man die Regel als „zwei Werte zusammen mindestens die Hälfte“, bekämen sie brust, ruecken bzw. ruecken, arme.
-
-**Abgeleitete Werte**
-
-12. `kurzhantel-ruecken-und-bizeps` – Equipment nur Kurzhantel, obwohl die Beschreibung eine Trainingsbank zum Abstützen nennt. Grund: Das Katalog-Dokument schlägt für `db_row_supported` keine Bank vor (Stuhl oder Sofa reicht). Folgt Tim dort „Bank“, wird der Flow Kurzhantel + Bank.
-13. Bereiche fehlen, wo Übungen keine Plan-Merkmale haben: Sprünge (`bw_squat_jump`, `bw_skater_jump`, `bw_burpee_jump`), Burpee, Mountain Climber, Plank, Seitstütz und alle Cardio-Bewegungen im Stand. Folge: Die drei Cardio-Flows und `core-im-stand-ohne-gewicht` haben gar keine belasteten Bereiche und fallen bei Beschwerden nie heraus; Sprung-Flows zeigen Knie nur, wenn zusätzlich eine Kniebeuge drin ist; `tabata-zwei-wechselpaare` (Kniebeugensprung) hat deshalb nur Schulter und Ellenbogen/Handgelenk.
 
 ## Alle Flows
 
@@ -84,7 +78,7 @@ Sortiert nach Art, dann Titel. Dauer in Minuten, gerundet wie beim Import.
 | `kettlebell-ganzkoerper-kraftpyramide-ohne-spruenge` | Kettlebell · Ganzkörper · Kraftpyramide ohne Sprünge | 13 | Mittel | kraft | beine, po | Kettlebell | Knie, Hüfte, unterer Rücken, Schulter |
 | `kettlebell-hintere-kette-ohne-kniebeugen-und-ausfallschritte` | Kettlebell · Hintere Kette ohne Kniebeugen & Ausfallschritte | 13 | Mittel | kraft | po | Kettlebell | Knie, Hüfte, unterer Rücken, Schulter |
 | `kettlebell-kraft-und-kurze-swing-bloecke` | Kettlebell · Kraft & kurze Swing-Blöcke | 12 | Fortgeschritten | kraft | – (Ganzkörper) | Kettlebell | Knie, Hüfte, unterer Rücken, Schulter |
-| `kettlebell-ruecken-brust-und-core` | Kettlebell · Rücken, Brust & Core | 10 | Mittel | kraft | – (Ganzkörper) | Kettlebell | unterer Rücken, Schulter, Ellenbogen/Handgelenk |
+| `kettlebell-ruecken-brust-und-core` | Kettlebell · Rücken, Brust & Core | 10 | Mittel | kraft | brust, ruecken | Kettlebell | unterer Rücken, Schulter, Ellenbogen/Handgelenk |
 | `kettlebell-schulter-und-arme-im-stand` | Kettlebell · Schulter & Arme im Stand | 12 | Mittel | kraft | schultern | Kettlebell | Knie, unterer Rücken, Schulter, Ellenbogen/Handgelenk |
 | `kurzhantel-arme-kompakt` | Kurzhantel Arme kompakt | 11 | Einsteiger | kraft | arme | Kurzhantel + Bank | Schulter, Ellenbogen/Handgelenk |
 | `kurzhantel-ganzkoerper-a` | Kurzhantel Ganzkörper A | 19 | Einsteiger | kraft | – (Ganzkörper) | Kurzhantel | Knie, Hüfte, unterer Rücken, Schulter, Ellenbogen/Handgelenk |
@@ -96,10 +90,9 @@ Sortiert nach Art, dann Titel. Dauer in Minuten, gerundet wie beim Import.
 | `kurzhantel-brust-und-trizeps-bodennah` | Kurzhantel · Brust & Trizeps · Bodennah | 8 | Mittel | kraft | brust, arme | Kurzhantel | Schulter, Ellenbogen/Handgelenk |
 | `kurzhantel-ganzkoerper-metcon-ohne-spruenge` | Kurzhantel · Ganzkörper-MetCon ohne Sprünge | 10 | Mittel | kraft | – (Ganzkörper) | Kurzhantel | Knie, Hüfte, unterer Rücken, Schulter, Ellenbogen/Handgelenk |
 | `kurzhantel-po-und-hintere-kette-ohne-bank` | Kurzhantel · Po & hintere Kette ohne Bank | 11 | Mittel | kraft | po | Kurzhantel | Knie, Hüfte, unterer Rücken |
-| `kurzhantel-ruecken-und-bizeps` | Kurzhantel · Rücken & Bizeps | 10 | Mittel | kraft | – (Ganzkörper) | Kurzhantel | unterer Rücken, Schulter, Ellenbogen/Handgelenk |
+| `kurzhantel-ruecken-und-bizeps` | Kurzhantel · Rücken & Bizeps | 10 | Mittel | kraft | ruecken, arme | Kurzhantel | unterer Rücken, Schulter, Ellenbogen/Handgelenk |
 | `kurzhantel-schulter-in-drei-richtungen` | Kurzhantel · Schulter in drei Richtungen | 9 | Mittel | kraft | schultern | Kurzhantel | unterer Rücken, Schulter |
 | `liegestuetz-griffwechsel-kompakt` | Liegestütz · Griffwechsel kompakt | 5 | Fortgeschritten | kraft | brust | ohne | Schulter, Ellenbogen/Handgelenk |
-| `low-impact-intervalle` | Low-Impact-Intervalle ohne Sprünge | 15 | Einsteiger | kraft | beine, po | ohne | Knie, Hüfte |
 | `miniband-ganzkoerper-fuer-unterwegs` | Miniband · Ganzkörper für unterwegs | 5 | Einsteiger | kraft | – (Ganzkörper) | Miniband | Knie, Hüfte, unterer Rücken, Schulter, Ellenbogen/Handgelenk |
 | `miniband-po-und-seitliche-huefte` | Miniband · Po & seitliche Hüfte | 9 | Mittel | kraft | po | Miniband | Knie, Hüfte, unterer Rücken |
 | `po-auf-der-matte` | Po auf der Matte | 13 | Einsteiger | kraft | po | ohne | Hüfte, unterer Rücken |
@@ -111,10 +104,12 @@ Sortiert nach Art, dann Titel. Dauer in Minuten, gerundet wie beim Import.
 | `core-fersentippen-und-beckenkippe` | Core · Fersentippen & Beckenkippe | 6 | Mittel | core | bauch | ohne | Hüfte, unterer Rücken |
 | `core-kontrolle` | Core: Kontrolle statt Tempo | 10 | Einsteiger | core | bauch | ohne | Hüfte, unterer Rücken |
 | `dynamischer-core` | Dynamischer Core | 10 | Mittel | core | bauch | ohne | Hüfte, unterer Rücken |
-| `erste-liegestuetze` | Erste Liegestütze | 8 | Einsteiger | core | – (Ganzkörper) | ohne | unterer Rücken, Schulter, Ellenbogen/Handgelenk |
+| `erste-liegestuetze` | Erste Liegestütze | 8 | Einsteiger | core | brust, bauch | ohne | unterer Rücken, Schulter, Ellenbogen/Handgelenk |
 | `kettlebell-rumpf-tragen-neigen-drehen` | Kettlebell · Rumpf · Tragen, Neigen, Drehen | 11 | Fortgeschritten | core | bauch | Kettlebell | Hüfte, unterer Rücken, Schulter |
 | `kurzhantel-core-auf-der-matte-no-repeat` | Kurzhantel · Core auf der Matte · No Repeat | 6 | Mittel | core | bauch | Kurzhantel | unterer Rücken |
 | `kurzhantel-core-im-stand` | Kurzhantel · Core im Stand | 9 | Mittel | core | bauch | Kurzhantel | unterer Rücken, Schulter |
+| `pilates-seitkette-und-beckenstabilitaet` | Pilates · Seitkette & Beckenstabilität | 11 | Mittel | core | po | ohne | Hüfte, Schulter |
+| `pilates-inspirierte-stabilitaet` | Pilates-inspirierte Stabilität | 10 | Einsteiger | core | po, bauch | ohne | Hüfte, unterer Rücken |
 | `seitstuetz-basis` | Seitstütz-Basis | 8 | Einsteiger | core | bauch | ohne | unterer Rücken |
 | `cardio-trifft-core` | Cardio trifft Core | 13 | Mittel | hiit | beine, bauch | ohne | Knie, Hüfte, unterer Rücken |
 | `cardio-sprints-10` | Cardio-Sprints 10 | 11 | Mittel | hiit | beine, po | ohne | Knie, Hüfte |
@@ -124,15 +119,14 @@ Sortiert nach Art, dann Titel. Dauer in Minuten, gerundet wie beim Import.
 | `cardio-rhythmus-im-stand` | Cardio-Rhythmus im Stand | 13 | Mittel | cardio | – (Ganzkörper) | ohne | – |
 | `indoor-walk-tempowechsel` | Indoor-Walk · Tempowechsel | 10 | Einsteiger | cardio | – (Ganzkörper) | ohne | – |
 | `indoor-walking-einstieg` | Indoor-Walking Einstieg | 12 | Einsteiger | cardio | – (Ganzkörper) | ohne | – |
+| `low-impact-intervalle` | Low-Impact-Intervalle ohne Sprünge | 15 | Einsteiger | cardio | beine, po | ohne | Knie, Hüfte |
 | `mobilitaet-huefte-und-brustwirbelsaeule` | Mobilität · Hüfte & Brustwirbelsäule | 6 | Einsteiger | mobility | ruecken, po | ohne | Knie, Hüfte |
-| `pilates-seitkette-und-beckenstabilitaet` | Pilates · Seitkette & Beckenstabilität | 11 | Mittel | mobility | po | ohne | Hüfte, Schulter |
-| `pilates-inspirierte-stabilitaet` | Pilates-inspirierte Stabilität | 10 | Einsteiger | mobility | – (Ganzkörper) | ohne | Hüfte, unterer Rücken |
 
 ## Inhaltslücken
 
-- hiit, cardio und mobility gibt es nur ohne Equipment, zusammen 11 Flows. Davon ist ein einziger reiner Mobility-Flow (`mobilitaet-huefte-und-brustwirbelsaeule`); die beiden anderen sind Pilates.
+- hiit, cardio und mobility gibt es nur ohne Equipment, zusammen 10 Flows. mobility hat einen einzigen Flow (`mobilitaet-huefte-und-brustwirbelsaeule`).
 - Kein hiit-Flow für Einsteiger (4 × mittel, 1 × fortgeschritten).
 - Miniband hat 2 Flows, Kurzhantel + Bank 2. Kettlebell hat keinen core-Flow für Einsteiger (nur `kettlebell-rumpf-tragen-neigen-drehen`, fortgeschritten).
-- Die waehleFlow-Regel bildet je Art einen Kreis aus drei Flows; für cardio und mobility ist das schon der ganze Bestand.
+- Die waehleFlow-Regel bildet je Art einen Kreis aus drei Flows; für mobility gibt es nur einen.
 
-Wenn Inhalt nachkommt, zuerst: cardio und mobility, je mindestens drei weitere.
+Wenn Inhalt nachkommt, zuerst: mobility, dann cardio.

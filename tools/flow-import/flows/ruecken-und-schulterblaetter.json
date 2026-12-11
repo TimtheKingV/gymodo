@@ -3,6 +3,10 @@
   "titel": "Rücken & Schulterblätter",
   "beschreibung": "Alle fünf Übungen des Hauptteils finden in Bauchlage statt. Im Mittelpunkt steht die Bewegung der Schulterblätter. Matte optional.",
   "level": "einsteiger",
+  "art": "kraft",
+  "fokus": [
+    "ruecken"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=ES9E5W1kTjs",
     "kanal": "Gritty Soldier"

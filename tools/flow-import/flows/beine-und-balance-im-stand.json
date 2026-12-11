@@ -3,6 +3,11 @@
   "titel": "Beine & Balance im Stand",
   "beschreibung": "Die Runde kombiniert Beinkraft und Balance. Die Kicks bleiben niedrig, die Ausfallschritte beginnen mit kurzen Schritten. Komplett im Stand.",
   "level": "einsteiger",
+  "art": "kraft",
+  "fokus": [
+    "beine",
+    "po"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=VYSSy4Ztsy0",
     "kanal": "VFIT WITH VERA"

@@ -3,6 +3,11 @@
   "titel": "Low-Impact-Intervalle ohne Sprünge",
   "beschreibung": "Kurze Ganzkörperintervalle ohne Sprünge. Die Füße werden bewusst gesetzt, nicht umgesetzt oder abgesprungen.",
   "level": "einsteiger",
+  "art": "cardio",
+  "fokus": [
+    "beine",
+    "po"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=VkyQ4VVj8b8",
     "kanal": "growingannanas"

@@ -3,6 +3,10 @@
   "titel": "Kettlebell · Rumpf · Tragen, Neigen, Drehen",
   "beschreibung": "Erst kommen einseitiges Tragen und Windmills, dann Rotation und Reverse Crunch am Boden. Der Flow setzt eine sichere Windmill voraus. 1 leichte Kettlebell, kurze freie Gehstrecke, Matte optional.",
   "level": "fortgeschritten",
+  "art": "core",
+  "fokus": [
+    "bauch"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=YjpYpk_BiVU",
     "kanal": "Workout With Roxanne"

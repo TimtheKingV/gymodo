@@ -3,6 +3,11 @@
   "titel": "Kettlebell · Ganzkörper · Kraftpyramide ohne Sprünge",
   "beschreibung": "Die Pyramide wächst von einem auf fünf Intervalle und wird dann wieder kürzer. Zwischen den Stufen liegen 40 Sekunden Pause. 1 Kettlebell, freie Standfläche.",
   "level": "mittel",
+  "art": "kraft",
+  "fokus": [
+    "beine",
+    "po"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=CTocEi6Htho",
     "kanal": "Nourish Move Love"

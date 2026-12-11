@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { BAUSTEINE, NUR_MEHRGELENK_PFLICHT, PFLICHT_BAUSTEINE } from "./trainingsplan-typen.js";
+import { equipmentBedarf, istVerfuegbar } from "./equipment-bedarf.js";
+import { BAUSTEINE, NUR_MEHRGELENK_PFLICHT, PFLICHT_BAUSTEINE, type Equipment } from "./trainingsplan-typen.js";
 import { pruefeKatalog, type KatalogDatei } from "./katalog-datei.js";
 
 /**
@@ -162,23 +163,22 @@ describe("catalog/gymtavo.json Planuebungen", () => {
     // Plan-Merkmale: sie werden nicht von selbst in Plaene aufgenommen. Seit dem 27.11.2026
     // (Flow vereinfacht) sind Lunge-Kick, Leg Drop & Pull und Weitsprung nicht mehr im Flow,
     // bleiben aber als Koerpergewichtsuebungen; Toe Touch mit Jackknife und Swimmer entfallen.
+    // Leg Drop & Pull hat seit dem 11.12.2026 Plan-Merkmale.
     const flowUebungen = [
       "bw_high_kicks", "bw_burpee_slow", "bw_jumping_jack", "bw_scissor_kicks",
-      "bw_squat_pulse", "bw_lunge_kick", "bw_leg_drop_pull",
+      "bw_squat_pulse", "bw_lunge_kick",
       "bw_broad_jump_touch", "bw_squat_floor_touch", "bw_flutter_kicks", "bw_skater_jump", "bw_crunch_hold",
       "bw_burpee_jump", "bw_squat_jump",
-      // Flow-Paket vom 9.12.2026 (58 Flows): 33 Uebungen nur fuer Flows, bewusst ohne Plan-Merkmale.
-      "band_supine_hip_abduction", "band_fire_hydrant", "band_glute_bridge", "band_squat", "band_pull_apart",
-      "band_lateral_walk", "bw_hip_90_90_hold", "bw_thread_the_needle", "bw_glute_bridge_march",
-      "bw_standing_cross_knee", "bw_donkey_kick", "bw_butt_kicks", "bw_supine_heel_tap", "bw_straight_punch",
+      // Flow-Paket vom 9.12.2026 (58 Flows): Uebungen nur fuer Flows, bewusst ohne Plan-Merkmale.
+      // 19 weitere aus dem Paket haben seit dem 11.12.2026 Plan-Merkmale (docs/katalog-heim-freigabe-2026-12.md).
+      "bw_hip_90_90_hold", "bw_thread_the_needle", "bw_glute_bridge_march",
+      "bw_standing_cross_knee", "bw_butt_kicks", "bw_straight_punch",
       "bw_inchworm", "bw_child_pose", "bw_squat_hold", "bw_standing_knee_raise", "bw_march_in_place",
-      "bw_step_jack", "bw_step_touch", "bw_toe_tap_forward", "db_glute_bridge", "db_crunch_chest_loaded",
-      "db_floor_fly", "db_floor_press", "db_wood_chop_high_low", "db_front_hold_march",
-      "db_triceps_extension_floor", "kb_goblet_curl", "kb_triceps_extension_overhead", "kb_floor_press_single",
-      "kb_row_bent_single",
+      "bw_step_jack", "bw_step_touch", "bw_toe_tap_forward", "db_front_hold_march",
     ];
     const sekunden = k.exercises
-      .filter((u) => u.volume_kind === "seconds" && !cardio.has(u.key) && !flowUebungen.includes(u.key))
+      // band_lateral_walk zaehlt Sekunden und hat trotzdem Plan-Merkmale (jede Miniband-Uebung hat welche).
+      .filter((u) => u.volume_kind === "seconds" && !cardio.has(u.key) && !flowUebungen.includes(u.key) && u.key !== "band_lateral_walk")
       .map((u) => u.key);
     expect(sekunden).toEqual([
       "db_farmers_walk", "bw_plank", "bw_side_plank", "bw_hollow_hold", "bw_mountain_climber", "bw_wall_sit",
@@ -265,5 +265,73 @@ describe("catalog/gymtavo.json Planuebungen", () => {
     for (const u of planUebungen().filter((x) => x.plan?.baustein === "cardio")) {
       expect(u.plan!.bereiche, u.key).toEqual([]);
     }
+  });
+});
+
+// Rang, Bank und Plan-Merkmale der Heim-Uebungen, abgenommen am 11.12.2026
+// (docs/katalog-heim-freigabe-2026-12.md). Freigegeben wird erst in Etappe 2.
+describe("catalog/gymtavo.json Heim-Uebungen", () => {
+  const HEIM_TYPEN = ["bodyweight", "dumbbell", "kettlebell", "miniband"];
+
+  function heim(k: KatalogDatei, typ?: string) {
+    const keys = new Set(
+      k.equipment.filter((g) => !g.retired && (typ ? g.key === typ : HEIM_TYPEN.includes(g.key))).flatMap((g) => g.exercises),
+    );
+    return k.exercises.filter((u) => keys.has(u.key));
+  }
+
+  /** Pflicht-Bausteine ohne Uebung mit Rang unter 100, die das Profil machen kann (optional: mit diesem Geraet). */
+  function luecken(profil: Equipment[], geraet?: Equipment): string[] {
+    const k = katalog();
+    const bedarf = equipmentBedarf(k);
+    return PFLICHT_BAUSTEINE.filter(
+      (b) =>
+        !k.exercises.some((u) => {
+          const p = u.plan;
+          if (!p || p.baustein !== b || p.rang >= 100) return false;
+          if (NUR_MEHRGELENK_PFLICHT.includes(b) && p.typ !== "mehrgelenk") return false;
+          const be = bedarf.get(u.key) ?? [];
+          return istVerfuegbar(be, profil) && (!geraet || be.includes(geraet));
+        }),
+    );
+  }
+
+  it("ohne Equipment gibt es je Pflicht-Baustein mindestens eine Uebung mit Rang unter 100", () => {
+    expect(luecken([])).toEqual([]);
+  });
+
+  it("mit Kurzhantel bzw. Kettlebell ebenso, jeweils mit einer Uebung fuer dieses Geraet", () => {
+    expect(luecken(["kurzhantel"], "kurzhantel")).toEqual([]);
+    expect(luecken(["kettlebell"], "kettlebell")).toEqual([]);
+  });
+
+  it("jede Miniband-Uebung hat Plan-Merkmale", () => {
+    const k = katalog();
+    const band = heim(k, "miniband");
+    expect(band).toHaveLength(6);
+    expect(band.filter((u) => !u.plan).map((u) => u.key)).toEqual([]);
+  });
+
+  it("keine Heim-Uebung mit bank ist an bodyweight gebunden; bank gibt es nur bei Kurzhantel", () => {
+    const k = katalog();
+    expect(heim(k, "bodyweight").filter((u) => u.bank).map((u) => u.key)).toEqual([]);
+    expect(k.exercises.filter((u) => u.bank).every((u) => heim(k, "dumbbell").includes(u))).toBe(true);
+    expect(k.exercises.filter((u) => u.bank)).toHaveLength(14);
+  });
+
+  it("gibt jeder Heim-Planuebung Rang 10, 20 oder 30 und laesst Studio-Uebungen bei 100", () => {
+    const k = katalog();
+    const heimKeys = new Set(heim(k).map((u) => u.key));
+    for (const u of k.exercises.filter((x) => x.plan)) {
+      if (heimKeys.has(u.key)) expect([10, 20, 30], u.key).toContain(u.plan!.rang);
+      else expect(u.plan!.rang, u.key).toBe(100);
+    }
+  });
+
+  // Nichts wird in dieser Etappe freigegeben: vorschlagbar bleiben nur die 32 Kurzhantel-Uebungen von heute.
+  it("schlaegt von den Heim-Uebungen nur die bisherigen 32 Kurzhantel-Uebungen vor", () => {
+    const vor = heim(katalog()).filter((u) => u.plan?.vorschlag);
+    expect(vor).toHaveLength(32);
+    expect(vor.every((u) => u.key.startsWith("db_"))).toBe(true);
   });
 });

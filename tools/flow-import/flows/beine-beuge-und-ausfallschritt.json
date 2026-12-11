@@ -3,6 +3,11 @@
   "titel": "Beine · Beuge & Ausfallschritt",
   "beschreibung": "Die stehende Runde verbindet Kniebeugen mit Ausfallschritten nach hinten und zur Seite. Komplett im Stand.",
   "level": "einsteiger",
+  "art": "kraft",
+  "fokus": [
+    "beine",
+    "po"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=Hp39axsuFs8",
     "kanal": "Fitness Blender"

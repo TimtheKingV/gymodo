@@ -3,6 +3,11 @@
   "titel": "Kettlebell · Beine & Balance",
   "beschreibung": "Auf Kniebeuge, Ausfallschritte und einbeiniges Kreuzheben folgt beidhändiges Kreuzheben. 1 Kettlebell.",
   "level": "mittel",
+  "art": "kraft",
+  "fokus": [
+    "beine",
+    "po"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=izY0xCiXQ5g",
     "kanal": "Samuel Jordan"

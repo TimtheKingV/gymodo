@@ -3,6 +3,10 @@
   "titel": "Kurzhantel Arme kompakt",
   "beschreibung": "Wechsle zwischen Beugen und Strecken der Ellbogen. Starte mit leichten Hanteln und plane den Wechsel zwischen Stand, Sitz und Bank ein.",
   "level": "einsteiger",
+  "art": "kraft",
+  "fokus": [
+    "arme"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=vnMPpx0wC-E",
     "kanal": "fitbymik"

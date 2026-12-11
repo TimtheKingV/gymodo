@@ -1,6 +1,6 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { flowDauerS, type Bereich, type Equipment } from "@fitretro/domain";
+import { FLOW_ARTEN, flowDauerS, type Bereich, type Equipment } from "@fitretro/domain";
 import { pruefeKatalog } from "@fitretro/domain/katalog-import";
 import { describe, expect, it } from "vitest";
 import { pruefeFlowEntwurf, type FlowEntwurf } from "./entwurf";
@@ -259,5 +259,51 @@ describe("flows/hiit-20-min.json", () => {
     );
     const imFlow = new Set(pruefeFlowEntwurf(roh).schritte.map((s) => s.uebung));
     expect(Object.keys(zuordnung).filter((key) => !imFlow.has(key))).toEqual([]);
+  });
+});
+
+// Flow-Merkmale, abgenommen am 11.12.2026 (docs/flows/flow-merkmale-2026-12.md).
+describe("alle Flows unter flows/", () => {
+  const ordner = join(__dirname, "flows");
+  const dateien = readdirSync(ordner).filter((n) => n.endsWith(".json")).sort();
+  const lade = (n: string): unknown => JSON.parse(readFileSync(join(ordner, n), "utf8"));
+
+  function echterAuszug(): KatalogAuszug {
+    const p = pruefeKatalog(JSON.parse(readFileSync(join(__dirname, "..", "..", "catalog", "gymtavo.json"), "utf8")));
+    if (!p.ok) throw new Error(p.fehler.join("\n"));
+    return katalogAuszug(p.wert);
+  }
+
+  it("sind 59 Dateien", () => {
+    expect(dateien).toHaveLength(59);
+  });
+
+  it("bestehen die Pruefung und haben art", () => {
+    const fehler: string[] = [];
+    for (const n of dateien) {
+      try {
+        const e = pruefeFlowEntwurf(lade(n));
+        if (!e.art) fehler.push(`${n}: ohne art`);
+      } catch (err) {
+        fehler.push(`${n}: ${err instanceof Error ? err.message : String(err)}`);
+      }
+    }
+    expect(fehler).toEqual([]);
+  });
+
+  it("jede Art kommt vor", () => {
+    const arten = dateien.map((n) => (lade(n) as { art?: string }).art);
+    expect(new Set(arten)).toEqual(new Set(FLOW_ARTEN));
+  });
+
+  it("kein Flow braucht studio, jeder laesst sich in SQL umsetzen", () => {
+    const katalog = echterAuszug();
+    const mitStudio: string[] = [];
+    for (const n of dateien) {
+      const e = pruefeFlowEntwurf(lade(n));
+      if (flowMerkmale(e, katalog).equipment.includes("studio")) mitStudio.push(n);
+      expect(() => flowZuSql(e, STUDIO, katalog), n).not.toThrow();
+    }
+    expect(mitStudio).toEqual([]);
   });
 });

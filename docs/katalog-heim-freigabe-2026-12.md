@@ -1,11 +1,11 @@
-# Heim-Übungen für Pläne – Vorschlag zur Abnahme
+# Heim-Übungen für Pläne
 
-Stand 11.12.2026. Vorschlag von Claude für alle 171 Übungen an den Gerätetypen Körpergewicht, Kurzhantel,
-Kettlebell und Miniband (Spec „Ein Trainingssystem“, Festlegung j). Nach Tims Ja werden **jetzt** in
-`catalog/gymtavo.json` gespeichert: `bank`, `plan.rang` und die mit „(neu)“ markierten Plan-Merkmale
-(`vorschlag: false`). **In dieser Etappe wird nichts für den Plan-Generator freigegeben.** Die Spalte
-„Freigabe ab Etappe 2“ ist ein Vorschlag und wird erst in Etappe 2 zusammen mit dem Equipment-Filter
-geschaltet. Rückmeldung bitte als „Zeile nennen, neuer Wert“.
+Stand 11.12.2026, von Tim abgenommen am 11.12.2026. Rang, Bank und Plan-Merkmale für alle 171 Übungen an
+den Gerätetypen Körpergewicht, Kurzhantel, Kettlebell und Miniband (Spec „Ein Trainingssystem“, Festlegung j).
+In `catalog/gymtavo.json` stehen jetzt `bank`, `plan.rang` und die mit „(neu)“ markierten Plan-Merkmale.
+**In dieser Etappe wird nichts für den Plan-Generator freigegeben:** `plan.vorschlag` bleibt bei allen
+Heim-Übungen wie bisher (`false`, außer den 32 schon heute freigegebenen Kurzhantel-Übungen). Die Spalte
+„Freigabe ab Etappe 2“ wird erst in Etappe 2 zusammen mit dem Equipment-Filter geschaltet.
 
 ## Regeln
 
@@ -19,7 +19,7 @@ geschaltet. Rückmeldung bitte als „Zeile nennen, neuer Wert“.
   bekommen `nein` und bleiben frei wählbar. „ja (schon heute)“ = 32 Kurzhantel-Übungen, die schon heute
   `vorschlag: true` haben und in Studio-Plänen laufen; sie bleiben so.
 - **Keine Plan-Merkmale** bekommen wie bisher Halteübungen in Sekunden sowie Aufwärm-, Cardio-, Sprung- und
-  Mobility-Bewegungen. Ausnahme: `band_lateral_walk` (siehe „Bitte ansehen“).
+  Mobility-Bewegungen. Ausnahme: `band_lateral_walk` (zählt Sekunden, bekommt als Miniband-Übung trotzdem Plan-Merkmale, Freigabe nein).
 
 ## Überblick
 
@@ -54,56 +54,27 @@ in Klammern: davon mit dem Gerät des Profils. Pflicht-Bausteine sind mit * mark
 - Rang 10 mit dem Gerät des Profils: Kurzhantel und Kettlebell in allen vier Pflicht-Bausteinen, Miniband nur in beine_knie und beine_huefte.
 - arme ohne Equipment und mit Miniband: keine Übung (kein Pflicht-Baustein).
 
-## Bitte ansehen
+## Entschieden am 11.12.2026
 
-1. **Rang wirkt über alle Geräte hinweg – Widerspruch zur Spec.** Der Generator sortiert im Baustein nur nach
-   `plan_rang`, bei Gleichstand nach Schlüssel (Spec 6.2). Damit
-   - stehen Heim-Übungen (10–30) **vor** den Studio-Übungen (100). Festlegung i sagt das Gegenteil
-     („Heim-Übungen stehen im Rang hinter den bisherigen Studio-Übungen“). Betroffen sind sofort die 32
-     Kurzhantel-Übungen, die schon heute in Studio-Plänen laufen (z. B. `db_bench_press` Rang 10 vor der Brustpresse).
-   - gewinnt bei gleichem Rang `bw_` vor `db_` und `kb_`: Wer eine Kurzhantel hat, bekommt bei beine_knie
-     zuerst `bw_squat`, nicht `db_goblet_squat`, bei druecken zuerst `bw_pushup_knee`.
-   Der Rang in dieser Liste ist deshalb **je Gerät** gedacht. Mögliche Lösung für Etappe 2: der Generator
-   sortiert zuerst nach Gerät (Studio, dann Heim-Gerät, dann Eigengewicht) und erst dann nach Rang.
-2. **Bank bei einarmig abgestütztem Rudern und Kickback.** `db_row_supported`, `db_kickback_supported`,
-   `kb_row_supported` bekommen keine Bank: Abstützen geht auf Stuhl, Sofa oder Bett, wie beim Bulgarian
-   Split Squat. Die Katalogbeschreibung sagt „auf der Bank abstützen“. Mit Bank hätte Kurzhantel ohne Bank als
-   Zug-Grundübung nur `db_row_bent` (belastet den unteren Rücken) und Kettlebell nur `kb_row_bent_single`.
-3. **Weitere Bank-Grenzfälle.** `db_shoulder_press_seated` bekommt Bank (steile Lehne nötig);
-   `db_lateral_seated`, `db_concentration`, `db_calf_seated` nicht (Stuhl reicht). `db_preacher` braucht
-   eigentlich ein Scottpult; mit `bank` ist das nicht abgebildet.
-4. **Kettlebell-Swing nicht freigegeben.** `kb_swing` ist die Grundübung der Kettlebell, aber ohne Anleitung
-   ein Rückenrisiko; Rang 20, Freigabe nein. Grundübung beine_huefte ist `kb_deadlift`. Ebenfalls nein:
-   Clean, Snatch, Swing einarmig, Turkish Get-up, Windmill, Push Press, Thruster, High Pull.
-5. **Zwei Kettlebells.** `kb_front_squat`, `kb_row_bent`, `kb_floor_press` brauchen zwei Kettlebells; das
-   Profil kennt nur „Kettlebell“. Daher nein. Die einarmigen Varianten `kb_floor_press_single` und
-   `kb_row_bent_single` bekommen neu Plan-Merkmale und tragen druecken und ziehen.
-6. **Anspruchsvolles Eigengewicht.** Nein: `bw_pike_pushup` (Vorstufe Handstand), `bw_bench_dip` (Schulter in
-   Endstellung), `bw_single_leg_box_squat` (Vorstufe Pistol Squat), `bw_v_up` (Klappmesser),
-   `bw_leg_drop_pull`, `bw_tibialis_raise`. Ja, aber Rang 30: `bw_bulgarian_split_squat`, `bw_pushup_decline`,
-   `bw_leg_raise_lying`, `bw_plank_shoulder_tap`, `bw_single_leg_rdl`, `bw_calf_raise_single`.
-7. **Halteübungen ohne Plan.** Plank, Seitstütz, Hollow Hold, Wandsitzen, Farmer's Walk und Carries zählen
-   Sekunden und bekommen wie bisher keine Plan-Merkmale; sie kommen im Plan also nie vor.
-8. **`band_lateral_walk` zählt Sekunden.** Der Plan (Task 6) verlangt Plan-Merkmale für alle 6 Miniband-Übungen.
-   Vorschlag: beine_ergaenzung/Isolation, Freigabe nein. Es wäre die erste Kraftübung in Sekunden mit
-   Plan-Merkmalen (bisher nur Cardio-Geräte); ob Generator und Progression das tragen, ist in Etappe 2 zu prüfen.
-   Alternative: auf Wiederholungen (Schritte je Seite) umstellen.
-9. **Cardio-/HIIT-Bewegungen ohne Plan.** 34 Eigengewicht-Übungen bleiben ohne Plan-Merkmale, darunter auch
-   `bw_squat_pulse` und `bw_squat_floor_touch` (Varianten der Kniebeuge aus Flows). Folge für Flows: Sprünge und
-   Burpees tragen keine belasteten Bereiche bei (siehe `docs/flows/flow-merkmale-2026-12.md`, Punkt 13).
-10. **Bleiben nein wie heute:** `db_decline_press` (Negativbank), `db_external_rotation_side`, `db_wrist_curl`,
-    `db_wrist_extension`, `db_russian_twist` (Rotation mit Last); ebenso `kb_russian_twist`.
-11. **Neue Plan-Merkmale (19)**, alle aus vorhandenen Bausteinen abgeleitet: `bw_supine_heel_tap`,
-    `bw_leg_drop_pull`, `bw_donkey_kick`, `db_glute_bridge`, `db_floor_press`, `db_floor_fly`,
-    `db_triceps_extension_floor`, `db_crunch_chest_loaded`, `db_wood_chop_high_low`, `kb_row_bent_single`,
-    `kb_floor_press_single`, `kb_goblet_curl`, `kb_triceps_extension_overhead` und die 6 Miniband-Übungen.
-12. **Zwei Rang-10-Übungen in druecken (Kurzhantel):** `db_bench_press` (mit Bank) und `db_floor_press` (ohne).
-    Wer eine Bank hat, bekommt bei Gleichstand das Bankdrücken (Schlüssel `db_b…` vor `db_f…`).
+1. Flows: beide Pilates-Flows core statt mobility (betrifft nur `docs/flows/flow-merkmale-2026-12.md`).
+2. Flows: `low-impact-intervalle` cardio statt kraft.
+3. `db_row_supported`, `db_kickback_supported`, `kb_row_supported` brauchen keine Bank (Stuhl, Sofa oder Bett reichen).
+4. `kb_swing` bleibt ohne Freigabe; Grundübung beine_huefte für Kettlebell ist `kb_deadlift`.
+5. Flows: Schwerpunkt-Regel „die zwei stärksten Werte zusammen mindestens die Hälfte“.
+
+Alle übrigen Werte gelten wie in den Tabellen.
+
+## Hinweise für Etappe 2
+
+- Der Rang ist je Gerät gedacht. Sortiert der Generator nur nach `plan_rang` (Spec 6.2), stehen Heim-Übungen
+  (10–30) vor Studio-Übungen (100), entgegen Festlegung i, und bei Gleichstand gewinnt `bw_` vor `db_`/`kb_`.
+  Etappe 2 braucht eine Sortierung nach Gerät vor Rang (oder gestaffelte Ränge).
+- `band_lateral_walk` ist die erste Kraftübung in Sekunden mit Plan-Merkmalen; vor einer Freigabe prüfen,
+  ob Generator und Progression Sekunden tragen.
 
 ## Alle Heim-Übungen
 
-Sortiert nach Baustein, dann Rang; Übungen ohne Plan-Merkmale am Ende. „(neu)“ = heute ohne Plan-Merkmale,
-Vorschlag von Claude. Bereiche: Knie, Hüfte, unt. Rücken, Schulter, Ellenb./Handg.
+Sortiert nach Baustein, dann Rang; Übungen ohne Plan-Merkmale am Ende. „(neu)“ = Plan-Merkmale mit dieser Liste ergänzt. Bereiche: Knie, Hüfte, unt. Rücken, Schulter, Ellenb./Handg.
 
 ### Eigengewicht (79)
 

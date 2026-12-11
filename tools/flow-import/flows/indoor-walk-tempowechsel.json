@@ -3,6 +3,8 @@
   "titel": "Indoor-Walk · Tempowechsel",
   "beschreibung": "Jede Minute wechselt das Tempo. Der Grundschritt bleibt gleich und ein Fuß behält immer Bodenkontakt. Komplett im Stand.",
   "level": "einsteiger",
+  "art": "cardio",
+  "fokus": [],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=hVYdL-66KD8",
     "kanal": "growwithjo"

@@ -3,6 +3,10 @@
   "titel": "Kurzhantel · Core im Stand",
   "beschreibung": "Die Hantel bleibt beim Marschieren vor der Brust. Für den diagonalen Chop gibt es je Richtung ein Intervall. 1 leichte Kurzhantel.",
   "level": "mittel",
+  "art": "core",
+  "fokus": [
+    "bauch"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=fJtY0SDoDfg",
     "kanal": "Heather Robertson"

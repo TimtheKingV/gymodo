@@ -3,6 +3,10 @@
   "titel": "Kurzhantel · Schulter in drei Richtungen",
   "beschreibung": "Drei Bewegungen decken das Drücken über Kopf sowie das seitliche und vorgebeugte Heben ab. 2 leichte Kurzhanteln.",
   "level": "mittel",
+  "art": "kraft",
+  "fokus": [
+    "schultern"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=Aq7qermvmXM",
     "kanal": "Caroline Girvan"

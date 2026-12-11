@@ -3,6 +3,11 @@
   "titel": "Kurzhantel · Rücken & Bizeps",
   "beschreibung": "Nach dem Rudern pro Seite und den Reverse Flys folgen zwei Curl-Varianten mit unterschiedlichem Griff. 2 Kurzhanteln, stabile Trainingsbank als Abstützung.",
   "level": "mittel",
+  "art": "kraft",
+  "fokus": [
+    "ruecken",
+    "arme"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=V_cqoVYN6wU",
     "kanal": "Caroline Girvan"

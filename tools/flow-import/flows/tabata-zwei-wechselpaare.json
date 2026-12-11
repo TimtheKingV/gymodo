@@ -3,6 +3,10 @@
   "titel": "Tabata · Zwei Wechselpaare",
   "beschreibung": "Pro Block wechseln sich zwei Übungen viermal ab. Zwischen den Paaren liegen insgesamt 30 Sekunden Pause. Rutschfester Boden mit Platz für Sprünge.",
   "level": "fortgeschritten",
+  "art": "hiit",
+  "fokus": [
+    "beine"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=qMSY4c6U-8M",
     "kanal": "Heather Robertson"

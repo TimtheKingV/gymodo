@@ -3,6 +3,11 @@
   "titel": "Beine & Po: Kraft ohne Sprünge",
   "beschreibung": "Kniebeuge, Hüftknick und einseitige Beinarbeit, dazu Glute Bridge am Boden. Beim Rückwärts-Ausfallschritt wechselst du nach jeder Wiederholung das Bein.",
   "level": "mittel",
+  "art": "kraft",
+  "fokus": [
+    "beine",
+    "po"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=R2QHkmtvRWA",
     "kanal": "Heather Robertson"

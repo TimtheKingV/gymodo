@@ -3,6 +3,11 @@
   "titel": "Cardio-Sprints 10",
   "beschreibung": "Kurze Sprints im Stand mit seitlichen Sprüngen. Zwischen zwei Runden liegen insgesamt 45 Sekunden Pause. Platz für Sprünge.",
   "level": "mittel",
+  "art": "hiit",
+  "fokus": [
+    "beine",
+    "po"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=BkZz1aZLeII",
     "kanal": "Kaleigh Cohen Strength"

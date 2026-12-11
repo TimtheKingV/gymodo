@@ -3,6 +3,10 @@
   "titel": "Po auf der Matte",
   "beschreibung": "Die ersten drei Übungen der Runde wechseln jeweils die Seite. Die beidbeinige Brücke bildet den Abschluss. Matte optional.",
   "level": "einsteiger",
+  "art": "kraft",
+  "fokus": [
+    "po"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=p-uUnrCdhR8",
     "kanal": "Pamela Reif"

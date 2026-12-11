@@ -3,6 +3,10 @@
   "titel": "Miniband · Po & seitliche Hüfte",
   "beschreibung": "Das Band bleibt oberhalb der Knie. Die Runde führt von der Rückenlage über den Vierfüßlerstand zu Kniebeugen im Stand. 1 kurzes Miniband und Matte.",
   "level": "mittel",
+  "art": "kraft",
+  "fokus": [
+    "po"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=QBoWC7lgiqM",
     "kanal": "Caroline Girvan"

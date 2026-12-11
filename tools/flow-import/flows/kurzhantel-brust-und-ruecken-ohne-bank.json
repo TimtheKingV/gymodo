@@ -3,6 +3,10 @@
   "titel": "Kurzhantel · Brust & Rücken ohne Bank",
   "beschreibung": "Der Rückenblock kommt zuerst. Für Floor Press und kniende Liegestütze geht es pro Runde nur einmal auf die Matte. 2 Kurzhanteln und Matte.",
   "level": "mittel",
+  "art": "kraft",
+  "fokus": [
+    "brust"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=WnBtDt-mqsw",
     "kanal": "Heather Robertson"

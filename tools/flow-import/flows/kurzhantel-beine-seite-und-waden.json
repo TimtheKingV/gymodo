@@ -3,6 +3,11 @@
   "titel": "Kurzhantel · Beine · Seite & Waden",
   "beschreibung": "Nur das einbeinige Wadenheben findet auf der Stufe statt. Für den zweiten Block geht es zurück auf den ebenen Boden. 2 Kurzhanteln, feste niedrige Stufe und stabile Abstützung fürs einbeinige Wadenheben.",
   "level": "mittel",
+  "art": "kraft",
+  "fokus": [
+    "beine",
+    "po"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=JGQ935Pvk_g",
     "kanal": "TIFF x DAN"

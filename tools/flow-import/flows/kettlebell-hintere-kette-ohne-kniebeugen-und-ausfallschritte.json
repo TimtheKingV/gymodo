@@ -3,6 +3,10 @@
   "titel": "Kettlebell · Hintere Kette ohne Kniebeugen & Ausfallschritte",
   "beschreibung": "Nach Kreuzheben und freiem Rudern wechselt der Ablauf einmal auf den Boden. Brücken und Dead Bug erfolgen ohne Gewicht. 1 Kettlebell, Matte optional.",
   "level": "mittel",
+  "art": "kraft",
+  "fokus": [
+    "po"
+  ],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=O24KNtgAhw0",
     "kanal": "Workout With Roxanne"

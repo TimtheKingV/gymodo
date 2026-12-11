@@ -3,6 +3,8 @@
   "titel": "Bodyweight Ganzkörper A",
   "beschreibung": "Beide Runden sind gleich aufgebaut. Kniende Liegestütze und Bird Dog erleichtern den Einstieg. Matte optional.",
   "level": "einsteiger",
+  "art": "kraft",
+  "fokus": [],
   "quelle": {
     "url": "https://www.youtube.com/watch?v=v8LQXRJPy-w",
     "kanal": "BodyFit By Amy"
