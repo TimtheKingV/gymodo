@@ -7,6 +7,8 @@ function gueltig() {
     titel: "Mobility 10 Min",
     beschreibung: null,
     level: "einsteiger",
+    art: "mobility",
+    fokus: [] as string[],
     quelle: { url: "https://www.youtube.com/watch?v=abc", kanal: "Kanal" },
     schritte: [
       { name: "Katze", beschreibung: null, workS: 40, restS: 5, istWarmup: true },
@@ -71,4 +73,18 @@ describe("pruefeFlowEntwurf", () => {
     e.schritte[0]!.uebung = wert;
     expect(() => pruefeFlowEntwurf(e)).toThrow("Schritt 1: uebung muss ein Katalogschluessel sein.");
   });
+
+  it("verlangt art", () => expect(() => pruefeFlowEntwurf({ ...gueltig(), art: undefined })).toThrow(/art/));
+  it("lehnt unbekannte art ab", () => expect(() => pruefeFlowEntwurf({ ...gueltig(), art: "yoga" })).toThrow(/art/));
+  it("verlangt fokus als Liste", () => expect(() => pruefeFlowEntwurf({ ...gueltig(), fokus: undefined })).toThrow(/fokus/));
+  it("akzeptiert einen oder zwei fokus", () => {
+    expect(pruefeFlowEntwurf({ ...gueltig(), fokus: ["brust"] }).fokus).toEqual(["brust"]);
+    expect(pruefeFlowEntwurf({ ...gueltig(), fokus: ["brust", "arme"] }).fokus).toEqual(["brust", "arme"]);
+  });
+  it("lehnt mehr als zwei fokus ab", () =>
+    expect(() => pruefeFlowEntwurf({ ...gueltig(), fokus: ["brust", "arme", "po"] })).toThrow(/fokus/));
+  it("lehnt doppelte fokus ab", () =>
+    expect(() => pruefeFlowEntwurf({ ...gueltig(), fokus: ["po", "po"] })).toThrow(/fokus/));
+  it("lehnt unbekannte fokus ab", () =>
+    expect(() => pruefeFlowEntwurf({ ...gueltig(), fokus: ["knie"] })).toThrow(/fokus/));
 });

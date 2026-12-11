@@ -1,6 +1,15 @@
 #!/usr/bin/env tsx
 import { readFileSync, realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import {
+  BEREICHE,
+  EQUIPMENT,
+  equipmentBedarf,
+  flowDauerS,
+  type Bereich,
+  type Equipment,
+} from "@fitretro/domain";
+import { pruefeKatalog, type KatalogDatei } from "@fitretro/domain/katalog-import";
 import { pruefeFlowEntwurf, type FlowEntwurf } from "./entwurf";
 
 /**
@@ -20,7 +29,46 @@ function lit(v: string | null): string {
   return v === null ? "null" : `'${v.replace(/'/g, "''")}'`;
 }
 
-export function flowZuSql(e: FlowEntwurf, studioId: string, katalogKeys?: ReadonlySet<string>): string {
+/** Arrayliteral fuer Postgres, z. B. '{kurzhantel,bank}' oder '{}'. */
+function arrayLit(werte: readonly string[]): string {
+  return lit(`{${werte.join(",")}}`);
+}
+
+/** Je Katalog-Uebung: Equipment-Bedarf und Plan-Bereiche (`null` = Uebung ohne Plan-Merkmale). */
+export type KatalogAuszug = ReadonlyMap<string, { bedarf: readonly Equipment[]; bereiche: readonly Bereich[] | null }>;
+
+export function katalogAuszug(k: KatalogDatei): KatalogAuszug {
+  const bedarf = equipmentBedarf(k);
+  return new Map(
+    k.exercises.map((u) => [u.key, { bedarf: bedarf.get(u.key) ?? [], bereiche: u.plan ? [...u.plan.bereiche] : null }]),
+  );
+}
+
+export type FlowMerkmale = { equipment: Equipment[]; bereiche: Bereich[]; dauerMin: number; ohnePlan: string[] };
+
+/** Leitet Equipment, Bereiche und Dauer aus den Schritten ab; Listen ohne Doppelte in der Reihenfolge von EQUIPMENT/BEREICHE. */
+export function flowMerkmale(e: FlowEntwurf, katalog: KatalogAuszug): FlowMerkmale {
+  const equipment = new Set<Equipment>();
+  const bereiche = new Set<Bereich>();
+  const ohnePlan: string[] = [];
+  for (const s of e.schritte) {
+    if (s.uebung === undefined) continue;
+    const eintrag = katalog.get(s.uebung);
+    if (!eintrag) continue;
+    eintrag.bedarf.forEach((b) => equipment.add(b));
+    if (eintrag.bereiche === null) {
+      if (!ohnePlan.includes(s.uebung)) ohnePlan.push(s.uebung);
+    } else eintrag.bereiche.forEach((b) => bereiche.add(b));
+  }
+  return {
+    equipment: EQUIPMENT.filter((x) => equipment.has(x)),
+    bereiche: BEREICHE.filter((x) => bereiche.has(x)),
+    dauerMin: Math.max(1, Math.round(flowDauerS(e.schritte) / 60)),
+    ohnePlan,
+  };
+}
+
+export function flowZuSql(e: FlowEntwurf, studioId: string, katalog: KatalogAuszug): string {
   if (!UUID.test(studioId)) throw new Error("Die Studio-ID ist keine gueltige UUID.");
   const entwurf = pruefeFlowEntwurf(e);
   const unsicher = entwurf.schritte.flatMap((s, i) => (s.unsicher ? [`${i + 1} (${s.name})`] : []));
@@ -28,26 +76,37 @@ export function flowZuSql(e: FlowEntwurf, studioId: string, katalogKeys?: Readon
     throw new Error(`Der Entwurf hat unsichere Schritte, die erst geklaert werden muessen: ${unsicher.join(", ")}.`);
   }
 
-  if (katalogKeys) {
-    const unbekannt = entwurf.schritte.flatMap((s, i) =>
-      s.uebung !== undefined && !katalogKeys.has(s.uebung) ? [`${i + 1} (${s.uebung})`] : [],
-    );
-    if (unbekannt.length > 0) throw new Error(`Unbekannte Katalogschluessel: ${unbekannt.join(", ")}.`);
+  const unbekannt = entwurf.schritte.flatMap((s, i) =>
+    s.uebung !== undefined && !katalog.has(s.uebung) ? [`${i + 1} (${s.uebung})`] : [],
+  );
+  if (unbekannt.length > 0) throw new Error(`Unbekannte Katalogschluessel: ${unbekannt.join(", ")}.`);
+
+  const studioUebungen = entwurf.schritte.flatMap((s, i) =>
+    s.uebung !== undefined && katalog.get(s.uebung)!.bedarf.includes("studio") ? [`${i + 1} (${s.uebung})`] : [],
+  );
+  if (studioUebungen.length > 0) {
+    throw new Error(`Studio-Uebung in einem Flow, der ohne Studio laufen muss: Schritt ${studioUebungen.join(", ")}.`);
   }
+  const m = flowMerkmale(entwurf, katalog);
 
   const studio = lit(studioId);
   const flowId = `(select id from public.flows where studio_id = ${studio} and key = ${lit(entwurf.key)})`;
   const zeilen = [
     "begin;",
     "",
-    "insert into public.flows (studio_id, key, titel, beschreibung, level, source_url, source_channel)",
-    `values (${studio}, ${lit(entwurf.key)}, ${lit(entwurf.titel)}, ${lit(entwurf.beschreibung)}, ${lit(entwurf.level)}, ${lit(entwurf.quelle.url)}, ${lit(entwurf.quelle.kanal)})`,
+    "insert into public.flows (studio_id, key, titel, beschreibung, level, source_url, source_channel, art, fokus, bereiche, equipment, dauer_min)",
+    `values (${studio}, ${lit(entwurf.key)}, ${lit(entwurf.titel)}, ${lit(entwurf.beschreibung)}, ${lit(entwurf.level)}, ${lit(entwurf.quelle.url)}, ${lit(entwurf.quelle.kanal)}, ${lit(entwurf.art)}, ${arrayLit(entwurf.fokus)}, ${arrayLit(m.bereiche)}, ${arrayLit(m.equipment)}, ${m.dauerMin})`,
     "on conflict (studio_id, key) do update set",
     "  titel = excluded.titel,",
     "  beschreibung = excluded.beschreibung,",
     "  level = excluded.level,",
     "  source_url = excluded.source_url,",
-    "  source_channel = excluded.source_channel;",
+    "  source_channel = excluded.source_channel,",
+    "  art = excluded.art,",
+    "  fokus = excluded.fokus,",
+    "  bereiche = excluded.bereiche,",
+    "  equipment = excluded.equipment,",
+    "  dauer_min = excluded.dauer_min;",
     "",
     `delete from public.flow_steps where flow_id = ${flowId};`,
     "",
@@ -92,9 +151,15 @@ function main(): void {
   if (!datei || !studio) fehler("Aufruf: pnpm flow:sql <flow.json> --studio <uuid>");
   try {
     const entwurf = pruefeFlowEntwurf(JSON.parse(readFileSync(datei, "utf8")));
-    const katalog = JSON.parse(readFileSync(KATALOG_DATEI, "utf8")) as { exercises: Array<{ key: string }> };
-    const katalogKeys = new Set(katalog.exercises.map((x) => x.key));
-    process.stdout.write(flowZuSql(entwurf, studio, katalogKeys));
+    const p = pruefeKatalog(JSON.parse(readFileSync(KATALOG_DATEI, "utf8")));
+    if (!p.ok) fehler(p.fehler.join("\n"));
+    const katalog = katalogAuszug(p.wert);
+    const sql = flowZuSql(entwurf, studio, katalog);
+    const { ohnePlan } = flowMerkmale(entwurf, katalog);
+    if (ohnePlan.length > 0) {
+      console.error(`Hinweis: Uebungen ohne Plan-Merkmale (tragen nichts zu bereiche bei): ${ohnePlan.join(", ")}`);
+    }
+    process.stdout.write(sql);
   } catch (err) {
     fehler(err instanceof Error ? err.message : String(err));
   }

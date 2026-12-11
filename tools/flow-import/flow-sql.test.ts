@@ -1,9 +1,10 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { flowDauerS } from "@fitretro/domain";
+import { flowDauerS, type Bereich, type Equipment } from "@fitretro/domain";
+import { pruefeKatalog } from "@fitretro/domain/katalog-import";
 import { describe, expect, it } from "vitest";
 import { pruefeFlowEntwurf, type FlowEntwurf } from "./entwurf";
-import { flowZuSql } from "./flow-sql";
+import { flowMerkmale, flowZuSql, katalogAuszug, type KatalogAuszug } from "./flow-sql";
 
 const STUDIO = "11111111-2222-4333-8444-555555555555";
 
@@ -13,6 +14,8 @@ function entwurf(): FlowEntwurf {
     titel: "Test Flow",
     beschreibung: null,
     level: "mittel",
+    art: "kraft",
+    fokus: ["brust"],
     quelle: { url: "https://www.youtube.com/watch?v=abc", kanal: "Kanal" },
     schritte: [
       { name: "Farmer's Walk", beschreibung: "Gehen mit Gewicht.", workS: 40, restS: 20, istWarmup: true },
@@ -21,9 +24,93 @@ function entwurf(): FlowEntwurf {
   };
 }
 
+function auszug(...eintraege: Array<[string, Equipment[], Bereich[] | null]>): KatalogAuszug {
+  return new Map(eintraege.map(([k, bedarf, bereiche]) => [k, { bedarf, bereiche }]));
+}
+
+const KATALOG_AUSZUG = auszug(
+  ["bw_pushup", [], ["schulter"]],
+  ["bw_x", [], ["knie"]],
+  ["db_bank_x", ["kurzhantel", "bank"], ["schulter"]],
+  ["kb_x", ["kettlebell"], []],
+  ["bw_ohne_plan", [], null],
+  ["bw_ohne_plan", [], null],
+  ["geraet_x", ["studio"], []],
+);
+
+function mitSchritten(...uebungen: Array<string | undefined>): FlowEntwurf {
+  const e = entwurf();
+  e.schritte = uebungen.map((u, i) => ({
+    name: `S${i + 1}`,
+    beschreibung: null,
+    workS: 40,
+    restS: i === uebungen.length - 1 ? 0 : 20,
+    istWarmup: false,
+    ...(u ? { uebung: u } : {}),
+  }));
+  return e;
+}
+
+describe("flowMerkmale", () => {
+  it("leitet equipment als Vereinigung in fester Reihenfolge ab", () => {
+    const m = flowMerkmale(mitSchritten("bw_x", "db_bank_x", "kb_x", "kb_x"), KATALOG_AUSZUG);
+    expect(m.equipment).toEqual(["kurzhantel", "kettlebell", "bank"]);
+  });
+
+  it("leitet bereiche als Vereinigung der plan.bereiche ab und meldet Uebungen ohne Plan", () => {
+    const m = flowMerkmale(mitSchritten("db_bank_x", "bw_ohne_plan", "bw_x", "bw_ohne_plan", undefined), KATALOG_AUSZUG);
+    expect(m.bereiche).toEqual(["knie", "schulter"]);
+    expect(m.ohnePlan).toEqual(["bw_ohne_plan"]);
+  });
+
+  it("rundet die Dauer auf ganze Minuten, mindestens 1", () => {
+    const lang = mitSchritten(...Array(20).fill(undefined));
+    lang.schritte.forEach((s) => ((s.workS = 40), (s.restS = 20)));
+    lang.schritte[19]!.restS = 0; // 20*40 + 19*20 = 1180
+    expect(flowDauerS(lang.schritte)).toBe(1180);
+    expect(flowMerkmale(lang, KATALOG_AUSZUG).dauerMin).toBe(20);
+    const kurz = mitSchritten(undefined);
+    kurz.schritte[0]!.workS = 25;
+    expect(flowMerkmale(kurz, KATALOG_AUSZUG).dauerMin).toBe(1);
+  });
+
+  it("laesst Schritte ohne uebung ausser Acht", () => {
+    const m = flowMerkmale(mitSchritten(undefined), KATALOG_AUSZUG);
+    expect(m).toMatchObject({ equipment: [], bereiche: [], ohnePlan: [] });
+  });
+});
+
+describe("flowZuSql Merkmale", () => {
+  it("schreibt art, fokus, bereiche, equipment, dauer_min in Insert und Upsert", () => {
+    const sql = flowZuSql(mitSchritten("bw_x", "db_bank_x", "kb_x"), STUDIO, KATALOG_AUSZUG);
+    expect(sql).toContain("art = excluded.art");
+    expect(sql).toContain("fokus = excluded.fokus");
+    expect(sql).toContain("bereiche = excluded.bereiche");
+    expect(sql).toContain("equipment = excluded.equipment");
+    expect(sql).toContain("dauer_min = excluded.dauer_min");
+    expect(sql).toContain("'{kurzhantel,kettlebell,bank}'");
+    expect(sql).toContain("'{knie,schulter}'");
+    expect(sql).toContain("'{brust}'");
+    expect(sql).toContain("'kraft'");
+  });
+
+  it("schreibt leere Listen als '{}'", () => {
+    const e = mitSchritten("bw_x");
+    e.fokus = [];
+    const sql = flowZuSql(e, STUDIO, KATALOG_AUSZUG);
+    expect(sql).toContain("'{}'");
+  });
+
+  it("wirft, wenn ein Schritt eine Studio-Uebung nutzt", () => {
+    expect(() => flowZuSql(mitSchritten("bw_x", "geraet_x"), STUDIO, KATALOG_AUSZUG)).toThrow(
+      /Studio-Uebung.*2.*geraet_x/,
+    );
+  });
+});
+
 describe("flowZuSql", () => {
   it("erzeugt eine Transaktion mit Upsert und je einem Insert pro Schritt ab Position 1", () => {
-    const sql = flowZuSql(entwurf(), STUDIO);
+    const sql = flowZuSql(entwurf(), STUDIO, KATALOG_AUSZUG);
     expect(sql).toMatch(/^begin;/);
     expect(sql.trimEnd()).toMatch(/commit;$/);
     expect(sql).toContain("on conflict (studio_id, key) do update set");
@@ -35,21 +122,21 @@ describe("flowZuSql", () => {
   });
 
   it("maskiert Hochkommata", () => {
-    expect(flowZuSql(entwurf(), STUDIO)).toContain("'Farmer''s Walk'");
+    expect(flowZuSql(entwurf(), STUDIO, KATALOG_AUSZUG)).toContain("'Farmer''s Walk'");
   });
 
   it("wirft bei unsicheren Schritten", () => {
     const e = entwurf();
     e.schritte[0]!.unsicher = true;
-    expect(() => flowZuSql(e, STUDIO)).toThrow(/unsicher/);
+    expect(() => flowZuSql(e, STUDIO, KATALOG_AUSZUG)).toThrow(/unsicher/);
   });
 
   it("wirft bei ungueltiger Studio-ID", () => {
-    expect(() => flowZuSql(entwurf(), "x'; drop table flows;--")).toThrow(/UUID/);
+    expect(() => flowZuSql(entwurf(), "x'; drop table flows;--", KATALOG_AUSZUG)).toThrow(/UUID/);
   });
 
   it("ist deterministisch", () => {
-    expect(flowZuSql(entwurf(), STUDIO)).toBe(flowZuSql(entwurf(), STUDIO));
+    expect(flowZuSql(entwurf(), STUDIO, KATALOG_AUSZUG)).toBe(flowZuSql(entwurf(), STUDIO, KATALOG_AUSZUG));
   });
 });
 
@@ -63,13 +150,13 @@ describe("flowZuSql mit uebung", () => {
   }
 
   it("ohne uebung entsteht kein exercise_id und keine Sicherung", () => {
-    const sql = flowZuSql(entwurf(), STUDIO);
+    const sql = flowZuSql(entwurf(), STUDIO, KATALOG_AUSZUG);
     expect(sql).not.toContain("exercise_id");
     expect(sql).not.toContain("raise exception");
   });
 
   it("loest den Schluessel im Katalogstudio auf, unabhaengig vom Ziel-Studio", () => {
-    const sql = flowZuSql(mitUebung(), STUDIO);
+    const sql = flowZuSql(mitUebung(), STUDIO, KATALOG_AUSZUG);
     expect(sql).toContain("exercise_id");
     expect(sql).toContain(
       `(select id from public.exercises where studio_id = '${KATALOG}' and catalog_key = 'bw_pushup')`,
@@ -80,7 +167,7 @@ describe("flowZuSql mit uebung", () => {
   });
 
   it("bricht die Transaktion ab, wenn nicht jeder Schluessel aufgeloest wurde", () => {
-    const sql = flowZuSql(mitUebung(), STUDIO);
+    const sql = flowZuSql(mitUebung(), STUDIO, KATALOG_AUSZUG);
     expect(sql).toContain("raise exception");
     expect(sql).toMatch(/<> 1 then/);
     expect(sql.indexOf("raise exception")).toBeLessThan(sql.lastIndexOf("commit;"));
@@ -90,16 +177,22 @@ describe("flowZuSql mit uebung", () => {
   it("wirft bei Schluesseln, die der Katalog nicht kennt", () => {
     const e = entwurf();
     e.schritte[1]!.uebung = "bw_gibtsnicht";
-    expect(() => flowZuSql(e, STUDIO, new Set(["bw_pushup"]))).toThrow("Unbekannte Katalogschluessel: 2 (bw_gibtsnicht).");
+    expect(() => flowZuSql(e, STUDIO, KATALOG_AUSZUG)).toThrow("Unbekannte Katalogschluessel: 2 (bw_gibtsnicht).");
   });
 
   it("akzeptiert Schluessel, die der Katalog kennt", () => {
-    expect(() => flowZuSql(mitUebung(), STUDIO, new Set(["bw_pushup"]))).not.toThrow();
+    expect(() => flowZuSql(mitUebung(), STUDIO, KATALOG_AUSZUG)).not.toThrow();
   });
 });
 
 describe("flows/hiit-20-min.json", () => {
   const roh: unknown = JSON.parse(readFileSync(join(__dirname, "flows", "hiit-20-min.json"), "utf8"));
+
+  function echterAuszug(): KatalogAuszug {
+    const p = pruefeKatalog(JSON.parse(readFileSync(join(__dirname, "..", "..", "catalog", "gymtavo.json"), "utf8")));
+    if (!p.ok) throw new Error(p.fehler.join("\n"));
+    return katalogAuszug(p.wert);
+  }
 
   it("besteht die Entwurfspruefung mit 20 Schritten, 3 Warm-ups und 1180 s", () => {
     const e = pruefeFlowEntwurf(roh);
@@ -111,7 +204,7 @@ describe("flows/hiit-20-min.json", () => {
   it("enthaelt nach Bestaetigung der Namen (26.11.) keine unsicheren Schritte mehr und laesst sich in SQL umsetzen", () => {
     const e = pruefeFlowEntwurf(roh);
     expect(e.schritte.some((s) => s.unsicher)).toBe(false);
-    const sql = flowZuSql(e, STUDIO);
+    const sql = flowZuSql(e, STUDIO, echterAuszug());
     expect(sql).toContain("Squat-Pulse");
     expect(sql).toContain("Strecksprung");
     expect(sql).not.toContain("Weitsprung mit Bodenberührung");
@@ -134,9 +227,15 @@ describe("flows/hiit-20-min.json", () => {
   });
 
   it("nennt nur Schluessel, die der Katalog kennt", () => {
-    const katalog = JSON.parse(readFileSync(join(__dirname, "..", "..", "catalog", "gymtavo.json"), "utf8"));
-    const schluessel = new Set<string>(katalog.exercises.map((u: { key: string }) => u.key));
-    expect(() => flowZuSql(pruefeFlowEntwurf(roh), STUDIO, schluessel)).not.toThrow();
+    expect(() => flowZuSql(pruefeFlowEntwurf(roh), STUDIO, echterAuszug())).not.toThrow();
+  });
+
+  it("ist ein HIIT-Flow ohne Schwerpunkt und schreibt Dauer 20", () => {
+    const e = pruefeFlowEntwurf(roh);
+    expect(e).toMatchObject({ art: "hiit", fokus: [] });
+    const sql = flowZuSql(e, STUDIO, echterAuszug());
+    expect(sql).toContain("'hiit'");
+    expect(sql).toMatch(/, 20\)/);
   });
 
   it("hat fuer jede Uebung eines Schritts ein Video im Katalog, dessen Datei existiert", () => {
