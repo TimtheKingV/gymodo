@@ -40,7 +40,6 @@ describe("equipmentBedarf", () => {
         miniband: { uebungen: ["mb_x"] },
         chest_press: { uebungen: ["geraet_x", "geraet_bank_x", "beides_x"] },
         barbell: { uebungen: ["langhantel_x"] },
-        alt_typ: { uebungen: ["nur_abgeloest_x"], retired: true },
       },
       ["db_bank_x", "geraet_bank_x"],
     ),
@@ -65,11 +64,22 @@ describe("equipmentBedarf", () => {
   });
   it("gibt studio fuer Uebungen ohne aktiven Geraetetyp", () => {
     expect(b.get("waise_x")).toEqual(["studio"]);
-    expect(b.get("nur_abgeloest_x")).toEqual(["studio"]);
   });
   it("nimmt bei zwei Heim-Geraeten das in EQUIPMENT fruehere", () => {
     const k = katalogMit({ miniband: { uebungen: ["x"] }, dumbbell: { uebungen: ["x"] } });
     expect(equipmentBedarf(k).get("x")).toEqual(["kurzhantel"]);
+  });
+  it("nimmt den leichtesten Bedarf auch, wenn der Studio-Typ zuerst kommt", () => {
+    const k = katalogMit({ chest_press: { uebungen: ["x"] }, dumbbell: { uebungen: ["x"] } });
+    expect(equipmentBedarf(k).get("x")).toEqual(["kurzhantel"]);
+  });
+  it("ignoriert abgeloeste Heim-Typen", () => {
+    const k = katalogMit({ dumbbell: { uebungen: ["nur_abgeloest_x"], retired: true } });
+    expect(equipmentBedarf(k).get("nur_abgeloest_x")).toEqual(["studio"]);
+  });
+  it("ignoriert einen abgeloesten Heim-Typ neben einem aktiven Studio-Typ", () => {
+    const k = katalogMit({ dumbbell: { uebungen: ["x"], retired: true }, chest_press: { uebungen: ["x"] } });
+    expect(equipmentBedarf(k).get("x")).toEqual(["studio"]);
   });
   it("Koerpergewicht schlaegt alles", () => {
     const k = katalogMit({ dumbbell: { uebungen: ["x"] }, bodyweight: { uebungen: ["x"] } }, ["x"]);
