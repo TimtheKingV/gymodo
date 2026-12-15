@@ -6,7 +6,8 @@ struct FlowRegalView<Ziel: View>: View {
     let regal: FlowRegal
     /// Fuer "Alle 16".
     let anzahlGesamt: Int
-    let beiAlle: () -> Void
+    /// nil: kein "Alle"-Knopf (etwa beim Regal "Weitere").
+    let beiAlle: (() -> Void)?
     let ziel: (Flow) -> Ziel
 
     var body: some View {
@@ -18,15 +19,17 @@ struct FlowRegalView<Ziel: View>: View {
                     .foregroundStyle(DesignSystem.Color.textMuted)
                     .accessibilityAddTraits(.isHeader)
                 Spacer(minLength: DesignSystem.Spacing.s8)
-                Button(action: beiAlle) {
-                    Text("Alle \(anzahlGesamt)")
-                        .font(.system(size: 13))
-                        .foregroundStyle(DesignSystem.Color.textMuted)
-                        .frame(minHeight: 44)
-                        .contentShape(Rectangle())
+                if let beiAlle {
+                    Button(action: beiAlle) {
+                        Text("Alle \(anzahlGesamt)")
+                            .font(.system(size: 13))
+                            .foregroundStyle(DesignSystem.Color.textMuted)
+                            .frame(minHeight: 44)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(PressButtonStyle())
+                    .accessibilityLabel("Alle \(anzahlGesamt) in \(regal.titel)")
                 }
-                .buttonStyle(PressButtonStyle())
-                .accessibilityLabel("Alle \(anzahlGesamt) in \(regal.titel)")
             }
             .padding(.horizontal, 20)
             ScrollView(.horizontal, showsIndicators: false) {

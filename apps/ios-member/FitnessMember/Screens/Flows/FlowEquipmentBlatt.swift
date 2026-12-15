@@ -64,11 +64,9 @@ struct FlowEquipmentBlatt: View {
                     .font(DesignSystem.Typography.fliesstext)
                     .foregroundStyle(DesignSystem.Color.text)
                 Spacer(minLength: DesignSystem.Spacing.s8)
-                if gewaehlt {
-                    Image(systemName: "checkmark")
-                        .font(.system(size: 15, weight: .bold))
-                        .foregroundStyle(DesignSystem.Color.text)
-                }
+                Image(systemName: gewaehlt ? "checkmark.circle.fill" : "circle")
+                    .font(.system(size: 20))
+                    .foregroundStyle(gewaehlt ? DesignSystem.Color.text : DesignSystem.Color.textMuted)
             }
             .frame(minHeight: 44)
             .contentShape(Rectangle())

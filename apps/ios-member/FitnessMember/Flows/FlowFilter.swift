@@ -15,12 +15,12 @@ enum EquipmentAuswahl: Equatable {
     }
 
     /// Alles ausser `.alle` ist ein aktiver Filter und gilt nur fuer eingeordnete
-    /// Flows: `art == nil` heisst "unbekannt", nicht "ohne Equipment".
+    /// Flows: `art == nil` (oder unbekannt) heisst "unbekannt", nicht "ohne Equipment".
     func passt(_ flow: Flow) -> Bool {
         switch self {
         case .alle: return true
-        case .nurOhne: return flow.art != nil && flow.equipment.isEmpty
-        case .geraete(let erlaubt): return flow.art != nil && Set(flow.equipment).isSubset(of: erlaubt)
+        case .nurOhne: return flow.istEingeordnet && flow.equipment.isEmpty
+        case .geraete(let erlaubt): return flow.istEingeordnet && Set(flow.equipment).isSubset(of: erlaubt)
         }
     }
 
@@ -92,13 +92,13 @@ struct FlowFilter: Equatable {
     static let levelOptionen: [String?] = [nil, "einsteiger", "mittel", "fortgeschritten"]
 
     /// Die Leiste erscheint erst, wenn mindestens ein Flow eingeordnet ist.
-    static func zeigtLeiste(fuer flows: [Flow]) -> Bool { flows.contains { $0.art != nil } }
+    static func zeigtLeiste(fuer flows: [Flow]) -> Bool { flows.contains { $0.istEingeordnet } }
 
     var istAktiv: Bool { self != FlowFilter() }
 
     func passt(_ flow: Flow) -> Bool {
-        if let level, flow.art == nil || flow.level != level { return false }
-        if dauer != .alle, flow.art == nil { return false }
+        if let level, !flow.istEingeordnet || flow.level != level { return false }
+        if dauer != .alle, !flow.istEingeordnet { return false }
         return equipment.passt(flow) && dauer.passt(dauerS: flow.dauerS)
     }
 

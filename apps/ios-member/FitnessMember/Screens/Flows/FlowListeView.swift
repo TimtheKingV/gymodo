@@ -124,12 +124,15 @@ enum FlowListeInhalt: Equatable {
 struct FlowListeView: View {
     @Environment(FlowStore.self) private var store
     @State private var kategorie: FlowKategorie?
-    /// Gilt nur für die Sitzung der Liste; das Equipment kommt beim Erscheinen aus dem Speicher.
-    @State private var gewaehlt = FlowFilter()
+    /// Gilt nur für die Sitzung der Liste; das Equipment kommt schon im init aus dem Speicher.
+    @State private var gewaehlt: FlowFilter
     @State private var zeigtEquipment = false
 
     init(start: FlowKategorie? = nil) {
         _kategorie = State(initialValue: start)
+        var anfang = FlowFilter()
+        anfang.equipment = FlowEquipmentSpeicher.lesen()
+        _gewaehlt = State(initialValue: anfang)
     }
 
     private var zeigtLeiste: Bool { FlowFilter.zeigtLeiste(fuer: store.flows) }
@@ -174,7 +177,6 @@ struct FlowListeView: View {
         .background(DesignSystem.Color.bg)
         .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
-        .onAppear { gewaehlt.equipment = FlowEquipmentSpeicher.lesen() }
         .sheet(isPresented: $zeigtEquipment) {
             FlowEquipmentBlatt(wahl: $gewaehlt.equipment)
                 .presentationDetents([.medium])
@@ -296,7 +298,8 @@ struct FlowListeView: View {
             .buttonStyle(PressButtonStyle())
             .padding(.horizontal, 20)
         case .flows:
-            if aktiveKategorie == nil { regalListe } else { kategorieListe }
+            if !zeigtLeiste { unsortierteListe }
+            else if aktiveKategorie == nil { regalListe } else { kategorieListe }
         }
     }
 
@@ -311,15 +314,20 @@ struct FlowListeView: View {
         VStack(alignment: .leading, spacing: DesignSystem.Spacing.s16) {
             ForEach(regale) { regal in
                 FlowRegalView(regal: regal, anzahlGesamt: regal.flows.count,
-                              beiAlle: { if let neu = regal.kategorie { kategorie = neu } },
+                              beiAlle: regal.kategorie.map { neu in { kategorie = neu } },
                               ziel: { FlowDetailView(flow: $0, store: store) })
             }
         }
     }
 
-    private var kategorieListe: some View {
+    /// Noch kein Flow eingeordnet (alte API): eine einfache Liste ohne Regal.
+    private var unsortierteListe: some View { flowListe(FlowRegale.sortiert(store.flows)) }
+
+    private var kategorieListe: some View { flowListe(kategorieFlows) }
+
+    private func flowListe(_ flows: [Flow]) -> some View {
         VStack(spacing: DesignSystem.Spacing.s8) {
-            ForEach(kategorieFlows) { flow in
+            ForEach(flows) { flow in
                 NavigationLink {
                     FlowDetailView(flow: flow, store: store)
                 } label: {

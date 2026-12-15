@@ -44,6 +44,11 @@ enum FlowKategorie: String, CaseIterable, Hashable {
     static func von(_ flow: Flow) -> FlowKategorie? { von(art: flow.art, fokus: flow.fokus) }
 }
 
+extension Flow {
+    /// Eingeordnet heisst: die Art ist einer der bekannten Werte. Nil und Unbekanntes sind gleich.
+    var istEingeordnet: Bool { FlowKategorie.von(self) != nil }
+}
+
 /// Ein Regal der Uebersicht; `kategorie == nil` ist "Weitere".
 struct FlowRegal: Equatable, Identifiable {
     let kategorie: FlowKategorie?

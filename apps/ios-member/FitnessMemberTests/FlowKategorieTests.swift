@@ -13,6 +13,20 @@ struct FlowKategorieTests {
         (0..<anzahl).map { flow("\(praefix)\($0)", art: art, fokus: fokus) }
     }
 
+    @Test func mindestgroesseGrenze() {
+        let kraft = mehrere(3, art: "kraft", praefix: "k")
+        let zwei = kraft + mehrere(2, art: "mobility", praefix: "m")
+        let regaleZwei = FlowRegale.bauen(zwei, gefiltert: zwei)
+        #expect(regaleZwei.count == 1)
+        #expect(regaleZwei.first?.kategorie == .ganzkoerper)
+        #expect(regaleZwei.first?.flows.count == 5)
+
+        let drei = kraft + mehrere(3, art: "mobility", praefix: "m")
+        let regaleDrei = FlowRegale.bauen(drei, gefiltert: drei)
+        #expect(regaleDrei.map(\.kategorie) == [.ganzkoerper, .mobility])
+        #expect(regaleDrei.last?.flows.count == 3)
+    }
+
     @Test func zuordnungNachRegel() {
         #expect(FlowKategorie.von(art: "hiit", fokus: ["beine"]) == .cardioHiit)
         #expect(FlowKategorie.von(art: "kraft", fokus: ["bauch", "ruecken"]) == .bauchCore)

@@ -50,6 +50,20 @@ struct FlowFilterTests {
         #expect(!filter.passt(flow(art: "kraft", level: nil)))
     }
 
+    @Test func unbekannteArtIstNichtEingeordnetWieNil() {
+        for art in [nil, "yoga"] as [String?] {
+            #expect(!EquipmentAuswahl.nurOhne.passt(flow(art: art, equipment: [])))
+            #expect(!EquipmentAuswahl.geraete(["bank"]).passt(flow(art: art, equipment: [])))
+            var level = FlowFilter()
+            level.level = "einsteiger"
+            #expect(!level.passt(flow(art: art)))
+            var dauer = FlowFilter()
+            dauer.dauer = .bis20
+            #expect(!dauer.passt(flow(art: art, dauerS: 900)))
+        }
+        #expect(!FlowFilter.zeigtLeiste(fuer: [flow(art: "yoga")]))
+    }
+
     @Test func gespeichertHinUndZurueck() {
         #expect(EquipmentAuswahl.alle.gespeichert == [])
         #expect(EquipmentAuswahl.nurOhne.gespeichert == ["ohne"])
