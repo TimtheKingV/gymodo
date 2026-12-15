@@ -70,21 +70,29 @@ struct KameraTestprofileTests {
         #expect(KameraTestprofile.katalogKey(name: "Russian Twist") == "bw_russian_twist")
     }
 
-    /// Jede Übung aus data/koerperbild/flow-zuordnung.json löst im Flow auf ihren
-    /// eigenen Schlüssel auf, auch wenn ihr Name im Katalog mehrfach vorkommt.
-    /// Liest data/koerperbild/flow-zuordnung.json aus dem Repo (wie FlowZaehlerAbspielTests):
-    /// `"flow": true` steht genau bei diesen Schluesseln.
+    /// Jede Übung aus data/koerperbild/flow-zuordnung.json (frontal geprüft) steht im
+    /// Flow, dazu am Übungsvideo bestandene aus flow-video-geprueft.json, je Name
+    /// höchstens eine: jeder Flow-Eintrag löst auf seinen eigenen Schlüssel auf, auch
+    /// wenn sein Name im Katalog mehrfach vorkommt. Liest beide Dateien aus dem Repo
+    /// (wie FlowZaehlerAbspielTests).
     @Test func jedeFlowZuordnungLoestAufIhrenSchluesselAuf() throws {
         let wurzel = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent() // FitnessMemberTests
             .deletingLastPathComponent() // ios-member
             .deletingLastPathComponent() // apps
             .deletingLastPathComponent() // Repo
-        let daten = try Data(contentsOf: wurzel.appendingPathComponent("data/koerperbild/flow-zuordnung.json"))
-        let zuordnung = try #require(try JSONSerialization.jsonObject(with: daten) as? [String: Any])
+        func schluessel(_ datei: String) throws -> Set<String> {
+            let daten = try Data(contentsOf: wurzel.appendingPathComponent("data/koerperbild/\(datei)"))
+            return Set(try #require(try JSONSerialization.jsonObject(with: daten) as? [String: Any]).keys)
+        }
+        let frontal = try schluessel("flow-zuordnung.json")
+        let video = try schluessel("flow-video-geprueft.json")
         let flow = KameraTestprofile.alle.filter { $0.flow == true }
-        #expect(Set(flow.map(\.key)) == Set(zuordnung.keys))
-        #expect(flow.count == zuordnung.count)
+        let flowKeys = Set(flow.map(\.key))
+        #expect(frontal.isSubset(of: flowKeys))
+        #expect(flowKeys.isSubset(of: frontal.union(video)))
+        #expect(flow.count == flowKeys.count)
+        #expect(Set(flow.map(\.name)).count == flow.count)
         for eintrag in flow {
             #expect(KameraTestprofile.flowKatalogKey(name: eintrag.name) == eintrag.key, "\(eintrag.key)")
         }

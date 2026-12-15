@@ -44,6 +44,12 @@ Vorbehalt: Eine Hüfte mit Sicherheit 0,1 ist am KI-Video brauchbar. Ob das bei 
 - **Video unklar:** Kettlebell-Rudern (vorgebeugt und gestützt) und Push Press zeigen in einer Schleife zwei bis drei unvollständige Wiederholungen; der Zähler findet etwa 3 je Schleife. Rudern vorgebeugt steht in 18 Schritten, das ist die drittgrößte Lücke. Hier hilft nur ein sauberes neues Video oder Tims Aufnahme.
 - **Halteübungen** (Seitstütz auf Knien in 10 Schritten, Suitcase Carry, Hüfte 90/90, Squat halten, Knie-Plank, Hollow Hold, Kindhaltung): Der Haltezähler kennt nur Plank und Crunch-Halten. Diese laufen weiter auf der Uhr, bis es eigene Haltungen gibt.
 
+## Im Debug-Flow (15.12.2026)
+
+Auf Tims Wunsch zählen die bestandenen Übungen jetzt im Debug-Build mit eingeschalteten Kamera-Testprofilen auch im Flow. Sie stehen in `data/koerperbild/flow-video-geprueft.json` (87 Einträge; Pushup, High Kicks, Russian Twist und V-Up sind schon frontal geprüft und bleiben so). `tools/kamera-zuordnung/testprofile.py` übernimmt sie mit `"flow": true`. Die frontal geprüfte `flow-zuordnung.json` bleibt unverändert und geht vor.
+
+Die App findet Flow-Übungen nur über den Namen. Deshalb gilt je Name ein Eintrag: frontal geprüft vor Video, sonst der erste Schlüssel. Bei den doppelten Namen (Kniebeuge, Goblet Squat, Glute Bridge, Ausfallschritt rückwärts und seitlich, einbeiniges Kreuzheben) sind die Profile gleich. Nur beim seitlichen Ausfallschritt gilt `beide` statt `jede`, und beim Russian Twist mit Kettlebell gilt das frontale Profil.
+
 ## Was das nicht beweist
 
 - **Blickwinkel.** Die Videos sind gemischt gefilmt (Spalte „Blick im Video“, geschätzt aus Schulterbreite zu Rumpflänge: frontal, schräg, seitlich). Seit 29.11.2026 prüft der HIIT-Flow nur noch frontal an Tims Aufnahmen, und nach Tims Fahrplan (7.12.) soll jeder Flow eine feste Handyposition bekommen. Ein seitlich gefilmtes Video, das besteht, sagt nichts darüber, ob es von vorn zählt. Von den 91 bestandenen sind 48 frontal gefilmt (vor allem Stand- und Armübungen, passt zur Frontal-Richtung), 19 schräg, 18 seitlich, 6 nicht bestimmbar (liegend); liegende und Stütz-Übungen sind meist seitlich oder schräg.
