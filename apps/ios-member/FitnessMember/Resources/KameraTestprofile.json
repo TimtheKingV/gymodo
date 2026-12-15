@@ -15,6 +15,102 @@
     }
   },
   {
+    "name": "Fire Hydrant",
+    "key": "band_fire_hydrant",
+    "kamera": {
+      "profil": "stuetz_boden",
+      "signal": "huefte",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Glute Bridge",
+    "key": "band_glute_bridge",
+    "kamera": {
+      "profil": "liegend",
+      "signal": "becken_hoehe",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Seitwärtsschritte",
+    "key": "band_lateral_walk",
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "knie",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Pull-apart",
+    "key": "band_pull_apart",
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "schulter",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Kniebeuge",
+    "key": "band_squat",
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "knie",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Knie öffnen in Rückenlage",
+    "key": "band_supine_hip_abduction",
+    "kamera": {
+      "profil": "liegend",
+      "signal": "hueft_hoehe",
+      "seite": "jede",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
     "name": "Bizepscurl",
     "key": "bb_curl",
     "kamera": {
@@ -195,8 +291,87 @@
     }
   },
   {
+    "name": "Rückenstrecken – liegend",
+    "key": "bw_back_extension_floor",
+    "kamera": {
+      "profil": "liegend",
+      "signal": "huefte",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Bicycle Crunch",
+    "key": "bw_bicycle_crunch",
+    "kamera": {
+      "profil": "liegend",
+      "signal": "hueft_hoehe",
+      "seite": "jede",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Bird Dog",
+    "key": "bw_bird_dog",
+    "kamera": {
+      "profil": "stuetz_boden",
+      "signal": "huefte",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
     "name": "Burpee mit Strecksprung",
     "key": "bw_burpee_jump",
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "hand_hoehe",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    }
+  },
+  {
+    "name": "Burpee mit Strecksprung",
+    "key": "bw_burpee_jump",
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "hand_hoehe",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Burpee",
+    "key": "bw_burpee_slow",
     "kamera": {
       "profil": "ganzkoerper_stehend",
       "signal": "hand_hoehe",
@@ -222,7 +397,56 @@
       "senken_s": 1,
       "halten_s": 0,
       "heben_s": 1
-    }
+    },
+    "flow": true
+  },
+  {
+    "name": "Fersen zum Gesäß im Wechsel",
+    "key": "bw_butt_kicks",
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "knie",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Clamshell",
+    "key": "bw_clamshell",
+    "kamera": {
+      "profil": "liegend",
+      "signal": "huefte",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Crunch",
+    "key": "bw_crunch",
+    "kamera": {
+      "profil": "liegend",
+      "signal": "schulter",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
   },
   {
     "name": "Crunch-Halten",
@@ -238,6 +462,86 @@
       "halten_s": 0,
       "heben_s": 1
     }
+  },
+  {
+    "name": "Dead Bug",
+    "key": "bw_dead_bug",
+    "kamera": {
+      "profil": "liegend",
+      "signal": "schulter_knie_fuss",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Donkey Kick",
+    "key": "bw_donkey_kick",
+    "kamera": {
+      "profil": "stuetz_boden",
+      "signal": "huefte",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Ausfallschritt – vorwärts",
+    "key": "bw_forward_lunge",
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "huefte",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Glute Bridge – Fersen weit vorn",
+    "key": "bw_glute_bridge_long",
+    "kamera": {
+      "profil": "liegend",
+      "signal": "becken_hoehe",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Brückenmarsch",
+    "key": "bw_glute_bridge_march",
+    "kamera": {
+      "profil": "liegend",
+      "signal": "becken_hoehe",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
   },
   {
     "name": "High Kicks",
@@ -271,11 +575,74 @@
     "flow": true
   },
   {
+    "name": "Handlauf in den Stütz",
+    "key": "bw_inchworm",
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "hand_hoehe",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
     "name": "Jumping Jack",
     "key": "bw_jumping_jack",
     "kamera": {
       "profil": "oberkoerper",
       "signal": "schulter",
+      "seite": "beide",
+      "beginnt_mit": "heben"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    }
+  },
+  {
+    "name": "Jumping Jack",
+    "key": "bw_jumping_jack",
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "schulter",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Ausfallschritt – seitlich",
+    "key": "bw_lateral_lunge",
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "knie",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Beinheben – liegend",
+    "key": "bw_leg_raise_lying",
+    "kamera": {
+      "profil": "liegend",
+      "signal": "huefte",
       "seite": "beide",
       "beginnt_mit": "heben"
     },
@@ -292,7 +659,39 @@
       "profil": "liegend",
       "signal": "huefte",
       "seite": "beide",
-      "beginnt_mit": "heben"
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Marschieren am Platz",
+    "key": "bw_march_in_place",
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "knie",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Mountain Climber",
+    "key": "bw_mountain_climber",
+    "kamera": {
+      "profil": "stuetz_boden",
+      "signal": "knie_zu_schulter",
+      "seite": "jede",
+      "beginnt_mit": "senken"
     },
     "tempo": {
       "senken_s": 1,
@@ -313,7 +712,24 @@
       "senken_s": 1,
       "halten_s": 0,
       "heben_s": 1
-    }
+    },
+    "flow": true
+  },
+  {
+    "name": "Pike Push-up",
+    "key": "bw_pike_pushup",
+    "kamera": {
+      "profil": "stuetz_boden",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
   },
   {
     "name": "Plank",
@@ -347,6 +763,54 @@
     "flow": true
   },
   {
+    "name": "Plank – Schultertippen",
+    "key": "bw_plank_shoulder_tap",
+    "kamera": {
+      "profil": "stuetz_boden",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Latzug – Bauchlage",
+    "key": "bw_prone_lat_pull",
+    "kamera": {
+      "profil": "liegend",
+      "signal": "schulter",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Rudern – Bauchlage",
+    "key": "bw_prone_row",
+    "kamera": {
+      "profil": "liegend",
+      "signal": "schulter",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
     "name": "Liegestütz",
     "key": "bw_pushup",
     "kamera": {
@@ -378,6 +842,38 @@
     "flow": true
   },
   {
+    "name": "Liegestütz – eng",
+    "key": "bw_pushup_close",
+    "kamera": {
+      "profil": "stuetz_boden",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Liegestütz – kniend",
+    "key": "bw_pushup_knee",
+    "kamera": {
+      "profil": "stuetz_boden",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
     "name": "Ausfallschritt – rückwärts",
     "key": "bw_reverse_lunge",
     "kamera": {
@@ -391,6 +887,22 @@
       "halten_s": 0,
       "heben_s": 1
     }
+  },
+  {
+    "name": "Ausfallschritt – rückwärts",
+    "key": "bw_reverse_lunge",
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "knie",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
   },
   {
     "name": "Russian Twist",
@@ -424,6 +936,54 @@
     "flow": true
   },
   {
+    "name": "Hüftadduktion – Seitlage",
+    "key": "bw_side_adduction",
+    "kamera": {
+      "profil": "liegend",
+      "signal": "huefte",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Hüftabduktion – Seitlage",
+    "key": "bw_side_leg_raise",
+    "kamera": {
+      "profil": "liegend",
+      "signal": "huefte",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Rumänisches Kreuzheben – einbeinig",
+    "key": "bw_single_leg_rdl",
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "huefte",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
     "name": "Skater Jump",
     "key": "bw_skater_jump",
     "kamera": {
@@ -437,6 +997,22 @@
       "halten_s": 0,
       "heben_s": 1
     }
+  },
+  {
+    "name": "Skater Jump",
+    "key": "bw_skater_jump",
+    "kamera": {
+      "profil": "ganzkoerper_frontal",
+      "signal": "fuss_hoehe",
+      "seite": "jede",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
   },
   {
     "name": "Kniebeuge",
@@ -469,8 +1045,55 @@
     }
   },
   {
+    "name": "Kniebeuge mit Bodenberührung",
+    "key": "bw_squat_floor_touch",
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "knie",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
     "name": "Strecksprung",
     "key": "bw_squat_jump",
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "knie",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    }
+  },
+  {
+    "name": "Strecksprung",
+    "key": "bw_squat_jump",
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "knie",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Squat-Pulse",
+    "key": "bw_squat_pulse",
     "kamera": {
       "profil": "ganzkoerper_stehend",
       "signal": "knie",
@@ -496,7 +1119,120 @@
       "senken_s": 1,
       "halten_s": 0,
       "heben_s": 1
-    }
+    },
+    "flow": true
+  },
+  {
+    "name": "Knieheben im Stand",
+    "key": "bw_standing_knee_raise",
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "knie",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Step Jack",
+    "key": "bw_step_jack",
+    "kamera": {
+      "profil": "ganzkoerper_frontal",
+      "signal": "schulter",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Step Touch",
+    "key": "bw_step_touch",
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "huefte",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Gerade Boxstöße im Stand",
+    "key": "bw_straight_punch",
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Fersentippen aus Tischposition",
+    "key": "bw_supine_heel_tap",
+    "kamera": {
+      "profil": "liegend",
+      "signal": "huefte",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Brustwirbelsäulenrotation im Vierfüßler",
+    "key": "bw_thread_the_needle",
+    "kamera": {
+      "profil": "stuetz_boden",
+      "signal": "hand_hoehe",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Zehentippen nach vorn",
+    "key": "bw_toe_tap_forward",
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "huefte",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
   },
   {
     "name": "Klappmesser",
@@ -1070,6 +1806,38 @@
     }
   },
   {
+    "name": "Bankdrücken",
+    "key": "db_bench_press",
+    "kamera": {
+      "profil": "liegend",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Wadenheben – einbeinig",
+    "key": "db_calf_raise_single",
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "hueft_hoehe",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
     "name": "Konzentrationscurl",
     "key": "db_concentration",
     "kamera": {
@@ -1100,6 +1868,38 @@
     }
   },
   {
+    "name": "Hammercurl – Cross-Body",
+    "key": "db_cross_hammer",
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "ellbogen",
+      "seite": "jede",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Crunch – Gewicht vor der Brust",
+    "key": "db_crunch_chest_loaded",
+    "kamera": {
+      "profil": "liegend",
+      "signal": "schulter",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
     "name": "Bizepscurl",
     "key": "db_curl_standing",
     "kamera": {
@@ -1113,6 +1913,22 @@
       "halten_s": 0,
       "heben_s": 1.5
     }
+  },
+  {
+    "name": "Bizepscurl",
+    "key": "db_curl_standing",
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
   },
   {
     "name": "Kreuzheben",
@@ -1130,6 +1946,38 @@
     }
   },
   {
+    "name": "Floor Fly",
+    "key": "db_floor_fly",
+    "kamera": {
+      "profil": "liegend",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Floor Press – Neutralgriff",
+    "key": "db_floor_press",
+    "kamera": {
+      "profil": "liegend",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
     "name": "Ausfallschritt – vorwärts",
     "key": "db_forward_lunge",
     "kamera": {
@@ -1143,6 +1991,22 @@
       "halten_s": 1,
       "heben_s": 2
     }
+  },
+  {
+    "name": "Marsch – Gewicht vor der Brust",
+    "key": "db_front_hold_march",
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "knie",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
   },
   {
     "name": "Frontheben",
@@ -1160,6 +2024,22 @@
     }
   },
   {
+    "name": "Glute Bridge – Zusatzgewicht",
+    "key": "db_glute_bridge",
+    "kamera": {
+      "profil": "liegend",
+      "signal": "becken_hoehe",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
     "name": "Goblet Squat",
     "key": "db_goblet_squat",
     "kamera": {
@@ -1175,6 +2055,22 @@
     }
   },
   {
+    "name": "Goblet Squat",
+    "key": "db_goblet_squat",
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "knie",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
     "name": "Hammercurl",
     "key": "db_hammer_curl",
     "kamera": {
@@ -1188,6 +2084,22 @@
       "halten_s": 0,
       "heben_s": 1.5
     }
+  },
+  {
+    "name": "Hammercurl",
+    "key": "db_hammer_curl",
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
   },
   {
     "name": "Trizeps-Kickback – einarmig, abgestützt",
@@ -1218,6 +2130,22 @@
       "halten_s": 0,
       "heben_s": 1.5
     }
+  },
+  {
+    "name": "Seitheben",
+    "key": "db_lateral_raise",
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "schulter",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
   },
   {
     "name": "Seitheben – sitzend",
@@ -1265,6 +2193,22 @@
     }
   },
   {
+    "name": "Schulterdrücken – stehend",
+    "key": "db_press_standing",
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
     "name": "Überzüge",
     "key": "db_pullover",
     "kamera": {
@@ -1295,6 +2239,22 @@
     }
   },
   {
+    "name": "Reverse Curl",
+    "key": "db_reverse_curl",
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
     "name": "Reverse Flys – vorgebeugt",
     "key": "db_reverse_fly",
     "kamera": {
@@ -1308,6 +2268,22 @@
       "halten_s": 0,
       "heben_s": 1.5
     }
+  },
+  {
+    "name": "Reverse Flys – vorgebeugt",
+    "key": "db_reverse_fly",
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "schulter",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
   },
   {
     "name": "Ausfallschritt – rückwärts",
@@ -1340,6 +2316,22 @@
     }
   },
   {
+    "name": "Rumänisches Kreuzheben",
+    "key": "db_romanian_deadlift",
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "huefte",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
     "name": "Rudern – vorgebeugt",
     "key": "db_row_bent",
     "kamera": {
@@ -1353,6 +2345,22 @@
       "halten_s": 0,
       "heben_s": 1.5
     }
+  },
+  {
+    "name": "Rudern – vorgebeugt",
+    "key": "db_row_bent",
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
   },
   {
     "name": "Rudern – brustgestützt",
@@ -1385,6 +2393,22 @@
     }
   },
   {
+    "name": "Rudern – einarmig, abgestützt",
+    "key": "db_row_supported",
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
     "name": "Schulterdrücken – sitzend",
     "key": "db_shoulder_press_seated",
     "kamera": {
@@ -1398,6 +2422,22 @@
       "halten_s": 0,
       "heben_s": 1.5
     }
+  },
+  {
+    "name": "Seitneigen",
+    "key": "db_side_bend",
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "haende_seitlich",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
   },
   {
     "name": "Rumänisches Kreuzheben – einbeinig",
@@ -1445,6 +2485,22 @@
     }
   },
   {
+    "name": "Step-up",
+    "key": "db_step_up",
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "knie",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
     "name": "Sumo-Kniebeuge",
     "key": "db_sumo_squat",
     "kamera": {
@@ -1460,6 +2516,38 @@
     }
   },
   {
+    "name": "Sumo-Kniebeuge",
+    "key": "db_sumo_squat",
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "knie",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Trizepsstrecken am Boden",
+    "key": "db_triceps_extension_floor",
+    "kamera": {
+      "profil": "liegend",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
     "name": "Trizepsstrecken über Kopf",
     "key": "db_triceps_overhead",
     "kamera": {
@@ -1473,6 +2561,38 @@
       "halten_s": 0,
       "heben_s": 1.5
     }
+  },
+  {
+    "name": "Trizepsstrecken über Kopf",
+    "key": "db_triceps_overhead",
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Chop von oben nach unten",
+    "key": "db_wood_chop_high_low",
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "hand_hoehe",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
   },
   {
     "name": "Zottman Curl",
@@ -1578,6 +2698,150 @@
       "halten_s": 0,
       "heben_s": 1.5
     }
+  },
+  {
+    "name": "Clean",
+    "key": "kb_clean",
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Kreuzheben",
+    "key": "kb_deadlift",
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "huefte",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Floor Press – einarmig",
+    "key": "kb_floor_press_single",
+    "kamera": {
+      "profil": "liegend",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Goblet Curl",
+    "key": "kb_goblet_curl",
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Halo",
+    "key": "kb_halo",
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "schulter",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Schulterdrücken – einarmig",
+    "key": "kb_press_single",
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Swing",
+    "key": "kb_swing",
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "huefte",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Überkopf-Trizepsstrecken",
+    "key": "kb_triceps_extension_overhead",
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "schulter",
+      "seite": "jede",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
+  },
+  {
+    "name": "Windmill",
+    "key": "kb_windmill",
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "huefte",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "flow": true
   },
   {
     "name": "Seitheben",

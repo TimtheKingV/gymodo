@@ -1,0 +1,1220 @@
+{
+  "band_fire_hydrant": {
+    "kamera": {
+      "profil": "stuetz_boden",
+      "signal": "huefte",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick seitlich): 9 von 10 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "band_glute_bridge": {
+    "kamera": {
+      "profil": "liegend",
+      "signal": "becken_hoehe",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick ?): 16 von 17 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "band_lateral_walk": {
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "knie",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 14 von 14 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "band_pull_apart": {
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "schulter",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 8 von 8 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "band_squat": {
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "knie",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 9 von 9 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "band_supine_hip_abduction": {
+    "kamera": {
+      "profil": "liegend",
+      "signal": "hueft_hoehe",
+      "seite": "jede",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 8 von 9 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_back_extension_floor": {
+    "kamera": {
+      "profil": "liegend",
+      "signal": "huefte",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick seitlich): 13 von 13 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_bicycle_crunch": {
+    "kamera": {
+      "profil": "liegend",
+      "signal": "hueft_hoehe",
+      "seite": "jede",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick schräg): 23 von 24 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_bird_dog": {
+    "kamera": {
+      "profil": "stuetz_boden",
+      "signal": "huefte",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick seitlich): 14 von 15 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_burpee_jump": {
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "hand_hoehe",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick schräg): 6 von 6 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_burpee_slow": {
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "hand_hoehe",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick seitlich): 6 von 6 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_butt_kicks": {
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "knie",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick seitlich): 12 von 12 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_clamshell": {
+    "kamera": {
+      "profil": "liegend",
+      "signal": "huefte",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 8 von 8 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_crunch": {
+    "kamera": {
+      "profil": "liegend",
+      "signal": "schulter",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick schräg): 15 von 15 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_dead_bug": {
+    "kamera": {
+      "profil": "liegend",
+      "signal": "schulter_knie_fuss",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick ?): 13 von 12 gezaehlt, erkannt 85 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_donkey_kick": {
+    "kamera": {
+      "profil": "stuetz_boden",
+      "signal": "huefte",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick seitlich): 15 von 15 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_forward_lunge": {
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "huefte",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick schräg): 11 von 11 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_glute_bridge": {
+    "kamera": {
+      "profil": "liegend",
+      "signal": "becken_hoehe",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick ?): 16 von 17 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_glute_bridge_long": {
+    "kamera": {
+      "profil": "liegend",
+      "signal": "becken_hoehe",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick seitlich): 12 von 13 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_glute_bridge_march": {
+    "kamera": {
+      "profil": "liegend",
+      "signal": "becken_hoehe",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick ?): 12 von 12 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_inchworm": {
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "hand_hoehe",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick seitlich): 11 von 12 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_jumping_jack": {
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "schulter",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 17 von 17 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_lateral_lunge": {
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "knie",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 19 von 19 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_leg_raise_lying": {
+    "kamera": {
+      "profil": "liegend",
+      "signal": "huefte",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick seitlich): 12 von 13 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_march_in_place": {
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "knie",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 23 von 24 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_mountain_climber": {
+    "kamera": {
+      "profil": "stuetz_boden",
+      "signal": "knie_zu_schulter",
+      "seite": "jede",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 14 von 14 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_pike_pushup": {
+    "kamera": {
+      "profil": "stuetz_boden",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick ?): 8 von 9 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_plank_shoulder_tap": {
+    "kamera": {
+      "profil": "stuetz_boden",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 19 von 20 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_prone_lat_pull": {
+    "kamera": {
+      "profil": "liegend",
+      "signal": "schulter",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick schräg): 7 von 8 gezaehlt, erkannt 97 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_prone_row": {
+    "kamera": {
+      "profil": "liegend",
+      "signal": "schulter",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 13 von 14 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_pushup_close": {
+    "kamera": {
+      "profil": "stuetz_boden",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 11 von 11 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_pushup_knee": {
+    "kamera": {
+      "profil": "stuetz_boden",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick seitlich): 12 von 12 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_reverse_lunge": {
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "knie",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick schräg): 14 von 14 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_side_adduction": {
+    "kamera": {
+      "profil": "liegend",
+      "signal": "huefte",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 16 von 17 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_side_leg_raise": {
+    "kamera": {
+      "profil": "liegend",
+      "signal": "huefte",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 13 von 14 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_single_leg_rdl": {
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "huefte",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick seitlich): 9 von 9 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_skater_jump": {
+    "kamera": {
+      "profil": "ganzkoerper_frontal",
+      "signal": "fuss_hoehe",
+      "seite": "jede",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 22 von 22 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_squat": {
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "knie",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick seitlich): 11 von 11 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_squat_floor_touch": {
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "knie",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick seitlich): 12 von 12 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_squat_jump": {
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "knie",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick seitlich): 17 von 18 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_squat_pulse": {
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "knie",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick schräg): 15 von 15 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_standing_knee_raise": {
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "knie",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 23 von 24 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_step_jack": {
+    "kamera": {
+      "profil": "ganzkoerper_frontal",
+      "signal": "schulter",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 24 von 24 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_step_touch": {
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "huefte",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 11 von 12 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_straight_punch": {
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 24 von 24 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_supine_heel_tap": {
+    "kamera": {
+      "profil": "liegend",
+      "signal": "huefte",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick schräg): 12 von 12 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_thread_the_needle": {
+    "kamera": {
+      "profil": "stuetz_boden",
+      "signal": "hand_hoehe",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 20 von 22 gezaehlt, erkannt 98 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "bw_toe_tap_forward": {
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "huefte",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 10 von 10 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "db_bench_press": {
+    "kamera": {
+      "profil": "liegend",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick schräg): 13 von 13 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "db_calf_raise_single": {
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "hueft_hoehe",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick seitlich): 13 von 13 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "db_cross_hammer": {
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "ellbogen",
+      "seite": "jede",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 12 von 12 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "db_crunch_chest_loaded": {
+    "kamera": {
+      "profil": "liegend",
+      "signal": "schulter",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick seitlich): 19 von 20 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "db_curl_standing": {
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 12 von 12 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "db_floor_fly": {
+    "kamera": {
+      "profil": "liegend",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick schräg): 9 von 9 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "db_floor_press": {
+    "kamera": {
+      "profil": "liegend",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 19 von 20 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "db_front_hold_march": {
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "knie",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 23 von 24 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "db_glute_bridge": {
+    "kamera": {
+      "profil": "liegend",
+      "signal": "becken_hoehe",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick ?): 14 von 14 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "db_goblet_squat": {
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "knie",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 11 von 11 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "db_hammer_curl": {
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 15 von 15 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "db_lateral_lunge": {
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "knie",
+      "seite": "jede",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 14 von 14 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "db_lateral_raise": {
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "schulter",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 13 von 13 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "db_press_standing": {
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 14 von 14 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "db_reverse_curl": {
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 13 von 13 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "db_reverse_fly": {
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "schulter",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 10 von 10 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "db_reverse_lunge": {
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "knie",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick schräg): 13 von 13 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "db_romanian_deadlift": {
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "huefte",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick schräg): 10 von 10 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "db_row_bent": {
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick schräg): 14 von 14 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "db_row_supported": {
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick schräg): 12 von 12 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "db_side_bend": {
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "haende_seitlich",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 11 von 11 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "db_step_up": {
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "knie",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick seitlich): 11 von 11 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "db_sumo_squat": {
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "knie",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 13 von 13 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "db_triceps_extension_floor": {
+    "kamera": {
+      "profil": "liegend",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick schräg): 9 von 9 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "db_triceps_overhead": {
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick schräg): 9 von 9 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "db_wood_chop_high_low": {
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "hand_hoehe",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 10 von 10 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "kb_clean": {
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 15 von 15 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "kb_deadlift": {
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "huefte",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 11 von 11 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "kb_floor_press_single": {
+    "kamera": {
+      "profil": "liegend",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 18 von 18 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "kb_goblet_curl": {
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 13 von 13 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "kb_goblet_squat": {
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "knie",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 10 von 10 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "kb_halo": {
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "schulter",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 10 von 10 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "kb_press_single": {
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "ellbogen",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 9 von 9 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "kb_reverse_lunge": {
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "knie",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 10 von 10 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "kb_russian_twist": {
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "haende_seitlich",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 17 von 18 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "kb_single_leg_rdl": {
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "huefte",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 14 von 14 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "kb_swing": {
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "huefte",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 19 von 20 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "kb_triceps_extension_overhead": {
+    "kamera": {
+      "profil": "oberkoerper",
+      "signal": "schulter",
+      "seite": "jede",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick schräg): 18 von 18 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  },
+  "kb_windmill": {
+    "kamera": {
+      "profil": "ganzkoerper_stehend",
+      "signal": "huefte",
+      "seite": "beide",
+      "beginnt_mit": "senken"
+    },
+    "tempo": {
+      "senken_s": 1,
+      "halten_s": 0,
+      "heben_s": 1
+    },
+    "grund": "Uebungsvideo 11.12.2026 (Blick frontal): 10 von 10 gezaehlt, erkannt 100 %; nicht frontal an echter Aufnahme geprueft"
+  }
+}
