@@ -18,6 +18,32 @@ struct FlowAnzeigeTests {
         #expect(FlowAnzeige.angehaltenZeile(seite: seite(zaehler: "3 / 20")) == "Jumping Jacks · 3 / 20")
         #expect(FlowAnzeige.angehaltenZeile(seite: seite(zaehler: nil)) == "Jumping Jacks")
     }
+
+    private func flow(art: String? = nil, equipment: [String] = [], level: String? = nil) -> Flow {
+        Flow(id: "f", studioId: "s", key: "k", titel: "Titel", beschreibung: nil, level: level,
+             schritte: [], dauerS: 720, art: art, fokus: [], bereiche: [], equipment: equipment)
+    }
+
+    @Test func levelStufen() {
+        #expect(FlowAnzeige.levelStufe("einsteiger") == 1)
+        #expect(FlowAnzeige.levelStufe("mittel") == 2)
+        #expect(FlowAnzeige.levelStufe("fortgeschritten") == 3)
+        #expect(FlowAnzeige.levelStufe(nil) == nil)
+        #expect(FlowAnzeige.levelStufe("unbekannt") == nil)
+    }
+
+    @Test func kartenMetaNenntArtUndGeraet() {
+        #expect(FlowAnzeige.kartenMeta(flow(art: "kraft", equipment: ["kettlebell", "bank"])) == "Kraft · Kettlebell + Bank")
+        #expect(FlowAnzeige.kartenMeta(flow(art: "hiit")) == "HIIT · ohne Gerät")
+        #expect(FlowAnzeige.kartenMeta(flow(art: nil, equipment: ["bank"])) == "")
+    }
+
+    @Test func gesprochenNenntLevelAlsWort() {
+        #expect(FlowAnzeige.gesprochen(flow(art: "kraft", equipment: ["kettlebell"], level: "mittel"))
+            == "Titel, 12 min, Mittel, Kraft, Kettlebell")
+        #expect(FlowAnzeige.gesprochen(flow()) == "Titel, 12 min")
+        #expect(FlowAnzeige.gesprochen(flow(art: "hiit")) == "Titel, 12 min, HIIT, ohne Gerät")
+    }
 }
 
 private func schritte(_ n: Int) -> [FlowSchritt] {

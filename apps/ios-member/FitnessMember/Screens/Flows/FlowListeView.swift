@@ -57,6 +57,35 @@ enum FlowAnzeige {
             .compactMap { $0 }.joined(separator: " · ")
     }
 
+    /// 1 bis 3 gefuellte Balken; nil ohne (oder mit unbekanntem) Level.
+    static func levelStufe(_ level: String?) -> Int? {
+        switch level {
+        case "einsteiger": 1
+        case "mittel": 2
+        case "fortgeschritten": 3
+        default: nil
+        }
+    }
+
+    /// "Kraft · Kettlebell" oder "HIIT · ohne Gerät" auf der Karte; ohne Art "".
+    static func kartenMeta(_ flow: Flow) -> String {
+        guard let artName = art(flow.art) else { return "" }
+        return "\(artName) · \(geraete(flow))"
+    }
+
+    /// Was VoiceOver von der Karte liest: "Titel, 12 min, Mittel, Kraft, Kettlebell".
+    /// Fehlendes entfaellt; ohne Art stehen weder Art noch Geraet da.
+    static func gesprochen(_ flow: Flow) -> String {
+        let artName = art(flow.art)
+        return [flow.titel, minuten(flow.dauerS), level(flow.level), artName,
+                artName == nil ? nil : geraete(flow)]
+            .compactMap { $0 }.joined(separator: ", ")
+    }
+
+    private static func geraete(_ flow: Flow) -> String {
+        flow.equipment.isEmpty ? "ohne Gerät" : equipment(flow.equipment)
+    }
+
     /// "m:ss"
     static func uhr(_ sekunden: Int) -> String {
         String(format: "%d:%02d", sekunden / 60, sekunden % 60)
