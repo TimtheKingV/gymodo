@@ -26,10 +26,11 @@ struct FlowRegalView<Ziel: View>: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(PressButtonStyle())
+                .accessibilityLabel("Alle \(anzahlGesamt) in \(regal.titel)")
             }
             .padding(.horizontal, 20)
             ScrollView(.horizontal, showsIndicators: false) {
-                LazyHStack(alignment: .top, spacing: DesignSystem.Spacing.s8) {
+                HStack(alignment: .top, spacing: DesignSystem.Spacing.s8) {
                     ForEach(regal.flows) { flow in
                         NavigationLink {
                             ziel(flow)
@@ -39,6 +40,8 @@ struct FlowRegalView<Ziel: View>: View {
                         .buttonStyle(PressButtonStyle())
                     }
                 }
+                // Die Reihe nimmt die Hoehe der hoechsten Karte; die anderen ziehen nach.
+                .fixedSize(horizontal: false, vertical: true)
             }
             .contentMargins(.horizontal, 20, for: .scrollContent)
         }

@@ -35,12 +35,13 @@ struct FlowKarte: View {
                     texte.padding(DesignSystem.Spacing.s12)
                 }
                 .frame(width: 150)
+                .frame(maxHeight: .infinity, alignment: .top)
             case .liste:
                 HStack(alignment: .top, spacing: 0) {
                     bild.frame(width: Self.listenBild, height: Self.listenBild)
                     texte.padding(DesignSystem.Spacing.s12)
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             }
         }
         .background(DesignSystem.Color.surface)
@@ -76,13 +77,13 @@ struct FlowKarte: View {
             Text(flow.titel)
                 .font(DesignSystem.Typography.uebungsname)
                 .foregroundStyle(DesignSystem.Color.text)
-                .lineLimit(2)
+                .lineLimit(2, reservesSpace: true)
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
             let meta = FlowAnzeige.kartenMeta(flow)
             let stufe = FlowAnzeige.levelStufe(flow.level)
             if stufe != nil || !meta.isEmpty {
-                HStack(spacing: 6) {
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
                     if let stufe { FlowLevelBalken(stufe: stufe) }
                     if !meta.isEmpty {
                         Text(meta)
@@ -94,7 +95,7 @@ struct FlowKarte: View {
                 }
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 }
 
