@@ -159,11 +159,9 @@ struct FlowListeView: View {
 
     private var gefiltert: [Flow] { filter.filtern(store.flows) }
 
-    /// Drei waagerecht wischbare Reihen, je Einfachauswahl mit "Alle" zuerst.
+    /// Zwischenstand bis zum Umbau: nur die Dauer-Reihe, Einfachauswahl mit "Alle" zuerst.
     private var filterLeiste: some View {
         VStack(alignment: .leading, spacing: DesignSystem.Spacing.s8) {
-            chipReihe(FlowFilter.artOptionen, titel: { $0.map { FlowAnzeige.art($0) ?? $0 } ?? "Alle" }, gewaehlt: gewaehlt.art) { gewaehlt.art = $0 }
-            chipReihe(EquipmentWahl.allCases, titel: \.titel, gewaehlt: gewaehlt.equipment) { gewaehlt.equipment = $0 }
             chipReihe(DauerWahl.allCases, titel: \.titel, gewaehlt: gewaehlt.dauer) { gewaehlt.dauer = $0 }
         }
     }

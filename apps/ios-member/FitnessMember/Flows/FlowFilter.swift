@@ -1,29 +1,58 @@
 import Foundation
 
-enum EquipmentWahl: CaseIterable, Equatable, Hashable {
-    case alle, ohne, kurzhantel, kettlebell, miniband
+/// Die Equipment-Auswahl der Flow-Liste: alles, nur ohne Geraet oder eine
+/// Menge erlaubter Geraete. `.geraete` ist nie leer; `aus(_:)` macht daraus `.alle`.
+enum EquipmentAuswahl: Equatable {
+    case alle
+    case nurOhne
+    case geraete(Set<String>)
 
-    var titel: String {
+    static let waehlbar = ["kurzhantel", "kettlebell", "miniband", "bank"]
+
+    /// Baut aus einer Menge die Auswahl; eine leere Menge heisst "alle".
+    static func aus(_ geraete: Set<String>) -> EquipmentAuswahl {
+        geraete.isEmpty ? .alle : .geraete(geraete)
+    }
+
+    /// Alles ausser `.alle` ist ein aktiver Filter und gilt nur fuer eingeordnete
+    /// Flows: `art == nil` heisst "unbekannt", nicht "ohne Equipment".
+    func passt(_ flow: Flow) -> Bool {
         switch self {
-        case .alle: "Alle"
-        case .ohne: "Ohne Equipment"
-        case .kurzhantel: "Kurzhantel"
-        case .kettlebell: "Kettlebell"
-        case .miniband: "Miniband"
+        case .alle: return true
+        case .nurOhne: return flow.art != nil && flow.equipment.isEmpty
+        case .geraete(let erlaubt): return flow.art != nil && Set(flow.equipment).isSubset(of: erlaubt)
         }
     }
 
-    /// "Ohne" gilt nur fuer eingeordnete Flows: leeres Equipment bei `art == nil`
-    /// heisst "unbekannt", nicht "ohne Equipment".
-    func passt(_ flow: Flow) -> Bool {
-        let equipment = flow.equipment
+    /// Wie in den UserDefaults abgelegt: [] | ["ohne"] | Geraete alphabetisch.
+    var gespeichert: [String] {
         switch self {
-        case .alle: return true
-        case .ohne: return flow.art != nil && equipment.isEmpty
-        case .kurzhantel: return equipment.contains("kurzhantel")
-        case .kettlebell: return equipment.contains("kettlebell")
-        case .miniband: return equipment.contains("miniband")
+        case .alle: []
+        case .nurOhne: ["ohne"]
+        case .geraete(let geraete): geraete.sorted()
         }
+    }
+
+    /// Unbekannte Werte fallen weg; "ohne" schlaegt Geraete; nichts Brauchbares heisst "alle".
+    init(gespeichert: [String]) {
+        if gespeichert.contains("ohne") {
+            self = .nurOhne
+        } else {
+            self = .aus(Set(gespeichert).intersection(Self.waehlbar))
+        }
+    }
+}
+
+/// Merkt sich die Equipment-Auswahl ueber Sitzungen hinweg.
+enum FlowEquipmentSpeicher {
+    static let schluessel = "flows.equipment"
+
+    static func lesen(_ defaults: UserDefaults = .standard) -> EquipmentAuswahl {
+        EquipmentAuswahl(gespeichert: defaults.stringArray(forKey: schluessel) ?? [])
+    }
+
+    static func schreiben(_ wahl: EquipmentAuswahl, _ defaults: UserDefaults = .standard) {
+        defaults.set(wahl.gespeichert, forKey: schluessel)
     }
 }
 
@@ -51,15 +80,16 @@ enum DauerWahl: CaseIterable, Equatable, Hashable {
     }
 }
 
-/// Die Auswahl der Chip-Reihen in der Flow-Liste; die Reihen verknuepfen sich mit UND.
+/// Die Auswahl der Filter in der Flow-Liste; die Filter verknuepfen sich mit UND.
+/// Jeder aktive Filter schliesst Flows ohne Art (noch nicht eingeordnet) aus.
 struct FlowFilter: Equatable {
-    /// nil = alle Arten; ein Flow ohne Art erscheint nur dann.
-    var art: String? = nil
-    var equipment: EquipmentWahl = .alle
+    var equipment: EquipmentAuswahl = .alle
+    /// nil = alle Level; sonst "einsteiger" | "mittel" | "fortgeschritten".
+    var level: String? = nil
     var dauer: DauerWahl = .alle
 
-    /// "Alle" zuerst (nil), dann die Arten wie in `FlowAnzeige.art`.
-    static let artOptionen: [String?] = [nil, "kraft", "hiit", "cardio", "core", "mobility"]
+    /// "Alle" zuerst (nil), dann aufsteigend.
+    static let levelOptionen: [String?] = [nil, "einsteiger", "mittel", "fortgeschritten"]
 
     /// Die Leiste erscheint erst, wenn mindestens ein Flow eingeordnet ist.
     static func zeigtLeiste(fuer flows: [Flow]) -> Bool { flows.contains { $0.art != nil } }
@@ -67,7 +97,8 @@ struct FlowFilter: Equatable {
     var istAktiv: Bool { self != FlowFilter() }
 
     func passt(_ flow: Flow) -> Bool {
-        if let art, flow.art != art { return false }
+        if let level, flow.art == nil || flow.level != level { return false }
+        if dauer != .alle, flow.art == nil { return false }
         return equipment.passt(flow) && dauer.passt(dauerS: flow.dauerS)
     }
 
