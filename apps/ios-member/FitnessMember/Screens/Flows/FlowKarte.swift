@@ -24,6 +24,8 @@ struct FlowKarte: View {
     let flow: Flow
     var form: Form = .regal
 
+    /// Kartenbreite im Regal und Kantenlaenge des quadratischen Bildes dort.
+    private static let regalBreite: CGFloat = 150
     private static let listenBild: CGFloat = 96
 
     var body: some View {
@@ -31,10 +33,10 @@ struct FlowKarte: View {
             switch form {
             case .regal:
                 VStack(alignment: .leading, spacing: 0) {
-                    bild.aspectRatio(1, contentMode: .fit)
+                    bild.frame(width: Self.regalBreite, height: Self.regalBreite)
                     texte.padding(DesignSystem.Spacing.s12)
                 }
-                .frame(width: 150)
+                .frame(width: Self.regalBreite)
                 .frame(maxHeight: .infinity, alignment: .top)
             case .liste:
                 HStack(alignment: .top, spacing: 0) {
