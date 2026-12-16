@@ -90,6 +90,7 @@ struct FlowDetailView: View {
                 .font(.system(size: 13, weight: .bold).monospacedDigit())
                 .foregroundStyle(DesignSystem.Color.textFaint)
                 .frame(width: 24, alignment: .leading)
+            FlowSchrittBild(exerciseId: schritt.exerciseId)
             VStack(alignment: .leading, spacing: 2) {
                 Text(schritt.name)
                     .font(.system(size: 15, weight: .semibold))
@@ -110,5 +111,34 @@ struct FlowDetailView: View {
         if schritt.restS > 0 { teile.append("\(schritt.restS) s Pause") }
         if schritt.istWarmup { teile.append("Aufwärmen") }
         return teile.joined(separator: " · ")
+    }
+}
+
+/// Das kleine Bild der Uebung in einer Schrittzeile: ein Standbild aus ihrem Video. Bis es da
+/// ist, und fuer Schritte ohne Uebung oder Video, steht der Platzhalter.
+struct FlowSchrittBild: View {
+    let exerciseId: String?
+
+    static let kante: CGFloat = 48
+
+    /// Optional, damit Vorschauen und Ansichten ohne Einspeisung nicht abstuerzen.
+    @Environment(SchrittBilder.self) private var bilder: SchrittBilder?
+    @Environment(UebungsVideoVorrat.self) private var videos
+    @State private var bild: UIImage?
+
+    var body: some View {
+        Uebungsbild(kante: Self.kante)
+            .overlay {
+                if let bild {
+                    Image(uiImage: bild).resizable().scaledToFill()
+                        .frame(width: Self.kante, height: Self.kante)
+                        .clipShape(RoundedRectangle(cornerRadius: DesignSystem.Radius.card))
+                }
+            }
+            .accessibilityHidden(true)
+            .task(id: exerciseId) {
+                guard let exerciseId, let bilder else { bild = nil; return }
+                bild = await bilder.bild(exerciseId: exerciseId, videos: videos)
+            }
     }
 }
