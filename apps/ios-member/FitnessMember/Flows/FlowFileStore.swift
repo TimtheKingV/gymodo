@@ -23,7 +23,17 @@ final class FlowFileStore: @unchecked Sendable {
         directory.appendingPathComponent("flow-runs-offen-\(userId).json")
     }
 
-    func ladeFlows(userId: String) -> [Flow] { lade(flowsURL(userId)) }
+    /// Die signierte Bildadresse gilt nur 15 Minuten und wird mit dem Cache nicht wieder
+    /// gebraucht: von der Platte kommt sie nie zurueck (`bildPfad` bleibt, Bilder auf der
+    /// Platte erscheinen auch ohne Adresse; die frische Liste bringt eine neue).
+    func ladeFlows(userId: String) -> [Flow] {
+        let flows: [Flow] = lade(flowsURL(userId))
+        return flows.map { flow in
+            var flow = flow
+            flow.bildUrl = nil
+            return flow
+        }
+    }
     func speichereFlows(_ flows: [Flow], userId: String) { speichere(flows, flowsURL(userId)) }
 
     func ladeOffene(userId: String) -> [FlowRunEingabe] { lade(offeneURL(userId)) }

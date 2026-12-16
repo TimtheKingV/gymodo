@@ -61,6 +61,18 @@ struct FlowStoreTests {
         #expect(zweiter.flows == [flow()])
     }
 
+    @Test func vonDerPlatteGeladeneFlowsHabenKeineBildAdresseAberDenPfad() {
+        let dir = verzeichnis()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        var f = flow()
+        f.bildPfad = "s1/flow-bilder/hiit.jpg"
+        f.bildUrl = "https://example.test/a.jpg?token=alt"
+        FlowFileStore(directory: dir).speichereFlows([f], userId: "u1")
+        let geladen = FlowFileStore(directory: dir).ladeFlows(userId: "u1")
+        #expect(geladen.map(\.bildPfad) == ["s1/flow-bilder/hiit.jpg"])
+        #expect(geladen.map(\.bildUrl) == [nil])
+    }
+
     @Test func ladenErsetztCacheBeiErfolg() async {
         let dir = verzeichnis()
         let loader = FakeFlowLoader()

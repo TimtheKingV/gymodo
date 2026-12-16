@@ -28,6 +28,13 @@ struct FlowKarte: View {
     @Environment(FlowBilder.self) private var bilder: FlowBilder?
     @State private var titelbild: UIImage?
 
+    /// Id der Ladeaufgabe: der Pfad immer, die signierte Adresse nur solange kein Bild steht.
+    /// So holt eine neue Adresse ein fehlgeschlagenes Bild nach, ein gezeigtes wird nie neu geladen.
+    struct BildAnfrage: Equatable {
+        let pfad: String?
+        let adresse: String?
+    }
+
     /// Kartenbreite im Regal und Kantenlaenge des quadratischen Bildes dort.
     private static let regalBreite: CGFloat = 150
     private static let listenBild: CGFloat = 96
@@ -84,8 +91,9 @@ struct FlowKarte: View {
                 .clipShape(Capsule())
                 .padding(DesignSystem.Spacing.s8)
         }
-        .task(id: flow.bildPfad) {
-            titelbild = await bilder?.bild(fuer: flow)
+        .task(id: BildAnfrage(pfad: flow.bildPfad, adresse: titelbild == nil ? flow.bildUrl : nil)) {
+            let geladen = await bilder?.bild(fuer: flow)
+            if !Task.isCancelled { titelbild = geladen }
         }
     }
 

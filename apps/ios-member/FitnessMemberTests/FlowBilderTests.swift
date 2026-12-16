@@ -32,7 +32,9 @@ struct FlowBilderTests {
 
     @Test func ohnePfadKeinBildUndKeinAbruf() async {
         let zaehler = Zaehler()
-        let bilder = FlowBilder(ablage: Medienablage(ordner: ordner(), endung: "jpg",
+        let dir = ordner()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let bilder = FlowBilder(ablage: Medienablage(ordner: dir, endung: "jpg",
                                                     laden: { _ in await zaehler.zaehle(); return nil }))
         #expect(await bilder.bild(fuer: flow(pfad: nil, url: "https://example.test/a.jpg")) == nil)
         #expect(await zaehler.abrufe == 0)
@@ -41,6 +43,7 @@ struct FlowBilderTests {
     @Test func ladenLegtAbUndZweiterAbrufBrauchtKeinNetz() async {
         let daten = jpeg()
         let dir = ordner()
+        defer { try? FileManager.default.removeItem(at: dir) }
         let erste = FlowBilder(ablage: Medienablage(ordner: dir, endung: "jpg", laden: { _ in daten }))
         let f = flow(pfad: pfad, url: "https://example.test/a.jpg?token=1")
         #expect(await erste.bild(fuer: f) != nil)
@@ -55,6 +58,7 @@ struct FlowBilderTests {
         let daten = jpeg()
         let zaehler = Zaehler()
         let dir = ordner()
+        defer { try? FileManager.default.removeItem(at: dir) }
         let bilder = FlowBilder(ablage: Medienablage(ordner: dir, endung: "jpg", laden: { _ in
             await zaehler.zaehle()
             return await zaehler.abrufe == 1 ? nil : daten
@@ -68,6 +72,7 @@ struct FlowBilderTests {
     @Test func abgelaufeneAdresseAberDateiAufDerPlatte() async {
         let daten = jpeg()
         let dir = ordner()
+        defer { try? FileManager.default.removeItem(at: dir) }
         let erste = FlowBilder(ablage: Medienablage(ordner: dir, endung: "jpg", laden: { _ in daten }))
         _ = await erste.bild(fuer: flow(pfad: pfad, url: "https://example.test/a.jpg?token=alt"))
         let zaehler = Zaehler()
@@ -80,9 +85,11 @@ struct FlowBilderTests {
     @Test func hoechstensEinigeDownloadsZugleich() async {
         let daten = jpeg()
         let zaehler = Gleichzeitig()
-        let bilder = FlowBilder(ablage: Medienablage(ordner: ordner(), endung: "jpg", laden: { _ in
+        let dir = ordner()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let bilder = FlowBilder(ablage: Medienablage(ordner: dir, endung: "jpg", laden: { _ in
             await zaehler.start()
-            try? await Task.sleep(for: .milliseconds(20))
+            try? await Task.sleep(for: .milliseconds(50))
             await zaehler.ende()
             return daten
         }), maxGleichzeitig: 2)
@@ -91,8 +98,60 @@ struct FlowBilderTests {
                 gruppe.addTask { _ = await bilder.bild(fuer: await self.flow(pfad: "s/flow-bilder/\(i).jpg", url: "https://example.test/\(i).jpg")) }
             }
         }
-        #expect(await zaehler.spitze <= 2)
-        #expect(await zaehler.spitze >= 1)
+        // Nie mehr als maxGleichzeitig, und die Grenze wird bei 8 Karten auch ausgeschoepft.
+        #expect(await zaehler.spitze == 2)
+    }
+
+    @Test func neueAdresseHoltFehlgeschlagenesBildNach() async {
+        let daten = jpeg()
+        let dir = ordner()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let bilder = FlowBilder(ablage: Medienablage(ordner: dir, endung: "jpg", laden: { url in
+            url.absoluteString.contains("neu") ? daten : nil
+        }))
+        #expect(await bilder.bild(fuer: flow(pfad: pfad, url: "https://example.test/a.jpg?token=alt")) == nil)
+        #expect(await bilder.bild(fuer: flow(pfad: pfad, url: "https://example.test/a.jpg?token=neu")) != nil)
+    }
+
+    @Test func bildAufDerPlatteErscheintOhneAdresse() async {
+        let daten = jpeg()
+        let dir = ordner()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let erste = FlowBilder(ablage: Medienablage(ordner: dir, endung: "jpg", laden: { _ in daten }))
+        _ = await erste.bild(fuer: flow(pfad: pfad, url: "https://example.test/a.jpg"))
+        let zweite = FlowBilder(ablage: Medienablage(ordner: dir, endung: "jpg", laden: { _ in nil }))
+        #expect(await zweite.bild(fuer: flow(pfad: pfad, url: nil)) != nil)
+    }
+
+    @Test func zweiGleichzeitigeAufrufeDesselbenPfadsLadenEinmal() async {
+        let daten = jpeg()
+        let zaehler = Zaehler()
+        let dir = ordner()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let bilder = FlowBilder(ablage: Medienablage(ordner: dir, endung: "jpg", laden: { _ in
+            await zaehler.zaehle()
+            try? await Task.sleep(for: .milliseconds(50))
+            return daten
+        }))
+        let f = flow(pfad: pfad, url: "https://example.test/a.jpg")
+        async let a = bilder.bild(fuer: f)
+        async let b = bilder.bild(fuer: f)
+        let (x, y) = await (a, b)
+        #expect(x != nil && y != nil)
+        #expect(await zaehler.abrufe == 1)
+    }
+
+    @Test func dekodiertAufKartengroesseVerkleinert() async {
+        let renderer = UIGraphicsImageRenderer(size: CGSize(width: 640, height: 640))
+        let gross = renderer.jpegData(withCompressionQuality: 0.8) { ctx in
+            UIColor.blue.setFill()
+            ctx.fill(CGRect(x: 0, y: 0, width: 640, height: 640))
+        }
+        let dir = ordner()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let bilder = FlowBilder(ablage: Medienablage(ordner: dir, endung: "jpg", laden: { _ in gross }))
+        let bild = await bilder.bild(fuer: flow(pfad: pfad, url: "https://example.test/a.jpg"))
+        #expect(bild?.cgImage?.width == FlowBilder.kantePixel)
     }
 
     private actor Gleichzeitig {
