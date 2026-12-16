@@ -21,6 +21,12 @@ actor Medienablage {
             .appendingPathComponent("geraetefotos", isDirectory: true),
         endung: "bild")
 
+    /// Die Titelbilder der Flows. Schluessel ist der Speicherpfad des Bildes.
+    static let flowBilder = Medienablage(
+        ordner: FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("flowbilder", isDirectory: true),
+        endung: "jpg")
+
     typealias Laden = @Sendable (URL) async -> Data?
 
     private let ordner: URL

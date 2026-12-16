@@ -13,6 +13,8 @@ struct FitnessMemberApp: App {
     @State private var verlaufStore: VerlaufStore
     /// Follow-along-Flows: Katalog-Cache und offene Runs, ein Store fuer die App.
     @State private var flowStore: FlowStore
+    /// Titelbilder der Flow-Karten, ein Speicher fuer alle Regale und Listen.
+    @State private var flowBilder = FlowBilder()
     @State private var netzwerkMonitor: NetzwerkMonitor
     @State private var pendingTagStore = PendingTagStore()
     /// Die Uebungsvideos fuer Training UND Home: die Fortschrittszeilen auf
@@ -102,6 +104,7 @@ struct FitnessMemberApp: App {
                 .environment(cardioChecks)
                 .environment(verlaufStore)
                 .environment(flowStore)
+                .environment(flowBilder)
                 .environment(netzwerkMonitor)
                 .environment(pendingTagStore)
                 .environment(videoVorrat)

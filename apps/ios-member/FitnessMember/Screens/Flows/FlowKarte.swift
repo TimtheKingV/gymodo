@@ -17,12 +17,16 @@ struct FlowLevelBalken: View {
 }
 
 /// Eine Flow-Karte: im Regal 150 pt breit mit Bild oben, in der Liste volle
-/// Breite mit dem Bild links. Bis es Flow-Bilder gibt, steht das Symbol der Kategorie da.
+/// Breite mit dem Bild links. Ohne Bild (und bis es geladen ist) steht das Symbol der Kategorie da.
 struct FlowKarte: View {
     enum Form { case regal, liste }
 
     let flow: Flow
     var form: Form = .regal
+
+    /// Optional, damit Vorschauen und Ansichten ohne Einspeisung nicht abstuerzen.
+    @Environment(FlowBilder.self) private var bilder: FlowBilder?
+    @State private var titelbild: UIImage?
 
     /// Kartenbreite im Regal und Kantenlaenge des quadratischen Bildes dort.
     private static let regalBreite: CGFloat = 150
@@ -59,10 +63,18 @@ struct FlowKarte: View {
     private var bild: some View {
         ZStack(alignment: .bottomTrailing) {
             DesignSystem.Color.surfaceRaised
-            Image(systemName: FlowKategorie.von(flow)?.symbol ?? "play.fill")
-                .font(.system(size: 28))
-                .foregroundStyle(DesignSystem.Color.textFaint)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            if let titelbild {
+                // Die Flaeche ist fest; das Bild fuellt sie und wird beschnitten. Als Overlay,
+                // damit seine Ideal-Groesse die Karte nicht aufblaeht.
+                Color.clear
+                    .overlay { Image(uiImage: titelbild).resizable().scaledToFill() }
+                    .clipped()
+            } else {
+                Image(systemName: FlowKategorie.von(flow)?.symbol ?? "play.fill")
+                    .font(.system(size: 28))
+                    .foregroundStyle(DesignSystem.Color.textFaint)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
             Text(FlowAnzeige.minuten(flow.dauerS))
                 .font(.system(size: 11, weight: .bold))
                 .foregroundStyle(DesignSystem.Color.text)
@@ -71,6 +83,9 @@ struct FlowKarte: View {
                 .background(DesignSystem.Color.bg)
                 .clipShape(Capsule())
                 .padding(DesignSystem.Spacing.s8)
+        }
+        .task(id: flow.bildPfad) {
+            titelbild = await bilder?.bild(fuer: flow)
         }
     }
 
