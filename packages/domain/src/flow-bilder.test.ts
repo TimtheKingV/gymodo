@@ -11,7 +11,7 @@ const KATALOG = "00000000-0000-4000-8000-000000000001";
 describe("planeFlowBilder", () => {
   it("plant nur <flow-key>.jpg, sortiert, im Katalog-Ordner des Videobuckets", () => {
     const plan = planeFlowBilder(["b-flow.jpg", ".DS_Store", "a-flow.jpg", "Gross.jpg", "c.png", "x y.jpg"]);
-    expect(plan.bucket).toBe("instruction-videos");
+    expect(plan.bucket).toBe("equipment-photos");
     expect(plan.uploads.map((u) => [u.flowKey, u.storagePath])).toEqual([
       ["a-flow", `${KATALOG}/flow-bilder/a-flow.jpg`],
       ["b-flow", `${KATALOG}/flow-bilder/b-flow.jpg`],
@@ -38,7 +38,7 @@ describe("ladeFlowBilderHoch", () => {
   it("laedt mit upsert in den Videobucket und zaehlt", async () => {
     const aufrufe: unknown[][] = [];
     expect(await ladeFlowBilderHoch(fake(aufrufe), plan, ordner, { trocken: false })).toBe(1);
-    expect(aufrufe[0]![0]).toBe("instruction-videos");
+    expect(aufrufe[0]![0]).toBe("equipment-photos");
     expect(aufrufe[0]![1]).toBe(`${KATALOG}/flow-bilder/a-flow.jpg`);
     expect(Buffer.from(aufrufe[0]![2] as Uint8Array).toString()).toBe(readFileSync(join(ordner, "a-flow.jpg"), "utf8"));
     expect(aufrufe[0]![3]).toEqual({ contentType: "image/jpeg", upsert: true });

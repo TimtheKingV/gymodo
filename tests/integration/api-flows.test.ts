@@ -120,7 +120,7 @@ describe("/me/flows Titelbild", () => {
     const key = `api-bild-${crypto.randomUUID().slice(0, 8)}`;
     // Der Katalog-Ordner ist fuer jeden Angemeldeten lesbar (media_select, 0047).
     const pfad = `${KATALOG_STUDIO}/flow-bilder/${key}.jpg`;
-    const { error: upload } = await admin.storage.from("instruction-videos").upload(pfad, new Blob([new Uint8Array([0xff, 0xd8, 0xff, 0xd9])], { type: "image/jpeg" }), { contentType: "image/jpeg" });
+    const { error: upload } = await admin.storage.from("equipment-photos").upload(pfad, new Blob([new Uint8Array([0xff, 0xd8, 0xff, 0xd9])], { type: "image/jpeg" }), { contentType: "image/jpeg" });
     if (upload) throw upload;
     const mit = await neuerFlow(KATALOG_STUDIO, key, { bild_pfad: pfad });
     const { flows } = (await (await GET(get(tokenA))).json()) as {

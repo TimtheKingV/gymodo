@@ -1,6 +1,6 @@
--- Titelbild am Flow: Speicherpfad im Bucket instruction-videos (Stufe 3 des Flow-Regals).
+-- Titelbild am Flow: Speicherpfad im Bucket equipment-photos (Stufe 3 des Flow-Regals).
 --
--- Die Bilder liegen neben den Katalogvideos im Ordner des Gymtavo-Studios
+-- Die Bilder liegen neben den Katalogfotos im Ordner des Gymtavo-Studios
 -- (<studio_id>/flow-bilder/<flow-key>.jpg), weil die Lese-Policy auf storage.objects
 -- am ersten Pfadabschnitt haengt (storage_studio_id, 0020/0047). Die API signiert
 -- den Pfad wie bei den Uebungsvideos; die Spalte haelt nur den Pfad.

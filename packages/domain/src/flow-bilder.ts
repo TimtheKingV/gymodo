@@ -1,9 +1,9 @@
 import { GYMTAVO_STUDIO_ID } from "./katalog-datei.js";
-import { VIDEO_BUCKET } from "./media.js";
+import { PHOTO_BUCKET } from "./media.js";
 
 /**
  * Titelbilder der Flows: Dateien unter catalog/media/flow-bilder/<flow-key>.jpg,
- * im Bucket der Katalogvideos unter dem Ordner des Gymtavo-Studios. Der Ordner
+ * im Bucket der Geraetefotos (equipment-photos, nimmt image/jpeg) unter dem Ordner des Gymtavo-Studios. Der Ordner
  * ist Pflicht: die Lese-Policy auf storage.objects prueft den ersten Pfad-
  * abschnitt als Studio (storage_studio_id), und der Katalog-Ordner ist fuer
  * jeden Angemeldeten lesbar.
@@ -19,7 +19,7 @@ export function flowBildPfad(flowKey: string): string {
 export type FlowBildPosten = { datei: string; flowKey: string; storagePath: string };
 
 export type FlowBildPlan = {
-  bucket: typeof VIDEO_BUCKET;
+  bucket: typeof PHOTO_BUCKET;
   uploads: FlowBildPosten[];
   /** Dateien im Ordner, die kein <flow-key>.jpg sind; sie werden nicht hochgeladen. */
   uebersprungen: string[];
@@ -39,7 +39,7 @@ export function planeFlowBilder(dateinamen: readonly string[]): FlowBildPlan {
     if (key === null || !FLOW_KEY.test(key)) uebersprungen.push(datei);
     else uploads.push({ datei, flowKey: key, storagePath: flowBildPfad(key) });
   }
-  return { bucket: VIDEO_BUCKET, uploads, uebersprungen };
+  return { bucket: PHOTO_BUCKET, uploads, uebersprungen };
 }
 
 export function flowBilderBericht(plan: FlowBildPlan): string {

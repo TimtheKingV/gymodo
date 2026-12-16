@@ -1,6 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { DomainError } from "./errors.js";
-import { MEDIA_URL_TTL_SECONDS, VIDEO_BUCKET } from "./media.js";
+import { MEDIA_URL_TTL_SECONDS, PHOTO_BUCKET } from "./media.js";
 import { signMediaUrls } from "./media-store.js";
 import type { Bereich, Equipment, FlowArt, FokusBereich } from "./trainingsplan-typen.js";
 
@@ -169,7 +169,7 @@ export async function listFlows(client: SupabaseClient): Promise<Flow[]> {
   // Eine Anfrage fuer alle Bilder. Schlaegt das Signieren fehl, bleiben die Flows ohne Bild (kein Fehler).
   const bildUrls = await signMediaUrls(
     client,
-    VIDEO_BUCKET,
+    PHOTO_BUCKET,
     [...new Set(zeilen.flatMap((f) => (f.bild_pfad ? [f.bild_pfad] : [])))],
     MEDIA_URL_TTL_SECONDS,
   ).catch(() => new Map<string, string>());
