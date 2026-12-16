@@ -53,8 +53,8 @@ struct TrainingAuswahlView: View {
                 if !modell.weitere.isEmpty {
                     weitere(modell.weitere, naechster: modell.naechsteEinheitKey, namen: namen)
                 }
+                FlowsRegalBereich()
                 freiesTraining
-                FlowsEinstiegZeile()
             }
             .padding(.horizontal, 20)
             .padding(.vertical, DesignSystem.Spacing.s16)
@@ -118,14 +118,11 @@ struct TrainingAuswahlView: View {
                          namen: EinheitNamen) -> some View {
         VStack(alignment: .leading, spacing: DesignSystem.Spacing.s12) {
             abschnittTitel("AUCH IM PLAN")
-            VStack(spacing: 0) {
-                ForEach(Array(optionen.enumerated()), id: \.element.id) { nummer, option in
-                    if nummer > 0 { Rectangle().fill(DesignSystem.Color.line).frame(height: 1) }
+            VStack(spacing: DesignSystem.Spacing.s8) {
+                ForEach(optionen) { option in
                     zeile(option, naechster: naechster, namen: namen)
                 }
             }
-            .background(DesignSystem.Color.surface)
-            .clipShape(RoundedRectangle(cornerRadius: DesignSystem.Radius.card))
         }
     }
 
@@ -134,78 +131,39 @@ struct TrainingAuswahlView: View {
         switch option {
         case .einheit(let key):
             let meta = plan.einheiten.first { $0.key == key }.map(EinheitKuerzel.untertitel) ?? ""
-            optionZeile(titel: namen.name(key), meta: meta) {
+            optionZeile(symbol: "dumbbell.fill", titel: namen.name(key), meta: meta) {
                 // Die naechste Einheit startet direkt; jede andere wird vorgezogen (E9).
                 if key == naechster { beiPlanStarten() } else { vorziehen = VorziehenAuftrag(key: key) }
             }
         case .cardio(let minuten):
-            optionZeile(titel: "Cardio · \(minuten) min",
+            optionZeile(symbol: "figure.run", titel: "Cardio · \(minuten) min",
                         meta: CardioArtName.zeile(katalog.bootstrap?.member.trainingProfile?.cardioArten ?? []),
                         beiStarten: beiCardio)
         }
     }
 
-    private func optionZeile(titel: String, meta: String, beiStarten: @escaping () -> Void) -> some View {
-        HStack(spacing: DesignSystem.Spacing.s12) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(titel)
-                    .font(DesignSystem.Typography.uebungsname)
-                    .foregroundStyle(DesignSystem.Color.text)
-                    .fixedSize(horizontal: false, vertical: true)
-                if !meta.isEmpty {
-                    Text(meta)
-                        .font(.system(size: 13))
-                        .foregroundStyle(DesignSystem.Color.textMuted)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .accessibilityElement(children: .combine)
-            Button(action: beiStarten) {
-                Text("Starten")
-                    .font(.system(size: 14, weight: .bold))
-                    .foregroundStyle(DesignSystem.Color.text)
-                    .padding(.horizontal, DesignSystem.Spacing.s16)
-                    .frame(minHeight: 36)
-                    .background(DesignSystem.Color.surfaceRaised)
-                    .clipShape(Capsule())
-                    .overlay(Capsule().stroke(DesignSystem.Color.line, lineWidth: 1))
-                    .frame(minHeight: 44)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(PressButtonStyle())
-            .accessibilityLabel("\(titel) starten")
-            .testnotizElement("training.auswahl.option", typ: "Button")
+    private func optionZeile(symbol: String, titel: String, meta: String,
+                             beiStarten: @escaping () -> Void) -> some View {
+        Button(action: beiStarten) {
+            TrainingZeile(symbol: symbol, titel: titel, meta: meta)
         }
-        .padding(.horizontal, DesignSystem.Spacing.s16)
-        .padding(.vertical, DesignSystem.Spacing.s12)
+        .buttonStyle(PressButtonStyle())
+        .accessibilityLabel("\(titel) starten")
+        .accessibilityValue(meta)
+        .testnotizElement("training.auswahl.option", typ: "Button")
     }
 
     private var freiesTraining: some View {
-        Button(action: beiFrei) {
-            HStack(spacing: DesignSystem.Spacing.s12) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Freies Training")
-                        .font(DesignSystem.Typography.uebungsname)
-                        .foregroundStyle(DesignSystem.Color.text)
-                    Text("Geräte und Übungen selbst wählen")
-                        .font(.system(size: 13))
-                        .foregroundStyle(DesignSystem.Color.textMuted)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                Image(systemName: "chevron.right")
-                    .font(.system(size: 13, weight: .bold))
-                    .foregroundStyle(DesignSystem.Color.textFaint)
+        VStack(alignment: .leading, spacing: DesignSystem.Spacing.s12) {
+            abschnittTitel("OHNE PLAN")
+            Button(action: beiFrei) {
+                TrainingZeile(symbol: "qrcode.viewfinder", titel: "Freies Training",
+                              meta: "Geräte und Übungen selbst wählen")
             }
-            .padding(DesignSystem.Spacing.s16)
-            .overlay(
-                RoundedRectangle(cornerRadius: DesignSystem.Radius.card)
-                    .stroke(DesignSystem.Color.line, lineWidth: 1))
-            .contentShape(Rectangle())
+            .buttonStyle(PressButtonStyle())
+            .accessibilityHint("Öffnet die Geräteliste ohne Plan")
+            .testnotizElement("training.auswahl.frei", typ: "Button")
         }
-        .buttonStyle(PressButtonStyle())
-        .accessibilityHint("Öffnet die Geräteliste ohne Plan")
-        .testnotizElement("training.auswahl.frei", typ: "Button")
     }
 
     private func abschnittTitel(_ text: String) -> some View {

@@ -51,7 +51,7 @@ enum FlowAnzeige {
     /// unbekannt (alte API, noch nicht eingeordnet): dann weder Art noch Equipment,
     /// sonst stuende dort faelschlich "ohne Equipment".
     static func meta(_ flow: Flow) -> String {
-        let bekannt = flow.art != nil
+        let bekannt = flow.istEingeordnet
         return [bekannt ? art(flow.art) : nil, minuten(flow.dauerS),
                 bekannt ? equipment(flow.equipment) : nil, level(flow.level)]
             .compactMap { $0 }.joined(separator: " · ")

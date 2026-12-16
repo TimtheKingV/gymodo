@@ -38,6 +38,24 @@ struct FlowDTOTests {
         #expect(flow.equipment.isEmpty)
     }
 
+    @Test func dekodiertBildPfadUndUrl() throws {
+        let mit = json.replacingOccurrences(
+            of: #""dauerS":100,"#,
+            with: #""dauerS":100,"bildPfad":"s1/flow-bilder/hiit-20.jpg","bildUrl":"https://example.test/a.jpg?token=x","#)
+        let flow = try JSONDecoder().decode(Antwort.self, from: Data(mit.utf8)).flows[0]
+        #expect(flow.bildPfad == "s1/flow-bilder/hiit-20.jpg")
+        #expect(flow.bildUrl == "https://example.test/a.jpg?token=x")
+    }
+
+    @Test func ohneBildFelderBleibenNil() throws {
+        let flow = try JSONDecoder().decode(Antwort.self, from: Data(json.utf8)).flows[0]
+        #expect(flow.bildPfad == nil)
+        #expect(flow.bildUrl == nil)
+        let mitNull = json.replacingOccurrences(of: #""dauerS":100,"#, with: #""dauerS":100,"bildPfad":null,"bildUrl":null,"#)
+        let leer = try JSONDecoder().decode(Antwort.self, from: Data(mitNull.utf8)).flows[0]
+        #expect(leer.bildPfad == nil && leer.bildUrl == nil)
+    }
+
     @Test func dekodiertNeueFelderUndUnbekannteArt() throws {
         let neu = json.replacingOccurrences(
             of: #""dauerS":100,"#,

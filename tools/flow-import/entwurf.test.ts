@@ -24,6 +24,13 @@ describe("pruefeFlowEntwurf", () => {
     expect(e.key).toBe("mobility-10-min");
   });
 
+  it("prueft titelUebung gegen die Schritte", () => {
+    const g = gueltig();
+    const e = { ...g, schritte: [g.schritte[0], { ...g.schritte[1], uebung: "bw_cow" }] };
+    expect(pruefeFlowEntwurf({ ...e, titelUebung: "bw_cow" }).titelUebung).toBe("bw_cow");
+    expect(() => pruefeFlowEntwurf({ ...e, titelUebung: "bw_anders" })).toThrow(/titelUebung/);
+  });
+
   it("wirft ohne Schritte", () => {
     expect(() => pruefeFlowEntwurf({ ...gueltig(), schritte: [] })).toThrow(/Schritt/);
   });

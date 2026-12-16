@@ -1,10 +1,11 @@
 #!/usr/bin/env tsx
-import { readFileSync, realpathSync } from "node:fs";
+import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import {
   BEREICHE,
   EQUIPMENT,
   equipmentBedarf,
+  flowBildPfad,
   flowDauerS,
   type Bereich,
   type Equipment,
@@ -19,6 +20,8 @@ import { pruefeFlowEntwurf, type FlowEntwurf } from "./entwurf";
  */
 
 const KATALOG_DATEI = fileURLToPath(new URL("../../catalog/gymtavo.json", import.meta.url));
+
+const BILDER_ORDNER = fileURLToPath(new URL("../../catalog/media/flow-bilder/", import.meta.url));
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -72,7 +75,12 @@ export function flowMerkmale(e: FlowEntwurf, katalog: KatalogAuszug): FlowMerkma
   };
 }
 
-export function flowZuSql(e: FlowEntwurf, studioId: string, katalog: KatalogAuszug): string {
+/** Pfad des Titelbilds, wenn die Datei im Bilderordner liegt, sonst null. `ordner` nur fuer Tests. */
+export function bildPfadFuer(key: string, ordner: string = BILDER_ORDNER): string | null {
+  return existsSync(`${ordner}${key}.jpg`) ? flowBildPfad(key) : null;
+}
+
+export function flowZuSql(e: FlowEntwurf, studioId: string, katalog: KatalogAuszug, bilderOrdner?: string): string {
   if (!UUID.test(studioId)) throw new Error("Die Studio-ID ist keine gueltige UUID.");
   const entwurf = pruefeFlowEntwurf(e);
   const unsicher = entwurf.schritte.flatMap((s, i) => (s.unsicher ? [`${i + 1} (${s.name})`] : []));
@@ -98,8 +106,8 @@ export function flowZuSql(e: FlowEntwurf, studioId: string, katalog: KatalogAusz
   const zeilen = [
     "begin;",
     "",
-    "insert into public.flows (studio_id, key, titel, beschreibung, level, source_url, source_channel, art, fokus, bereiche, equipment, dauer_min)",
-    `values (${studio}, ${lit(entwurf.key)}, ${lit(entwurf.titel)}, ${lit(entwurf.beschreibung)}, ${lit(entwurf.level)}, ${lit(entwurf.quelle.url)}, ${lit(entwurf.quelle.kanal)}, ${lit(entwurf.art)}, ${arrayLit(entwurf.fokus)}, ${arrayLit(m.bereiche)}, ${arrayLit(m.equipment)}, ${m.dauerMin})`,
+    "insert into public.flows (studio_id, key, titel, beschreibung, level, source_url, source_channel, art, fokus, bereiche, equipment, dauer_min, bild_pfad)",
+    `values (${studio}, ${lit(entwurf.key)}, ${lit(entwurf.titel)}, ${lit(entwurf.beschreibung)}, ${lit(entwurf.level)}, ${lit(entwurf.quelle.url)}, ${lit(entwurf.quelle.kanal)}, ${lit(entwurf.art)}, ${arrayLit(entwurf.fokus)}, ${arrayLit(m.bereiche)}, ${arrayLit(m.equipment)}, ${m.dauerMin}, ${lit(bildPfadFuer(entwurf.key, bilderOrdner))})`,
     "on conflict (studio_id, key) do update set",
     "  titel = excluded.titel,",
     "  beschreibung = excluded.beschreibung,",
@@ -110,7 +118,8 @@ export function flowZuSql(e: FlowEntwurf, studioId: string, katalog: KatalogAusz
     "  fokus = excluded.fokus,",
     "  bereiche = excluded.bereiche,",
     "  equipment = excluded.equipment,",
-    "  dauer_min = excluded.dauer_min;",
+    "  dauer_min = excluded.dauer_min,",
+    "  bild_pfad = excluded.bild_pfad;",
     "",
     `delete from public.flow_steps where flow_id = ${flowId};`,
     "",

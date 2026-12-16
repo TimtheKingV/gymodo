@@ -28,6 +28,8 @@ export type FlowEntwurf = {
   art: FlowArt;
   /** Schwerpunkt: 0-2 Bereiche ohne Doppelte; leer = Ganzkoerper. */
   fokus: FokusBereich[];
+  /** Katalogschluessel der Uebung fuer das Titelbild; muss in den Schritten vorkommen. Ohne: automatische Wahl. */
+  titelUebung?: string;
   quelle: { url: string; kanal: string };
   schritte: FlowSchritt[];
 };
@@ -94,6 +96,12 @@ export function pruefeFlowEntwurf(e: unknown): FlowEntwurf {
       throw new Error(`${nr}: der letzte Schritt muss restS 0 haben.`);
     }
   });
+
+  if (e.titelUebung !== undefined) {
+    if (typeof e.titelUebung !== "string" || !schritte.some((s) => istObjekt(s) && s.uebung === e.titelUebung)) {
+      throw new Error("titelUebung muss die Uebung eines Schritts dieses Flows sein.");
+    }
+  }
 
   return e as unknown as FlowEntwurf;
 }

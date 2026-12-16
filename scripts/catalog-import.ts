@@ -1,8 +1,11 @@
 #!/usr/bin/env tsx
+import { readdirSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { createClient } from "@supabase/supabase-js";
 import "dotenv/config";
 import { DomainError } from "@fitretro/domain";
+import { flowBilderBericht, planeFlowBilder } from "@fitretro/domain";
+import { ladeFlowBilderHoch } from "@fitretro/domain/flow-bilder-upload";
 import { berichtText, importiereKatalog, ladeKatalog } from "@fitretro/domain/katalog-import";
 
 /**
@@ -17,6 +20,7 @@ const HILFE = `Aufruf: pnpm catalog:import [datei] [--dry-run] [--ja]
   datei      Katalogdatei, Vorgabe catalog/gymtavo.json
   --dry-run  zeigt den Plan; laedt nichts hoch und schreibt nichts
   --nur-videos  fasst nur Videos an (Dateien und Datensaetze), sonst nichts
+  --nur-flow-bilder  laedt nur catalog/media/flow-bilder/*.jpg hoch; keine Fotos, Videos oder Datensaetze
   --ja       bestaetigt das Schreiben gegen ein nicht-lokales Ziel
 `;
 
@@ -32,6 +36,7 @@ async function main(): Promise<void> {
     options: {
       "dry-run": { type: "boolean", default: false },
       "nur-videos": { type: "boolean", default: false },
+      "nur-flow-bilder": { type: "boolean", default: false },
       ja: { type: "boolean", default: false },
       hilfe: { type: "boolean", short: "h", default: false },
     },
@@ -41,9 +46,10 @@ async function main(): Promise<void> {
     return;
   }
 
+  const nurFlowBilder = values["nur-flow-bilder"] === true;
   const datei = positionals[0] ?? "catalog/gymtavo.json";
-  const geladen = ladeKatalog(datei);
-  if (!geladen.ok) {
+  const geladen = nurFlowBilder ? null : ladeKatalog(datei);
+  if (geladen !== null && !geladen.ok) {
     console.error(`${geladen.fehler.length} Fehler in ${datei}, nichts geschrieben:`);
     for (const fehler of geladen.fehler) console.error(`  ${fehler}`);
     process.exit(1);
@@ -63,6 +69,15 @@ async function main(): Promise<void> {
   const admin = createClient(url, umgebung("SUPABASE_SERVICE_ROLE_KEY"), {
     auth: { persistSession: false, autoRefreshToken: false },
   });
+  if (nurFlowBilder) {
+    const ordner = "catalog/media/flow-bilder";
+    const flowPlan = planeFlowBilder(readdirSync(ordner));
+    console.log(flowBilderBericht(flowPlan));
+    const anzahl = await ladeFlowBilderHoch(admin, flowPlan, ordner, { trocken });
+    console.log(trocken ? "Trockenlauf: nichts hochgeladen." : `Geschrieben: ${anzahl} Flow-Bilder.`);
+    return;
+  }
+  if (geladen === null || !geladen.ok) throw new DomainError("internal", "Katalog nicht geladen.");
   const { plan, geschrieben } = await importiereKatalog(admin, geladen.wert.katalog, geladen.wert.medien, { trocken, nurVideos: values["nur-videos"] === true });
   console.log(berichtText(plan));
   console.log(

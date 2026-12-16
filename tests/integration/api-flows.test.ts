@@ -114,6 +114,27 @@ describe("/me/flows Merkmale", () => {
   });
 });
 
+describe("/me/flows Titelbild", () => {
+  it("liefert bildPfad und eine signierte bildUrl; ohne Bild beide null", async () => {
+    const admin = serviceClient();
+    const key = `api-bild-${crypto.randomUUID().slice(0, 8)}`;
+    // Der Katalog-Ordner ist fuer jeden Angemeldeten lesbar (media_select, 0047).
+    const pfad = `${KATALOG_STUDIO}/flow-bilder/${key}.jpg`;
+    const { error: upload } = await admin.storage.from("equipment-photos").upload(pfad, new Blob([new Uint8Array([0xff, 0xd8, 0xff, 0xd9])], { type: "image/jpeg" }), { contentType: "image/jpeg" });
+    if (upload) throw upload;
+    const mit = await neuerFlow(KATALOG_STUDIO, key, { bild_pfad: pfad });
+    const { flows } = (await (await GET(get(tokenA))).json()) as {
+      flows: { id: string; bildPfad: string | null; bildUrl: string | null }[];
+    };
+    const flow = flows.find((f) => f.id === mit)!;
+    expect(flow.bildPfad).toBe(pfad);
+    expect(flow.bildUrl).toMatch(/^http/);
+    const ohne = flows.find((f) => f.id === flowA)!;
+    expect(ohne.bildPfad).toBeNull();
+    expect(ohne.bildUrl).toBeNull();
+  });
+});
+
 describe("/me/flows exerciseId", () => {
   it("liefert die Uebungs-ID beim verknuepften und null beim unverknuepften Schritt", async () => {
     const admin = serviceClient();
