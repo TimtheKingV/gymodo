@@ -13,7 +13,13 @@ final class FlowBilder {
     private let maxGleichzeitig: Int
     @ObservationIgnored private var speicher: [String: UIImage] = [:]
     /// Laufende Ladevorgaenge je Pfad: zwei Karten desselben Flows laden und dekodieren einmal.
-    @ObservationIgnored private var laufend: [String: Task<UIImage?, Never>] = [:]
+    /// Gemerkt wird auch die Adresse, mit der der Vorgang gestartet wurde.
+    @ObservationIgnored private var laufend: [String: Laufend] = [:]
+
+    private struct Laufend {
+        let adresse: String?
+        let aufgabe: Task<UIImage?, Never>
+    }
     @ObservationIgnored private var speicherWarnung: Beobachter?
     @ObservationIgnored private var belegt = 0
     @ObservationIgnored private var wartende: [CheckedContinuation<Void, Never>] = []
@@ -42,15 +48,29 @@ final class FlowBilder {
 
     /// Aus dem Speicher, sonst von der Platte, sonst ueber bildUrl; nil ohne Pfad oder bei Fehlschlag.
     func bild(fuer flow: Flow) async -> UIImage? {
+        await bild(fuer: flow, nachladen: true)
+    }
+
+    /// `nachladen`: darf nach einem Fehlschlag des mitgenutzten Vorgangs einmal selbst laden.
+    private func bild(fuer flow: Flow, nachladen: Bool) async -> UIImage? {
         guard let pfad = flow.bildPfad else { return nil }
         if let bekannt = speicher[pfad] { return bekannt }
-        if let laeuft = laufend[pfad] { return await laeuft.value }
+        if let laeuft = laufend[pfad] {
+            let ergebnis = await laeuft.aufgabe.value
+            if let ergebnis { return ergebnis }
+            // Der mitgenutzte Vorgang lief mit einer anderen (etwa abgelaufenen) Adresse und
+            // scheiterte: mit der eigenen neuen Adresse einmal selbst laden.
+            guard nachladen, let eigene = flow.bildUrl, eigene != laeuft.adresse else { return nil }
+            if laufend[pfad]?.aufgabe == laeuft.aufgabe { laufend[pfad] = nil }
+            return await bild(fuer: flow, nachladen: false)
+        }
         // Anlegen und Eintragen ohne await dazwischen: eine zweite Karte sieht den Eintrag sicher.
         let aufgabe = Task { await laden(flow: flow, pfad: pfad) }
-        laufend[pfad] = aufgabe
+        laufend[pfad] = Laufend(adresse: flow.bildUrl, aufgabe: aufgabe)
         let ergebnis = await aufgabe.value
-        // Auch ein Fehlschlag wird ausgetragen, damit ein spaeterer Versuch neu laedt.
-        laufend[pfad] = nil
+        // Auch ein Fehlschlag wird ausgetragen, damit ein spaeterer Versuch neu laedt --
+        // aber nur der eigene Eintrag, ein Nachladen darf schon einen neuen angelegt haben.
+        if laufend[pfad]?.aufgabe == aufgabe { laufend[pfad] = nil }
         if let ergebnis { speicher[pfad] = ergebnis }
         return ergebnis
     }

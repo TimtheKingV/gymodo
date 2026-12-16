@@ -154,6 +154,35 @@ struct FlowBilderTests {
         #expect(bild?.cgImage?.width == FlowBilder.kantePixel)
     }
 
+    @Test func neueAdresseNachFehlschlagEinesLaufendenVorgangsLaedtNach() async {
+        let daten = jpeg()
+        let angefragt = Angefragt()
+        let dir = ordner()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let bilder = FlowBilder(ablage: Medienablage(ordner: dir, endung: "jpg", laden: { url in
+            await angefragt.merke(url.absoluteString)
+            if url.absoluteString.contains("alt") {
+                try? await Task.sleep(for: .milliseconds(100))
+                return nil
+            }
+            return daten
+        }))
+        let erste = Task { await bilder.bild(fuer: flow(pfad: pfad, url: "https://example.test/a.jpg?token=alt")) }
+        // Der erste Vorgang laeuft (und haengt im Laden), bevor die zweite Karte fragt.
+        try? await Task.sleep(for: .milliseconds(20))
+        let zweites = await bilder.bild(fuer: flow(pfad: pfad, url: "https://example.test/a.jpg?token=neu"))
+        #expect(zweites != nil)
+        #expect(await erste.value == nil)
+        #expect(await angefragt.urls.filter { $0.contains("neu") }.count == 1)
+        // Im Speicher: auch ohne Netz kein weiterer Abruf.
+        #expect(await bilder.bild(fuer: flow(pfad: pfad, url: nil)) != nil)
+    }
+
+    private actor Angefragt {
+        var urls: [String] = []
+        func merke(_ url: String) { urls.append(url) }
+    }
+
     private actor Gleichzeitig {
         var aktiv = 0
         var spitze = 0
