@@ -1,4 +1,5 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { FLOW_ARTEN, flowDauerS, type Bereich, type Equipment } from "@fitretro/domain";
 import { pruefeKatalog } from "@fitretro/domain/katalog-import";
@@ -235,7 +236,7 @@ describe("flows/hiit-20-min.json", () => {
     expect(e).toMatchObject({ art: "hiit", fokus: [] });
     const sql = flowZuSql(e, STUDIO, echterAuszug());
     expect(sql).toContain("'hiit'");
-    expect(sql).toMatch(/, 20\)/);
+    expect(sql).toMatch(/, 20, /);
   });
 
   it("hat fuer jede Uebung eines Schritts ein Video im Katalog, dessen Datei existiert", () => {
@@ -324,5 +325,27 @@ describe("alle Flows unter flows/", () => {
       expect(() => flowZuSql(e, STUDIO, katalog), n).not.toThrow();
     }
     expect(mitStudio).toEqual([]);
+  });
+});
+
+describe("flowZuSql bild_pfad", () => {
+  const ordnerMit = (...dateien: string[]): string => {
+    const ordner = `${mkdtempSync(join(tmpdir(), "flow-bilder-"))}/`;
+    for (const d of dateien) writeFileSync(join(ordner, d), "x");
+    return ordner;
+  };
+
+  it("schreibt den Pfad, wenn das Bild im Ordner liegt, und aktualisiert ihn beim erneuten Lauf", () => {
+    const sql = flowZuSql(entwurf(), STUDIO, KATALOG_AUSZUG, ordnerMit("test-flow.jpg"));
+    expect(sql).toContain("bild_pfad)");
+    expect(sql).toContain("'00000000-0000-4000-8000-000000000001/flow-bilder/test-flow.jpg'");
+    expect(sql).toContain("bild_pfad = excluded.bild_pfad");
+    expect(sql).toContain("on conflict (studio_id, key) do update set");
+  });
+
+  it("schreibt null, wenn es kein Bild gibt", () => {
+    const sql = flowZuSql(entwurf(), STUDIO, KATALOG_AUSZUG, ordnerMit("anderer-flow.jpg"));
+    expect(sql).not.toContain("flow-bilder/");
+    expect(sql).toMatch(/, 2, null\)/);
   });
 });

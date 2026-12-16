@@ -340,3 +340,18 @@ describe("Messwerte je Schritt (0081)", () => {
     expect(nachher.data).toHaveLength(0);
   });
 });
+
+describe("flows.bild_pfad", () => {
+  it("Spalte existiert, ist text und nullable; neue Flows haben null", async () => {
+    const admin = serviceClient();
+    const { data, error } = await admin.from("flows").select("bild_pfad").eq("id", flowA).single();
+    expect(error).toBeNull();
+    expect(data).toEqual({ bild_pfad: null });
+    const gesetzt = await admin.from("flows").update({ bild_pfad: "flow-bilder/x.jpg" }).eq("id", flowA);
+    expect(gesetzt.error).toBeNull();
+    const { data: nachher } = await clientA.from("flows").select("bild_pfad").eq("id", flowA).single();
+    expect(nachher).toEqual({ bild_pfad: "flow-bilder/x.jpg" });
+    expect((await admin.from("flows").update({ bild_pfad: null }).eq("id", flowA)).error).toBeNull();
+  });
+});
+

@@ -230,4 +230,42 @@ describe("listFlows", () => {
     const [flow] = await listFlows(clientMit([{ ...basisZeile, art: null, fokus: [], bereiche: [], equipment: [] }]));
     expect(flow).toMatchObject({ art: null, fokus: [], bereiche: [], equipment: [] });
   });
+
+  describe("Titelbild", () => {
+    const mitStorage = (zeilen: unknown[], sign: (pfade: string[]) => Promise<unknown>, aufrufe: string[][] = []): SupabaseClient =>
+      ({
+        from: () => ({ select: () => ({ order: async () => ({ data: zeilen, error: null }) }) }),
+        storage: { from: () => ({ createSignedUrls: (pfade: string[]) => (aufrufe.push(pfade), sign(pfade)) }) },
+      }) as unknown as SupabaseClient;
+    const zeile = (key: string, bild: string | null) => ({ ...basisZeile, id: key, key, art: null, fokus: [], bereiche: [], equipment: [], bild_pfad: bild });
+
+    it("signiert alle Bilder in einem Aufruf; ohne Pfad bleiben bildPfad und bildUrl null", async () => {
+      const aufrufe: string[][] = [];
+      const client = mitStorage(
+        [zeile("a", "s/flow-bilder/a.jpg"), zeile("b", "s/flow-bilder/b.jpg"), zeile("c", null)],
+        async (pfade) => ({ data: pfade.map((p) => ({ path: p, signedUrl: `https://x/${p}?t=1`, error: null })), error: null }),
+        aufrufe,
+      );
+      const flows = await listFlows(client);
+      expect(aufrufe).toEqual([["s/flow-bilder/a.jpg", "s/flow-bilder/b.jpg"]]);
+      expect(flows.map((f) => [f.bildPfad, f.bildUrl])).toEqual([
+        ["s/flow-bilder/a.jpg", "https://x/s/flow-bilder/a.jpg?t=1"],
+        ["s/flow-bilder/b.jpg", "https://x/s/flow-bilder/b.jpg?t=1"],
+        [null, null],
+      ]);
+    });
+
+    it("Signieren schlaegt fehl: Flows kommen mit bildUrl null, ohne Fehler", async () => {
+      const client = mitStorage([zeile("a", "s/flow-bilder/a.jpg")], async () => {
+        throw new Error("storage down");
+      });
+      const [flow] = await listFlows(client);
+      expect(flow).toMatchObject({ bildPfad: "s/flow-bilder/a.jpg", bildUrl: null });
+    });
+
+    it("Pfad ohne Signatur im Ergebnis: bildUrl null", async () => {
+      const client = mitStorage([zeile("a", "s/flow-bilder/a.jpg")], async () => ({ data: [], error: null }));
+      expect((await listFlows(client))[0]!.bildUrl).toBeNull();
+    });
+  });
 });

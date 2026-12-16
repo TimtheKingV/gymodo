@@ -15,6 +15,7 @@
     "catalog:import": "tsx scripts/catalog-import.ts",
     "catalog:videos": "tsx scripts/katalog-videos-einspielen.ts",
     "flow:transkript": "tsx tools/flow-import/transkript.ts",
+    "flow:bilder": "tsx tools/flow-import/titelbild.ts",
     "flow:sql": "tsx tools/flow-import/flow-sql.ts",
     "catalog:merkmale-sql": "tsx tools/katalog-merkmale/merkmale-sql.ts"
   },

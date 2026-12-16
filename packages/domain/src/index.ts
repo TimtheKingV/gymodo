@@ -421,3 +421,4 @@ export {
 } from "./kamera.js";
 export { flowDauerS, listFlows, pruefeFlowRun, recordFlowRun } from "./flows.js";
 export type { Flow, FlowRunEingabe, FlowRunSchritt, FlowSchritt } from "./flows.js";
+export { flowBildPfad, flowBilderBericht, planeFlowBilder, type FlowBildPlan, type FlowBildPosten } from "./flow-bilder.js";

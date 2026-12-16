@@ -34,6 +34,10 @@ struct Flow: Codable, Equatable, Identifiable, Sendable {
     var bereiche: [String] = []
     /// "kurzhantel" | "kettlebell" | "miniband" | "bank"; leer = ohne Equipment.
     var equipment: [String] = []
+    /// Speicherpfad des Titelbilds (`<studio>/flow-bilder/<key>.jpg`); nur Cache-Schluessel.
+    var bildPfad: String? = nil
+    /// Signierte Adresse des Bildes, 15 Minuten gueltig; nil ohne Bild.
+    var bildUrl: String? = nil
 }
 
 /// Eigene Dekodierung in der Erweiterung, damit die Memberwise-Init bleibt: eine API,
@@ -53,7 +57,9 @@ extension Flow {
             art: try c.decodeIfPresent(String.self, forKey: .art),
             fokus: try c.decodeIfPresent([String].self, forKey: .fokus) ?? [],
             bereiche: try c.decodeIfPresent([String].self, forKey: .bereiche) ?? [],
-            equipment: try c.decodeIfPresent([String].self, forKey: .equipment) ?? [])
+            equipment: try c.decodeIfPresent([String].self, forKey: .equipment) ?? [],
+            bildPfad: try c.decodeIfPresent(String.self, forKey: .bildPfad),
+            bildUrl: try c.decodeIfPresent(String.self, forKey: .bildUrl))
     }
 }
 
