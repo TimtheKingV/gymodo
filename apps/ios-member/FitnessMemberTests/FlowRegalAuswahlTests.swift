@@ -50,8 +50,18 @@ struct FlowRegalAuswahlTests {
         #expect(FlowsBereichInhalt.von(auswahlLeer: false) == .regal)
     }
 
-    @Test func metaZeigtOhneEinordnungWederArtNochEquipment() {
-        let meta = FlowAnzeige.meta(flow("x", art: "yoga"))
-        #expect(!meta.contains("ohne Equipment"))
+    @Test func ungleicheKategorienLaufenReihumWeiter() {
+        // Beine und Po hat 3 Flows und ist nach drei Runden leer, Ganzkoerper laeuft allein weiter.
+        let flows = (1...6).map { flow("g\($0)") } + (1...3).map { flow("b\($0)", fokus: ["beine"]) }
+        let ids = FlowRegalAuswahl.fuerTrainingTab(flows, equipment: .alle).map(\.id)
+        #expect(ids == ["g1", "b1", "g2", "b2", "g3", "b3", "g4", "g5"])
+    }
+
+    @Test func kleineKategorieGehtInGanzkoerperAuf() {
+        // Beine und Po hat nur 2 Flows und kein eigenes Regal: sie laufen im Ganzkoerper-Regal mit.
+        let flows = (1...3).map { flow("g\($0)") } + (1...2).map { flow("b\($0)", fokus: ["beine"]) }
+            + (1...3).map { flow("c\($0)", art: "core") }
+        let ids = FlowRegalAuswahl.fuerTrainingTab(flows, equipment: .alle).map(\.id)
+        #expect(ids == ["b1", "c1", "b2", "c2", "g1", "c3", "g2", "g3"])
     }
 }

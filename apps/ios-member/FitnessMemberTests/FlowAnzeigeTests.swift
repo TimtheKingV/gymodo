@@ -24,6 +24,10 @@ struct FlowAnzeigeTests {
              schritte: [], dauerS: 720, art: art, fokus: [], bereiche: [], equipment: equipment)
     }
 
+    @Test func metaZeigtOhneEinordnungWederArtNochEquipment() {
+        #expect(FlowAnzeige.meta(flow(art: "yoga", level: "mittel")) == "12 min · Mittel")
+    }
+
     @Test func levelStufen() {
         #expect(FlowAnzeige.levelStufe("einsteiger") == 1)
         #expect(FlowAnzeige.levelStufe("mittel") == 2)

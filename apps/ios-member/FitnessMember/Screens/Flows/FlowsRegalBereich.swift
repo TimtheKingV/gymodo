@@ -5,9 +5,11 @@ import SwiftUI
 /// Einstiegszeile da. Geteilt von der Plan-Auswahl und der Geraeteliste.
 struct FlowsRegalBereich: View {
     @Environment(FlowStore.self) private var store
+    // UserDefaults wird nicht beobachtet: beim Zurueckkommen aus der Uebersicht neu lesen.
+    @State private var equipment = FlowEquipmentSpeicher.lesen()
 
     private var auswahl: [Flow] {
-        FlowRegalAuswahl.fuerTrainingTab(store.flows, equipment: FlowEquipmentSpeicher.lesen())
+        FlowRegalAuswahl.fuerTrainingTab(store.flows, equipment: equipment)
     }
 
     var body: some View {
@@ -18,6 +20,7 @@ struct FlowsRegalBereich: View {
             case .zeile: zeile
             }
         }
+        .onAppear { equipment = FlowEquipmentSpeicher.lesen() }
         .task { await store.laden() }
     }
 

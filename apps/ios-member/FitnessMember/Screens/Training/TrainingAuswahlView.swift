@@ -149,6 +149,7 @@ struct TrainingAuswahlView: View {
         }
         .buttonStyle(PressButtonStyle())
         .accessibilityLabel("\(titel) starten")
+        .accessibilityValue(meta)
         .testnotizElement("training.auswahl.option", typ: "Button")
     }
 
