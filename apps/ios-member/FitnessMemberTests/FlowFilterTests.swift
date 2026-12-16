@@ -16,62 +16,127 @@ struct FlowFilterTests {
         #expect(filter.passt(flow(art: "hiit", equipment: ["kettlebell"], dauerS: 5000)))
     }
 
-    @Test func artFilterSchliesstFlowsOhneArtAus() {
+    @Test func geraeteAuswahlVerlangtTeilmenge() {
+        let wahl = EquipmentAuswahl.geraete(["kurzhantel", "bank"])
+        #expect(wahl.passt(flow(art: "kraft", equipment: ["kurzhantel", "bank"])))
+        #expect(wahl.passt(flow(art: "kraft", equipment: [])))
+        #expect(!wahl.passt(flow(art: "kraft", equipment: ["kurzhantel", "kettlebell"])))
+        #expect(!wahl.passt(flow(art: nil, equipment: [])))
+    }
+
+    @Test func nurOhneTrifftNurEingeordneteFlowsOhneGeraet() {
+        let wahl = EquipmentAuswahl.nurOhne
+        #expect(wahl.passt(flow(art: "kraft", equipment: [])))
+        #expect(!wahl.passt(flow(art: "kraft", equipment: ["miniband"])))
+        #expect(!wahl.passt(flow(art: nil, equipment: [])))
+    }
+
+    @Test func alleLaesstAuchFlowsOhneArtDurch() {
+        #expect(EquipmentAuswahl.alle.passt(flow(art: nil, equipment: [])))
+        #expect(EquipmentAuswahl.alle.passt(flow(art: nil, equipment: ["kurzhantel"])))
+    }
+
+    @Test func leereGeraeteMengeWirdZuAlle() {
+        #expect(EquipmentAuswahl.aus([]) == .alle)
+        #expect(EquipmentAuswahl.aus(["bank"]) == .geraete(["bank"]))
+    }
+
+    @Test func levelFilterSchliesstFlowsOhneLevelAus() {
         var filter = FlowFilter()
-        filter.art = "hiit"
+        filter.level = "mittel"
         #expect(filter.istAktiv)
-        #expect(filter.passt(flow(art: "hiit")))
-        #expect(!filter.passt(flow(art: "kraft")))
-        #expect(!filter.passt(flow(art: nil)))
-        #expect(FlowFilter().passt(flow(art: nil)))
+        #expect(filter.passt(flow(art: "kraft", level: "mittel")))
+        #expect(!filter.passt(flow(art: "kraft", level: "einsteiger")))
+        #expect(!filter.passt(flow(art: "kraft", level: nil)))
     }
 
-    @Test func ohneEquipmentHeisstLeereListe() {
-        var filter = FlowFilter()
-        filter.equipment = .ohne
-        #expect(filter.passt(flow(art: "kraft", equipment: [])))
-        #expect(!filter.passt(flow(equipment: ["miniband"])))
+    @Test func unbekannteArtIstNichtEingeordnetWieNil() {
+        for art in [nil, "yoga"] as [String?] {
+            #expect(!EquipmentAuswahl.nurOhne.passt(flow(art: art, equipment: [])))
+            #expect(!EquipmentAuswahl.geraete(["bank"]).passt(flow(art: art, equipment: [])))
+            var level = FlowFilter()
+            level.level = "einsteiger"
+            #expect(!level.passt(flow(art: art)))
+            var dauer = FlowFilter()
+            dauer.dauer = .bis20
+            #expect(!dauer.passt(flow(art: art, dauerS: 900)))
+        }
+        #expect(!FlowFilter.zeigtLeiste(fuer: [flow(art: "yoga")]))
     }
 
-    @Test func kurzhantelTrifftAuchKurzhantelPlusBank() {
-        var filter = FlowFilter()
-        filter.equipment = .kurzhantel
-        #expect(filter.passt(flow(equipment: ["kurzhantel", "bank"])))
-        #expect(filter.passt(flow(equipment: ["kurzhantel"])))
-        #expect(!filter.passt(flow(equipment: ["bank"])))
-        #expect(!filter.passt(flow(equipment: [])))
+    @Test func gespeichertHinUndZurueck() {
+        #expect(EquipmentAuswahl.alle.gespeichert == [])
+        #expect(EquipmentAuswahl.nurOhne.gespeichert == ["ohne"])
+        #expect(EquipmentAuswahl.geraete(["kurzhantel", "bank"]).gespeichert == ["bank", "kurzhantel"])
+        for wahl in [EquipmentAuswahl.alle, .nurOhne, .geraete(["bank", "kurzhantel"])] {
+            #expect(EquipmentAuswahl(gespeichert: wahl.gespeichert) == wahl)
+        }
+    }
+
+    @Test func unbekannteGespeicherteWerteWerdenVerworfen() {
+        #expect(EquipmentAuswahl(gespeichert: ["langhantel"]) == .alle)
+        #expect(EquipmentAuswahl(gespeichert: ["langhantel", "bank"]) == .geraete(["bank"]))
+        #expect(EquipmentAuswahl(gespeichert: ["ohne", "bank"]) == .nurOhne)
+    }
+
+    @Test func speicherLiestUndSchreibt() {
+        let name = "FlowFilterTests.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: name)!
+        defer { defaults.removePersistentDomain(forName: name) }
+        #expect(FlowEquipmentSpeicher.lesen(defaults) == .alle)
+        FlowEquipmentSpeicher.schreiben(.geraete(["bank", "miniband"]), defaults)
+        #expect(FlowEquipmentSpeicher.lesen(defaults) == .geraete(["bank", "miniband"]))
+        FlowEquipmentSpeicher.schreiben(.nurOhne, defaults)
+        #expect(FlowEquipmentSpeicher.lesen(defaults) == .nurOhne)
+        FlowEquipmentSpeicher.schreiben(.alle, defaults)
+        #expect(FlowEquipmentSpeicher.lesen(defaults) == .alle)
+    }
+
+    @Test func jederFilterSchliesstFlowsOhneArtAus() {
+        let ohneArt = flow(art: nil, equipment: [], dauerS: 900, level: "mittel")
+        #expect(FlowFilter().passt(ohneArt))
+        var equipment = FlowFilter()
+        equipment.equipment = .geraete(["bank"])
+        #expect(!equipment.passt(ohneArt))
+        var level = FlowFilter()
+        level.level = "mittel"
+        #expect(!level.passt(ohneArt))
+        var dauer = FlowFilter()
+        dauer.dauer = .bis20
+        #expect(!dauer.passt(ohneArt))
+        #expect(dauer.passt(flow(art: "kraft", dauerS: 900)))
     }
 
     @Test func dauerGrenzen() {
         var filter = FlowFilter()
         filter.dauer = .bis10
-        #expect(filter.passt(flow(dauerS: 600)))
-        #expect(!filter.passt(flow(dauerS: 630)))
+        #expect(filter.passt(flow(art: "kraft", dauerS: 600)))
+        #expect(!filter.passt(flow(art: "kraft", dauerS: 630)))
         filter.dauer = .bis20
-        #expect(filter.passt(flow(dauerS: 630)))
-        #expect(filter.passt(flow(dauerS: 1200)))
-        #expect(!filter.passt(flow(dauerS: 600)))
-        #expect(!filter.passt(flow(dauerS: 1260)))
+        #expect(filter.passt(flow(art: "kraft", dauerS: 630)))
+        #expect(filter.passt(flow(art: "kraft", dauerS: 1200)))
+        #expect(!filter.passt(flow(art: "kraft", dauerS: 600)))
+        #expect(!filter.passt(flow(art: "kraft", dauerS: 1260)))
         filter.dauer = .ueber20
-        #expect(filter.passt(flow(dauerS: 1260)))
-        #expect(!filter.passt(flow(dauerS: 1200)))
+        #expect(filter.passt(flow(art: "kraft", dauerS: 1260)))
+        #expect(!filter.passt(flow(art: "kraft", dauerS: 1200)))
     }
 
     @Test func kombinationIstUnd() {
-        let filter = FlowFilter(art: "kraft", equipment: .kettlebell, dauer: .bis20)
-        #expect(filter.passt(flow(art: "kraft", equipment: ["kettlebell"], dauerS: 900)))
-        #expect(!filter.passt(flow(art: "hiit", equipment: ["kettlebell"], dauerS: 900)))
-        #expect(!filter.passt(flow(art: "kraft", equipment: [], dauerS: 900)))
-        #expect(!filter.passt(flow(art: "kraft", equipment: ["kettlebell"], dauerS: 2000)))
+        let filter = FlowFilter(equipment: .geraete(["kettlebell"]), level: "mittel", dauer: .bis20)
+        #expect(filter.passt(flow(art: "kraft", equipment: ["kettlebell"], dauerS: 900, level: "mittel")))
+        #expect(!filter.passt(flow(art: "kraft", equipment: ["kettlebell"], dauerS: 900, level: "einsteiger")))
+        #expect(!filter.passt(flow(art: "kraft", equipment: ["bank"], dauerS: 900, level: "mittel")))
+        #expect(!filter.passt(flow(art: "kraft", equipment: ["kettlebell"], dauerS: 2000, level: "mittel")))
     }
 
     @Test func keinTrefferStattLeer() {
-        let filter = FlowFilter(art: "cardio")
+        let filter = FlowFilter(level: "fortgeschritten")
         #expect(FlowListeInhalt.von(flowsLeer: false, ladeZustand: .geladen, filterTrifftNichts: true) == .keinTreffer)
         #expect(FlowListeInhalt.von(flowsLeer: false, ladeZustand: .geladen, filterTrifftNichts: false) == .flows)
         #expect(FlowListeInhalt.von(flowsLeer: true, ladeZustand: .geladen, filterTrifftNichts: false) == .leer)
-        #expect(filter.filtern([flow(art: "hiit")]).isEmpty)
-        #expect(filter.filtern([flow(art: "cardio")]).count == 1)
+        #expect(filter.filtern([flow(art: "hiit", level: "mittel")]).isEmpty)
+        #expect(filter.filtern([flow(art: "cardio", level: "fortgeschritten")]).count == 1)
     }
 
     @Test func metaZeile() {
@@ -87,17 +152,6 @@ struct FlowFilterTests {
     @Test func metaOhneMerkmaleZeigtWederArtNochEquipment() {
         #expect(FlowAnzeige.meta(flow(art: nil)) == "20 min · Einsteiger")
         #expect(FlowAnzeige.meta(flow(art: nil, level: nil)) == "20 min")
-    }
-
-    @Test func ohneEquipmentTrifftKeinenFlowOhneArt() {
-        var filter = FlowFilter()
-        filter.equipment = .ohne
-        #expect(!filter.passt(flow(art: nil, equipment: [])))
-        #expect(filter.passt(flow(art: "kraft", equipment: [])))
-        filter.equipment = .alle
-        #expect(filter.passt(flow(art: nil, equipment: [])))
-        filter.equipment = .kurzhantel
-        #expect(filter.passt(flow(art: nil, equipment: ["kurzhantel"])))
     }
 
     @Test func filterLeisteNurWennEinFlowEineArtHat() {

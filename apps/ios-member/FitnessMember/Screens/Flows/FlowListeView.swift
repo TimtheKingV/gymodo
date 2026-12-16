@@ -57,6 +57,35 @@ enum FlowAnzeige {
             .compactMap { $0 }.joined(separator: " · ")
     }
 
+    /// 1 bis 3 gefuellte Balken; nil ohne (oder mit unbekanntem) Level.
+    static func levelStufe(_ level: String?) -> Int? {
+        switch level {
+        case "einsteiger": 1
+        case "mittel": 2
+        case "fortgeschritten": 3
+        default: nil
+        }
+    }
+
+    /// "Kraft · Kettlebell" oder "HIIT · ohne Gerät" auf der Karte; ohne Art "".
+    static func kartenMeta(_ flow: Flow) -> String {
+        guard let artName = art(flow.art) else { return "" }
+        return "\(artName) · \(geraete(flow))"
+    }
+
+    /// Was VoiceOver von der Karte liest: "Titel, 12 min, Mittel, Kraft, Kettlebell".
+    /// Fehlendes entfaellt; ohne Art stehen weder Art noch Geraet da.
+    static func gesprochen(_ flow: Flow) -> String {
+        let artName = art(flow.art)
+        return [flow.titel, minuten(flow.dauerS), level(flow.level), artName,
+                artName == nil ? nil : geraete(flow)]
+            .compactMap { $0 }.joined(separator: ", ")
+    }
+
+    private static func geraete(_ flow: Flow) -> String {
+        flow.equipment.isEmpty ? "ohne Gerät" : equipment(flow.equipment)
+    }
+
     /// "m:ss"
     static func uhr(_ sekunden: Int) -> String {
         String(format: "%d:%02d", sekunden / 60, sekunden % 60)
@@ -89,127 +118,224 @@ enum FlowListeInhalt: Equatable {
     }
 }
 
-/// Die Liste der Follow-along-Flows im Training-Tab. Der FlowStore (Cache,
-/// offene Runs) gehoert der App und kommt ueber die Umgebung.
+/// Die Übersicht der Follow-along-Flows im Training-Tab: Regale je Kategorie,
+/// darüber Kategorie-Chips und die Filterzeile. Der FlowStore (Cache, offene
+/// Runs) gehört der App und kommt über die Umgebung.
 struct FlowListeView: View {
     @Environment(FlowStore.self) private var store
-    /// Gilt nur fuer die Sitzung der Liste.
-    @State private var gewaehlt = FlowFilter()
+    @State private var kategorie: FlowKategorie?
+    /// Gilt nur für die Sitzung der Liste; das Equipment kommt schon im init aus dem Speicher.
+    @State private var gewaehlt: FlowFilter
+    @State private var zeigtEquipment = false
+
+    init(start: FlowKategorie? = nil) {
+        _kategorie = State(initialValue: start)
+        var anfang = FlowFilter()
+        anfang.equipment = FlowEquipmentSpeicher.lesen()
+        _gewaehlt = State(initialValue: anfang)
+    }
+
+    private var zeigtLeiste: Bool { FlowFilter.zeigtLeiste(fuer: store.flows) }
 
     /// Ohne eingeordnete Flows gibt es keine Leiste und damit keinen Filter.
-    private var filter: FlowFilter {
-        FlowFilter.zeigtLeiste(fuer: store.flows) ? gewaehlt : FlowFilter()
+    private var filter: FlowFilter { zeigtLeiste ? gewaehlt : FlowFilter() }
+
+    private var eigene: [FlowKategorie] { FlowRegale.eigene(store.flows) }
+
+    /// Eine Kategorie ohne eigenes Regal (etwa in Ganzkörper aufgegangen) zeigt die Regale.
+    private var aktiveKategorie: FlowKategorie? {
+        guard let kategorie, eigene.contains(kategorie) else { return nil }
+        return kategorie
+    }
+
+    private var gefiltert: [Flow] { filter.filtern(store.flows) }
+
+    private var regale: [FlowRegal] { FlowRegale.bauen(store.flows, gefiltert: gefiltert) }
+
+    /// Die Flows des gewählten Regals, schon gefiltert.
+    private var kategorieFlows: [Flow] {
+        guard let aktiveKategorie else { return [] }
+        return regale.first { $0.kategorie == aktiveKategorie }?.flows ?? []
+    }
+
+    private var filterTrifftNichts: Bool {
+        aktiveKategorie == nil ? gefiltert.isEmpty : kategorieFlows.isEmpty
     }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: DesignSystem.Spacing.s12) {
-                if FlowFilter.zeigtLeiste(fuer: store.flows) { filterLeiste }
-                switch FlowListeInhalt.von(flowsLeer: store.flows.isEmpty, ladeZustand: store.ladeZustand,
-                                           filterTrifftNichts: gefiltert.isEmpty) {
-                case .laedt:
-                    HStack(spacing: DesignSystem.Spacing.s8) {
-                        ProgressView().tint(DesignSystem.Color.accent)
-                        Text("Lädt …")
-                            .font(DesignSystem.Typography.fliesstext)
-                            .foregroundStyle(DesignSystem.Color.textMuted)
-                    }
-                case .fehler:
-                    Text("Flows konnten nicht geladen werden. Bitte Verbindung prüfen.")
-                        .font(DesignSystem.Typography.fliesstext)
-                        .foregroundStyle(DesignSystem.Color.textMuted)
-                case .leer:
-                    Text("Noch keine Flows verfügbar.")
-                        .font(DesignSystem.Typography.fliesstext)
-                        .foregroundStyle(DesignSystem.Color.textMuted)
-                case .keinTreffer:
-                    Text("Kein Flow passt zu deinem Filter.")
-                        .font(DesignSystem.Typography.fliesstext)
-                        .foregroundStyle(DesignSystem.Color.textMuted)
-                    Button {
-                        gewaehlt = FlowFilter()
-                    } label: {
-                        Chip(text: "Filter zurücksetzen", isActive: true, innenabstand: DesignSystem.Spacing.s16)
-                            .fixedSize(horizontal: true, vertical: false)
-                    }
-                    .buttonStyle(PressButtonStyle())
-                case .flows:
-                    ForEach(gefiltert) { flow in
-                        NavigationLink {
-                            FlowDetailView(flow: flow, store: store)
-                        } label: {
-                            zeile(flow)
-                        }
-                        .buttonStyle(PressButtonStyle())
-                    }
+                kopf.padding(.horizontal, 20)
+                if zeigtLeiste {
+                    kategorieChips
+                    filterZeile
                 }
+                inhalt
             }
-            .padding(.horizontal, 20)
             .padding(.vertical, DesignSystem.Spacing.s16)
         }
         .background(DesignSystem.Color.bg)
-        .navigationTitle("Flows")
+        .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
+        .sheet(isPresented: $zeigtEquipment) {
+            FlowEquipmentBlatt(wahl: $gewaehlt.equipment)
+                .presentationDetents([.medium])
+        }
         .task {
             // Alte Runs sendet schon die App (Start, Aktivwerden, Netz); hier
-            // genuegt der Katalog.
+            // genügt der Katalog.
             await store.laden()
         }
     }
 
-    private var gefiltert: [Flow] { filter.filtern(store.flows) }
+    // MARK: - Abschnitte
 
-    /// Drei waagerecht wischbare Reihen, je Einfachauswahl mit "Alle" zuerst.
-    private var filterLeiste: some View {
-        VStack(alignment: .leading, spacing: DesignSystem.Spacing.s8) {
-            chipReihe(FlowFilter.artOptionen, titel: { $0.map { FlowAnzeige.art($0) ?? $0 } ?? "Alle" }, gewaehlt: gewaehlt.art) { gewaehlt.art = $0 }
-            chipReihe(EquipmentWahl.allCases, titel: \.titel, gewaehlt: gewaehlt.equipment) { gewaehlt.equipment = $0 }
-            chipReihe(DauerWahl.allCases, titel: \.titel, gewaehlt: gewaehlt.dauer) { gewaehlt.dauer = $0 }
-        }
+    private var kopf: some View {
+        Text("FLOWS")
+            .font(DesignSystem.Typography.screentitel)
+            .tracking(-1)
+            .foregroundStyle(DesignSystem.Color.text)
+            .accessibilityAddTraits(.isHeader)
     }
 
-    private func chipReihe<W: Hashable>(
-        _ optionen: [W], titel: @escaping (W) -> String, gewaehlt: W, setzen: @escaping (W) -> Void
-    ) -> some View {
+    private var kategorieChips: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: DesignSystem.Spacing.s8) {
-                ForEach(optionen, id: \.self) { option in
-                    let aktiv = option == gewaehlt
-                    Button { setzen(option) } label: {
-                        Chip(text: titel(option), isActive: aktiv, innenabstand: DesignSystem.Spacing.s16)
-                            .fixedSize(horizontal: true, vertical: false)
-                    }
-                    .buttonStyle(PressButtonStyle())
-                    .accessibilityAddTraits(aktiv ? .isSelected : [])
+                kategorieChip(titel: "Alle", wert: nil)
+                ForEach(eigene, id: \.self) { kategorieChip(titel: $0.titel, wert: $0) }
+            }
+        }
+        .contentMargins(.horizontal, 20, for: .scrollContent)
+    }
+
+    private func kategorieChip(titel: String, wert: FlowKategorie?) -> some View {
+        let aktiv = aktiveKategorie == wert
+        return Button { kategorie = wert } label: {
+            Chip(text: titel, isActive: aktiv, innenabstand: DesignSystem.Spacing.s16, gefuellt: true)
+                .fixedSize(horizontal: true, vertical: false)
+        }
+        .buttonStyle(PressButtonStyle())
+        .accessibilityAddTraits(aktiv ? .isSelected : [])
+    }
+
+    private var filterZeile: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: DesignSystem.Spacing.s8) {
+                Button { zeigtEquipment = true } label: {
+                    Chip(text: "Mein Equipment", isActive: gewaehlt.equipment != .alle,
+                         innenabstand: DesignSystem.Spacing.s16)
+                        .fixedSize(horizontal: true, vertical: false)
                 }
+                .buttonStyle(PressButtonStyle())
+                levelMenue
+                dauerMenue
+            }
+        }
+        .contentMargins(.horizontal, 20, for: .scrollContent)
+    }
+
+    private var levelMenue: some View {
+        Menu {
+            ForEach(FlowFilter.levelOptionen, id: \.self) { option in
+                Button { gewaehlt.level = option } label: {
+                    if gewaehlt.level == option {
+                        Label(FlowAnzeige.level(option) ?? "Alle", systemImage: "checkmark")
+                    } else {
+                        Text(FlowAnzeige.level(option) ?? "Alle")
+                    }
+                }
+            }
+        } label: {
+            Chip(text: FlowAnzeige.level(gewaehlt.level) ?? "Level", isActive: gewaehlt.level != nil,
+                 innenabstand: DesignSystem.Spacing.s16, gefuellt: true)
+                .fixedSize(horizontal: true, vertical: false)
+        }
+    }
+
+    private var dauerMenue: some View {
+        Menu {
+            ForEach(DauerWahl.allCases, id: \.self) { option in
+                Button { gewaehlt.dauer = option } label: {
+                    if gewaehlt.dauer == option {
+                        Label(option.titel, systemImage: "checkmark")
+                    } else {
+                        Text(option.titel)
+                    }
+                }
+            }
+        } label: {
+            Chip(text: gewaehlt.dauer == .alle ? "Dauer" : gewaehlt.dauer.titel, isActive: gewaehlt.dauer != .alle,
+                 innenabstand: DesignSystem.Spacing.s16, gefuellt: true)
+                .fixedSize(horizontal: true, vertical: false)
+        }
+    }
+
+    @ViewBuilder
+    private var inhalt: some View {
+        switch FlowListeInhalt.von(flowsLeer: store.flows.isEmpty, ladeZustand: store.ladeZustand,
+                                   filterTrifftNichts: filterTrifftNichts) {
+        case .laedt:
+            HStack(spacing: DesignSystem.Spacing.s8) {
+                ProgressView().tint(DesignSystem.Color.accent)
+                Text("Lädt …")
+                    .font(DesignSystem.Typography.fliesstext)
+                    .foregroundStyle(DesignSystem.Color.textMuted)
+            }
+            .padding(.horizontal, 20)
+        case .fehler:
+            hinweis("Flows konnten nicht geladen werden. Bitte Verbindung prüfen.")
+        case .leer:
+            hinweis("Noch keine Flows verfügbar.")
+        case .keinTreffer:
+            hinweis("Kein Flow passt zu deinem Filter.")
+            Button {
+                gewaehlt = FlowFilter()
+                FlowEquipmentSpeicher.schreiben(.alle)
+            } label: {
+                Chip(text: "Filter zurücksetzen", isActive: true, innenabstand: DesignSystem.Spacing.s16)
+                    .fixedSize(horizontal: true, vertical: false)
+            }
+            .buttonStyle(PressButtonStyle())
+            .padding(.horizontal, 20)
+        case .flows:
+            if !zeigtLeiste { unsortierteListe }
+            else if aktiveKategorie == nil { regalListe } else { kategorieListe }
+        }
+    }
+
+    private func hinweis(_ text: String) -> some View {
+        Text(text)
+            .font(DesignSystem.Typography.fliesstext)
+            .foregroundStyle(DesignSystem.Color.textMuted)
+            .padding(.horizontal, 20)
+    }
+
+    private var regalListe: some View {
+        VStack(alignment: .leading, spacing: DesignSystem.Spacing.s16) {
+            ForEach(regale) { regal in
+                FlowRegalView(regal: regal, anzahlGesamt: regal.flows.count,
+                              beiAlle: regal.kategorie.map { neu in { kategorie = neu } },
+                              ziel: { FlowDetailView(flow: $0, store: store) })
             }
         }
     }
 
-    private func zeile(_ flow: Flow) -> some View {
-        HStack(spacing: DesignSystem.Spacing.s12) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(flow.titel)
-                    .font(DesignSystem.Typography.uebungsname)
-                    .foregroundStyle(DesignSystem.Color.text)
-                    .fixedSize(horizontal: false, vertical: true)
-                Text(FlowAnzeige.meta(flow))
-                    .font(.system(size: 13))
-                    .foregroundStyle(DesignSystem.Color.textMuted)
-                    .fixedSize(horizontal: false, vertical: true)
+    /// Noch kein Flow eingeordnet (alte API): eine einfache Liste ohne Regal.
+    private var unsortierteListe: some View { flowListe(FlowRegale.sortiert(store.flows)) }
+
+    private var kategorieListe: some View { flowListe(kategorieFlows) }
+
+    private func flowListe(_ flows: [Flow]) -> some View {
+        VStack(spacing: DesignSystem.Spacing.s8) {
+            ForEach(flows) { flow in
+                NavigationLink {
+                    FlowDetailView(flow: flow, store: store)
+                } label: {
+                    FlowKarte(flow: flow, form: .liste)
+                }
+                .buttonStyle(PressButtonStyle())
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            Image(systemName: "chevron.right")
-                .font(.system(size: 13, weight: .bold))
-                .foregroundStyle(DesignSystem.Color.textFaint)
         }
-        .padding(DesignSystem.Spacing.s16)
-        .background(DesignSystem.Color.surface)
-        .clipShape(RoundedRectangle(cornerRadius: DesignSystem.Radius.card))
-        .overlay(
-            RoundedRectangle(cornerRadius: DesignSystem.Radius.card)
-                .stroke(DesignSystem.Color.line, lineWidth: 1))
-        .contentShape(Rectangle())
-        .accessibilityElement(children: .combine)
+        .padding(.horizontal, 20)
     }
 }
