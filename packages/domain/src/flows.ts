@@ -1,5 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { DomainError } from "./errors.js";
+import { MEDIA_URL_TTL_SECONDS, VIDEO_BUCKET } from "./media.js";
+import { signMediaUrls } from "./media-store.js";
 import type { Bereich, Equipment, FlowArt, FokusBereich } from "./trainingsplan-typen.js";
 
 export type FlowSchritt = {
@@ -24,6 +26,10 @@ export type Flow = {
   fokus: FokusBereich[];
   bereiche: Bereich[];
   equipment: Equipment[];
+  /** Speicherpfad des Titelbilds (Bucket der Katalogvideos); null = kein Bild. */
+  bildPfad: string | null;
+  /** Signierte Adresse des Titelbilds (15 Minuten); null = kein Bild oder Signieren fehlgeschlagen. */
+  bildUrl: string | null;
   schritte: FlowSchritt[];
   dauerS: number;
 };
@@ -148,6 +154,7 @@ type FlowZeile = {
   fokus: FokusBereich[];
   bereiche: Bereich[];
   equipment: Equipment[];
+  bild_pfad: string | null;
   flow_steps: SchrittZeile[] | null;
 };
 
@@ -155,10 +162,18 @@ type FlowZeile = {
 export async function listFlows(client: SupabaseClient): Promise<Flow[]> {
   const { data, error } = await client
     .from("flows")
-    .select("id, studio_id, key, titel, beschreibung, level, art, fokus, bereiche, equipment, flow_steps(position, name, beschreibung, work_s, rest_s, is_warmup, exercise_id)")
+    .select("id, studio_id, key, titel, beschreibung, level, art, fokus, bereiche, equipment, bild_pfad, flow_steps(position, name, beschreibung, work_s, rest_s, is_warmup, exercise_id)")
     .order("titel", { ascending: true });
   if (error) throw new DomainError("internal", "Flows konnten nicht geladen werden.");
-  return ((data ?? []) as unknown as FlowZeile[]).map((f) => {
+  const zeilen = (data ?? []) as unknown as FlowZeile[];
+  // Eine Anfrage fuer alle Bilder. Schlaegt das Signieren fehl, bleiben die Flows ohne Bild (kein Fehler).
+  const bildUrls = await signMediaUrls(
+    client,
+    VIDEO_BUCKET,
+    [...new Set(zeilen.flatMap((f) => (f.bild_pfad ? [f.bild_pfad] : [])))],
+    MEDIA_URL_TTL_SECONDS,
+  ).catch(() => new Map<string, string>());
+  return zeilen.map((f) => {
     const schritte: FlowSchritt[] = (f.flow_steps ?? [])
       .map((s) => ({
         position: s.position,
@@ -181,6 +196,8 @@ export async function listFlows(client: SupabaseClient): Promise<Flow[]> {
       fokus: f.fokus,
       bereiche: f.bereiche,
       equipment: f.equipment,
+      bildPfad: f.bild_pfad ?? null,
+      bildUrl: f.bild_pfad ? (bildUrls.get(f.bild_pfad) ?? null) : null,
       schritte,
       dauerS: flowDauerS(schritte),
     };
